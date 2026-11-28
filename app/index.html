@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en" data-embed="1">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Lithium — 1.0.0</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="embed.css" />
+  </head>
+  <body>
+    <!-- Boot / loading screen -->
+    <div class="boot" id="boot-screen" role="status" aria-live="polite">
+      <div class="boot__inner">
+        <img class="boot__mark" src="logo-server.png" alt="" width="56" height="56" />
+        <div class="boot__title">Lithium</div>
+        <div class="boot__meta">v1.0.0 · Luau executor</div>
+        <div class="boot__bar"><span></span></div>
+        <div class="boot__status" id="boot-status">Starting Lithium…</div>
+      </div>
+    </div>
+
+    <!-- Icon sprite -->
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <symbol id="i-files" viewBox="0 0 24 24">
+        <path d="M15 3.5H8.5A2.5 2.5 0 0 0 6 6v11" />
+        <rect x="10" y="7" width="10" height="13.5" rx="2" />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="10.8" cy="10.8" r="6.6" />
+        <path d="m16 16 4.5 4.5" />
+      </symbol>
+      <symbol id="i-git" viewBox="0 0 24 24">
+        <circle cx="6.5" cy="6" r="2.4" />
+        <circle cx="6.5" cy="18" r="2.4" />
+        <circle cx="17.5" cy="8" r="2.4" />
+        <path d="M6.5 8.4v7.2" />
+        <path d="M17.5 10.4c0 3.4-2.4 4.4-6.6 4.9" />
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 24 24">
+        <path d="M8.5 5.6v12.8L19 12z" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="i-syringe" viewBox="0 0 24 24">
+        <g transform="rotate(-45 12 12)">
+          <rect x="9.2" y="6.4" width="5.6" height="8.6" rx="1.1" />
+          <path d="M12 2.6v3.8" />
+          <path d="M9.8 2.6h4.4" />
+          <path d="M10.4 8.8h3.2" />
+          <path d="M12 15v2.2" />
+          <path d="M12 17.2v3.6" />
+        </g>
+      </symbol>
+      <symbol id="i-blocks" viewBox="0 0 24 24">
+        <rect x="3.5" y="3.5" width="7" height="7" rx="1.6" />
+        <rect x="13.5" y="3.5" width="7" height="7" rx="1.6" />
+        <rect x="3.5" y="13.5" width="7" height="7" rx="1.6" />
+        <rect x="13.5" y="13.5" width="7" height="7" rx="1.6" />
+      </symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="3.1" />
+        <path d="M19.2 14.6a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5v.2a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1h.2a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z" />
+      </symbol>
+      <symbol id="i-home" viewBox="0 0 24 24">
+        <path d="M3.5 10.6 12 3.6l8.5 7" />
+        <path d="M5.6 9.6V20h12.8V9.6" />
+        <path d="M9.8 20v-5.4h4.4V20" />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M12 5.5v13M5.5 12h13" />
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24">
+        <path d="m6.5 6.5 11 11M17.5 6.5l-11 11" />
+      </symbol>
+      <symbol id="i-chev-down" viewBox="0 0 24 24">
+        <path d="m6 9.5 6 6 6-6" />
+      </symbol>
+      <symbol id="i-chev-up" viewBox="0 0 24 24">
+        <path d="m6 14.5 6-6 6 6" />
+      </symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24">
+        <path d="M20.5 12a8.5 8.5 0 1 1-2.5-6" />
+        <path d="M20.5 4v5h-5" />
+      </symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24">
+        <path d="M3.5 7.2A1.7 1.7 0 0 1 5.2 5.5h3.9l2.1 2.6h8.6a1.7 1.7 0 0 1 1.7 1.7v8.5a1.7 1.7 0 0 1-1.7 1.7H5.2a1.7 1.7 0 0 1-1.7-1.7z" />
+      </symbol>
+      <symbol id="i-folder-plus" viewBox="0 0 24 24">
+        <path d="M3.5 7.2A1.7 1.7 0 0 1 5.2 5.5h3.9l2.1 2.6h8.6a1.7 1.7 0 0 1 1.7 1.7v8.5a1.7 1.7 0 0 1-1.7 1.7H5.2a1.7 1.7 0 0 1-1.7-1.7z" />
+        <path d="M13 12.4v4.2M10.9 14.5h4.2" />
+      </symbol>
+      <symbol id="i-file" viewBox="0 0 24 24">
+        <path d="M13.8 3.5H7.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8.2z" />
+        <path d="M13.8 3.5v4.7h4.7" />
+      </symbol>
+      <symbol id="i-file-plus" viewBox="0 0 24 24">
+        <path d="M13.8 3.5H7.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8.2z" />
+        <path d="M13.8 3.5v4.7h4.7" />
+        <path d="M12 11.6v5M9.5 14.1h5" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m4.8 12.6 4.6 4.6L19.2 7.4" />
+      </symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24">
+        <path d="M4 7h16" />
+        <path d="M9.5 7V5.6A1.6 1.6 0 0 1 11.1 4h1.8a1.6 1.6 0 0 1 1.6 1.6V7" />
+        <path d="m6.6 7 .8 12.1a2 2 0 0 0 2 1.9h5.2a2 2 0 0 0 2-1.9L17.4 7" />
+      </symbol>
+      <symbol id="i-layout" viewBox="0 0 24 24">
+        <rect x="3.5" y="4.5" width="17" height="15" rx="2" />
+        <path d="M9.2 4.5v15" />
+      </symbol>
+      <symbol id="i-minimize" viewBox="0 0 24 24">
+        <path d="M5.5 12h13" />
+      </symbol>
+      <symbol id="i-maximize" viewBox="0 0 24 24">
+        <rect x="5.5" y="5.5" width="13" height="13" rx="1" />
+      </symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24">
+        <path d="M13.2 3 5.8 13.4h4.6L10.3 21l7.9-10.6h-4.7z" />
+      </symbol>
+      <symbol id="i-code" viewBox="0 0 24 24">
+        <path d="M8.4 6.5 3 12l5.4 5.5" />
+        <path d="M15.6 6.5 21 12l-5.4 5.5" />
+      </symbol>
+    </svg>
+
+    <div class="app">
+      <!-- Title bar -->
+      <header class="titlebar">
+        <div class="titlebar__brand">
+          <img class="brand-mark" src="logo.png" alt="" width="16" height="16" />
+          <span class="brand-name">Lithium</span>
+        </div>
+        <div class="titlebar__title">Lithium <span class="titlebar__dash">—</span> 1.0.0</div>
+        <div class="window-controls">
+          <button class="wc" type="button" data-win="min" aria-label="Minimize" title="Minimize">
+            <svg class="icon" width="12" height="12" aria-hidden="true"><use href="#i-minimize" /></svg>
+          </button>
+          <button class="wc" type="button" data-win="max" aria-label="Maximize" title="Maximize">
+            <svg class="icon" width="11" height="11" aria-hidden="true"><use href="#i-maximize" /></svg>
+          </button>
+          <button class="wc wc--close" type="button" data-win="close" aria-label="Close" title="Close">
+            <svg class="icon" width="12" height="12" aria-hidden="true"><use href="#i-x" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+          <div class="rail">
+            <button class="rail-btn is-active" type="button" id="explorer-btn" title="Explorer" aria-label="Explorer">
+              <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-files" /></svg>
+            </button>
+            <button class="rail-btn" type="button" title="Search" aria-label="Search">
+              <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-search" /></svg>
+            </button>
+            <button class="rail-btn" type="button" title="Source control" aria-label="Source control">
+              <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-git" /></svg>
+            </button>
+            <button class="rail-btn rail-btn--inject" type="button" id="inject-btn" title="Inject" aria-label="Inject Lithium into Roblox">
+              <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-syringe" /></svg>
+            </button>
+            <button class="rail-btn rail-btn--run" type="button" id="execute-btn" title="Execute (Ctrl+Enter)" aria-label="Execute current script">
+              <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-play" /></svg>
+            </button>
+            <button class="rail-btn" type="button" id="hub-btn" title="Script Hub" aria-label="Script Hub">
+              <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-blocks" /></svg>
+            </button>
+            <span class="rail-spacer"></span>
+            <button class="rail-btn" type="button" id="settings-btn" title="Settings" aria-label="Settings">
+              <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-gear" /></svg>
+            </button>
+          </div>
+
+          <div class="sidebar__body">
+            <div class="sidebar__panel" id="explorer-panel">
+            <div class="panel-head">
+              <span class="panel-head__label">Explorer</span>
+              <div class="panel-head__actions">
+                <button class="icon-btn" type="button" id="refresh-explorer" title="Refresh explorer" aria-label="Refresh explorer">
+                  <svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-refresh" /></svg>
+                </button>
+                <button class="icon-btn" type="button" id="open-workspace" title="Open workspace folder" aria-label="Open workspace folder">
+                  <svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-folder-plus" /></svg>
+                </button>
+              </div>
+            </div>
+
+            <label class="search-field">
+              <svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-search" /></svg>
+              <input id="script-search" type="search" placeholder="Search scripts" autocomplete="off" spellcheck="false" />
+            </label>
+
+            <div class="section" data-section>
+              <div class="section-head">
+                <button class="section-toggle" type="button" aria-expanded="true">
+                  <svg class="icon section-chevron" width="12" height="12" aria-hidden="true"><use href="#i-chev-down" /></svg>
+                  <span class="section-label">Scripts</span>
+                </button>
+                <span class="section-actions">
+                  <button class="icon-btn" type="button" id="new-script" title="New script" aria-label="New script">
+                    <svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-plus" /></svg>
+                  </button>
+                  <button class="icon-btn" type="button" id="new-script-alt" title="New file" aria-label="New file">
+                    <svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-file-plus" /></svg>
+                  </button>
+                </span>
+              </div>
+              <ul class="file-list" id="script-list"></ul>
+              <div class="empty-state" id="scripts-empty">
+                <span class="empty-state__text">No scripts yet</span>
+                <span class="empty-state__actions">
+                  <button class="mini-btn" type="button" id="new-script-file"><svg class="icon" width="12" height="12" aria-hidden="true"><use href="#i-plus" /></svg>New script</button>
+                </span>
+              </div>
+            </div>
+
+            <div class="section" data-section>
+              <div class="section-head">
+                <button class="section-toggle" type="button" aria-expanded="true">
+                  <svg class="icon section-chevron" width="12" height="12" aria-hidden="true"><use href="#i-chev-down" /></svg>
+                  <span class="section-label">Auto Execution</span>
+                </button>
+                <span class="section-actions">
+                  <button class="icon-btn" type="button" id="new-autoexec" title="Add autoexec script" aria-label="Add autoexec script">
+                    <svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-plus" /></svg>
+                  </button>
+                </span>
+              </div>
+              <ul class="file-list" id="autoexec-list"></ul>
+              <div class="empty-state" id="autoexec-empty">
+                <span class="empty-state__text">No autoexec scripts</span>
+                <span class="empty-state__actions">
+                  <button class="mini-btn" type="button" id="new-autoexec-file"><svg class="icon" width="12" height="12" aria-hidden="true"><use href="#i-plus" /></svg>File</button>
+                  <button class="mini-btn" type="button" id="open-autoexec"><svg class="icon" width="12" height="12" aria-hidden="true"><use href="#i-folder" /></svg>Folder</button>
+                </span>
+              </div>
+            </div>
+            </div>
+
+          </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="main">
+          <div class="tabbar">
+            <div class="tabs" id="tabs" role="tablist" aria-label="Open editors"></div>
+            <button class="tab-add" type="button" id="new-tab" title="New tab" aria-label="New tab">
+              <svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-plus" /></svg>
+            </button>
+            <div class="tabbar__right">
+              <button class="btn btn--sm btn--ghost" type="button" id="save-script" title="Save script (Ctrl+S)">
+                <svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-check" /></svg>
+                Save
+              </button>
+              <button class="btn btn--sm btn--ghost" type="button" id="layout-btn" title="Toggle terminal">
+                <svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-layout" /></svg>
+                Layout
+                <svg class="icon" width="12" height="12" aria-hidden="true"><use href="#i-chev-down" /></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="views">
+            <!-- Getting started -->
+            <section class="view view--home is-active" id="view-home" role="tabpanel" aria-label="Getting started">
+              <div class="home">
+                <div class="home__head">
+                  <div class="home__intro">
+                    <div class="home__brand">
+                      <img src="logo-server.png" alt="" width="28" height="28" />
+                      <span>Lithium</span>
+                    </div>
+                    <h1>
+                      Getting started
+                      <span class="badge" id="step-count">2 of 3</span>
+                    </h1>
+                    <p class="sub">Set up Lithium and connect your first instance.</p>
+                  </div>
+                  <div class="home__actions">
+                    <button class="btn btn--primary" type="button" id="launch-btn">
+                      <svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-bolt" /></svg>
+                      Launch
+                    </button>
+                    <button class="btn" type="button" id="updates-btn">
+                      <svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-refresh" /></svg>
+                      Check for Updates
+                    </button>
+                  </div>
+                </div>
+
+                <ol class="checklist">
+                  <li class="step is-done" id="step-game">
+                    <div class="step__rail">
+                      <span class="step__node" role="button" tabindex="0" aria-label="Toggle game installation step">
+                        <svg class="icon" width="12" height="12" aria-hidden="true"><use href="#i-check" /></svg>
+                      </span>
+                    </div>
+                    <div class="step__body">
+                      <h2 class="step__title">Game installation</h2>
+                      <div class="path-row">
+                        <label class="path-field">
+                          <svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-folder" /></svg>
+                          <input id="game-path" type="text" spellcheck="false"
+                            value="C:\Program Files\Roblox\Versions\version-6f8f0d450e2a4b3d" />
+                        </label>
+                        <button class="btn btn--sm" type="button" id="browse-btn" title="Scan for the newest Roblox version">
+                          <svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-refresh" /></svg>
+                          Rescan
+                        </button>
+                      </div>
+                    </div>
+                  </li>
+
+                  <li class="step is-done" id="step-files">
+                    <div class="step__rail">
+                      <span class="step__node" role="button" tabindex="0" aria-label="Toggle Lithium files step">
+                        <svg class="icon" width="12" height="12" aria-hidden="true"><use href="#i-check" /></svg>
+                      </span>
+                    </div>
+                    <div class="step__body">
+                      <h2 class="step__title">Lithium files</h2>
+                      <div class="chips" id="file-chips">
+                        <span class="chip">
+                          <svg class="icon" width="12" height="12" aria-hidden="true"><use href="#i-check" /></svg>
+                          Lithium.dll
+                          <span class="chip__ver">v1.0.0</span>
+                        </span>
+                        <span class="chip">
+                          <svg class="icon" width="12" height="12" aria-hidden="true"><use href="#i-check" /></svg>
+                          LithiumUI.dll
+                          <span class="chip__ver">v1.0.0</span>
+                        </span>
+                        <span class="chip">
+                          <svg class="icon" width="12" height="12" aria-hidden="true"><use href="#i-check" /></svg>
+                          lithium.bin
+                          <span class="chip__ver">v1.0.0</span>
+                        </span>
+                        <button class="btn btn--sm btn--ghost" type="button" id="uninstall-btn">
+                          <svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-trash" /></svg>
+                          Uninstall
+                        </button>
+                      </div>
+                    </div>
+                  </li>
+
+                  <li class="step is-pending" id="step-instance">
+                    <div class="step__rail">
+                      <span class="step__node" role="button" tabindex="0" aria-label="Toggle instance connection step">
+                        <svg class="icon" width="12" height="12" aria-hidden="true"><use href="#i-check" /></svg>
+                      </span>
+                    </div>
+                    <div class="step__body">
+                      <h2 class="step__title">Instance connection</h2>
+                      <p class="step__desc">Launch the game to establish a connection.</p>
+                    </div>
+                  </li>
+                </ol>
+              </div>
+            </section>
+
+            <!-- Editor -->
+            <section class="view view--editor" id="view-editor" role="tabpanel" aria-label="Script editor">
+              <div class="editor">
+                <div class="gutter" aria-hidden="true">
+                  <div class="gutter__inner" id="gutter"></div>
+                </div>
+                <div class="editor__code">
+                  <pre class="highlight" id="highlight" aria-hidden="true"></pre>
+                  <textarea id="code" spellcheck="false" wrap="off" aria-label="Script editor"></textarea>
+                </div>
+              </div>
+            </section>
+
+            <!-- Script Hub -->
+            <section class="view view--hub" id="view-hub" role="tabpanel" aria-label="Script Hub">
+              <div class="hub">
+                <header class="hub__head">
+                  <div>
+                    <h1>Script Hub</h1>
+                    <p class="sub">ScriptBlox results — execute one straight away or open it in a tab.</p>
+                  </div>
+                  <div class="hub__tools">
+                    <label class="search-field hub__search">
+                      <svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-search" /></svg>
+                      <input id="hub-query" type="search" placeholder="Search scripts or games" autocomplete="off" spellcheck="false" />
+                    </label>
+                    <button class="btn btn--sm" type="button" id="hub-search-btn">
+                      <svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-search" /></svg>
+                      Search
+                    </button>
+                    <button class="icon-btn" type="button" id="hub-refresh" title="Refresh results" aria-label="Refresh results">
+                      <svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-refresh" /></svg>
+                    </button>
+                  </div>
+                </header>
+
+                <p class="hub__status" id="hub-status">Type a game or script name.</p>
+                <div class="hub__grid" id="hub-results"></div>
+              </div>
+            </section>
+
+            <!-- Settings -->
+            <section class="view view--settings" id="view-settings" role="tabpanel" aria-label="Settings">
+              <div class="settings">
+                <header class="settings__head">
+                  <h1>Settings</h1>
+                  <p class="sub">Preferences are saved on this machine.</p>
+                </header>
+
+                <div class="settings__group">
+                  <h2 class="settings__group-title">General</h2>
+                  <div class="setting-row">
+                    <div class="setting-row__text">
+                      <span class="setting-row__label">Scan for Roblox on startup</span>
+                      <span class="setting-row__desc">Look for the newest Roblox installation while Lithium boots.</span>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" data-setting="detectRoblox" aria-label="Scan for Roblox on startup" />
+                      <span class="switch__track"></span>
+                    </label>
+                  </div>
+                  <div class="setting-row">
+                    <div class="setting-row__text">
+                      <span class="setting-row__label">Open terminal on launch</span>
+                      <span class="setting-row__desc">Show the terminal while Lithium launches and injects.</span>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" data-setting="openTerminal" aria-label="Open terminal on launch" />
+                      <span class="switch__track"></span>
+                    </label>
+                  </div>
+                  <div class="setting-row">
+                    <div class="setting-row__text">
+                      <span class="setting-row__label">Confirm before uninstalling</span>
+                      <span class="setting-row__desc">Ask for a second click before the Lithium files are removed.</span>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" data-setting="confirmUninstall" aria-label="Confirm before uninstalling" />
+                      <span class="switch__track"></span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="settings__group">
+                  <h2 class="settings__group-title">Editor</h2>
+                  <div class="setting-row">
+                    <div class="setting-row__text">
+                      <span class="setting-row__label">Font size</span>
+                      <span class="setting-row__desc">Editor and gutter text size.</span>
+                    </div>
+                    <div class="setting-control">
+                      <input class="number-input" type="number" data-setting="fontSize" min="11" max="18" step="1" aria-label="Editor font size" />
+                      <span class="setting-unit">px</span>
+                    </div>
+                  </div>
+                  <div class="setting-row">
+                    <div class="setting-row__text">
+                      <span class="setting-row__label">Tab width</span>
+                      <span class="setting-row__desc">Spaces inserted when you press Tab in the editor.</span>
+                    </div>
+                    <select class="select" data-setting="tabSize" aria-label="Tab width">
+                      <option value="2">2 spaces</option>
+                      <option value="4">4 spaces</option>
+                      <option value="8">8 spaces</option>
+                    </select>
+                  </div>
+                </div>
+
+                <footer class="settings__foot">
+                  <button class="btn btn--sm btn--ghost" type="button" id="settings-reset">Reset to defaults</button>
+                  <span class="settings__saved" id="settings-saved" role="status" aria-live="polite"></span>
+                </footer>
+              </div>
+            </section>
+          </div>
+
+          <!-- Terminal -->
+          <section class="terminal" id="terminal" aria-label="Terminal">
+            <div class="terminal__head">
+              <div class="terminal__title">
+                <span>Terminals</span>
+                <button class="icon-btn" type="button" title="New terminal" aria-label="New terminal">
+                  <svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-plus" /></svg>
+                </button>
+              </div>
+              <div class="terminal__actions">
+                <label class="search-field search-field--xs">
+                  <svg class="icon" width="12" height="12" aria-hidden="true"><use href="#i-search" /></svg>
+                  <input id="term-search" type="search" placeholder="Search" autocomplete="off" spellcheck="false" />
+                </label>
+                <button class="icon-btn" type="button" id="clear-term" title="Clear terminal" aria-label="Clear terminal">
+                  <svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-trash" /></svg>
+                </button>
+                <button class="icon-btn" type="button" id="expand-term" title="Expand terminal" aria-label="Expand terminal">
+                  <svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-chev-up" /></svg>
+                </button>
+                <button class="icon-btn" type="button" id="close-term" title="Close terminal" aria-label="Close terminal">
+                  <svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-x" /></svg>
+                </button>
+              </div>
+            </div>
+            <div class="terminal__body" id="term-output"></div>
+            <div class="terminal__input-row">
+              <span class="term-prompt">lithium ❯</span>
+              <input id="term-input" type="text" placeholder="Type a command — try help" autocomplete="off" spellcheck="false" />
+            </div>
+          </section>
+        </main>
+      </div>
+
+      <!-- Status bar -->
+      <footer class="statusbar">
+        <div class="statusbar__left">
+          <span class="sb-item sb-item--brand">
+            <svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-code" /></svg>
+            Home
+          </span>
+        </div>
+        <div class="statusbar__right">
+          <button class="sb-item" type="button" id="pos">Ln 1, Col 1</button>
+          <button class="sb-item" type="button">Spaces: 4</button>
+          <button class="sb-item" type="button">UTF-8</button>
+          <button class="sb-item" type="button">Lua</button>
+          <button class="sb-item" type="button" id="instance-status">
+            <span class="dot" id="instance-dot"></span>
+            <span id="instance-label">No instance</span>
+          </button>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Toast notifications (injection / execution state) -->
+    <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+    <script src="tauri-shim.js"></script>
+    <script src="app.js"></script>
+    <script src="embed.js"></script>
+  </body>
+</html>
