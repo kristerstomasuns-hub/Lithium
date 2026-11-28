@@ -6,15 +6,16 @@
     <meta name="color-scheme" content="dark" />
     <title>Lithium — 1.0.0</title>
     <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="embed.css" />
+  <link rel="stylesheet" href="embed.css" />
   </head>
   <body>
     <!-- Boot / loading screen -->
     <div class="boot" id="boot-screen" role="status" aria-live="polite">
       <div class="boot__inner">
-        <img class="boot__mark" src="logo-server.png" alt="" width="56" height="56" />
-        <div class="boot__title">Lithium</div>
-        <div class="boot__meta">v1.0.0 · Luau executor</div>
+        <div class="boot__lockup">
+          <img class="boot__mark" src="logo.png" alt="" width="108" height="123" />
+          <span class="boot__word">Lithium</span>
+        </div>
         <div class="boot__bar"><span></span></div>
         <div class="boot__status" id="boot-status">Starting Lithium…</div>
       </div>
@@ -122,6 +123,16 @@
         <path d="M8.4 6.5 3 12l5.4 5.5" />
         <path d="M15.6 6.5 21 12l-5.4 5.5" />
       </symbol>
+      <symbol id="i-chev-left" viewBox="0 0 24 24">
+        <path d="m15 5-7 7 7 7" />
+      </symbol>
+      <symbol id="i-script" viewBox="0 0 24 24">
+        <path d="M13.8 3.5H7.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8.2z" />
+        <path d="M13.8 3.5v4.7h4.7" />
+        <path d="M8.6 10.8h6.8" />
+        <path d="M8.6 14.3h6.8" />
+        <path d="M8.6 17.8h4.2" />
+      </symbol>
     </svg>
 
     <div class="app">
@@ -158,14 +169,8 @@
             <button class="rail-btn" type="button" title="Source control" aria-label="Source control">
               <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-git" /></svg>
             </button>
-            <button class="rail-btn rail-btn--inject" type="button" id="inject-btn" title="Inject" aria-label="Inject Lithium into Roblox">
-              <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-syringe" /></svg>
-            </button>
-            <button class="rail-btn rail-btn--run" type="button" id="execute-btn" title="Execute (Ctrl+Enter)" aria-label="Execute current script">
-              <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-play" /></svg>
-            </button>
             <button class="rail-btn" type="button" id="hub-btn" title="Script Hub" aria-label="Script Hub">
-              <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-blocks" /></svg>
+              <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-script" /></svg>
             </button>
             <span class="rail-spacer"></span>
             <button class="rail-btn" type="button" id="settings-btn" title="Settings" aria-label="Settings">
@@ -250,9 +255,20 @@
               <svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-plus" /></svg>
             </button>
             <div class="tabbar__right">
+              <div class="instance-pill" id="instance-status" title="Instance connection">
+                <span class="dot" id="instance-dot"></span>
+                <span id="instance-label">No instances</span>
+              </div>
               <button class="btn btn--sm btn--ghost" type="button" id="save-script" title="Save script (Ctrl+S)">
                 <svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-check" /></svg>
                 Save
+              </button>
+              <button class="btn btn--sm" type="button" id="execute-btn" title="Run script (Ctrl+Enter)" aria-label="Run current script">
+                <svg class="icon" width="12" height="12" aria-hidden="true"><use href="#i-play" /></svg>
+                Run
+              </button>
+              <button class="btn btn--sm btn--ghost" type="button" id="inject-btn" title="Inject (launch Roblox and inject Lithium)">
+                Inject
               </button>
               <button class="btn btn--sm btn--ghost" type="button" id="layout-btn" title="Toggle terminal">
                 <svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-layout" /></svg>
@@ -377,7 +393,11 @@
             <section class="view view--hub" id="view-hub" role="tabpanel" aria-label="Script Hub">
               <div class="hub">
                 <header class="hub__head">
-                  <div>
+                  <div class="hub__intro">
+                    <button class="page-back" type="button" id="hub-back">
+                      <svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-chev-left" /></svg>
+                      Back
+                    </button>
                     <h1>Script Hub</h1>
                     <p class="sub">ScriptBlox results — execute one straight away or open it in a tab.</p>
                   </div>
@@ -404,74 +424,121 @@
             <!-- Settings -->
             <section class="view view--settings" id="view-settings" role="tabpanel" aria-label="Settings">
               <div class="settings">
-                <header class="settings__head">
-                  <h1>Settings</h1>
-                  <p class="sub">Preferences are saved on this machine.</p>
+                <header class="settings__bar">
+                  <button class="page-back" type="button" id="settings-back">
+                    <svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-chev-left" /></svg>
+                    Settings
+                  </button>
+                  <span class="settings__saved" id="settings-saved" role="status" aria-live="polite"></span>
                 </header>
 
-                <div class="settings__group">
-                  <h2 class="settings__group-title">General</h2>
-                  <div class="setting-row">
-                    <div class="setting-row__text">
-                      <span class="setting-row__label">Scan for Roblox on startup</span>
-                      <span class="setting-row__desc">Look for the newest Roblox installation while Lithium boots.</span>
-                    </div>
-                    <label class="switch">
-                      <input type="checkbox" data-setting="detectRoblox" aria-label="Scan for Roblox on startup" />
-                      <span class="switch__track"></span>
+                <div class="settings__body">
+                  <aside class="settings-nav">
+                    <label class="search-field settings-nav__search">
+                      <svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-search" /></svg>
+                      <input id="settings-search" type="search" placeholder="Search Settings" autocomplete="off" spellcheck="false" />
                     </label>
-                  </div>
-                  <div class="setting-row">
-                    <div class="setting-row__text">
-                      <span class="setting-row__label">Open terminal on launch</span>
-                      <span class="setting-row__desc">Show the terminal while Lithium launches and injects.</span>
-                    </div>
-                    <label class="switch">
-                      <input type="checkbox" data-setting="openTerminal" aria-label="Open terminal on launch" />
-                      <span class="switch__track"></span>
-                    </label>
-                  </div>
-                  <div class="setting-row">
-                    <div class="setting-row__text">
-                      <span class="setting-row__label">Confirm before uninstalling</span>
-                      <span class="setting-row__desc">Ask for a second click before the Lithium files are removed.</span>
-                    </div>
-                    <label class="switch">
-                      <input type="checkbox" data-setting="confirmUninstall" aria-label="Confirm before uninstalling" />
-                      <span class="switch__track"></span>
-                    </label>
+
+                    <nav class="settings-nav__list" aria-label="Settings sections">
+                      <button class="settings-nav__item is-active" type="button" data-settings-panel="editor">
+                        <svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-code" /></svg>
+                        Editor
+                      </button>
+                      <button class="settings-nav__item" type="button" data-settings-panel="client">
+                        <svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-gear" /></svg>
+                        Client
+                      </button>
+                    </nav>
+
+                    <button class="settings-nav__reset" type="button" id="settings-reset">
+                      <svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-refresh" /></svg>
+                      Reset Settings
+                    </button>
+                  </aside>
+
+                  <div class="settings-panels">
+                    <section class="settings-panel" data-panel="editor">
+                      <div class="settings-card">
+                        <div class="settings-card__head">
+                          <h2 class="settings-card__title">Text Editor</h2>
+                          <p class="settings-card__desc">Configure font, size and indentation for scripts.</p>
+                        </div>
+                        <div class="setting-row">
+                          <div class="setting-row__text">
+                            <span class="setting-row__label">Font Size</span>
+                            <span class="setting-row__desc">Controls the font size in pixels.</span>
+                          </div>
+                          <div class="setting-control">
+                            <input class="number-input" type="number" data-setting="fontSize" min="11" max="18" step="1" aria-label="Editor font size" />
+                            <span class="setting-unit">px</span>
+                          </div>
+                        </div>
+                        <div class="setting-row">
+                          <div class="setting-row__text">
+                            <span class="setting-row__label">Font Family</span>
+                            <span class="setting-row__desc">Controls the font family.</span>
+                          </div>
+                          <select class="select select--wide" data-setting="fontFamily" aria-label="Editor font family">
+                            <option value="jetbrains">JetBrains Mono</option>
+                            <option value="cascadia">Cascadia Mono</option>
+                            <option value="consolas">Consolas</option>
+                            <option value="fira">Fira Code</option>
+                          </select>
+                        </div>
+                        <div class="setting-row">
+                          <div class="setting-row__text">
+                            <span class="setting-row__label">Tab Size</span>
+                            <span class="setting-row__desc">The number of spaces a tab is equal to.</span>
+                          </div>
+                          <select class="select" data-setting="tabSize" aria-label="Tab width">
+                            <option value="2">2 spaces</option>
+                            <option value="4">4 spaces</option>
+                            <option value="8">8 spaces</option>
+                          </select>
+                        </div>
+                      </div>
+                    </section>
+
+                    <section class="settings-panel" data-panel="client" hidden>
+                      <div class="settings-card">
+                        <div class="settings-card__head">
+                          <h2 class="settings-card__title">General</h2>
+                          <p class="settings-card__desc">Startup, terminal and uninstall behaviour.</p>
+                        </div>
+                        <div class="setting-row">
+                          <div class="setting-row__text">
+                            <span class="setting-row__label">Scan for Roblox on startup</span>
+                            <span class="setting-row__desc">Look for the newest Roblox installation while Lithium boots.</span>
+                          </div>
+                          <label class="switch">
+                            <input type="checkbox" data-setting="detectRoblox" aria-label="Scan for Roblox on startup" />
+                            <span class="switch__track"></span>
+                          </label>
+                        </div>
+                        <div class="setting-row">
+                          <div class="setting-row__text">
+                            <span class="setting-row__label">Open terminal on launch</span>
+                            <span class="setting-row__desc">Show the terminal while Lithium launches and injects.</span>
+                          </div>
+                          <label class="switch">
+                            <input type="checkbox" data-setting="openTerminal" aria-label="Open terminal on launch" />
+                            <span class="switch__track"></span>
+                          </label>
+                        </div>
+                        <div class="setting-row">
+                          <div class="setting-row__text">
+                            <span class="setting-row__label">Confirm before uninstalling</span>
+                            <span class="setting-row__desc">Ask for a second click before the Lithium files are removed.</span>
+                          </div>
+                          <label class="switch">
+                            <input type="checkbox" data-setting="confirmUninstall" aria-label="Confirm before uninstalling" />
+                            <span class="switch__track"></span>
+                          </label>
+                        </div>
+                      </div>
+                    </section>
                   </div>
                 </div>
-
-                <div class="settings__group">
-                  <h2 class="settings__group-title">Editor</h2>
-                  <div class="setting-row">
-                    <div class="setting-row__text">
-                      <span class="setting-row__label">Font size</span>
-                      <span class="setting-row__desc">Editor and gutter text size.</span>
-                    </div>
-                    <div class="setting-control">
-                      <input class="number-input" type="number" data-setting="fontSize" min="11" max="18" step="1" aria-label="Editor font size" />
-                      <span class="setting-unit">px</span>
-                    </div>
-                  </div>
-                  <div class="setting-row">
-                    <div class="setting-row__text">
-                      <span class="setting-row__label">Tab width</span>
-                      <span class="setting-row__desc">Spaces inserted when you press Tab in the editor.</span>
-                    </div>
-                    <select class="select" data-setting="tabSize" aria-label="Tab width">
-                      <option value="2">2 spaces</option>
-                      <option value="4">4 spaces</option>
-                      <option value="8">8 spaces</option>
-                    </select>
-                  </div>
-                </div>
-
-                <footer class="settings__foot">
-                  <button class="btn btn--sm btn--ghost" type="button" id="settings-reset">Reset to defaults</button>
-                  <span class="settings__saved" id="settings-saved" role="status" aria-live="polite"></span>
-                </footer>
               </div>
             </section>
           </div>
@@ -523,10 +590,6 @@
           <button class="sb-item" type="button">Spaces: 4</button>
           <button class="sb-item" type="button">UTF-8</button>
           <button class="sb-item" type="button">Lua</button>
-          <button class="sb-item" type="button" id="instance-status">
-            <span class="dot" id="instance-dot"></span>
-            <span id="instance-label">No instance</span>
-          </button>
         </div>
       </footer>
     </div>
@@ -535,7 +598,7 @@
     <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 
     <script src="tauri-shim.js"></script>
-    <script src="app.js"></script>
-    <script src="embed.js"></script>
+  <script src="app.js"></script>
+  <script src="embed.js"></script>
   </body>
 </html>

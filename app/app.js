@@ -25,6 +25,7 @@
     openTerminal: true,
     confirmUninstall: true,
     fontSize: 13,
+    fontFamily: "jetbrains",
     tabSize: 4,
   };
 
@@ -59,10 +60,21 @@
     }
   }
 
+  const EDITOR_FONTS = {
+    jetbrains: '"JetBrains Mono", "Cascadia Mono", Consolas, monospace',
+    cascadia: '"Cascadia Mono", Consolas, monospace',
+    consolas: 'Consolas, "Courier New", monospace',
+    fira: '"Fira Code", "Cascadia Mono", Consolas, monospace',
+  };
+
   function applySettings() {
     const root = document.documentElement;
     root.style.setProperty("--editor-font-size", settings.fontSize + "px");
     root.style.setProperty("--editor-line-height", Math.round(settings.fontSize * 1.55) + "px");
+    root.style.setProperty(
+      "--editor-font-family",
+      EDITOR_FONTS[settings.fontFamily] || EDITOR_FONTS.jetbrains
+    );
 
     SETTING_INPUTS.forEach((input) => {
       const value = settings[input.dataset.setting];
@@ -98,6 +110,8 @@
         const parsed = Number(input.value);
         settings[key] = Math.min(max, Math.max(min, parsed || fallback));
         input.value = String(settings[key]);
+      } else if (typeof fallback === "string") {
+        settings[key] = input.value;
       } else {
         settings[key] = Number(input.value);
       }
@@ -120,14 +134,7 @@
    * ------------------------------------------------------------------ */
 
   const DEFAULT_SCRIPT = `-- Untitled 1 · Lithium executor
-local Players = game:GetService("Players")
-local LocalPlayer = Players.LocalPlayer
-
-local function say(message)
-    print("[Lithium] " .. message)
-end
-
-say("hello, " .. LocalPlayer.Name)
+print("Lithium")
 `;
 
   const SCRIPTS = {
@@ -316,7 +323,7 @@ end)
     }
 
     setInstance(
-      injected ? "Injected" : robloxOpen ? "Roblox open" : "No instance",
+      injected ? "Injected" : robloxOpen ? "Roblox open" : "No instances",
       injected ? "ok" : robloxOpen ? "idle" : "off"
     );
     const step = $("#step-instance");
@@ -370,7 +377,7 @@ end)
         termOutput.replaceChildren();
         break;
       case "status":
-        log("Lithium v1.0.0 · Luau", "term-line--ok");
+        log("Lithium v1.0.0", "term-line--ok");
         log("instance: " + $("#instance-label").textContent, "term-line--muted");
         break;
       case "version":
@@ -417,7 +424,7 @@ end)
     });
   });
 
-  log("Lithium v1.0.0 · Luau executor", "term-line--ok");
+  log("Lithium v1.0.0", "term-line--ok");
   log('Type "help" for available commands.', "term-line--muted");
 
   /* ------------------------------------------------------------------ *
@@ -819,9 +826,11 @@ end)
     { id: "untitled-1", title: "Untitled 1", kind: "script", dirty: true, content: DEFAULT_SCRIPT },
   ];
   let activeTabId = "home";
+  let previousTabId = "home";
   let untitledCount = 1;
 
   const tabStrip = $("#tabs");
+  const executeBtn = $("#execute-btn");
   const codeEl = $("#code");
   const highlightEl = $("#highlight");
   const gutterEl = $("#gutter");
@@ -891,6 +900,11 @@ end)
     return tabs.find((tab) => tab.id === activeTabId) || null;
   }
 
+  /* The Run button in the tab bar only applies to script tabs. */
+  function syncRunButton(tab) {
+    executeBtn.style.display = tab && tab.kind === "script" ? "" : "none";
+  }
+
   function renderTabs() {
     tabStrip.replaceChildren();
 
@@ -901,7 +915,7 @@ end)
       element.setAttribute("aria-selected", String(tab.id === activeTabId));
       element.dataset.tab = tab.id;
 
-      const iconId = tab.kind === "home" ? "i-home" : tab.kind === "hub" ? "i-blocks" : "i-file";
+      const iconId = tab.kind === "home" ? "i-home" : tab.kind === "hub" ? "i-script" : "i-file";
       element.innerHTML =
         '<svg class="icon" width="14" height="14" aria-hidden="true"><use href="#' + iconId + '"/></svg>' +
         '<span class="tab__label"></span>' +
@@ -973,12 +987,17 @@ end)
       return;
     }
 
+    if (activeTabId !== id) {
+      previousTabId = activeTabId;
+    }
     activeTabId = id;
     renderTabs();
 
     const isEditor = tab.kind === "script";
     const isHub = tab.kind === "hub";
+    syncRunButton(tab);
     settingsView.classList.remove("is-active");
+    setImmersive(isHub);
     setRail(isHub ? $("#hub-btn") : explorerBtn);
     $("#view-home").classList.toggle("is-active", !isEditor && !isHub);
     $("#view-hub").classList.toggle("is-active", isHub);
@@ -1004,11 +1023,17 @@ end)
     railButtons.forEach((button) => button.classList.toggle("is-active", button === activeButton));
   }
 
+  /* Settings and the Script Hub take over the window — no sidebar, tabs or terminal. */
+  function setImmersive(on) {
+    $(".app").classList.toggle("is-immersive", on);
+  }
+
   function openSettings() {
     $("#view-home").classList.remove("is-active");
     $("#view-editor").classList.remove("is-active");
     $("#view-hub").classList.remove("is-active");
     settingsView.classList.add("is-active");
+    setImmersive(true);
     setRail(settingsBtn);
     $$("#script-list .file-item, #autoexec-list .file-item").forEach((item) => {
       item.classList.remove("is-active");
@@ -1022,6 +1047,68 @@ end)
       return;
     }
     openSettings();
+  });
+
+  $("#settings-back").addEventListener("click", () => activateTab(activeTabId));
+
+  /* Settings page: section nav + search */
+  const settingsNavItems = $$(".settings-nav__item");
+  const settingsPanels = $$(".settings-panel");
+  const settingsCards = $$(".settings-card");
+  const settingsSearch = $("#settings-search");
+  let settingsPanelKey = "editor";
+
+  function resetSettingsFilter() {
+    settingsCards.forEach((card) => {
+      card.hidden = false;
+    });
+    $$(".setting-row").forEach((row) => {
+      row.hidden = false;
+    });
+  }
+
+  function showSettingsPanel(key) {
+    settingsPanelKey = key;
+    settingsPanels.forEach((panel) => {
+      panel.hidden = panel.dataset.panel !== key;
+    });
+    settingsNavItems.forEach((item) => {
+      item.classList.toggle("is-active", item.dataset.settingsPanel === key);
+    });
+  }
+
+  settingsNavItems.forEach((item) => {
+    item.addEventListener("click", () => {
+      settingsSearch.value = "";
+      resetSettingsFilter();
+      showSettingsPanel(item.dataset.settingsPanel);
+    });
+  });
+
+  settingsSearch.addEventListener("input", () => {
+    const query = settingsSearch.value.trim().toLowerCase();
+
+    if (!query) {
+      resetSettingsFilter();
+      showSettingsPanel(settingsPanelKey);
+      return;
+    }
+
+    settingsPanels.forEach((panel) => {
+      panel.hidden = false;
+    });
+
+    settingsCards.forEach((card) => {
+      let matches = 0;
+      $$(".setting-row", card).forEach((row) => {
+        const hit = row.textContent.toLowerCase().includes(query);
+        row.hidden = !hit;
+        if (hit) {
+          matches += 1;
+        }
+      });
+      card.hidden = matches === 0;
+    });
   });
 
   function closeTab(id) {
@@ -1151,7 +1238,6 @@ end)
    * Execute — ships the active script to the injected module
    * ------------------------------------------------------------------ */
 
-  const executeBtn = $("#execute-btn");
   let executing = false;
 
   async function executeActiveScript() {
@@ -1352,6 +1438,11 @@ end)
   }
 
   hubBtn.addEventListener("click", openHubTab);
+
+  $("#hub-back").addEventListener("click", () => {
+    const target = tabs.find((tab) => tab.id === previousTabId && tab.kind !== "hub");
+    activateTab(target ? target.id : "home");
+  });
 
   function formatCount(value) {
     const count = Number(value) || 0;
@@ -1716,7 +1807,8 @@ end)
   applySettings();
   renderTabs();
   refreshStepCount();
-  setInstance("No instance", "off");
+  syncRunButton(activeTab());
+  setInstance("No instances", "off");
   boot();
 
   // Keep watching the update manifest and the game/injection state while
