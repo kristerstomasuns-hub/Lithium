@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>try{if(localStorage.getItem("lithium-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#050407">
+<meta name="theme-color" content="#05050b">
 <meta name="description" content="Create your Lithium account using Discord.">
 <title>Create account · Lithium</title>
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -79,8 +80,9 @@ h1{margin:0;font-size:clamp(34px,6vw,44px);line-height:1.05;letter-spacing:-.045
 @media (max-width:520px){.auth-panel{padding:20px;border-radius:8px}.plan{flex-wrap:wrap}.top{padding:16px 0}}
 @media (prefers-reduced-motion:reduce){.js .rise,.js .mark{opacity:1;transform:none;animation:none}}
 </style>
-<link rel="stylesheet" href="lithium-motion.css?v=202611300130">
-<script src="lithium-motion.js?v=202611300130"></script>
+<link rel="stylesheet" href="lithium-motion.css?v=202611300230">
+<script src="lithium-motion.js?v=202611300230"></script>
+<link rel="stylesheet" href="lithium-theme.css?v=202611300230">
 </head>
 <body>
 <div class="grid-bg" aria-hidden="true"></div>
@@ -134,8 +136,9 @@ h1{margin:0;font-size:clamp(34px,6vw,44px);line-height:1.05;letter-spacing:-.045
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js?v=202611300130"></script>
-<script src="lithium-auth.js?v=202611300130" defer></script>
-<script src="lithium-bg.js?v=202611300130" defer></script>
+<script src="supabase-config.js?v=202611300230"></script>
+<script src="lithium-auth.js?v=202611300230" defer></script>
+<script src="lithium-bg.js?v=202611300230" defer></script>
+<script src="lithium-theme.js?v=202611300230" defer></script>
 </body>
 </html>

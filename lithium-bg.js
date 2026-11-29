@@ -18,7 +18,15 @@
   var running = true, raf = 0, last = 0, scrollY = window.scrollY, drift = 0;
 
   // indigo -> blue -> violet
-  var COLORS = [[129, 140, 248], [96, 165, 250], [167, 139, 250], [147, 197, 253]];
+  var DARK = [[129, 140, 248], [96, 165, 250], [167, 139, 250], [147, 197, 253]];
+  var LIGHT = [[79, 70, 229], [37, 99, 235], [109, 40, 217], [67, 56, 202]];
+  var COLORS = DARK, light = false, A = 1;
+  function theme() {
+    light = document.documentElement.getAttribute('data-theme') === 'light';
+    COLORS = light ? LIGHT : DARK; A = light ? 1.15 : 1;
+    for (var i = 0; i < pts.length; i++) pts[i].c = COLORS[i % COLORS.length];
+  }
+  window.addEventListener('lithium:theme', theme);
 
   function size() {
     W = window.innerWidth; H = window.innerHeight;
@@ -66,7 +74,7 @@
         q = pts[j]; dx = p.x - q.x; dy = p.y - q.y; d2 = dx * dx + dy * dy;
         if (d2 < LINK2) {
           k = 1 - Math.sqrt(d2) / LINK;
-          ctx.strokeStyle = 'rgba(' + p.c[0] + ',' + p.c[1] + ',' + p.c[2] + ',' + (k * 0.176).toFixed(3) + ')';
+          ctx.strokeStyle = 'rgba(' + p.c[0] + ',' + p.c[1] + ',' + p.c[2] + ',' + (k * 0.176 * A).toFixed(3) + ')';
           ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
         }
       }
@@ -74,14 +82,14 @@
         dx = p.x - mouse.x; dy = p.y - mouse.y; d2 = dx * dx + dy * dy;
         if (d2 < 32000) {
           k = 1 - Math.sqrt(d2) / 179;
-          ctx.strokeStyle = 'rgba(165,180,252,' + (k * 0.308).toFixed(3) + ')';
+          ctx.strokeStyle = (light ? 'rgba(79,70,229,' : 'rgba(165,180,252,') + (k * 0.308 * A).toFixed(3) + ')';
           ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
         }
       }
     }
     for (i = 0; i < pts.length; i++) {
       p = pts[i];
-      ctx.fillStyle = 'rgba(' + p.c[0] + ',' + p.c[1] + ',' + p.c[2] + ',.605)';
+      ctx.fillStyle = 'rgba(' + p.c[0] + ',' + p.c[1] + ',' + p.c[2] + ',' + (light ? '.5' : '.605') + ')';
       ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832); ctx.fill();
     }
     raf = requestAnimationFrame(frame);
@@ -92,6 +100,7 @@
   function init() {
     document.body.insertBefore(canvas, document.body.firstChild);
     size();
+    theme();
     requestAnimationFrame(function () { canvas.style.opacity = '1'; });
     start();
     var t;
