@@ -105,6 +105,21 @@ main{flex:1;padding:56px 0 72px}
 .mini-btn span{transition:transform .35s var(--ease)}
 .mini-btn:hover span{transform:translateX(3px)}
 
+/* device / HWID */
+.device{margin-bottom:14px}
+.device__row{display:flex;align-items:center;gap:18px}
+.device__icon{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:9px;border:1px solid var(--line-2);background:rgba(255,255,255,.03);color:var(--violet-hi)}
+.device__icon svg{width:22px;height:22px}
+.device__text{flex:1;min-width:0}
+.device__text h2{margin:0 0 4px}
+.device__text p{margin:0;font-size:14px;color:var(--muted)}
+.device__text p b{color:#fff;font-weight:500}
+.device__actions{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.device__hint{font-size:12.5px;color:var(--dim);text-align:right}
+.device .btn[disabled]{opacity:.5;cursor:default;transform:none}
+.device .btn.is-confirm{background:#fbbf24;border-color:#fbbf24;color:#1a1306}
+@media (max-width:560px){.device__row{flex-wrap:wrap}.device__actions{width:100%;align-items:stretch}.device__hint{text-align:left}}
+
 /* thank-you after checkout */
 .thanks{margin:0 0 14px;padding:14px 18px;border:1px solid rgba(52,211,153,.3);border-radius:7px;background:rgba(52,211,153,.08);color:#c6f6e2;font-size:14.5px}
 .thanks[hidden]{display:none}
@@ -187,9 +202,9 @@ main{flex:1;padding:56px 0 72px}
 }
 @media (prefers-reduced-motion:reduce){.js .rise{opacity:1;transform:none;animation:none}.skel{animation:none}}
 </style>
-<link rel="stylesheet" href="lithium-motion.css?v=202611292205">
-<script src="lithium-motion.js?v=202611292205"></script>
-<script src="komerza-config.js?v=202611292205"></script>
+<link rel="stylesheet" href="lithium-motion.css?v=202611292230">
+<script src="lithium-motion.js?v=202611292230"></script>
+<script src="komerza-config.js?v=202611292230"></script>
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
@@ -265,6 +280,21 @@ main{flex:1;padding:56px 0 72px}
       </section>
     </div>
 
+    <section class="card device rise" id="device" style="--d:.26s" aria-labelledby="deviceTitle">
+      <div class="device__row">
+        <span class="device__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+        <div class="device__text">
+          <h2 id="deviceTitle">Device (HWID)</h2>
+          <p id="deviceStatus">Your plan works on one PC at a time.</p>
+        </div>
+        <div class="device__actions">
+          <button class="btn btn--ghost" id="hwidReset" type="button" disabled>Reset HWID</button>
+          <span class="device__hint" id="hwidHint">You can reset once every 3 days.</span>
+        </div>
+      </div>
+      <p class="redeem__msg" id="deviceMsg" role="status" aria-live="polite" hidden></p>
+    </section>
+
     <div class="grid grid--2">
       <section class="card rise" style="--d:.28s" id="downloads">
         <h2>Download</h2>
@@ -337,9 +367,9 @@ main{flex:1;padding:56px 0 72px}
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js?v=202611292205"></script>
-<script src="lithium-auth.js?v=202611292205" defer></script>
-<script src="account.js?v=202611292205" defer></script>
+<script src="supabase-config.js?v=202611292230"></script>
+<script src="lithium-auth.js?v=202611292230" defer></script>
+<script src="account.js?v=202611292230" defer></script>
 
 <script>
 /* Downloads are paused: buttons stay visible but just say "Coming soon". */

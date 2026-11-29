@@ -97,3 +97,28 @@ from entitlements e join auth.users u on u.id = e.user_id order by e.updated_at 
 -- Look up a key
 select * from license_keys where key = 'LITH-XXXXX-XXXXX-XXXXX-XXXXX';
 ```
+
+## Device lock (HWID) for the desktop app
+
+Deploy `supabase/functions/license-check` (JWT verification **off**). Optionally add a secret `HWID_PEPPER` (any random string). Do this before any PCs are linked, because changing it later unlinks every PC.
+
+The desktop app calls it on start-up with the user's key and a stable hardware ID:
+
+```http
+POST https://osavauxqnqfecpxahwgp.supabase.co/functions/v1/license-check
+Content-Type: application/json
+
+{ "key": "LITH-XXXXX-XXXXX-XXXXX-XXXXX", "hwid": "<stable id for this PC>" }
+```
+
+Responses (always HTTP 200):
+
+| Response | Meaning |
+| --- | --- |
+| `{ "ok": true, "plan": "pro", "expires_at": "…" }` | Allowed (`expires_at` is `null` for Lifetime) |
+| `{ "ok": false, "error": "KEY_NOT_REDEEMED" }` | Redeem the key on the website first |
+| `{ "ok": false, "error": "HWID_MISMATCH" }` | Locked to another PC; reset on the dashboard |
+| `{ "ok": false, "error": "EXPIRED" }` | Plan ended |
+| `{ "ok": false, "error": "KEY_INVALID" }` | Unknown key |
+
+Every error also includes a ready-to-show `message`. The first PC that checks in is linked. Users can reset from the dashboard's **Device (HWID)** card once every 3 days.

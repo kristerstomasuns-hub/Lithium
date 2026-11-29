@@ -287,6 +287,83 @@ revoke all on function public.find_discord_user_by_id(uuid) from public, anon, a
 grant execute on function public.find_discord_user_by_id(uuid) to service_role;
 
 -- -----------------------------------------------------------------------------
+-- Device lock (HWID). The desktop app's license-check locks a plan to the
+-- first PC that uses it (stored as a SHA-256 hash). Users can reset it from
+-- the dashboard once every 3 days.
+-- -----------------------------------------------------------------------------
+alter table public.entitlements add column if not exists hwid_hash text;
+alter table public.entitlements add column if not exists hwid_bound_at timestamptz;
+alter table public.entitlements add column if not exists hwid_reset_at timestamptz;
+
+create or replace function public.reset_my_hwid()
+returns table (ok boolean, next_reset_at timestamptz, reason text)
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v public.entitlements%rowtype;
+  cooldown constant interval := interval '3 days';
+begin
+  select * into v from public.entitlements where user_id = auth.uid() for update;
+  if not found or (v.expires_at is not null and v.expires_at <= now()) then
+    return query select false, null::timestamptz, 'NO_PLAN'::text; return;
+  end if;
+  if v.hwid_hash is null then
+    return query select false, null::timestamptz, 'NO_DEVICE'::text; return;
+  end if;
+  if v.hwid_reset_at is not null and v.hwid_reset_at > now() - cooldown then
+    return query select false, v.hwid_reset_at + cooldown, 'COOLDOWN'::text; return;
+  end if;
+  update public.entitlements
+     set hwid_hash = null, hwid_bound_at = null, hwid_reset_at = now(), updated_at = now()
+   where user_id = auth.uid();
+  return query select true, now() + cooldown, null::text;
+end;
+$$;
+revoke all on function public.reset_my_hwid() from public, anon;
+grant execute on function public.reset_my_hwid() to authenticated;
+
+-- Used by the license-check function (desktop app).
+create or replace function public.check_license(p_key text, p_hwid_hash text)
+returns table (ok boolean, reason text, plan text, expires_at timestamptz)
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_user uuid;
+  v public.entitlements%rowtype;
+begin
+  select redeemed_by into v_user
+    from public.license_keys
+   where key = upper(regexp_replace(coalesce(p_key, ''), '\s', '', 'g'));
+  if not found then
+    return query select false, 'KEY_INVALID'::text, null::text, null::timestamptz; return;
+  end if;
+  if v_user is null then
+    return query select false, 'KEY_NOT_REDEEMED'::text, null::text, null::timestamptz; return;
+  end if;
+
+  select * into v from public.entitlements where user_id = v_user for update;
+  if not found or (v.expires_at is not null and v.expires_at <= now()) then
+    return query select false, 'EXPIRED'::text, null::text, null::timestamptz; return;
+  end if;
+
+  if v.hwid_hash is null then
+    update public.entitlements set hwid_hash = p_hwid_hash, hwid_bound_at = now(), updated_at = now()
+     where user_id = v_user;
+  elsif v.hwid_hash <> p_hwid_hash then
+    return query select false, 'HWID_MISMATCH'::text, v.plan, v.expires_at; return;
+  end if;
+
+  return query select true, null::text, v.plan, v.expires_at;
+end;
+$$;
+revoke all on function public.check_license(text, text) from public, anon, authenticated;
+grant execute on function public.check_license(text, text) to service_role;
+
+-- -----------------------------------------------------------------------------
 -- Table access for the Data API. Newer Supabase projects don't grant this
 -- automatically: signed-in users may READ their own plan and history (RLS
 -- above limits it to their own rows); keys are never readable from the browser.

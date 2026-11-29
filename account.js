@@ -34,6 +34,7 @@
     $('roleDot').className = 'dot ' + (active && ent.role_synced ? 'dot--ok' : 'dot--off');
 
     if (!active) {
+      renderDevice(null);
       $('planValue').textContent = 'None yet';
       $('planSub').innerHTML = '<a class="mini-btn" href="/#pricing">Choose a plan <span aria-hidden="true">→</span></a>';
       $('roleValue').textContent = 'None';
@@ -58,16 +59,103 @@
       $('roleRetry').addEventListener('click', syncRole);
     }
 
+    renderDevice(ent);
+
     /* Hide the "plan selected" checkout card once they own a plan that covers it */
     var buy = $('buyCard');
     if (buy && ent.plan === 'lifetime') buy.classList.remove('is-on');
   }
 
+  /* ---------------- Device lock (HWID) ---------------- */
+  var HWID_COOLDOWN_MS = 3 * 86400000;
+  var hwidTimer = null, confirmTimer = null;
+
+  function untilText(ms) {
+    var d = Math.floor(ms / 86400000), h = Math.floor(ms % 86400000 / 3600000), m = Math.ceil(ms % 3600000 / 60000);
+    if (d > 0) return d + 'd ' + h + 'h';
+    if (h > 0) return h + 'h ' + m + 'm';
+    return Math.max(1, m) + 'm';
+  }
+
+  function renderDevice(ent) {
+    var btn = $('hwidReset'), status = $('deviceStatus'), hint = $('hwidHint');
+    if (!btn) return;
+    clearInterval(hwidTimer);
+    btn.classList.remove('is-confirm');
+    btn.textContent = 'Reset HWID';
+    if (!ent) {
+      status.textContent = 'Your plan works on one PC at a time. Get a plan to link a device.';
+      btn.disabled = true;
+      hint.textContent = 'You can reset once every 3 days.';
+      return;
+    }
+    status.innerHTML = ent.hwid_bound_at
+      ? 'Locked to <b>one PC</b> since ' + formatDate(ent.hwid_bound_at) + '.'
+      : 'No PC linked yet. The first PC you open Lithium on gets linked.';
+    function tick() {
+      var next = ent.hwid_reset_at ? new Date(ent.hwid_reset_at).getTime() + HWID_COOLDOWN_MS : 0;
+      var wait = next - Date.now();
+      if (!ent.hwid_bound_at) {
+        btn.disabled = true;
+        hint.textContent = 'Nothing to reset yet.';
+      } else if (wait > 0) {
+        btn.disabled = true;
+        hint.textContent = 'Next reset in ' + untilText(wait);
+      } else {
+        btn.disabled = false;
+        hint.textContent = 'You can reset once every 3 days.';
+      }
+    }
+    tick();
+    hwidTimer = setInterval(tick, 30000);
+  }
+
+  function sayDevice(html, kind) {
+    var el = $('deviceMsg');
+    el.innerHTML = html;
+    el.dataset.kind = kind || '';
+    el.hidden = !html;
+  }
+
+  var hwidBtn = $('hwidReset');
+  if (hwidBtn) hwidBtn.addEventListener('click', function () {
+    if (!auth || hwidBtn.disabled) return;
+    /* First click asks to confirm, second click resets */
+    if (!hwidBtn.classList.contains('is-confirm')) {
+      hwidBtn.classList.add('is-confirm');
+      hwidBtn.textContent = 'Click again to reset';
+      clearTimeout(confirmTimer);
+      confirmTimer = setTimeout(function () {
+        hwidBtn.classList.remove('is-confirm');
+        hwidBtn.textContent = 'Reset HWID';
+      }, 4000);
+      return;
+    }
+    clearTimeout(confirmTimer);
+    hwidBtn.disabled = true;
+    hwidBtn.textContent = 'Resetting…';
+    auth.client.rpc('reset_my_hwid').then(function (res) {
+      var row = res.data && (Array.isArray(res.data) ? res.data[0] : res.data);
+      if (res.error || !row) {
+        sayDevice('Couldn’t reset your HWID. Try again in a minute.', 'err');
+      } else if (row.ok) {
+        sayDevice('<strong>HWID reset.</strong> Open Lithium on your new PC to link it. Next reset available ' + formatDate(row.next_reset_at) + '.', 'ok');
+      } else if (row.reason === 'COOLDOWN') {
+        sayDevice('You can reset again in ' + untilText(new Date(row.next_reset_at) - Date.now()) + '.', 'err');
+      } else if (row.reason === 'NO_DEVICE') {
+        sayDevice('No PC is linked yet, so there’s nothing to reset.', '');
+      } else {
+        sayDevice('You need an active plan to reset your HWID.', 'err');
+      }
+      loadStatus();
+    });
+  });
+
   function loadStatus() {
     if (!auth) return Promise.resolve();
     return auth.client
       .from('entitlements')
-      .select('plan, expires_at, role_synced')
+      .select('plan, expires_at, role_synced, hwid_bound_at, hwid_reset_at')
       .maybeSingle()
       .then(function (res) {
         if (res.error) {

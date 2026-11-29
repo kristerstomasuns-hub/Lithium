@@ -11,3 +11,6 @@ verify_jwt = false
 
 [functions.sync-roles]
 verify_jwt = false
+
+[functions.license-check]
+verify_jwt = false
