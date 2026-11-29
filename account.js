@@ -169,7 +169,7 @@
     var email = detail.profile && detail.profile.email;
     var hint = $('buyEmail');
     if (hint && email) {
-      hint.innerHTML = 'Pay with <b>' + maskEmail(email) + '</b> at checkout and it activates on your account automatically.';
+      hint.innerHTML = 'Pay with <b>' + maskEmail(email) + '</b> at checkout and our bot will DM you your key on Discord.';
       hint.hidden = false;
     }
     refresh();

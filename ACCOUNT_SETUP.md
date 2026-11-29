@@ -4,10 +4,9 @@ How it works once set up:
 
 1. A visitor picks a plan → signs in with Discord → lands on **account.html** with that plan selected. The page tells them which email to pay with (the one on their Discord account).
 2. **Checkout →** opens the Komerza product page for that plan.
-3. After payment Komerza calls `komerza-delivery`, which creates a key in Supabase and:
-   - **if the buyer paid with their Discord account's email:** activates the plan on their account straight away, gives the Discord role and the bot **DMs them** ("✅ Pro activated · active until …"). The emailed key just says "already activated".
-   - **otherwise:** Komerza emails the key; they paste it into **Redeem a key** on the dashboard, which activates it, gives the role and DMs them.
-4. Starter adds 7 days, Pro 30 days, Lifetime never expires; extra purchases stack onto the remaining time.
+3. After payment Komerza calls `komerza-delivery`, which creates a key in Supabase. Komerza shows it on the order page and emails it. **If the buyer paid with their Discord account's email, the bot also DMs them the key** ("🎉 Thanks for buying Pro! Here's your key … Redeem now").
+   The buyer pastes the key into **Redeem a key** on the dashboard, which starts the plan, gives the Discord role and DMs a confirmation. Unused keys never expire, so keys can be gifted.
+4. The plan clock starts when the key is redeemed: Starter 7 days, Pro 30 days, Lifetime never expires; extra keys stack onto the remaining time.
 5. `sync-roles` runs every 15 minutes: DMs a reminder 3 days before a plan ends, removes the role and DMs "your plan has ended" when it does, and gives roles to anyone who joined the server late.
 
 The bot can only DM people who share a server with it and allow DMs; sign-in adds buyers to your server automatically, and the dashboard and email still work if a DM can't be delivered.

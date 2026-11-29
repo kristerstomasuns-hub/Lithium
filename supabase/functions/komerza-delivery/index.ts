@@ -5,9 +5,9 @@
 // licence key and return it (Komerza shows it on the order page and emails it).
 //
 // If the buyer paid with the same email as their Lithium (Discord) account,
-// the plan is activated straight away, the Discord role is given and the bot
-// DMs them — no key to type. Otherwise they redeem the emailed key on the
-// dashboard.
+// the bot also DMs them the key. Either way they redeem it on the dashboard,
+// which starts the plan and gives the Discord role. Unused keys never expire,
+// so a key can also be gifted.
 //
 // One URL per product variant in Komerza, with the plan at the end:
 //   https://<project>.supabase.co/functions/v1/komerza-delivery?plan=starter
@@ -142,6 +142,22 @@ function activatedMessage(plan: string, expiresAt: string | null, role: RoleResu
 // ---------------------------------------------------------------------------
 
 const PLANS = new Set(["starter", "pro", "lifetime"]);
+const DURATIONS: Record<string, string> = { starter: "7-day", pro: "30-day", lifetime: "lifetime" };
+
+function keyMessage(plan: string, keys: string[]) {
+  const name = PLAN_NAMES[plan] ?? plan;
+  const list = keys.map((k) => "`" + k + "`").join("\n");
+  return {
+    embed: {
+      title: `🎉 Thanks for buying ${name}!`,
+      description:
+        `Here's your key${keys.length > 1 ? "s" : ""}:\n${list}\n\n` +
+        `Redeem it on your dashboard to start your ${DURATIONS[plan] ?? ""} plan and get the **${name}** role. ` +
+        "Keys don't expire until they're redeemed, so you can also gift one.",
+    },
+    button: { label: "Redeem now", url: `${SITE_URL}/account.html` },
+  };
+}
 const SECRETS = (Deno.env.get("KOMERZA_WEBHOOK_SECRETS") ?? "")
   .split(",")
   .map((s) => s.trim())
@@ -232,52 +248,34 @@ Deno.serve(async (req) => {
     typeof row === "string" ? row : (row as Record<string, string>).issue_license_keys
   );
 
-  // 2) Buyer has a Lithium account with this email? Activate it for them now.
-  const activated = new Set<string>();
+  // 2) Buyer has a Lithium account with this email? DM them the key(s).
   let account: { user_id: string; discord_id: string } | null = null;
-  let result: { plan: string; expires: string | null } | null = null;
-
   if (email) {
     const { data: found } = await admin.rpc("find_discord_user_by_email", { p_email: email });
     account = Array.isArray(found) && found.length ? found[0] : null;
   }
   if (account?.discord_id) {
-    for (const key of keys) {
-      const { data: r, error: e } = await admin.rpc("redeem_license_key", {
-        p_key: key,
-        p_user: account.user_id,
-        p_discord: account.discord_id,
-      });
-      if (!e) {
-        const row = Array.isArray(r) ? r[0] : r;
-        result = { plan: row.r_plan, expires: row.r_expires_at ?? null };
-        activated.add(key);
-      } else if (e.message.includes("KEY_USED")) {
-        // Komerza retry: this key was already activated for them on the first try.
-        const { data: k } = await admin.from("license_keys").select("redeemed_by").eq("key", key).maybeSingle();
-        if (k?.redeemed_by === account.user_id) activated.add(key);
-      }
-      // ALREADY_LIFETIME: leave the key unused so they can keep or gift it.
-    }
-  }
-
-  // 3) Role + DM in the background so Komerza gets its answer quickly.
-  if (account?.discord_id && result) {
-    const { discord_id, user_id } = account;
-    const { plan: finalPlan, expires } = result;
+    const discordId = account.discord_id;
     background((async () => {
-      const role = await giveRole(discord_id, finalPlan);
-      if (role === "added") await admin.from("entitlements").update({ role_synced: true }).eq("user_id", user_id);
-      const msg = activatedMessage(finalPlan, expires, role);
-      await dm(discord_id, msg.embed, msg.button);
+      // Claim keys not DMed yet, so a Komerza retry never DMs twice.
+      const { data: claimed } = await admin
+        .from("license_keys")
+        .update({ dm_sent_at: new Date().toISOString() })
+        .in("key", keys)
+        .is("dm_sent_at", null)
+        .select("key");
+      const toSend = (claimed ?? []).map((k: { key: string }) => k.key);
+      if (!toSend.length) return;
+      const msg = keyMessage(plan, toSend);
+      const sent = await dm(discordId, msg.embed, msg.button);
+      if (!sent) {
+        // DMs closed: un-claim so it isn't marked as delivered.
+        await admin.from("license_keys").update({ dm_sent_at: null }).in("key", toSend);
+      }
     })());
   }
 
-  const items = keys.map((key) =>
-    activated.has(key)
-      ? `${key} (already activated on your Lithium account. Nothing else to do.)`
-      : `${key} (redeem it at ${SITE_URL}/account.html while signed in with Discord)`
-  );
+  const items = keys.map((key) => `${key} (redeem it at ${SITE_URL}/account.html while signed in with Discord)`);
   return new Response(JSON.stringify({ items }), {
     status: 200,
     headers: { "Content-Type": "application/json" },

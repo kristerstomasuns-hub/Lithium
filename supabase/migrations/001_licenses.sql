@@ -26,6 +26,7 @@ alter table public.license_keys enable row level security;
 alter table public.license_keys add column if not exists order_id text;
 alter table public.license_keys add column if not exists line_item_id text;
 alter table public.license_keys add column if not exists buyer_email text;
+alter table public.license_keys add column if not exists dm_sent_at timestamptz;
 create index if not exists license_keys_line_item_idx on public.license_keys (line_item_id);
 
 -- -----------------------------------------------------------------------------
