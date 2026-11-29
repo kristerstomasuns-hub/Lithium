@@ -131,6 +131,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .nav__links a:hover,.nav__links a.is-active{color:#fff}
 .nav__pill{position:absolute;z-index:0;top:0;left:0;height:38px;border-radius:999px;background:rgba(255,255,255,.07);opacity:0;transition:transform .45s var(--ease),width .45s var(--ease),opacity .3s}
 .nav__links .nav__mobile-only{display:none}
+.nav__me{position:relative;display:inline-grid;place-items:center;width:40px;height:40px;padding:0;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#7c3aed,#4c1d95);color:#fff;font-size:15px;font-weight:600;box-shadow:0 0 0 2px rgba(5,4,7,.9),0 0 0 3.5px rgba(167,139,250,.55);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.nav__me:hover{transform:scale(1.06);box-shadow:0 0 0 2px rgba(5,4,7,.9),0 0 0 3.5px rgba(196,181,253,.9),0 8px 24px -6px rgba(139,92,246,.8)}
+.nav__me img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .nav__actions{display:flex;align-items:center;gap:6px;flex:none}
 .nav__toggle{display:none;width:42px;height:42px;padding:0;border:1px solid var(--line-2);border-radius:50%;background:rgba(255,255,255,.04);align-items:center;justify-content:center;flex-direction:column;gap:4px}
 .nav__toggle span{display:block;width:15px;height:1.5px;border-radius:2px;background:var(--text);transition:transform .35s var(--ease),opacity .2s}
@@ -543,7 +546,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <a href="#how">How it works</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
-      <a class="nav__mobile-only" href="dashboard.html">Sign in</a>
+      <a class="nav__mobile-only" href="dashboard.html" id="mobileAccountLink">Sign in</a>
     </nav>
     <div class="nav__actions">
       <a class="btn btn--ghost btn--sm" href="dashboard.html" id="dashboardBtn">Sign in</a>
@@ -847,6 +850,45 @@ button{font:inherit;color:inherit;cursor:pointer}
   var $$ = function (s, r) { return Array.prototype.slice.call((r || doc).querySelectorAll(s)); };
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = window.matchMedia && window.matchMedia('(pointer:fine)').matches;
+
+  /* Signed-in visitors: show their Discord avatar instead of "Sign in".
+     Reads the session Supabase saved in this browser; no extra library needed. */
+  (function () {
+    var btn = $('#dashboardBtn');
+    if (!btn) return;
+    var user = null;
+    try {
+      for (var k = 0; k < localStorage.length; k++) {
+        var name = localStorage.key(k);
+        if (!/^sb-[a-z0-9]+-auth-token$/.test(name)) continue;
+        var data = JSON.parse(localStorage.getItem(name) || 'null');
+        if (data && data.refresh_token && data.user) { user = data.user; break; }
+      }
+    } catch (err) { user = null; }
+    if (!user) return;
+    var meta = user.user_metadata || {};
+    var claims = meta.custom_claims || {};
+    var display = claims.global_name || meta.full_name || String(meta.name || '').replace(/#0$/, '') || 'Account';
+    var avatar = meta.avatar_url || meta.picture || '';
+    if (!/^https:\/\/cdn\.discordapp\.com\//.test(avatar)) avatar = '';
+    var me = doc.createElement('a');
+    me.className = 'nav__me';
+    me.href = 'account.html';
+    me.title = display;
+    me.setAttribute('aria-label', 'Your account (' + display + ')');
+    me.textContent = display.charAt(0).toUpperCase();
+    if (avatar) {
+      var img = doc.createElement('img');
+      img.alt = '';
+      img.referrerPolicy = 'no-referrer';
+      img.src = avatar + (avatar.indexOf('?') === -1 ? '?size=96' : '');
+      img.onerror = function () { img.remove(); };
+      me.appendChild(img);
+    }
+    btn.replaceWith(me);
+    var mobile = $('#mobileAccountLink');
+    if (mobile) { mobile.textContent = 'Your account'; mobile.href = 'account.html'; }
+  })();
 
   /* Split hero title into words */
   var title = $('#heroTitle');

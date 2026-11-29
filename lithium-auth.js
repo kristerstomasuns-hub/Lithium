@@ -19,6 +19,62 @@
     return /^(starter|pro|lifetime)$/.test(plan) ? '?plan=' + plan : '';
   }
 
+  /* Pulls the Discord display name, @username, ID and avatar out of a Supabase user. */
+  function discordProfile(user) {
+    var identity = (user.identities || []).find(function (item) { return item.provider === 'discord'; });
+    var idata = (identity && identity.identity_data) || {};
+    var meta = user.user_metadata || {};
+    var claims = meta.custom_claims || idata.custom_claims || {};
+    var rawHandle = meta.name || idata.name || meta.user_name || meta.username || idata.username || '';
+    var handle = String(rawHandle).replace(/#0$/, '');
+    var name = claims.global_name || meta.global_name || idata.global_name || meta.full_name || idata.full_name || handle || 'Discord user';
+    var id = meta.provider_id || idata.provider_id || idata.sub || meta.sub || (identity && identity.id) || user.id;
+    var avatar = meta.avatar_url || meta.picture || idata.avatar_url || idata.picture || '';
+    if (avatar && !/^https:\/\/cdn\.discordapp\.com\//.test(avatar)) avatar = '';
+    return { name: name, handle: handle ? '@' + handle : '', id: String(id), avatar: avatar, email: user.email || meta.email || '' };
+  }
+
+  function formatDate(value) {
+    if (!value) return '—';
+    var d = new Date(value);
+    if (isNaN(d)) return '—';
+    return d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+  }
+
+  function maskEmail(email) {
+    var at = email.indexOf('@');
+    if (at < 2) return email || '—';
+    return email.slice(0, 2) + '•••' + email.slice(at);
+  }
+
+  function fillProfile(profile, user) {
+    var values = {
+      name: profile.name,
+      handle: profile.handle || '—',
+      id: profile.id,
+      email: profile.email ? maskEmail(profile.email) : '—',
+      created: formatDate(user.created_at),
+      lastSignIn: formatDate(user.last_sign_in_at)
+    };
+    doc.querySelectorAll('[data-user]').forEach(function (el) {
+      var key = el.getAttribute('data-user');
+      if (key in values) el.textContent = values[key];
+      el.classList.remove('skel');
+    });
+    doc.querySelectorAll('[data-user-initial]').forEach(function (el) {
+      el.textContent = (profile.name || '?').trim().charAt(0).toUpperCase() || '?';
+    });
+    if (profile.avatar) {
+      doc.querySelectorAll('[data-user-avatar]').forEach(function (wrap) {
+        var img = wrap.querySelector('img');
+        if (!img) return;
+        img.onload = function () { wrap.classList.add('has-img'); };
+        img.onerror = function () { wrap.classList.remove('has-img'); };
+        img.src = profile.avatar + (profile.avatar.indexOf('?') === -1 ? '?size=256' : '');
+      });
+    }
+  }
+
   function disableLoginButtons(disabled) {
     doc.querySelectorAll('[data-discord-login]').forEach(function (button) {
       button.disabled = disabled;
@@ -115,21 +171,17 @@
       return;
     }
     if (accountView && !session) {
-      window.location.replace('dashboard.html?reason=signin');
+      window.location.replace('dashboard.html?reason=signin' + (planQuery() ? '&' + planQuery().slice(1) : ''));
       return;
     }
     if (!accountView || !session || !session.user) return;
 
-    var user = session.user;
-    var identity = (user.identities || []).find(function (item) { return item.provider === 'discord'; });
-    var identityData = identity && identity.identity_data || {};
-    var metadata = user.user_metadata || {};
-    var username = metadata.global_name || metadata.username || metadata.user_name || metadata.name || metadata.full_name || identityData.global_name || identityData.username || identityData.name || 'Discord user';
-    var userId = identityData.provider_id || identityData.id || identity && identity.id || user.id;
+    var profile = discordProfile(session.user);
+    fillProfile(profile, session.user);
     var usernameEl = doc.getElementById('discordUsername');
     var idEl = doc.getElementById('discordUserId');
-    if (usernameEl) usernameEl.textContent = username;
-    if (idEl) idEl.textContent = userId;
+    if (usernameEl) usernameEl.textContent = profile.name;
+    if (idEl) idEl.textContent = profile.id;
     if (signOut) signOut.disabled = false;
     setMessage('You are signed in with Discord.', 'success');
   });
