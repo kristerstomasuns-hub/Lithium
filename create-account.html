@@ -44,7 +44,7 @@ h1{margin:0;font-size:clamp(34px,6vw,44px);line-height:1.05;letter-spacing:-.045
 .auth-panel{position:relative;margin-top:32px;padding:26px;border:1px solid var(--line-2);border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));box-shadow:0 40px 100px -40px rgba(0,0,0,.9);text-align:left}
 .plan{display:none;align-items:center;gap:14px;margin-bottom:18px;padding:14px 16px;border:1px solid rgba(167,139,250,.3);border-radius:16px;background:rgba(139,92,246,.08)}
 .plan.is-on{display:flex}
-.plan__dot{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:rgba(139,92,246,.2);color:#ddd6fe;font-size:13px;font-weight:600}
+.plan__img{flex:none;width:44px;height:44px;border-radius:12px;box-shadow:0 10px 24px -10px rgba(0,0,0,.9)}
 .plan__text{flex:1;min-width:0;font-size:13px;color:var(--muted);line-height:1.4}
 .plan__text strong{display:block;color:#fff;font-size:15px;font-weight:600}
 .plan a{font-size:12.5px;color:var(--violet-hi);white-space:nowrap}
@@ -79,8 +79,8 @@ h1{margin:0;font-size:clamp(34px,6vw,44px);line-height:1.05;letter-spacing:-.045
 @media (max-width:520px){.auth-panel{padding:20px;border-radius:20px}.plan{flex-wrap:wrap}.top{padding:16px 0}}
 @media (prefers-reduced-motion:reduce){.js .rise,.js .mark{opacity:1;transform:none;animation:none}}
 </style>
-<link rel="stylesheet" href="lithium-motion.css?v=202611291835">
-<script src="lithium-motion.js?v=202611291835"></script>
+<link rel="stylesheet" href="lithium-motion.css?v=202611291845">
+<script src="lithium-motion.js?v=202611291845"></script>
 </head>
 <body>
 <div class="grid-bg" aria-hidden="true"></div>
@@ -100,7 +100,7 @@ h1{margin:0;font-size:clamp(34px,6vw,44px);line-height:1.05;letter-spacing:-.045
 
     <section class="auth-panel rise" style="--d:.26s" aria-label="Sign in with Discord">
       <div class="plan" id="planSummary" aria-live="polite">
-        <span class="plan__dot" id="planInitial">P</span>
+        <img class="plan__img" id="planImg" src="images/plan-pro.svg" alt="" width="44" height="44">
         <span class="plan__text"><strong id="planName">Pro</strong><span id="planPrice">$10 / 30 days</span></span>
         <a href="/#pricing">Change</a>
       </div>
@@ -127,14 +127,14 @@ h1{margin:0;font-size:clamp(34px,6vw,44px);line-height:1.05;letter-spacing:-.045
   if (!plan) return;
   document.getElementById('planName').textContent = plan[0];
   document.getElementById('planPrice').textContent = plan[1];
-  document.getElementById('planInitial').textContent = plan[0].charAt(0);
+  document.getElementById('planImg').src = 'images/plan-' + key + '.svg';
   document.getElementById('planSummary').classList.add('is-on');
   var sub = document.getElementById('authSub');
   if (sub) sub.textContent = 'Sign in with Discord to continue your ' + plan[0] + ' purchase.';
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js?v=202611291835"></script>
-<script src="lithium-auth.js?v=202611291835" defer></script>
+<script src="supabase-config.js?v=202611291845"></script>
+<script src="lithium-auth.js?v=202611291845" defer></script>
 </body>
 </html>

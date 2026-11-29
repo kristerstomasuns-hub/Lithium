@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js');if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash&&location.hash.length>1){window.__glideTo=location.hash;history.replaceState(null,'',location.pathname+location.search);}</script>
 <style>
 /* ==========================================================================
    Tokens
@@ -44,7 +44,8 @@
   color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
+html{scroll-padding-top:90px}
+html:not(.js){scroll-behavior:smooth}
 body{
   margin:0;background:var(--bg);color:var(--text);font-family:var(--font);
   font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
@@ -332,6 +333,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .plan--featured{box-shadow:0 40px 100px -40px rgba(124,58,237,.7)}
 .plan__head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .plan__name{margin:0;font-size:16px;font-weight:500;color:var(--muted)}
+.plan__id{display:inline-flex;align-items:center;gap:12px}
+.plan__badge{width:44px;height:44px;border-radius:12px;box-shadow:0 10px 24px -10px rgba(0,0,0,.8);transition:transform .5s var(--ease)}
+.plan:hover .plan__badge{transform:rotate(-6deg) scale(1.06)}
 .plan--featured .plan__name{color:#fff}
 .tag{padding:4px 10px;border-radius:999px;background:rgba(139,92,246,.18);border:1px solid rgba(167,139,250,.4);color:#ddd6fe;font-size:11.5px;font-weight:500}
 .plan__price-row{display:flex;align-items:baseline;gap:8px;margin:22px 0 6px}
@@ -504,13 +508,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .skip-link{position:fixed;top:12px;left:12px;z-index:1000;padding:10px 14px;border-radius:8px;background:#fff;color:#000;font-size:13px;font-weight:600;transform:translateY(-200%);transition:transform .2s}
 .skip-link:focus{transform:none}
 
-@media (prefers-reduced-motion: reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
-  .js [data-reveal],.js .fade-in,.js .hero h1 .w{opacity:1!important;transform:none!important;filter:none!important}
-  .marquee__track{animation:marquee 48s linear infinite!important}
-  .preview__tilt{transform:none!important;opacity:1!important}
-}
+/* Section titles: word-by-word reveal */
+.js .title .tw{display:inline-block;background:inherit;-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em;opacity:0;transform:translateY(45%) rotate(2deg);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(.08s + var(--i) * .06s)}
+.js .is-visible .title .tw{opacity:1;transform:none}
+/* hero parallax layers */
+.hero__inner,.aurora{will-change:transform}
+/* 3D hover tilt */
+.tile,.plan{transform-style:preserve-3d}
+.is-tilting{transition:transform .15s linear!important}
 </style>
 </head>
 <body>
@@ -723,7 +728,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     </div>
     <div class="plans" data-stagger>
       <article class="plan" data-reveal data-spot>
-        <div class="plan__head"><h3 class="plan__name">Starter</h3></div>
+        <div class="plan__head"><span class="plan__id"><img class="plan__badge" src="images/plan-starter.svg" alt="" width="44" height="44" loading="lazy"><h3 class="plan__name">Starter</h3></span></div>
         <div class="plan__price-row"><span class="plan__price" data-price="5">$5</span><span class="plan__period">/ 7 days</span></div>
         <p class="plan__tagline">Perfect for trying it out</p>
         <a class="btn btn--ghost btn--block" href="dashboard.html?plan=starter" aria-label="Purchase Starter">Purchase <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -738,7 +743,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
       <article class="plan plan--featured" data-reveal data-spot>
         <span class="plan__ring" aria-hidden="true"></span>
-        <div class="plan__head"><h3 class="plan__name">Pro</h3><span class="tag">Most popular</span></div>
+        <div class="plan__head"><span class="plan__id"><img class="plan__badge" src="images/plan-pro.svg" alt="" width="44" height="44" loading="lazy"><h3 class="plan__name">Pro</h3></span><span class="tag">Most popular</span></div>
         <div class="plan__price-row"><span class="plan__price" data-price="10">$10</span><span class="plan__period">/ 30 days</span></div>
         <p class="plan__tagline">A full month of access</p>
         <a class="btn btn--primary btn--block" href="dashboard.html?plan=pro" aria-label="Purchase Pro">Purchase <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -751,7 +756,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       </article>
 
       <article class="plan" data-reveal data-spot>
-        <div class="plan__head"><h3 class="plan__name">Lifetime</h3></div>
+        <div class="plan__head"><span class="plan__id"><img class="plan__badge" src="images/plan-lifetime.svg" alt="" width="44" height="44" loading="lazy"><h3 class="plan__name">Lifetime</h3></span></div>
         <div class="plan__price-row"><span class="plan__price" data-price="20">$20</span><span class="plan__period">/ one-time</span></div>
         <p class="plan__tagline">Pay once, keep it</p>
         <a class="btn btn--ghost btn--block" href="dashboard.html?plan=lifetime" aria-label="Purchase Lifetime">Purchase <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -851,6 +856,94 @@ button{font:inherit;color:inherit;cursor:pointer}
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = window.matchMedia && window.matchMedia('(pointer:fine)').matches;
 
+  /* ---------------- Smooth scrolling ----------------
+     Mouse-wheel input eases toward its target instead of jumping, and
+     in-page links glide to their section. Touch scrolling stays native. */
+  var scroller = (function () {
+    var target = window.scrollY, current = target, running = false, tween = null;
+    var root = doc.documentElement;
+    function maxY() { return root.scrollHeight - window.innerHeight; }
+    function clamp(v) { return Math.max(0, Math.min(maxY(), v)); }
+    function loop() {
+      if (tween) {
+        var t = Math.min(1, (performance.now() - tween.start) / tween.dur);
+        var e = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        if (tween.aim) tween.to = clamp(tween.aim());
+        current = tween.from + (tween.to - tween.from) * e;
+        if (t >= 1) { current = target = tween.to; tween = null; }
+      } else {
+        current += (target - current) * 0.11;
+        if (Math.abs(target - current) < 0.4) current = target;
+      }
+      window.scrollTo(0, current);
+      if (tween || current !== target) window.requestAnimationFrame(loop);
+      else running = false;
+    }
+    function start() { if (!running) { running = true; window.requestAnimationFrame(loop); } }
+    function scrollableParent(el) {
+      while (el && el !== doc.body && el !== root) {
+        var s = getComputedStyle(el);
+        if (/(auto|scroll)/.test(s.overflowY) && el.scrollHeight > el.clientHeight + 2) return el;
+        el = el.parentElement;
+      }
+      return null;
+    }
+    function add(dy) {
+      if (!running) { target = current = window.scrollY; }
+      tween = null;
+      target = clamp(target + dy);
+      start();
+    }
+    if (fine) {
+      window.addEventListener('wheel', function (e) {
+        if (e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+        if (doc.documentElement.classList.contains('nav-locked')) return;
+        if (scrollableParent(e.target)) return;
+        e.preventDefault();
+        var dy = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? window.innerHeight : 1);
+        add(dy);
+      }, { passive: false });
+    }
+    /* Keyboard / scrollbar scrolling: stay in sync */
+    window.addEventListener('scroll', function () { if (!running) { target = current = window.scrollY; } }, { passive: true });
+    return {
+      add: add,
+      to: function (y) {
+        var aim = typeof y === 'function' ? y : null;
+        var from = window.scrollY, to = clamp(aim ? aim() : y), dist = Math.abs(to - from);
+        if (dist < 2) return;
+        target = to; current = from;
+        tween = { from: from, to: to, aim: aim, start: performance.now(), dur: Math.min(1400, Math.max(550, dist * 0.45)) };
+        start();
+      }
+    };
+  })();
+
+  function glideToHash(hash) {
+    var el = hash && hash.length > 1 ? doc.getElementById(decodeURIComponent(hash.slice(1))) : null;
+    if (!el) return false;
+    var offset = hash === '#top' ? 0 : 84;
+    scroller.to(function () { return el.getBoundingClientRect().top + window.scrollY - offset; });
+    if (history.replaceState) history.replaceState(null, '', hash === '#top' ? location.pathname + location.search : hash);
+    return true;
+  }
+  doc.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
+    var href = a.getAttribute('href');
+    var hash = null;
+    if (href.charAt(0) === '#') hash = href;
+    else if (/^\/#/.test(href) && (location.pathname === '/' || /\/index\.html$/.test(location.pathname))) hash = href.slice(1);
+    if (!hash) return;
+    if (glideToHash(hash)) e.preventDefault();
+  });
+  /* Arriving from another page with a #section: start at the top, then glide down */
+  if (window.__glideTo) {
+    window.addEventListener('load', function () {
+      setTimeout(function () { glideToHash(window.__glideTo); }, 450);
+    });
+  }
+
   /* Signed-in visitors: show their Discord avatar instead of "Sign in".
      Reads the session Supabase saved in this browser; no extra library needed. */
   (function () {
@@ -922,6 +1015,43 @@ button{font:inherit;color:inherit;cursor:pointer}
   var track = $('.marquee__track');
   if (track) Array.prototype.slice.call(track.children).forEach(function (n) { track.appendChild(n.cloneNode(true)); });
 
+  /* Section titles: split into words for the reveal */
+  $$('.section .title').forEach(function (t) {
+    var words = t.textContent.trim().split(/\s+/);
+    t.textContent = '';
+    words.forEach(function (w, i) {
+      var s = doc.createElement('span');
+      s.className = 'tw';
+      s.style.setProperty('--i', i);
+      s.textContent = w;
+      t.appendChild(s);
+      if (i < words.length - 1) t.appendChild(doc.createTextNode(' '));
+    });
+  });
+
+  /* 3D tilt toward the cursor on feature tiles and plan cards */
+  if (fine && !reduce) {
+    $$('.tile, .plan').forEach(function (card) {
+      var lift = card.classList.contains('plan') ? ' translateY(-4px)' : '';
+      var raf = null;
+      card.addEventListener('pointermove', function (e) {
+        if (raf) return;
+        raf = window.requestAnimationFrame(function () {
+          raf = null;
+          var r = card.getBoundingClientRect();
+          var x = (e.clientX - r.left) / r.width - 0.5;
+          var y = (e.clientY - r.top) / r.height - 0.5;
+          card.classList.add('is-tilting');
+          card.style.transform = 'perspective(1000px) rotateX(' + (-y * 5).toFixed(2) + 'deg) rotateY(' + (x * 6).toFixed(2) + 'deg)' + lift;
+        });
+      });
+      card.addEventListener('pointerleave', function () {
+        card.classList.remove('is-tilting');
+        card.style.transform = '';
+      });
+    });
+  }
+
   /* Stagger */
   $$('[data-stagger]').forEach(function (group) {
     $$('[data-reveal]', group).forEach(function (child, index) {
@@ -976,6 +1106,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
   /* Nav: scrolled state, progress, scroll spy, sliding pill, preview tilt, steps line */
   var nav = $('#nav'), navLinks = $('#navLinks'), pill = $('#navPill'), progress = $('#progressBar');
+  var heroInner = $('.hero__inner'), aurora = $('.aurora');
   var tilt = $('#previewTilt'), stepsEl = $('#steps'), stepsLine = $('#stepsLine');
   var stepEls = $$('.step');
   var spy = $$('a[href^="#"]', navLinks).map(function (a) {
@@ -1003,6 +1134,11 @@ button{font:inherit;color:inherit;cursor:pointer}
     var max = doc.documentElement.scrollHeight - vh;
     if (progress) progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
 
+    if (heroInner && !reduce && y < vh * 1.3) {
+      heroInner.style.transform = 'translateY(' + (y * 0.22).toFixed(1) + 'px)';
+      heroInner.style.opacity = Math.max(0, 1 - y / (vh * 0.75)).toFixed(3);
+      if (aurora) aurora.style.transform = 'translateY(' + (y * 0.35).toFixed(1) + 'px)';
+    }
     var current = null;
     spy.forEach(function (s) { if (s.section.getBoundingClientRect().top <= 200) current = s; });
     if (current && current.section.getBoundingClientRect().bottom < 120) current = null;
@@ -1073,7 +1209,6 @@ button{font:inherit;color:inherit;cursor:pointer}
   /* Price count-up */
   $$('.plan__price[data-price]').forEach(function (el) {
     var target = Number(el.getAttribute('data-price')) || 0;
-    if (reduce) return;
     whenVisible(el, function () {
       var start = performance.now();
       (function frame(now) {
@@ -1113,7 +1248,6 @@ button{font:inherit;color:inherit;cursor:pointer}
   function typeLoop() {
     if (!body) return;
     if (!visible(typeTile) || doc.hidden) { setTimeout(typeLoop, 600); return; }
-    if (reduce) { body.innerHTML = renderUpTo(total); out.innerHTML = '<span class="ok">✓</span> Hello, Player'; return; }
     var n = 0;
     out.textContent = 'Terminal ready';
     runBtn.classList.remove('is-hit');
@@ -1141,7 +1275,6 @@ button{font:inherit;color:inherit;cursor:pointer}
     var q = queries[qi % queries.length], k = 0;
     rows.forEach(function (r) { r.classList.remove('is-in'); });
     sText.textContent = '';
-    if (reduce) { sText.textContent = q; rows.forEach(function (r) { r.classList.add('is-in'); }); return; }
     (function t() {
       sText.textContent = q.slice(0, ++k);
       if (k < q.length) { setTimeout(t, 90); return; }
@@ -1153,7 +1286,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
   /* Tabs demo */
   var tabs = $$('.tabs__tab');
-  if (tabs.length && !reduce) {
+  if (tabs.length) {
     var ti = 0;
     var tabsTile = tabs[0].closest('.tile');
     setInterval(function () {
@@ -1218,8 +1351,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   window.addEventListener('message', function (event) {
     if (!event.data || event.data.type !== 'lithium-demo-scroll') return;
     if (!frame || event.source !== frame.contentWindow) return;
-    try { window.scrollBy({ top: event.data.top || 0, left: event.data.left || 0, behavior: 'instant' }); }
-    catch (err) { window.scrollBy(event.data.left || 0, event.data.top || 0); }
+    scroller.add(event.data.top || 0);
   });
 })();
 </script>

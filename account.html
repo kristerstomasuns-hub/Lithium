@@ -82,7 +82,7 @@ main{flex:1;padding:56px 0 72px}
 /* plan purchase card */
 .buy{display:none;align-items:center;gap:20px;margin-bottom:14px;padding:22px 24px;border:1px solid rgba(167,139,250,.35);border-radius:20px;background:linear-gradient(120deg,rgba(139,92,246,.18),rgba(139,92,246,.04));box-shadow:0 30px 80px -40px rgba(124,58,237,.8)}
 .buy.is-on{display:flex}
-.buy__icon{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:rgba(139,92,246,.25);font-size:18px;font-weight:600;color:#ede9fe}
+.buy__icon{flex:none;width:56px;height:56px;border-radius:16px;box-shadow:0 14px 30px -12px rgba(0,0,0,.9)}
 .buy__text{flex:1;min-width:0}
 .buy__text strong{display:block;font-size:17px}
 .buy__text span{font-size:14px;color:var(--muted)}
@@ -151,8 +151,8 @@ main{flex:1;padding:56px 0 72px}
 }
 @media (prefers-reduced-motion:reduce){.js .rise{opacity:1;transform:none;animation:none}.skel{animation:none}}
 </style>
-<link rel="stylesheet" href="lithium-motion.css?v=202611291835">
-<script src="lithium-motion.js?v=202611291835"></script>
+<link rel="stylesheet" href="lithium-motion.css?v=202611291845">
+<script src="lithium-motion.js?v=202611291845"></script>
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
@@ -185,7 +185,7 @@ main{flex:1;padding:56px 0 72px}
     <p class="notice" id="authMessage" role="status" aria-live="polite">Checking your sign-in…</p>
 
     <section class="buy rise" id="buyCard" style="--d:.06s" aria-label="Selected plan">
-      <span class="buy__icon" id="buyInitial">P</span>
+      <img class="buy__icon" id="buyImg" src="images/plan-pro.svg" alt="" width="56" height="56">
       <span class="buy__text"><strong id="buyTitle">Pro plan selected</strong><span id="buyPrice">$10 / 30 days</span></span>
       <span class="buy__actions">
         <a class="btn btn--primary" id="buyButton" href="#" aria-disabled="true">Checkout coming soon</a>
@@ -265,7 +265,7 @@ main{flex:1;padding:56px 0 72px}
   var key = (new URLSearchParams(location.search).get('plan') || '').toLowerCase();
   var plan = PLANS[key];
   if (plan) {
-    document.getElementById('buyInitial').textContent = plan[0].charAt(0);
+    document.getElementById('buyImg').src = 'images/plan-' + key + '.svg';
     document.getElementById('buyTitle').textContent = plan[0] + ' plan selected';
     document.getElementById('buyPrice').textContent = plan[1] + ' · finish your purchase below';
     document.getElementById('buyCard').classList.add('is-on');
@@ -292,9 +292,9 @@ main{flex:1;padding:56px 0 72px}
   });
 })();
 </script>
-<script src="komerza-config.js?v=202611291835"></script>
+<script src="komerza-config.js?v=202611291845"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js?v=202611291835"></script>
-<script src="lithium-auth.js?v=202611291835" defer></script>
+<script src="supabase-config.js?v=202611291845"></script>
+<script src="lithium-auth.js?v=202611291845" defer></script>
 </body>
 </html>

@@ -3,8 +3,8 @@
 (function () {
   'use strict';
   var root = document.documentElement;
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) return;
+  /* Motion stays on for everyone; the ambient drift is calmer when the
+     visitor prefers reduced motion (see lithium-motion.css). */
   root.classList.add('lm');
 
   function ready(fn) {
