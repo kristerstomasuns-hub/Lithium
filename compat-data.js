@@ -14,6 +14,6 @@ window.LITHIUM_SUNC = {
   version: '',
   runTime: '',
   date: '',
-  link: '',
+  link: 'https://r.sunc.su/q7KI8XWcmF',
   failed: []
 };
