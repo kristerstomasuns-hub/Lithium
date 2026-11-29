@@ -6,12 +6,15 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#06050a">
 <meta name="description" content="Lithium is a lightweight script executor for Roblox with a clean, simple interface.">
-<title>Lithium</title>
+<title>Lithium — Luau executor for Windows</title>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="logo.png">
-<meta property="og:title" content="Lithium">
-<meta property="og:description" content="A cleaner way to run your scripts.">
+<meta property="og:title" content="Lithium — Luau executor for Windows">
+<meta property="og:description" content="A clean Windows executor with script tabs, autoexec and a live editor. Download for Windows 10/11.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lithium-exec.com/">
 <meta property="og:image" content="logo-server.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
@@ -71,6 +74,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .container--narrow{width:min(840px,calc(100% - 48px))}
 .section{position:relative;padding:104px 0;border-top:1px solid var(--border)}
 .section--soft{background:rgba(139,92,246,.03)}
+#features,#changelog{padding:72px 0}
+#pricing{padding:120px 0}
 .section__head{max-width:660px;margin-bottom:46px}
 .eyebrow{
   display:flex;align-items:center;gap:10px;margin:0 0 14px;
@@ -250,6 +255,8 @@ button{font:inherit;color:inherit;cursor:pointer}
    Pricing
    ========================================================================== */
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.plans__note{margin:24px auto 0;max-width:640px;text-align:center;font-size:12.5px;line-height:1.65;color:var(--dim)}
+.plans__note a{color:var(--muted);border-bottom:1px solid var(--border)}
 .plan{
   position:relative;display:flex;flex-direction:column;padding:28px;border-radius:18px;
   border:1px solid var(--border);
@@ -403,7 +410,14 @@ button{font:inherit;color:inherit;cursor:pointer}
   .nav__inner{gap:10px}
   .cta__meta{font-size:11.5px}
 }
-@media (max-width:400px){
+.preview__mobile{display:none}
+@media (max-width:760px){
+  .preview__frame{display:none}
+  .preview__mobile{display:block;margin-top:4px;border:1px solid var(--border-strong);border-radius:16px;overflow:hidden;background:#08060f}
+  .preview__mobile img{display:block;width:100%;height:auto}
+  .preview__mobile a{display:block;padding:12px 14px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--border)}
+}
+@media (max-width:352px){
   .brand__word{display:none}
 }
 .status__sep{margin:0 6px;color:var(--dim)}
@@ -417,6 +431,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   .hero__inner > *{opacity:1!important;translate:none!important;animation:none!important}
+  .status__dot,.live-dot{animation:none!important}
   .js [data-reveal]{opacity:1!important}
   .js [data-reveal].is-visible{animation:none!important}
 }
@@ -454,10 +469,10 @@ button{font:inherit;color:inherit;cursor:pointer}
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
       <a href="#community">Community</a>
-      <a class="nav__mobile-only" href="dashboard.html">Dashboard</a>
+      <a class="nav__mobile-only" href="dashboard.html">Sign in</a>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--ghost btn--sm" href="dashboard.html" id="dashboardBtn" title="Dashboard">Dashboard</a>
+      <a class="btn btn--ghost btn--sm" href="dashboard.html" id="dashboardBtn" title="Sign in">Sign in</a>
       <a class="btn btn--primary btn--sm" href="#download"><svg class="icon icon--win" aria-hidden="true"><use href="#i-windows"/></svg> Download</a>
       <button class="nav__toggle" type="button" id="navToggle" aria-label="Open menu" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
@@ -479,21 +494,26 @@ button{font:inherit;color:inherit;cursor:pointer}
     <h1>A clean Luau executor<br>for Windows.</h1>
     <p class="hero__lead">A lightweight Windows executor with script tabs, autoexec and a clean editor. Open it, paste a script, and run.</p>
     <div class="hero__actions">
-      <a class="btn btn--primary" href="#pricing">Choose a plan</a>
+      <a class="btn btn--primary" href="#preview">See the interface</a>
+      <a class="btn btn--ghost" href="#pricing">Choose a plan</a>
       <a class="btn btn--ghost" href="https://discord.gg/projectlithium" target="_blank" rel="noopener"><svg class="icon icon--discord" aria-hidden="true"><use href="#i-discord"/></svg> Discord</a>
     </div>
   </div>
 
   <!-- LIVE INTERFACE PREVIEW -->
-  <div class="container preview" data-reveal>
+  <div class="container preview" id="preview" data-reveal>
     <div class="preview__head">
       <span class="preview__label"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-bolt"/></svg> Interface preview</span>
-      <span class="preview__live"><span class="live-dot" aria-hidden="true"></span> Live and clickable — it’s the real app</span>
+      <span class="preview__live"><span class="live-dot" aria-hidden="true"></span> Interactive demo — simulated Roblox backend</span>
     </div>
     <div class="preview__frame">
       <div id="demo-viewport">
-        <div id="demo-stage"><iframe id="demo-frame" src="app/index.html" title="Lithium interface demo"></iframe></div>
+        <div id="demo-stage"><iframe id="demo-frame" data-src="app/index.html" title="Lithium interface demo"></iframe></div>
       </div>
+    </div>
+    <div class="preview__mobile">
+      <img src="app-preview.png" alt="Lithium desktop interface with script list, editor and terminal" width="1424" height="905" loading="lazy">
+      <a href="app/index.html" target="_blank" rel="noopener">Desktop interface · Open full size →</a>
     </div>
     <div class="preview__foot">
       <span>Simulated execution — press ▶ in the rail or Ctrl+Enter. The desktop app connects to Roblox.</span>
@@ -528,8 +548,8 @@ button{font:inherit;color:inherit;cursor:pointer}
       </article>
       <article class="card" data-reveal>
         <div class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg></div>
-        <h3>Regular updates</h3>
-        <p>New versions are posted in the Discord, with a short changelog each time.</p>
+        <h3>Script Hub search</h3>
+        <p>Search ScriptBlox and load a script without leaving the editor.</p>
       </article>
     </div>
   </div>
@@ -576,7 +596,7 @@ button{font:inherit;color:inherit;cursor:pointer}
         <div class="plan__head"><h3 class="plan__name">Starter</h3></div>
         <p class="plan__tagline">Perfect for testing</p>
         <div class="plan__price-row"><span class="plan__price" data-price="5">$5</span><span class="plan__period">/ 7 days</span></div>
-        <a class="btn btn--ghost" href="#download">Start now</a>
+        <a class="btn btn--ghost" href="#download">Get Starter — $5 / 7 days</a>
         <div class="plan__divider"></div>
         <ul class="plan__features">
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Full script execution</span></li>
@@ -591,13 +611,13 @@ button{font:inherit;color:inherit;cursor:pointer}
         <div class="plan__head"><h3 class="plan__name">Pro</h3></div>
         <p class="plan__tagline">30 days of access</p>
         <div class="plan__price-row"><span class="plan__price" data-price="10">$10</span><span class="plan__period">/ 30 days</span></div>
-        <a class="btn btn--primary" href="#download">Start now</a>
+        <a class="btn btn--primary" href="#download">Get Pro — $10 / 30 days</a>
         <div class="plan__divider"></div>
         <ul class="plan__features">
           <li class="plan__feature--plus"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Everything in Starter</span></li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>30 days of access</span></li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>All updates during your term</span></li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Save vs. weekly</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Better value than repeating Starter</span></li>
         </ul>
       </article>
 
@@ -605,7 +625,7 @@ button{font:inherit;color:inherit;cursor:pointer}
         <div class="plan__head"><h3 class="plan__name">Lifetime</h3></div>
         <p class="plan__tagline">Pay once, keep it</p>
         <div class="plan__price-row"><span class="plan__price" data-price="20">$20</span><span class="plan__period">/ one-time</span></div>
-        <a class="btn btn--ghost" href="#download">Start now</a>
+        <a class="btn btn--ghost" href="#download">Get Lifetime — $20</a>
         <div class="plan__divider"></div>
         <ul class="plan__features">
           <li class="plan__feature--plus"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Everything in Pro</span></li>
@@ -616,6 +636,7 @@ button{font:inherit;color:inherit;cursor:pointer}
         </ul>
       </article>
     </div>
+    <p class="plans__note">1 PC per licence · access ends when the term ends · lifetime is one-time, no renewal · no warranty — see <a href="terms.html">Terms</a>.</p>
   </div>
 </section>
 
@@ -641,7 +662,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </section>
 
 <!-- FAQ -->
-<section class="section section--soft" id="faq">
+<section class="section" id="faq">
   <div class="container container--narrow">
     <div class="section__head" data-reveal>
       <p class="eyebrow">FAQ</p>
@@ -654,7 +675,7 @@ button{font:inherit;color:inherit;cursor:pointer}
           <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
         </button>
         <div class="faq__a" id="faqA1" role="region" aria-labelledby="faqQ1">
-          <div class="faq__a-inner"><p>Plans are $5 per week, $10 per month, or $20 for lifetime access.</p></div>
+          <div class="faq__a-inner"><p>Starter is $5 / 7 days, Pro is $10 / 30 days, and Lifetime is $20 one-time.</p></div>
         </div>
       </div>
       <div class="faq__item" data-reveal>
@@ -693,8 +714,8 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="container">
     <div class="cta" data-reveal>
       <p class="eyebrow eyebrow--center">Download</p>
-      <h2>Already have a plan?</h2>
-      <p class="cta__lead">Download the latest Windows build below, or ask a question in the Discord first. Only download Lithium from this page or our Discord.</p>
+      <h2>Get Lithium</h2>
+      <p class="cta__lead">Download for Windows 10/11, then create your account in the app. Already set up? Sign in. Only download Lithium from this page or our Discord.</p>
       <div class="cta__actions">
         <a class="btn btn--primary" href="downloads/Lithium-1.0.0.exe" download><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download for Windows</a>
         <a class="btn btn--ghost" href="https://discord.gg/projectlithium" target="_blank" rel="noopener"><svg class="icon icon--discord" aria-hidden="true"><use href="#i-discord"/></svg> Join the Discord</a>
@@ -820,11 +841,13 @@ button{font:inherit;color:inherit;cursor:pointer}
       nav.classList.remove('is-open');
       navToggle.setAttribute('aria-expanded', 'false');
       navToggle.setAttribute('aria-label', 'Open menu');
+      doc.body.style.overflow = '';
     };
     navToggle.addEventListener('click', function () {
       var open = nav.classList.toggle('is-open');
       navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      doc.body.style.overflow = open ? 'hidden' : '';
     });
     navLinks.addEventListener('click', function (event) {
       if (event.target.closest('a')) closeMenu();
@@ -844,6 +867,11 @@ button{font:inherit;color:inherit;cursor:pointer}
   var prices = doc.querySelectorAll('.plan__price[data-price]');
   function countUp(el) {
     var target = Number(el.getAttribute('data-price')) || 0;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) {
+      el.textContent = '$' + target;
+      return;
+    }
     var start = performance.now();
     el.textContent = '$0';
     function frame(now) {
@@ -909,6 +937,23 @@ button{font:inherit;color:inherit;cursor:pointer}
   window.addEventListener('orientationchange', fit);
 
   var frame = doc.getElementById('demo-frame');
+  if (frame && frame.getAttribute('data-src')) {
+    var frameSrc = frame.getAttribute('data-src');
+    if ('IntersectionObserver' in window) {
+      var frameObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          frame.src = frameSrc;
+          frame.removeAttribute('data-src');
+          frameObserver.disconnect();
+        });
+      }, { rootMargin: '600px 0px' });
+      frameObserver.observe(frame);
+    } else {
+      frame.src = frameSrc;
+      frame.removeAttribute('data-src');
+    }
+  }
   window.addEventListener('message', function (event) {
     if (!event.data || event.data.type !== 'lithium-demo-scroll') return;
     if (!frame || event.source !== frame.contentWindow) return;

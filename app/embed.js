@@ -14,7 +14,7 @@
   if (brand && !brand.querySelector(".embed-badge")) {
     const badge = document.createElement("span");
     badge.className = "embed-badge";
-    badge.textContent = "live demo";
+    badge.textContent = "demo";
     brand.append(badge);
   }
 

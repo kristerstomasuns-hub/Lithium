@@ -133,8 +133,8 @@ end)
    * ------------------------------------------------------------------ */
 
   const state = {
-    injected: true,
-    robloxOpen: true,
+    injected: false,
+    robloxOpen: false,
   };
 
   /* Prints a console line like the desktop module would after a run. */
@@ -182,12 +182,8 @@ end)
     },
 
     async detect_roblox() {
-      return [
-        {
-          path: "C:\\Program Files\\Roblox\\Versions\\version-6f8f0d450e2a4b3d",
-          version: "0.748.0.7481526",
-        },
-      ];
+      /* The browser demo has no Roblox installation to detect. */
+      return [];
     },
 
     async list_script_files() {
@@ -216,9 +212,8 @@ end)
 
     async launch_injector() {
       await sleep(420);
-      state.injected = true;
-      state.robloxOpen = true;
-      return { code: 0, finished: true };
+      /* No real injection in the browser demo. */
+      return { code: 1, finished: true };
     },
 
     async execute_script({ script } = {}) {
