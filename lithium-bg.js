@@ -66,7 +66,7 @@
         q = pts[j]; dx = p.x - q.x; dy = p.y - q.y; d2 = dx * dx + dy * dy;
         if (d2 < LINK2) {
           k = 1 - Math.sqrt(d2) / LINK;
-          ctx.strokeStyle = 'rgba(' + p.c[0] + ',' + p.c[1] + ',' + p.c[2] + ',' + (k * 0.16).toFixed(3) + ')';
+          ctx.strokeStyle = 'rgba(' + p.c[0] + ',' + p.c[1] + ',' + p.c[2] + ',' + (k * 0.176).toFixed(3) + ')';
           ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
         }
       }
@@ -74,14 +74,14 @@
         dx = p.x - mouse.x; dy = p.y - mouse.y; d2 = dx * dx + dy * dy;
         if (d2 < 32000) {
           k = 1 - Math.sqrt(d2) / 179;
-          ctx.strokeStyle = 'rgba(165,180,252,' + (k * 0.28).toFixed(3) + ')';
+          ctx.strokeStyle = 'rgba(165,180,252,' + (k * 0.308).toFixed(3) + ')';
           ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
         }
       }
     }
     for (i = 0; i < pts.length; i++) {
       p = pts[i];
-      ctx.fillStyle = 'rgba(' + p.c[0] + ',' + p.c[1] + ',' + p.c[2] + ',.55)';
+      ctx.fillStyle = 'rgba(' + p.c[0] + ',' + p.c[1] + ',' + p.c[2] + ',.605)';
       ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832); ctx.fill();
     }
     raf = requestAnimationFrame(frame);
