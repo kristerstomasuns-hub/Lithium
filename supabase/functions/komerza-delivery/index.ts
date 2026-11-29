@@ -163,6 +163,21 @@ const SECRETS = (Deno.env.get("KOMERZA_WEBHOOK_SECRETS") ?? "")
   .map((s) => s.trim())
   .filter(Boolean);
 
+/** Komerza metadata may arrive as an object or as a JSON string. */
+function readMeta(value: unknown): Record<string, unknown> | null {
+  if (!value) return null;
+  if (typeof value === "object") return value as Record<string, unknown>;
+  if (typeof value === "string") {
+    try {
+      const parsed = JSON.parse(value);
+      return parsed && typeof parsed === "object" ? parsed : null;
+    } catch {
+      return null;
+    }
+  }
+  return null;
+}
+
 async function hmacHex(secret: string, body: string): Promise<string> {
   const key = await crypto.subtle.importKey(
     "raw",
@@ -212,10 +227,12 @@ Deno.serve(async (req) => {
     return new Response("Unknown plan", { status: 400 });
   }
 
+  type Meta = Record<string, unknown> | string | null | undefined;
   let payload: {
     lineItemId?: string;
     quantity?: number;
-    order?: { id?: string; customer?: { email?: string } };
+    metadata?: Meta;
+    order?: { id?: string; customer?: { email?: string }; metadata?: Meta };
   };
   try {
     payload = JSON.parse(raw);
@@ -248,9 +265,17 @@ Deno.serve(async (req) => {
     typeof row === "string" ? row : (row as Record<string, string>).issue_license_keys
   );
 
-  // 2) Buyer has a Lithium account with this email? DM them the key(s).
+  // 2) Who bought it? First the Lithium account our checkout button tagged the
+  //    order with (metadata), then the buyer's email. DM them the key(s).
+  const meta = readMeta(payload.metadata) ?? readMeta(payload.order?.metadata);
+  console.log("komerza-delivery order", payload.order?.id, "metadata:", meta ? Object.keys(meta).join(",") : "none");
   let account: { user_id: string; discord_id: string } | null = null;
-  if (email) {
+  const taggedUser = typeof meta?.lithium_user === "string" ? meta.lithium_user : "";
+  if (/^[0-9a-f-]{36}$/i.test(taggedUser)) {
+    const { data: found } = await admin.rpc("find_discord_user_by_id", { p_user: taggedUser });
+    account = Array.isArray(found) && found.length ? found[0] : null;
+  }
+  if (!account && email) {
     const { data: found } = await admin.rpc("find_discord_user_by_email", { p_email: email });
     account = Array.isArray(found) && found.length ? found[0] : null;
   }

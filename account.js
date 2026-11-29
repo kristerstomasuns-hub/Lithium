@@ -163,6 +163,76 @@
     });
   });
 
+  /* ---------------- Komerza checkout (popup on this page) ----------------
+     Passes the buyer's email and their Lithium account so the order is
+     linked to them and the bot can DM their key. */
+  var PLANS_BUYABLE = { starter: 1, pro: 1, lifetime: 1 };
+  var selectedPlan = (new URLSearchParams(location.search).get('plan') || '').toLowerCase();
+  var komerzaReady = null;
+
+  function loadKomerza() {
+    if (komerzaReady) return komerzaReady;
+    komerzaReady = new Promise(function (resolve, reject) {
+      if (window.Komerza) { resolve(window.Komerza); return; }
+      var s = document.createElement('script');
+      s.src = 'https://checkout.komerza.com/embed/embed.iife.js';
+      s.async = true;
+      s.onload = function () {
+        try { window.Komerza.init({ preload: false }); } catch (e) {}
+        resolve(window.Komerza);
+      };
+      s.onerror = function () { komerzaReady = null; reject(new Error('Checkout failed to load')); };
+      document.head.appendChild(s);
+    });
+    return komerzaReady;
+  }
+
+  function setupCheckout() {
+    var btn = $('buyButton');
+    var products = window.LITHIUM_KOMERZA || {};
+    var product = PLANS_BUYABLE[selectedPlan] && products[selectedPlan];
+    if (!btn || !product || !product.productId) return;
+
+    btn.removeAttribute('aria-disabled');
+    btn.textContent = 'Checkout →';
+    btn.addEventListener('mouseenter', function () { loadKomerza().catch(function () {}); }, { once: true });
+    btn.addEventListener('click', function () {
+      btn.textContent = 'Opening checkout…';
+      loadKomerza().then(function (K) {
+        var item = { productId: product.productId, quantity: 1 };
+        if (product.variantId) item.variantId = product.variantId;
+        var opts = {
+          items: [item],
+          theme: 'dark',
+          returnUrl: location.origin + '/account.html?purchased=' + selectedPlan,
+          metadata: {
+            lithium_user: auth && auth.session ? auth.session.user.id : '',
+            discord_id: auth && auth.profile ? auth.profile.id : '',
+            plan: selectedPlan
+          }
+        };
+        if (auth && auth.profile && auth.profile.email) opts.email = auth.profile.email;
+        K.open(opts);
+        btn.textContent = 'Checkout →';
+      }).catch(function () {
+        btn.textContent = 'Checkout →';
+        say('Checkout couldn’t load. Check your connection or ad blocker and try again.', 'err');
+      });
+    });
+  }
+
+  /* Back from checkout */
+  (function () {
+    var bought = (new URLSearchParams(location.search).get('purchased') || '').toLowerCase();
+    if (!PLANS_BUYABLE[bought]) return;
+    var t = $('thanksMsg');
+    t.innerHTML = '<strong>Thanks for your purchase!</strong> Your ' + PLAN_NAMES[bought] +
+      ' key is on its way to your Discord DMs and your email. Paste it below to start your plan.';
+    t.hidden = false;
+    var buy = $('buyCard');
+    if (buy) buy.classList.remove('is-on');
+  })();
+
   /* ---------------- Start once signed in ---------------- */
   function maskEmail(email) {
     var at = email.indexOf('@');
@@ -181,6 +251,7 @@
     }
     refresh();
     loadStatus();
+    setupCheckout();
   }
   if (window.lithiumAuth) start(window.lithiumAuth);
   window.addEventListener('lithium:signed-in', function (e) { start(e.detail); });

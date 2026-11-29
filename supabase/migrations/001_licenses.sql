@@ -266,6 +266,26 @@ revoke all on function public.find_discord_user_by_email(text) from public, anon
 grant execute on function public.find_discord_user_by_email(text) to service_role;
 
 -- -----------------------------------------------------------------------------
+-- Same, but by Lithium account ID (from the checkout's metadata).
+-- -----------------------------------------------------------------------------
+create or replace function public.find_discord_user_by_id(p_user uuid)
+returns table (user_id uuid, discord_id text)
+language sql
+stable
+security definer
+set search_path = public, auth
+as $$
+  select u.id,
+         coalesce(i.identity_data ->> 'provider_id', i.identity_data ->> 'sub', i.provider_id)
+    from auth.users u
+    join auth.identities i on i.user_id = u.id and i.provider = 'discord'
+   where u.id = p_user
+   limit 1;
+$$;
+revoke all on function public.find_discord_user_by_id(uuid) from public, anon, authenticated;
+grant execute on function public.find_discord_user_by_id(uuid) to service_role;
+
+-- -----------------------------------------------------------------------------
 -- Table access for the Data API. Newer Supabase projects don't grant this
 -- automatically: signed-in users may READ their own plan and history (RLS
 -- above limits it to their own rows); keys are never readable from the browser.

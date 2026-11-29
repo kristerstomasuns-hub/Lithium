@@ -99,6 +99,11 @@ main{flex:1;padding:56px 0 72px}
 .btn--ghost:hover{background:rgba(255,255,255,.08)}
 .btn[aria-disabled="true"]{opacity:.55;pointer-events:none;box-shadow:none}
 
+/* thank-you after checkout */
+.thanks{margin:0 0 14px;padding:14px 18px;border:1px solid rgba(52,211,153,.3);border-radius:16px;background:rgba(52,211,153,.08);color:#c6f6e2;font-size:14.5px}
+.thanks[hidden]{display:none}
+.thanks strong{color:#fff}
+
 /* redeem */
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .redeem{margin-bottom:14px;border-color:rgba(167,139,250,.22)}
@@ -176,9 +181,9 @@ main{flex:1;padding:56px 0 72px}
 }
 @media (prefers-reduced-motion:reduce){.js .rise{opacity:1;transform:none;animation:none}.skel{animation:none}}
 </style>
-<link rel="stylesheet" href="lithium-motion.css?v=202611292035">
-<script src="lithium-motion.js?v=202611292035"></script>
-<script src="komerza-config.js?v=202611292035"></script>
+<link rel="stylesheet" href="lithium-motion.css?v=202611292040">
+<script src="lithium-motion.js?v=202611292040"></script>
+<script src="komerza-config.js?v=202611292040"></script>
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
@@ -214,10 +219,12 @@ main{flex:1;padding:56px 0 72px}
       <img class="buy__icon" id="buyImg" src="images/plan-pro.svg" alt="" width="56" height="56">
       <span class="buy__text"><strong id="buyTitle">Pro plan selected</strong><span id="buyPrice">$10 / 30 days</span><span class="buy__email" id="buyEmail" hidden></span></span>
       <span class="buy__actions">
-        <a class="btn btn--primary" id="buyButton" href="#" aria-disabled="true">Checkout coming soon</a>
+        <button class="btn btn--primary" id="buyButton" type="button" aria-disabled="true">Checkout coming soon</button>
         <a class="btn btn--ghost" href="/#pricing">Change plan</a>
       </span>
     </section>
+
+    <p class="thanks" id="thanksMsg" role="status" hidden></p>
 
     <section class="card redeem rise" id="redeem" style="--d:.08s" aria-labelledby="redeemTitle">
       <div class="redeem__head">
@@ -310,16 +317,6 @@ main{flex:1;padding:56px 0 72px}
     document.getElementById('buyTitle').textContent = plan[0] + ' plan selected';
     document.getElementById('buyPrice').textContent = plan[1];
     document.getElementById('buyCard').classList.add('is-on');
-    var links = window.LITHIUM_KOMERZA_CHECKOUTS || {};
-    var url = links[key];
-    if (url && /^https:\/\//.test(url)) {
-      var btn = document.getElementById('buyButton');
-      btn.href = url;
-      btn.target = '_blank';
-      btn.rel = 'noopener noreferrer';
-      btn.removeAttribute('aria-disabled');
-      btn.textContent = 'Checkout →';
-    }
   }
   /* Copy Discord ID */
   var copy = document.getElementById('copyId');
@@ -334,9 +331,9 @@ main{flex:1;padding:56px 0 72px}
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js?v=202611292035"></script>
-<script src="lithium-auth.js?v=202611292035" defer></script>
-<script src="account.js?v=202611292035" defer></script>
+<script src="supabase-config.js?v=202611292040"></script>
+<script src="lithium-auth.js?v=202611292040" defer></script>
+<script src="account.js?v=202611292040" defer></script>
 
 <script>
 /* Downloads are paused: buttons stay visible but just say "Coming soon". */

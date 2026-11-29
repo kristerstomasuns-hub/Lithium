@@ -1,7 +1,8 @@
-/* Public Komerza product pages for each plan (customer-facing links only,
-   never API keys). The account page's Checkout button opens these. */
-window.LITHIUM_KOMERZA_CHECKOUTS = {
-  starter: "https://lithiumexec.mykomerza.com/product?id=lithium-weekly",
-  pro: "https://lithiumexec.mykomerza.com/product?id=lithium-monthly",
-  lifetime: "https://lithiumexec.mykomerza.com/product?id=lithium-lifetime"
+/* Komerza products for each plan. Paste each product's ID (and variant ID if
+   it has one) from the Komerza dashboard. These are public IDs, never API keys.
+   The account page's Checkout button opens Komerza's checkout popup for them. */
+window.LITHIUM_KOMERZA = {
+  starter:  { productId: "", variantId: "" },
+  pro:      { productId: "", variantId: "" },
+  lifetime: { productId: "", variantId: "" }
 };
