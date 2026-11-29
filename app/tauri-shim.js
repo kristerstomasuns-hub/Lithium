@@ -132,9 +132,11 @@ end)
    * Simulated executor state
    * ------------------------------------------------------------------ */
 
+  /* The demo behaves like a healthy setup: Roblox is open and Lithium is
+     already attached, so every button succeeds. */
   const state = {
-    injected: false,
-    robloxOpen: false,
+    injected: true,
+    robloxOpen: true,
   };
 
   /* Prints a console line like the desktop module would after a run. */
@@ -182,8 +184,13 @@ end)
     },
 
     async detect_roblox() {
-      /* The browser demo has no Roblox installation to detect. */
-      return [];
+      await sleep(260);
+      return [
+        {
+          version: "0.748.0.7481526",
+          path: "C:\\Users\\you\\AppData\\Local\\Roblox\\Versions\\version-6f8f0d450e2a4b3d",
+        },
+      ];
     },
 
     async list_script_files() {
@@ -211,9 +218,11 @@ end)
     },
 
     async launch_injector() {
+      /* Simulated: the demo "attaches" after a short delay. */
       await sleep(420);
-      /* No real injection in the browser demo. */
-      return { code: 1, finished: true };
+      state.robloxOpen = true;
+      state.injected = true;
+      return { code: 0, finished: true };
     },
 
     async execute_script({ script } = {}) {

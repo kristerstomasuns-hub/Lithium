@@ -98,7 +98,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 }
 .btn--primary:hover::after{transform:translateX(120%)}
 .btn--primary:hover{box-shadow:0 0 0 1px rgba(255,255,255,.2),0 16px 40px -10px rgba(167,139,250,.8)}
-.btn--primary:hover .icon{transform:translateX(3px)}
+.btn:hover .icon--arrow{transform:translateX(3px)}
+.btn:hover .icon--dl{transform:translateY(2px)}
 .btn--ghost{background:rgba(255,255,255,.04);border-color:var(--line-2);color:#ecebf1}
 .btn--ghost:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22)}
 .btn--sm{padding:10px 16px;min-height:40px;font-size:13.5px}
@@ -564,12 +565,12 @@ button{font:inherit;color:inherit;cursor:pointer}
     <a class="badge fade-in" href="#changelog" style="--d:0s">
       <span class="badge__tag"><span class="badge__dot"></span> v1.0.0</span>
       First public release for Windows
-      <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+      <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
     </a>
     <h1 id="heroTitle" data-split>A focused workspace for <span class="w--accent">Luau scripts.</span></h1>
     <p class="hero__lead fade-in" style="--d:.55s">Script tabs, AutoExec and a clean editor in one lightweight Windows app. Explore the interface, compare access terms, and decide whether Lithium fits your setup.</p>
     <div class="hero__actions fade-in" style="--d:.7s">
-      <a class="btn btn--primary" href="#pricing">Explore access plans <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--primary" href="#pricing">Explore access plans <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <a class="btn btn--ghost" href="https://discord.gg/projectlithium" target="_blank" rel="noopener"><svg class="icon icon--discord" aria-hidden="true"><use href="#i-discord"/></svg> Join the Discord</a>
     </div>
     <div class="hero__meta fade-in" style="--d:.85s">
@@ -722,7 +723,7 @@ button{font:inherit;color:inherit;cursor:pointer}
         <div class="plan__head"><h3 class="plan__name">Starter</h3></div>
         <div class="plan__price-row"><span class="plan__price" data-price="5">$5</span><span class="plan__period">/ 7 days</span></div>
         <p class="plan__tagline">Perfect for trying it out</p>
-        <a class="btn btn--ghost btn--block" href="dashboard.html?plan=starter" aria-label="Purchase Starter">Purchase <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--ghost btn--block" href="dashboard.html?plan=starter" aria-label="Purchase Starter">Purchase <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <ul class="plan__features">
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Full script execution</span></li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Windows desktop app</span></li>
@@ -737,7 +738,7 @@ button{font:inherit;color:inherit;cursor:pointer}
         <div class="plan__head"><h3 class="plan__name">Pro</h3><span class="tag">Most popular</span></div>
         <div class="plan__price-row"><span class="plan__price" data-price="10">$10</span><span class="plan__period">/ 30 days</span></div>
         <p class="plan__tagline">A full month of access</p>
-        <a class="btn btn--primary btn--block" href="dashboard.html?plan=pro" aria-label="Purchase Pro">Purchase <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--primary btn--block" href="dashboard.html?plan=pro" aria-label="Purchase Pro">Purchase <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <ul class="plan__features">
           <li class="plan__feature--plus"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Everything in Starter</span></li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>30 days of access</span></li>
@@ -750,7 +751,7 @@ button{font:inherit;color:inherit;cursor:pointer}
         <div class="plan__head"><h3 class="plan__name">Lifetime</h3></div>
         <div class="plan__price-row"><span class="plan__price" data-price="20">$20</span><span class="plan__period">/ one-time</span></div>
         <p class="plan__tagline">Pay once, keep it</p>
-        <a class="btn btn--ghost btn--block" href="dashboard.html?plan=lifetime" aria-label="Purchase Lifetime">Purchase <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--ghost btn--block" href="dashboard.html?plan=lifetime" aria-label="Purchase Lifetime">Purchase <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <ul class="plan__features">
           <li class="plan__feature--plus"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Everything in Pro</span></li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Lifetime access</span></li>
@@ -806,7 +807,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <h2 class="title">Get Lithium</h2>
       <p class="lead">Download for Windows 10/11 from the official source. Sign in with Discord for your website account; paid access is delivered through Komerza.</p>
       <div class="cta__actions">
-        <a class="btn btn--primary" href="downloads/Lithium-1.0.0.exe" download><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download for Windows</a>
+        <a class="btn btn--primary" href="downloads/Lithium-1.0.0.exe" download><svg class="icon icon--dl" aria-hidden="true"><use href="#i-download"/></svg> Download for Windows</a>
         <a class="btn btn--ghost" href="https://discord.gg/projectlithium" target="_blank" rel="noopener"><svg class="icon icon--discord" aria-hidden="true"><use href="#i-discord"/></svg> Join the Discord</a>
         <a class="btn btn--ghost" href="dashboard.html">Open account portal</a>
       </div>
