@@ -588,7 +588,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   .cats{grid-template-columns:1fr}
   .cat{border-right:0!important}
 }
-@media (prefers-reduced-motion:reduce){.gauge__fill,.cats{transition:none;animation:none!important}.compat__big{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.cats{transition:none;animation:none!important}}
 </style>
 </head>
 <body>
@@ -1293,25 +1293,34 @@ button{font:inherit;color:inherit;cursor:pointer}
     if (data.link && /^https:\/\//.test(data.link)) { link.href = data.link; link.hidden = false; }
 
     var numEl = document.getElementById('compatPct');
+    var ring = document.getElementById('compatRing');
+    var gauge = numEl.closest('.gauge');
+    var raf = 0;
+    ring.style.transition = 'none';
+    var draw = function (v) {
+      numEl.textContent = Math.round(v);
+      ring.style.strokeDasharray = v.toFixed(2) + ' 100';
+    };
+    var reset = function () { cancelAnimationFrame(raf); gauge.classList.remove('is-pop'); draw(0); };
     var run = function () {
-      var ring = document.getElementById('compatRing');
-      ring.style.transition = 'none';
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { numEl.textContent = pct; ring.style.strokeDasharray = pct + ' 100'; return; }
+      cancelAnimationFrame(raf);
+      gauge.classList.remove('is-pop');
       var t0 = performance.now();
       (function tick(now) {
-        var k = Math.min(1, (now - t0) / 1500), e = 1 - Math.pow(1 - k, 3);
-        numEl.textContent = k < 1 ? Math.round(pct * e) : pct;
-        ring.style.strokeDasharray = (pct * e).toFixed(2) + ' 100';
-        if (k < 1) requestAnimationFrame(tick);
-        else numEl.closest('.gauge').classList.add('is-pop');
+        var k = Math.min(1, (now - t0) / 1600), e = 1 - Math.pow(1 - k, 3);
+        draw(pct * e);
+        if (k < 1) raf = requestAnimationFrame(tick);
+        else { numEl.textContent = pct; gauge.classList.add('is-pop'); }
       })(t0);
     };
     if ('IntersectionObserver' in window) {
-      var co = new IntersectionObserver(function (en) {
-        if (en[0].isIntersecting) { co.disconnect(); run(); }
-      }, { threshold: 0.35 });
-      co.observe(panel);
-    } else run();
+      reset();
+      new IntersectionObserver(function (en) {
+        var r = en[0];
+        if (r.isIntersecting && r.intersectionRatio >= 0.5) run();
+        else if (!r.isIntersecting) reset();
+      }, { threshold: [0, 0.5] }).observe(gauge);
+    } else draw(pct);
   })();
 
   /* Stagger */
