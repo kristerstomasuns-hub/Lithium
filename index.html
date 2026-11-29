@@ -533,8 +533,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .compat__bar{margin-top:20px;height:4px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden}
 .compat__bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--violet-hi));border-radius:inherit;transition:width 1.6s var(--ease)}
 .compat[data-state="done"] .compat__bar span{background:linear-gradient(90deg,#10b981,var(--green))}
-.compat[data-state="pending"] .compat__big small,.compat[data-state="pending"] .badge .icon,.compat[data-state="pending"] .ring__fill{display:none}
-.compat[data-state="pending"] .compat__big{color:var(--dim)}
+.compat[data-state="pending"] .compat__big small,.compat[data-state="pending"] .badge .icon{display:none}
+.compat[data-state="pending"] .compat__big{font-size:clamp(56px,7vw,92px);background:linear-gradient(90deg,rgba(255,255,255,.35),#fff 50%,rgba(255,255,255,.35));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 3s linear infinite;line-height:1.1;padding-bottom:.06em}
+.compat[data-state="pending"] .ring__fill{display:block;stroke-dasharray:22 100;animation:ringSpin 1.6s linear infinite;transform-origin:60px 60px}
+.compat[data-state="pending"] .compat__bar span{width:30%;animation:barSlide 1.8s var(--ease) infinite}
+.compat[data-state="pending"] .cat__n b{color:var(--dim)}
+@keyframes ringSpin{to{transform:rotate(360deg)}}
+@keyframes barSlide{0%{transform:translateX(-110%)}100%{transform:translateX(360%)}}
 #compatLink[hidden]{display:none}
 .compat__result{padding:34px}
 .badge{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border:1px solid rgba(167,139,250,.3);border-radius:6px;background:rgba(139,92,246,.1);color:var(--violet-hi);font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
@@ -579,7 +584,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   .cats{grid-template-columns:1fr}
   .cat{border-right:0!important}
 }
-@media (prefers-reduced-motion:reduce){.ring .ring__fill,.compat__bar span,.cats{transition:none}}
+@media (prefers-reduced-motion:reduce){.ring .ring__fill,.compat__bar span,.cats{transition:none;animation:none!important}.compat__big{animation:none!important}}
 </style>
 </head>
 <body>
@@ -765,8 +770,8 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="compat" id="compatPanel" data-state="pending">
       <div class="compat__score" data-reveal>
         <div class="ring" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="ring__fill" id="compatRing" cx="60" cy="60" r="52" pathLength="100"/></svg></div>
-        <p class="compat__big"><span id="compatPct">–</span><small>%</small></p>
-        <p class="compat__cap">sUNC behavioural pass rate</p>
+        <p class="compat__big"><span id="compatPct">Testing</span><small>%</small></p>
+        <p class="compat__cap"><span id="compatCap">sUNC run in progress</span></p>
         <div class="compat__bar"><span id="compatBar"></span></div>
       </div>
       <div class="compat__result" data-reveal>
@@ -1254,6 +1259,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     var pct = Math.round(passed / total * 1000) / 10;
     var set = function (id, v) { var el = document.getElementById(id); if (el && v) el.textContent = v; };
     panel.setAttribute('data-state', 'done');
+    set('compatCap', 'sUNC behavioural pass rate');
     set('compatPassed', passed + ' / ' + total);
     set('compatVer', data.version);
     set('compatTime', data.runTime);
