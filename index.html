@@ -780,7 +780,7 @@ button{font:inherit;color:inherit;cursor:pointer}
         <h3 id="compatHead">Full results are on the way.</h3>
         <p id="compatText">We are running the latest build through sUNC. The full breakdown appears here as soon as it is done.</p>
         <dl class="compat__meta">
-          <div><dt>Executor</dt><dd>Lithium</dd></div>
+          <div><dt>Executor</dt><dd>Lithium v1.0.0</dd></div>
           <div><dt>Globals passed</dt><dd id="compatPassed">– / 86</dd></div>
           <div><dt>sUNC version</dt><dd id="compatVer">–</dd></div>
           <div><dt>Run time</dt><dd id="compatTime">–</dd></div>
@@ -999,7 +999,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="footer__big" aria-hidden="true">LITHIUM</div>
 </footer>
 
-<script src="compat-data.js?v=202611292315"></script>
+<script src="compat-data.js?v=202611292320"></script>
 <script>
 (function () {
   'use strict';
@@ -1257,7 +1257,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     });
 
     if (!tested) return;
-    var pct = Math.round(passed / total * 1000) / 10;
+    var pct = Math.round(passed / total * 100);
     var set = function (id, v) { var el = document.getElementById(id); if (el && v) el.textContent = v; };
     panel.setAttribute('data-state', 'done');
     set('compatCap', 'sUNC behavioural pass rate');

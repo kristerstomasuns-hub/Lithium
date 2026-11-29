@@ -11,9 +11,9 @@
 */
 window.LITHIUM_SUNC = {
   tested: true,
-  version: '',
-  runTime: '',
-  date: '',
+  version: '2.1.5',
+  runTime: '28.54s',
+  date: '2026-11-29',
   link: 'https://r.sunc.su/q7KI8XWcmF',
-  failed: []
+  failed: ['gethiddenproperty', 'sethiddenproperty', 'getscriptbytecode', 'decompile', 'loadstring']
 };
