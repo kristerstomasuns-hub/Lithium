@@ -549,6 +549,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .compat__result>p{margin:0;max-width:520px;color:var(--muted);font-size:15px;line-height:1.6}
 .compat__meta{margin:24px 0 20px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;max-width:520px}
 .compat__meta div{display:flex;justify-content:space-between;gap:16px;padding:11px 14px;font-size:14px}
+.compat__meta div[hidden]{display:none}
 .compat__meta div+div{border-top:1px solid var(--line)}
 .compat__meta dt{color:var(--dim)}
 .compat__meta dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
@@ -998,7 +999,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="footer__big" aria-hidden="true">LITHIUM</div>
 </footer>
 
-<script src="compat-data.js?v=202611292300"></script>
+<script src="compat-data.js?v=202611292305"></script>
 <script>
 (function () {
   'use strict';
@@ -1263,6 +1264,9 @@ button{font:inherit;color:inherit;cursor:pointer}
     set('compatPassed', passed + ' / ' + total);
     set('compatVer', data.version);
     set('compatTime', data.runTime);
+    [['compatVer', data.version], ['compatTime', data.runTime], ['compatDate', data.date]].forEach(function (r) {
+      if (!r[1]) { var el = document.getElementById(r[0]); if (el) el.parentNode.hidden = true; }
+    });
     if (data.date) {
       var d = new Date(data.date + 'T12:00:00');
       set('compatDate', isNaN(d) ? data.date : d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }));

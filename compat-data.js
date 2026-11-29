@@ -10,7 +10,7 @@
     failed:  names of the globals that failed, exactly as listed on the page, for example ["decompile", "getcustomasset"]
 */
 window.LITHIUM_SUNC = {
-  tested: false,
+  tested: true,
   version: '',
   runTime: '',
   date: '',
