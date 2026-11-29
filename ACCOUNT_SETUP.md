@@ -63,6 +63,7 @@ For each plan variant (Starter / Pro / Lifetime):
    - `https://osavauxqnqfecpxahwgp.supabase.co/functions/v1/komerza-delivery?plan=starter`
    - `…/komerza-delivery?plan=pro`
    - `…/komerza-delivery?plan=lifetime`
+   (If Komerza drops the `?plan=` part, use `…/komerza-delivery/starter`, `…/pro`, `…/lifetime` instead.)
 3. Generate the webhook secret → add it to `KOMERZA_WEBHOOK_SECRETS`.
 4. Optional: also add **Instructions** delivery: "Redeem your key at https://lithium-exec.com/account.html".
 

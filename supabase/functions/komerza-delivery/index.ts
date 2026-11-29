@@ -12,6 +12,8 @@
 // One URL per product variant in Komerza, with the plan at the end:
 //   https://<project>.supabase.co/functions/v1/komerza-delivery?plan=starter
 //   …?plan=pro   …?plan=lifetime
+// or, if the query string gets dropped:
+//   https://<project>.supabase.co/functions/v1/komerza-delivery/starter   …/pro   …/lifetime
 //
 // Secrets: KOMERZA_WEBHOOK_SECRETS (comma-separated if each variant has its
 //          own), plus the Discord secrets used by the other functions.
@@ -184,7 +186,11 @@ Deno.serve(async (req) => {
     return new Response("Invalid signature", { status: 401 });
   }
 
-  const plan = (new URL(req.url).searchParams.get("plan") ?? "").toLowerCase();
+  // Plan from ?plan=pro, or from the path: /komerza-delivery/pro
+  const reqUrl = new URL(req.url);
+  const lastSegment = reqUrl.pathname.split("/").filter(Boolean).pop() ?? "";
+  const plan = (reqUrl.searchParams.get("plan") ?? (PLANS.has(lastSegment.toLowerCase()) ? lastSegment : ""))
+    .toLowerCase();
   if (!PLANS.has(plan)) {
     console.error("komerza-delivery: missing or unknown ?plan= in the webhook URL");
     return new Response("Unknown plan", { status: 400 });
