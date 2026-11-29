@@ -37,9 +37,9 @@
   footer a:hover{color:#fff}
   @media(max-width:560px){.wrap{padding-top:40px}}
 </style>
-  <link rel="stylesheet" href="lithium-motion.css?v=202611300250">
-  <script src="lithium-motion.js?v=202611300250"></script>
-<link rel="stylesheet" href="lithium-theme.css?v=202611300310">
+  <link rel="stylesheet" href="lithium-motion.css?v=202611300330">
+  <script src="lithium-motion.js?v=202611300330"></script>
+<link rel="stylesheet" href="lithium-theme.css?v=202611300330">
 </head>
 <body>
 <header class="header">
@@ -51,29 +51,32 @@
 <main class="wrap">
   <p class="eyebrow">Legal</p>
   <h1>Privacy</h1>
-  <p class="updated">Last updated: 29 November 2026</p>
+  <p class="updated">Last updated: 30 November 2026</p>
 
   <h2>The short version</h2>
-  <p>The marketing site is static and does not run an analytics tracker. Discord sign-in is designed to create a Lithium website account through Supabase Auth. When Komerza checkout links are enabled, payment is completed on Komerza's hosted checkout, not on this site.</p>
+  <p>The marketing site is static and does not run an analytics tracker. Discord sign-in creates a Lithium website account through Supabase Auth. Payment is completed on Komerza's hosted checkout, not on this site, and we never see your card or bank details.</p>
 
   <h2>What the site loads</h2>
   <ul>
-    <li>The site loads Manrope and IBM Plex Mono fonts from Google Fonts. Google may receive your IP address and browser information for those requests.</li>
+    <li>The site loads its fonts from Google Fonts. Google may receive your IP address and browser information for those requests.</li>
     <li>The interface preview is served from this site. It runs locally in your browser and does not send your scripts anywhere.</li>
     <li>When you choose Discord sign-in, Discord and Supabase process the authentication request. Lithium receives profile fields returned by Discord (such as your Discord user ID, username, and any shared email) to maintain your website account. Lithium does not receive your Discord password.</li>
     <li>Supabase stores and manages the Lithium authentication session. Review Supabase's privacy information and Discord's privacy policy for their processing details.</li>
-    <li>Checkout links open Komerza. Payment details are entered on Komerza and are handled under Komerza's privacy and sales terms.</li>
+    <li>Checkout opens Komerza in a pop-up. Payment details are entered on Komerza and handled under Komerza's privacy and sales terms. We pass your Discord ID and website account ID to Komerza with the order so we can deliver your key to you.</li>
+    <li>When you redeem a key, we may use your Discord sign-in to add you to the Lithium Discord server so we can give you your plan role.</li>
   </ul>
 
   <h2>What the desktop app stores</h2>
   <ul>
     <li>Scripts you create or import are stored locally in the app's scripts and autoexec folders on your Windows machine.</li>
     <li>Editor preferences such as font size, tab size and theme are stored locally on your machine.</li>
-    <li>The app does not currently consume the website account session or provide cloud sync.</li>
+    <li>To check your licence, the app sends your key and a hardware ID to our licence service. We store only a hashed (scrambled) version of the hardware ID, used to keep each licence on one PC.</li>
+    <li>The app does not use your website sign-in session and does not sync scripts to the cloud.</li>
   </ul>
 
   <h2>Payments and accounts</h2>
-  <p>Plan buttons will open hosted Komerza checkout once product URLs are configured. Lithium does not collect payment card or bank details on this website. A completed payment is not yet linked to desktop-app access. For account access, contact us through Discord; for purchase data, use the provider's account and privacy processes.</p>
+  <p>When you buy a plan, Komerza tells us the order ID, plan, amount and the email used at checkout. We store your licence key with that order and email so we can deliver the key, match it to your account and help with support. Our Discord bot sends the key to your DMs, and Komerza emails it to you.</p>
+  <p>For each purchase, a private staff channel on our Discord gets a receipt showing your Discord account, the plan, the amount and the time. For your account we store your plan, its end date and your HWID reset times. For purchase data held by Komerza, use their account and privacy processes.</p>
 
   <h2>Your choices</h2>
   <p>You can revoke the Lithium OAuth connection from your Discord Authorized Apps settings. Contact Lithium through Discord if you need help with your website account. You can block third-party fonts in your browser if you prefer.</p>
@@ -82,7 +85,7 @@
   <p>Privacy questions: <a href="https://discord.gg/projectlithium" target="_blank" rel="noopener">join the Discord</a>.</p>
 </main>
 <footer>Lithium is an independent project. Roblox is a trademark of Roblox Corporation. <a href="terms.html">Terms</a> · <a href="/">Home</a></footer>
-<script src="lithium-bg.js?v=202611300250" defer></script>
-<script src="lithium-theme.js?v=202611300250" defer></script>
+<script src="lithium-bg.js?v=202611300330" defer></script>
+<script src="lithium-theme.js?v=202611300330" defer></script>
 </body>
 </html>

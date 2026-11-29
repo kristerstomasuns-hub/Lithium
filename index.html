@@ -593,7 +593,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 }
 @media (prefers-reduced-motion:reduce){.cats{transition:none;animation:none!important}}
 </style>
-<link rel="stylesheet" href="lithium-theme.css?v=202611300310">
+<link rel="stylesheet" href="lithium-theme.css?v=202611300330">
 </head>
 <body>
 
@@ -864,24 +864,24 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="section__head" data-reveal>
       <p class="eyebrow">How it works</p>
       <h2 class="title">Up and running in three steps</h2>
-      <p class="lead">Download, open, paste. That’s the whole setup.</p>
+      <p class="lead">Buy, redeem, run. That’s the whole setup.</p>
     </div>
     <div class="steps" id="steps" data-stagger>
       <div class="steps__line" aria-hidden="true"><span id="stepsLine"></span></div>
       <div class="step" data-reveal>
         <span class="step__num">01</span>
-        <h3>Download</h3>
-        <p>Get the latest Lithium build from the download button below.</p>
+        <h3>Get a plan</h3>
+        <p>Pick a plan, sign in with Discord and pay. Your key arrives in your Discord DMs.</p>
       </div>
       <div class="step" data-reveal>
         <span class="step__num">02</span>
-        <h3>Open Lithium</h3>
-        <p>Start Lithium and wait for the editor to load.</p>
+        <h3>Redeem your key</h3>
+        <p>Paste it on your dashboard or in our Discord panel. Your plan and Discord role start right away.</p>
       </div>
       <div class="step" data-reveal>
         <span class="step__num">03</span>
-        <h3>Paste and run</h3>
-        <p>Paste your script into the editor and press Run.</p>
+        <h3>Download and run</h3>
+        <p>Open Lithium, paste your script into the editor and press Run.</p>
       </div>
     </div>
   </div>
@@ -937,7 +937,7 @@ button{font:inherit;color:inherit;cursor:pointer}
         </ul>
       </article>
     </div>
-    <p class="plans__note" id="checkoutStatus">Sign in with Discord to purchase. 1 PC per licence · see <a href="terms.html">Terms</a>.</p>
+    <p class="plans__note" id="checkoutStatus">Pick a plan and sign in with Discord to check out. Your key arrives in your Discord DMs. 1 PC per licence · see <a href="terms.html">Terms</a>.</p>
   </div>
 </section>
 
@@ -969,6 +969,18 @@ button{font:inherit;color:inherit;cursor:pointer}
       <div class="faq__item" data-reveal>
         <button class="faq__q" type="button" aria-expanded="false" aria-controls="faqA4" id="faqQ4"><span>Can my Roblox account be banned?</span><i aria-hidden="true"></i></button>
         <div class="faq__a" id="faqA4" role="region" aria-labelledby="faqQ4"><div class="faq__a-inner"><p>Roblox does not allow third-party executors, and accounts that use them can be suspended or banned. Use Lithium at your own risk, and consider using an alternate account.</p></div></div>
+      </div>
+      <div class="faq__item" data-reveal>
+        <button class="faq__q" type="button" aria-expanded="false" aria-controls="faqA5" id="faqQ5"><span>How do I get my key after paying?</span><i aria-hidden="true"></i></button>
+        <div class="faq__a" id="faqA5" role="region" aria-labelledby="faqQ5"><div class="faq__a-inner"><p>Our bot sends it to your Discord DMs, and Komerza emails it too. Paste it on your dashboard or use Redeem in our Discord panel. Your plan and Discord role start the moment you redeem.</p></div></div>
+      </div>
+      <div class="faq__item" data-reveal>
+        <button class="faq__q" type="button" aria-expanded="false" aria-controls="faqA6" id="faqQ6"><span>Can I use Lithium on another PC?</span><i aria-hidden="true"></i></button>
+        <div class="faq__a" id="faqA6" role="region" aria-labelledby="faqQ6"><div class="faq__a-inner"><p>Each licence works on one PC at a time. To move it, reset your HWID from your dashboard or the Discord panel. You can do that once every 3 days.</p></div></div>
+      </div>
+      <div class="faq__item" data-reveal>
+        <button class="faq__q" type="button" aria-expanded="false" aria-controls="faqA7" id="faqQ7"><span>What happens when my plan ends?</span><i aria-hidden="true"></i></button>
+        <div class="faq__a" id="faqA7" role="region" aria-labelledby="faqQ7"><div class="faq__a-inner"><p>You get a Discord DM 3 days before it ends. When it ends, the Discord role is removed. Redeeming another key while your plan is active adds the time on top, so you never lose days.</p></div></div>
       </div>
     </div>
   </div>
@@ -1015,7 +1027,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="footer__big" aria-hidden="true">LITHIUM</div>
 </footer>
 
-<script src="compat-data.js?v=202611300250"></script>
+<script src="compat-data.js?v=202611300330"></script>
 <script>
 (function () {
   'use strict';
@@ -1159,6 +1171,15 @@ button{font:inherit;color:inherit;cursor:pointer}
     btn.replaceWith(me);
     var mobile = $('#mobileAccountLink');
     if (mobile) { mobile.textContent = 'Your account'; mobile.href = 'account.html'; }
+    // Already signed in: skip the sign-in step and say so under the plans
+    $$('a[href^="dashboard.html?plan="]').forEach(function (a) { a.href = a.getAttribute('href').replace('dashboard.html', 'account.html'); });
+    var note = $('#checkoutStatus');
+    if (note) {
+      note.textContent = '';
+      var b = doc.createElement('b'); b.textContent = display;
+      var terms = doc.createElement('a'); terms.href = 'terms.html'; terms.textContent = 'Terms';
+      note.append('Signed in as ', b, '. Pick a plan to check out, and your key arrives in your Discord DMs. 1 PC per licence · see ', terms, '.');
+    }
   })();
 
   /* Split hero title into words */
@@ -1697,7 +1718,7 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
   });
 });
 </script>
-<script src="lithium-bg.js?v=202611300250" defer></script>
-<script src="lithium-theme.js?v=202611300250" defer></script>
+<script src="lithium-bg.js?v=202611300330" defer></script>
+<script src="lithium-theme.js?v=202611300330" defer></script>
 </body>
 </html>
