@@ -178,17 +178,23 @@ async function announceSale(info: {
   if (!BOT_TOKEN || !SALES_CHANNEL_ID) return false;
   const name = PLAN_NAMES[info.plan] ?? info.plan;
   const buyer = info.discordId ? `<@${info.discordId}>` : `Not linked (${maskEmail(info.email)})`;
+  const unix = Math.floor(Date.now() / 1000);
+  // Discord shows <t:…> in each reader's own time zone.
+  const when = `<t:${unix}:f> (<t:${unix}:R>)`;
+  const plural = info.quantity > 1 ? ` × ${info.quantity}` : "";
   const res = await discord(`/channels/${SALES_CHANNEL_ID}/messages`, {
     method: "POST",
     body: JSON.stringify({
       allowed_mentions: { parse: [] }, // show the name, don't ping anyone
+      content: `🛒 ${buyer} bought **${name}**${plural} · <t:${unix}:f>`,
       embeds: [{
         title: "🛒 New purchase",
         color: VIOLET,
         fields: [
           { name: "Buyer", value: buyer, inline: true },
-          { name: "Plan", value: `${name}${info.quantity > 1 ? ` × ${info.quantity}` : ""}`, inline: true },
+          { name: "Plan", value: `${name}${plural}`, inline: true },
           { name: "Paid", value: money(info.total, info.currency), inline: true },
+          { name: "When", value: when, inline: false },
           { name: "Order", value: info.orderId ? `\`${info.orderId}\`` : "—", inline: false },
         ],
         footer: { text: "Lithium" },
