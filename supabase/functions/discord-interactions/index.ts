@@ -33,7 +33,7 @@ const ROLES: Record<string, string> = {
   pro: Deno.env.get("DISCORD_ROLE_PRO") ?? "",
   lifetime: Deno.env.get("DISCORD_ROLE_LIFETIME") ?? "",
 };
-const PLAN_NAMES: Record<string, string> = { starter: "Starter", pro: "Pro", lifetime: "Lifetime" };
+const PLAN_NAMES: Record<string, string> = { starter: "Starter", pro: "Pro", lifetime: "Lifetime", free: "Free" };
 const VIOLET = 0x8b5cf6;
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -384,7 +384,7 @@ async function handleButton(id: string, discordId: string, token: string): Promi
             value: e.expires_at ? `${fmtDate(e.expires_at)} · ${daysLeft(e.expires_at)} days left` : "Never",
             inline: true,
           },
-          { name: "Role", value: e.role_synced ? `✅ ${name}` : "Pending", inline: true },
+          { name: "Role", value: e.plan === "free" ? "None on Free" : e.role_synced ? `✅ ${name}` : "Pending", inline: true },
           { name: "PC (HWID)", value: e.hwid_bound_at ? `Linked since ${fmtDate(e.hwid_bound_at)}` : "Not linked yet", inline: true },
         ];
         if (e.hwid_reset_at) {

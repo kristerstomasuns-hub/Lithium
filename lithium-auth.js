@@ -106,7 +106,7 @@
           provider: 'discord',
           options: {
             // Supabase only returns to allow-listed URLs; /account.html is allowed and redirects to /dashboard.
-            redirectTo: new URL('/account.html' + planQuery(), window.location.href).href,
+            redirectTo: new URL('/account.html' + (button.getAttribute('data-return') === 'free' ? '?next=free' : planQuery()), window.location.href).href,
             scopes: 'identify email guilds.join'
           }
         });
@@ -147,6 +147,7 @@
 
   var loginView = doc.querySelector('[data-auth-view="login"]');
   var accountView = doc.querySelector('[data-auth-view="account"]');
+  var freeView = doc.querySelector('[data-auth-view="free"]');
   if (loginView && params.get('mode') === 'create') {
     var title = doc.getElementById('authTitle');
     if (title) title.textContent = 'Create your account';
@@ -167,6 +168,15 @@
       return;
     }
     var session = response.data && response.data.session;
+    /* Came back from Discord sign-in started on /free: go back there. */
+    if (accountView && session && params.get('next') === 'free') {
+      window.location.replace('/free');
+      return;
+    }
+    if (freeView && !session) {
+      window.dispatchEvent(new CustomEvent('lithium:signed-out'));
+      return;
+    }
     if (loginView && session) {
       window.location.replace('/dashboard' + planQuery());
       return;
@@ -175,7 +185,7 @@
       window.location.replace('/login?reason=signin' + (planQuery() ? '&' + planQuery().slice(1) : ''));
       return;
     }
-    if (!accountView || !session || !session.user) return;
+    if (!(accountView || freeView) || !session || !session.user) return;
 
     var profile = discordProfile(session.user);
     fillProfile(profile, session.user);

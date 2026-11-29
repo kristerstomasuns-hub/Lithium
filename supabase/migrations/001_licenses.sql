@@ -218,7 +218,7 @@ begin
     v_new_plan := 'lifetime';
     v_new_exp := null;
   else
-    v_base := case when v_active then v_cur.expires_at else now() end;
+    v_base := case when v_active and v_cur.plan <> 'free' then v_cur.expires_at else now() end;
     v_new_exp := v_base + case v_plan when 'starter' then interval '7 days' else interval '30 days' end;
     v_new_plan := case when v_active and v_cur.plan = 'pro' then 'pro' else v_plan end;
   end if;
@@ -228,7 +228,7 @@ begin
   on conflict (user_id) do update
     set discord_id  = excluded.discord_id,
         plan        = excluded.plan,
-        starts_at   = case when v_active then e.starts_at else now() end,
+        starts_at   = case when v_active and e.plan <> 'free' then e.starts_at else now() end,
         expires_at  = excluded.expires_at,
         role_synced = false,
         reminded_at = null,
@@ -399,6 +399,84 @@ end;
 $$;
 revoke all on function public.check_license(text, text) from public, anon, authenticated;
 grant execute on function public.check_license(text, text) to service_role;
+
+-- -----------------------------------------------------------------------------
+-- Free plan: 24-hour keys earned through ad checkpoints (Work.ink + LootLabs).
+-- -----------------------------------------------------------------------------
+-- Allow 'free' as a plan name (constraints were created inline above).
+do $$
+declare c record;
+begin
+  for c in
+    select conrelid::regclass as tbl, conname
+      from pg_constraint
+     where contype = 'c'
+       and conrelid in ('public.license_keys'::regclass, 'public.entitlements'::regclass)
+       and pg_get_constraintdef(oid) like '%plan%starter%pro%lifetime%'
+       and pg_get_constraintdef(oid) not like '%free%'
+  loop
+    execute format('alter table %s drop constraint %I', c.tbl, c.conname);
+    execute format('alter table %s add constraint %I check (plan in (''starter'', ''pro'', ''lifetime'', ''free''))', c.tbl, c.conname);
+  end loop;
+end $$;
+
+-- Checkpoint progress per user (only the free-key function touches this).
+create table if not exists public.free_checkpoints (
+  user_id        uuid primary key references auth.users (id) on delete cascade,
+  wk_done_at     timestamptz,
+  ll_nonce       text,
+  ll_started_at  timestamptz,
+  ll_done_at     timestamptz,
+  updated_at     timestamptz not null default now()
+);
+alter table public.free_checkpoints enable row level security;
+revoke all on public.free_checkpoints from anon, authenticated;
+grant all on public.free_checkpoints to service_role;
+
+-- Issue a free key and activate it for 24 hours.
+-- Errors: PAID_ACTIVE (a paid plan is running), FREE_ACTIVE (free plan has more than an hour left).
+create or replace function public.grant_free_key(p_user uuid, p_discord text, p_hours int default 24)
+returns table (r_key text, r_expires_at timestamptz)
+language plpgsql
+security definer
+set search_path = public, extensions
+as $$
+declare
+  v public.entitlements%rowtype;
+  v_has boolean;
+  v_key text;
+  v_exp timestamptz := now() + make_interval(hours => greatest(1, least(p_hours, 168)));
+begin
+  select * into v from public.entitlements where user_id = p_user for update;
+  v_has := found and (v.expires_at is null or v.expires_at > now());
+  if v_has and v.plan <> 'free' then raise exception 'PAID_ACTIVE'; end if;
+  if v_has and v.expires_at > now() + interval '1 hour' then raise exception 'FREE_ACTIVE'; end if;
+
+  loop
+    v_key := public.new_license_key();
+    begin
+      insert into public.license_keys (key, plan, note, redeemed_by, redeemed_at, buyer_user)
+      values (v_key, 'free', 'free checkpoint', p_user, now(), p_user);
+      exit;
+    exception when unique_violation then
+      -- extremely unlikely; pick another key
+    end;
+  end loop;
+
+  insert into public.entitlements as e (user_id, discord_id, plan, starts_at, expires_at, role_synced, reminded_at, updated_at)
+  values (p_user, p_discord, 'free', now(), v_exp, true, now(), now())
+  on conflict (user_id) do update
+    set discord_id = excluded.discord_id, plan = 'free', starts_at = now(), expires_at = v_exp,
+        role_synced = true, reminded_at = now(), updated_at = now();
+
+  insert into public.redemptions (user_id, key, plan, expires_at) values (p_user, v_key, 'free', v_exp);
+  delete from public.free_checkpoints where user_id = p_user;
+
+  return query select v_key, v_exp;
+end;
+$$;
+revoke all on function public.grant_free_key(uuid, text, int) from public, anon, authenticated;
+grant execute on function public.grant_free_key(uuid, text, int) to service_role;
 
 -- -----------------------------------------------------------------------------
 -- Dashboard: keys you bought but haven't redeemed yet (yours to redeem or gift).

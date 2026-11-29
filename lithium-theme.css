@@ -55,7 +55,7 @@ html[data-theme="light"] .nav__toggle span{background:#12131f}
 html[data-theme="light"] .brand__word,html[data-theme="light"] .brand b{color:#12131f}
 html[data-theme="light"] #main .eyebrow{background:rgba(255,255,255,.7)}
 html[data-theme="light"] #main .badge{background:rgba(255,255,255,.8)}
-html[data-theme="light"] .badge__tag{background:rgba(16,185,129,.12);color:#047857}
+html[data-theme="light"] .badge__tag{color:#047857}
 html[data-theme="light"] .preview__foot a,html[data-theme="light"] .preview__mobile a{color:#2a2c40}
 html[data-theme="light"] .tile::before{background:radial-gradient(500px circle at var(--mx) var(--my),rgba(99,102,241,.07),transparent 45%)}
 html[data-theme="light"] .tile::after{background:radial-gradient(300px circle at var(--mx) var(--my),rgba(99,102,241,.45),transparent 50%)}

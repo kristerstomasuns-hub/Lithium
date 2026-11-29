@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  var PLAN_NAMES = { starter: 'Starter', pro: 'Pro', lifetime: 'Lifetime' };
+  var PLAN_NAMES = { starter: 'Starter', pro: 'Pro', lifetime: 'Lifetime', free: 'Free' };
   var DISCORD_INVITE = 'https://discord.gg/projectlithium';
   var $ = function (id) { return document.getElementById(id); };
 
@@ -58,7 +58,11 @@
       $('planSub').textContent = 'Never expires';
     }
 
-    if (ent.role_synced) {
+    if (ent.plan === 'free') {
+      $('roleDot').className = 'dot dot--off';
+      $('roleValue').textContent = 'None';
+      $('roleSub').innerHTML = 'Free has no role. <a href="/#pricing" style="color:var(--violet-hi)">Upgrade</a> to get one.';
+    } else if (ent.role_synced) {
       var tag = document.createElement('span');
       tag.className = 'role-tag role-tag--' + ent.plan;
       var ico = document.createElement('img');
@@ -95,9 +99,19 @@
     ext.replaceChildren();
     var a = document.createElement('a');
     a.className = 'mini-btn';
+    var note = document.createElement('span');
+    if (ent.plan === 'free') {
+      a.href = '/free';
+      a.textContent = 'New free key';
+      var up = document.createElement('a');
+      up.className = 'mini-btn mini-btn--ghost';
+      up.href = '/#pricing';
+      up.textContent = 'Upgrade';
+      ext.append(a, up);
+      return;
+    }
     a.href = '/dashboard?plan=' + encodeURIComponent(ent.plan);
     a.textContent = 'Extend';
-    var note = document.createElement('span');
     note.textContent = 'Extra time adds on top';
     ext.append(a, note);
   }

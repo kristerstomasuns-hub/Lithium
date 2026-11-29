@@ -31,7 +31,7 @@ const ROLES: Record<string, string> = {
   pro: Deno.env.get("DISCORD_ROLE_PRO") ?? "",
   lifetime: Deno.env.get("DISCORD_ROLE_LIFETIME") ?? "",
 };
-const PLAN_NAMES: Record<string, string> = { starter: "Starter", pro: "Pro", lifetime: "Lifetime" };
+const PLAN_NAMES: Record<string, string> = { starter: "Starter", pro: "Pro", lifetime: "Lifetime", free: "Free" };
 const VIOLET = 0x8b5cf6;
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));

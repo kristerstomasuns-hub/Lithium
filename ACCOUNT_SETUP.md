@@ -133,3 +133,18 @@ Every error also includes a ready-to-show `message`. The first PC that checks in
 5. In Discord, go to the channel for the panel and type `/panel` (admins only).
 
 Buttons: **Link** opens Discord authorization for the site and lands on the dashboard signed in; **Purchase** opens pricing; **Redeem** opens a key pop-up; **Reset** resets the HWID (3-day cooldown); **Stats** shows plan, days left, role and PC link. Replies are private (only the clicker sees them).
+
+## Free plan (24-hour keys through Work.ink + LootLabs)
+
+1. **Re-run** `supabase/migrations/001_licenses.sql` (adds the `free` plan, `free_checkpoints` and `grant_free_key`).
+2. **Work.ink:** create a link with **Key System** turned on and this destination:
+   `https://lithium-exec.com/free?wk={TOKEN}`
+3. **LootLabs:** create a link (any destination, e.g. `https://lithium-exec.com/free`; we replace it per visitor with `&data=`). Fill in your creator details and get an API token (Settings → API).
+4. **Secrets** (Edge Functions → Secrets):
+   - `WORKINK_LINK` = your Work.ink link URL
+   - `WORKINK_LINK_ID` = (optional) the numeric link ID, so only that link counts
+   - `LOOTLABS_LINK` = your LootLabs link URL
+   - `LOOTLABS_API_TOKEN` = your LootLabs API token
+   - `FREE_KEY_HOURS` = (optional) default 24
+5. **Deploy** `supabase/functions/free-key/index.ts` as a new function named `free-key` with **Verify JWT ON**.
+6. **Re-deploy** `sync-roles`, `redeem-key`, `discord-interactions` and `komerza-delivery` (they now know the Free plan).

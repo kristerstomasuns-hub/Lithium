@@ -174,7 +174,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   transition:border-color .3s,background .3s;
 }
 .badge:hover{border-color:rgba(167,139,250,.4);background:rgba(139,92,246,.08)}
-.badge__tag{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:8px;background:rgba(52,211,153,.12);color:#6ee7b7;font-size:12px;font-weight:500}
+.badge__tag{display:inline-flex;align-items:center;gap:6px;color:#6ee7b7;font-size:12px;font-weight:500}
 .badge__dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 4px rgba(52,211,153,.6);animation:blink 2.4s ease-in-out infinite}
 .badge .icon{width:14px;height:14px;transition:transform .4s var(--ease)}
 .badge:hover .icon{transform:translateX(3px)}
@@ -314,7 +314,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* ==========================================================================
    Pricing
    ========================================================================== */
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}
+.plan__feature--muted{color:var(--dim)}
+.plan__feature--muted .icon{transform:rotate(45deg);opacity:.7}
+@media (max-width:1100px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .plan{
   --mx:50%;--my:50%;
   position:relative;display:flex;flex-direction:column;padding:32px;border-radius:9px;isolation:isolate;
@@ -593,7 +596,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 }
 @media (prefers-reduced-motion:reduce){.cats{transition:none;animation:none!important}}
 </style>
-<link rel="stylesheet" href="lithium-theme.css?v=202611300510">
+<link rel="stylesheet" href="lithium-theme.css?v=202611300600">
 </head>
 <body>
 
@@ -660,7 +663,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     </div>
     <div class="hero__meta fade-in" style="--d:.85s">
       <span><svg class="icon icon--win" aria-hidden="true"><use href="#i-windows"/></svg> Windows 10 / 11</span>
-      <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> From $5 / 7 days</span>
+      <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Free, or from $5 / 7 days</span>
     </div>
     <p class="hero__risk fade-in" style="--d:.95s">Independent third-party software. Roblox does not permit third-party executors; using one may put your account at risk.</p>
   </div>
@@ -893,9 +896,23 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="section__head" data-reveal>
       <p class="eyebrow">Pricing</p>
       <h2 class="title">Simple pricing</h2>
-      <p class="lead">Choose your access term, sign in with Discord, and complete your purchase.</p>
+      <p class="lead">Start free with a 24-hour key, or pick a paid plan and skip the checkpoints.</p>
     </div>
     <div class="plans" data-stagger>
+      <article class="plan plan--free" data-reveal data-spot>
+        <div class="plan__head"><span class="plan__id"><img class="plan__badge" src="images/plan-free.svg" alt="" width="44" height="44" loading="lazy"><h3 class="plan__name">Free</h3></span></div>
+        <div class="plan__price-row"><span class="plan__price" data-price="0">$0</span><span class="plan__period">/ 24 hours</span></div>
+        <p class="plan__tagline">Two quick checkpoints</p>
+        <a class="btn btn--ghost btn--block" href="/free" aria-label="Get a free key">Get free key <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <ul class="plan__features">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Full script execution</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Windows desktop app</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Script tabs, autoexec and saving</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>New key whenever yours runs out</span></li>
+          <li class="plan__feature--muted"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Key needs 2 ad checkpoints</span></li>
+        </ul>
+      </article>
+
       <article class="plan" data-reveal data-spot>
         <div class="plan__head"><span class="plan__id"><img class="plan__badge" src="images/plan-starter.svg" alt="" width="44" height="44" loading="lazy"><h3 class="plan__name">Starter</h3></span></div>
         <div class="plan__price-row"><span class="plan__price" data-price="5">$5</span><span class="plan__period">/ 7 days</span></div>
@@ -956,7 +973,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="faq" id="faqList" data-stagger>
       <div class="faq__item is-open" data-reveal>
         <button class="faq__q" type="button" aria-expanded="true" aria-controls="faqA1" id="faqQ1"><span>How much does Lithium cost?</span><i aria-hidden="true"></i></button>
-        <div class="faq__a" id="faqA1" role="region" aria-labelledby="faqQ1"><div class="faq__a-inner"><p>Starter is $5 / 7 days, Pro is $10 / 30 days, and Lifetime is $20 one-time.</p></div></div>
+        <div class="faq__a" id="faqA1" role="region" aria-labelledby="faqQ1"><div class="faq__a-inner"><p>Free gives you a 24-hour key after two quick ad checkpoints. Paid plans skip the checkpoints: Starter is $5 / 7 days, Pro is $10 / 30 days, and Lifetime is $20 one-time.</p></div></div>
       </div>
       <div class="faq__item" data-reveal>
         <button class="faq__q" type="button" aria-expanded="false" aria-controls="faqA2" id="faqQ2"><span>What do I need to run it?</span><i aria-hidden="true"></i></button>
@@ -1027,7 +1044,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="footer__big" aria-hidden="true">LITHIUM</div>
 </footer>
 
-<script src="compat-data.js?v=202611300510"></script>
+<script src="compat-data.js?v=202611300600"></script>
 <script>
 (function () {
   'use strict';
@@ -1721,7 +1738,7 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
   });
 });
 </script>
-<script src="lithium-bg.js?v=202611300510" defer></script>
-<script src="lithium-theme.js?v=202611300510" defer></script>
+<script src="lithium-bg.js?v=202611300600" defer></script>
+<script src="lithium-theme.js?v=202611300600" defer></script>
 </body>
 </html>

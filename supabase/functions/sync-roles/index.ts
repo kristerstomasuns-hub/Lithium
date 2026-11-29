@@ -25,7 +25,7 @@ const ROLES: Record<string, string> = {
   pro: Deno.env.get("DISCORD_ROLE_PRO") ?? "",
   lifetime: Deno.env.get("DISCORD_ROLE_LIFETIME") ?? "",
 };
-const PLAN_NAMES: Record<string, string> = { starter: "Starter", pro: "Pro", lifetime: "Lifetime" };
+const PLAN_NAMES: Record<string, string> = { starter: "Starter", pro: "Pro", lifetime: "Lifetime", free: "Free" };
 const VIOLET = 0x8b5cf6;
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -154,6 +154,7 @@ Deno.serve(async (req) => {
     .from("entitlements")
     .select("user_id, discord_id, plan, expires_at")
     .is("reminded_at", null)
+    .neq("plan", "free")
     .not("expires_at", "is", null)
     .gt("expires_at", nowIso)
     .lte("expires_at", soonIso)
@@ -183,6 +184,12 @@ Deno.serve(async (req) => {
     .limit(200);
 
   for (const e of expired ?? []) {
+    if (e.plan === "free") {
+      // Free plans have no role and no "ended" DM: just clear them.
+      await admin.from("entitlements").delete().eq("user_id", e.user_id).lte("expires_at", nowIso);
+      removed++;
+      continue;
+    }
     if (await removeRoles(e.discord_id)) {
       const { count } = await admin
         .from("entitlements")
@@ -211,6 +218,7 @@ Deno.serve(async (req) => {
     .from("entitlements")
     .select("user_id, discord_id, plan")
     .eq("role_synced", false)
+    .neq("plan", "free")
     .or(`expires_at.is.null,expires_at.gt.${nowIso}`)
     .limit(200);
 
