@@ -96,7 +96,7 @@ html[data-theme="light"] .mini-btn,html[data-theme="light"] .btn--primary{backgr
 html[data-theme="light"] .auth-panel{background:linear-gradient(180deg,#fff,rgba(255,255,255,.94))}
 
 /* sign-in page */
-html[data-theme="light"] main[data-auth-view] h1{background:linear-gradient(180deg,#12131f 35%,rgba(18,19,31,.72));-webkit-background-clip:text;background-clip:text}
+html[data-theme="light"] main[data-auth-view="login"] h1{background:linear-gradient(180deg,#12131f 35%,rgba(18,19,31,.72));-webkit-background-clip:text;background-clip:text}
 html[data-theme="light"] .back{background:rgba(255,255,255,.9)}
 
 /* generated: fixed light text colours on dashboard + sign-in */
@@ -164,3 +164,4 @@ html[data-theme="light"] .nav__me{color:#12131f}
   html.js[data-theme="light"] .nav__links a{color:#12131f}
   html[data-theme="light"] .nav__inner,html[data-theme="light"] .nav.is-scrolled .nav__inner{background:rgba(255,255,255,.85)}
 }
+html[data-theme="light"] .skel{background:linear-gradient(90deg,rgba(20,22,50,.05),rgba(20,22,50,.11),rgba(20,22,50,.05));background-size:200% 100%}

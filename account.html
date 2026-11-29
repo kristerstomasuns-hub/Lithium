@@ -57,7 +57,7 @@ main{flex:1;padding:56px 0 72px}
 .hero h1{margin:0;font-size:clamp(30px,4.6vw,44px);line-height:1.05;letter-spacing:-.04em;font-weight:600;overflow-wrap:anywhere}
 .hero__meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:10px;font-size:14px;color:var(--muted)}
 .hero__meta code{font-family:var(--mono);font-size:12.5px;color:var(--dim)}
-.badge{display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border-radius:8px;border:1px solid rgba(52,211,153,.3);background:rgba(52,211,153,.08);color:#a7f3d0;font-size:12.5px}
+.badge{display:inline-flex;align-items:center;gap:7px;color:#a7f3d0;font-size:13px}
 .badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 4px rgba(52,211,153,.24)}
 
 .notice{margin:0 0 22px;padding:12px 16px;border:1px solid rgba(129,140,248,.25);border-radius:7px;background:rgba(99,102,241,.07);color:#d4d6ea;font-size:14px}
@@ -86,6 +86,72 @@ main{flex:1;padding:56px 0 72px}
 html[data-theme="light"] .role-tag--starter{--rc:#3f4256;--rc-bg:rgba(63,66,86,.07)}
 html[data-theme="light"] .role-tag--pro{--rc:#5b21b6;--rc-bg:rgba(139,92,246,.1)}
 html[data-theme="light"] .role-tag--lifetime{--rc:#c2410c;--rc-bg:rgba(249,115,22,.1)}
+[hidden]{display:none!important}
+.dot--warn{background:#fbbf24;box-shadow:0 0 5px rgba(251,191,36,.25)}
+.dot--bad{background:#f87171;box-shadow:0 0 5px rgba(248,113,113,.25)}
+/* time left */
+.tbar{margin-top:12px;height:6px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden}
+.tbar span{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#4f46e5,var(--violet-hi));transition:width 1.2s var(--ease)}
+.tbar.is-low span{background:linear-gradient(90deg,#d97706,#fbbf24)}
+.plan__extend{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:12.5px;color:var(--dim)}
+.plan__extend .mini-btn{margin-top:0}
+/* setup checklist */
+.setup{margin-bottom:14px}
+.setup__head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.setup__head h2{margin:0}
+.setup__count{font-size:13px;color:var(--dim)}
+.setup__bar{margin:14px 0 6px;height:4px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden}
+.setup__bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#4f46e5,var(--violet-hi));transition:width .9s var(--ease)}
+.setup__list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.setup__step{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.setup__step:last-child{border-bottom:0}
+.setup__mark{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line-2)}
+.setup__step.is-next .setup__mark{border-color:var(--indigo);box-shadow:0 0 0 4px rgba(129,140,248,.12)}
+.setup__step.is-done .setup__mark{border-color:transparent;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2305050b' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+.setup__body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.setup__body b{font-size:14.5px;font-weight:500}
+.setup__step.is-done .setup__body b{color:var(--dim);text-decoration:line-through;text-decoration-color:rgba(142,143,168,.5)}
+.setup__body span{font-size:13px;color:var(--muted)}
+.setup__step .mini-btn{margin-top:0;flex:none}
+/* device details */
+.device__info{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.device__info div{display:flex;flex-direction:column;gap:2px}
+.device__info dt{font-size:12px;color:var(--dim)}
+.device__info dd{margin:0;font-size:14px;font-weight:500}
+/* keys */
+.keys{margin-bottom:14px}
+.keys__label{margin:4px 0 10px;font-size:12.5px;color:var(--dim)}
+.keys__label span{margin-left:6px;color:var(--muted)}
+#historyWrap{margin-top:18px}
+.keys__unused+#historyWrap{padding-top:16px;border-top:1px solid var(--line)}
+.keys__list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.keys__row{display:flex;align-items:center;gap:14px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.015)}
+.keys__row.is-unused{border-color:rgba(129,140,248,.3);background:rgba(99,102,241,.06)}
+.keys__ico{flex:none;width:32px;height:32px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+.keys__text{flex:1;min-width:0;display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:baseline}
+.keys__text b{font-size:14px;font-weight:600}
+.keys__text code{font-family:var(--mono);font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.keys__text small{grid-column:1/-1;font-size:12px;color:var(--dim)}
+.keys__acts{display:flex;align-items:center;gap:8px;flex:none}
+.keys__acts .mini-btn{margin-top:0}
+/* what's new */
+.news{margin-bottom:14px}
+.news__list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.news__item{display:flex;gap:14px;align-items:flex-start}
+.news__v{flex:none;padding:3px 9px;border-radius:6px;background:rgba(99,102,241,.12);color:var(--indigo);font-family:var(--mono);font-size:12px}
+.news__body{display:flex;flex-direction:column;gap:2px}
+.news__body b{font-size:14.5px;font-weight:500}
+.news__body small{font-size:12px;color:var(--dim)}
+.news__body ul{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:13.5px}
+@media (max-width:640px){
+  .device__info{grid-template-columns:1fr 1fr}
+  .keys__row{flex-wrap:wrap}.keys__acts{width:100%;justify-content:flex-end}
+  .setup__step{flex-wrap:wrap}.setup__step .mini-btn{margin-left:36px}
+}
+html[data-theme="light"] .tbar,html[data-theme="light"] .setup__bar{background:rgba(20,22,50,.08)}
+html[data-theme="light"] .keys__row{background:#fff}
+html[data-theme="light"] .keys__row.is-unused{background:rgba(99,102,241,.05)}
+html[data-theme="light"] .news__v{color:#4338ca}
 .stat__sub{margin-top:2px;font-size:13px;color:var(--muted)}
 .dot{display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;vertical-align:2px}
 .dot--ok{background:var(--green);box-shadow:0 0 5px rgba(52,211,153,.2)}
@@ -217,7 +283,7 @@ html[data-theme="light"] .role-tag--lifetime{--rc:#c2410c;--rc-bg:rgba(249,115,2
 <link rel="stylesheet" href="lithium-motion.css?v=202611300330">
 <script src="lithium-motion.js?v=202611300330"></script>
 <script src="komerza-config.js?v=202611300330"></script>
-<link rel="stylesheet" href="lithium-theme.css?v=202611300350">
+<link rel="stylesheet" href="lithium-theme.css?v=202611300410">
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
@@ -249,6 +315,15 @@ html[data-theme="light"] .role-tag--lifetime{--rc:#c2410c;--rc-bg:rgba(249,115,2
 
     <p class="notice" id="authMessage" role="status" aria-live="polite">Checking your sign-in…</p>
 
+    <section class="card setup rise" id="setup" style="--d:.04s" aria-labelledby="setupTitle" hidden>
+      <div class="setup__head">
+        <h2 id="setupTitle">Get set up</h2>
+        <span class="setup__count" id="setupCount">0 of 5 done</span>
+      </div>
+      <div class="setup__bar"><span id="setupBar"></span></div>
+      <ol class="setup__list" id="setupList"></ol>
+    </section>
+
     <section class="buy rise" id="buyCard" style="--d:.06s" aria-label="Selected plan">
       <img class="buy__icon" id="buyImg" src="images/plan-pro.svg" alt="" width="56" height="56">
       <span class="buy__text"><strong id="buyTitle">Pro plan selected</strong><span id="buyPrice">$10 / 30 days</span><span class="buy__email" id="buyEmail" hidden></span></span>
@@ -261,15 +336,17 @@ html[data-theme="light"] .role-tag--lifetime{--rc:#c2410c;--rc-bg:rgba(249,115,2
     <p class="thanks" id="thanksMsg" role="status" hidden></p>
 
     <div class="grid grid--3">
-      <section class="card rise" style="--d:.1s">
-        <div class="stat__label">Website account</div>
-        <div class="stat__value"><span class="dot dot--ok"></span>Active</div>
-        <div class="stat__sub">Member since <span data-user="created">—</span></div>
+      <section class="card rise" style="--d:.1s" id="statusCard">
+        <div class="stat__label">Lithium status</div>
+        <div class="stat__value"><span class="dot dot--off" id="statusDot"></span><span id="statusValue">Checking…</span></div>
+        <div class="stat__sub" id="statusSub">&nbsp;</div>
       </section>
       <section class="card rise" style="--d:.16s">
         <div class="stat__label">Access plan</div>
         <div class="stat__value"><span class="dot dot--off" id="planDot"></span><span id="planValue">None yet</span></div>
         <div class="stat__sub" id="planSub"><a class="mini-btn" href="/#pricing">Choose a plan <span aria-hidden="true">→</span></a></div>
+        <div class="tbar" id="planBar" hidden><span id="planBarFill"></span></div>
+        <div class="plan__extend" id="planExtend" hidden></div>
       </section>
       <section class="card rise" style="--d:.22s">
         <div class="stat__label">Discord role</div>
@@ -290,6 +367,11 @@ html[data-theme="light"] .role-tag--lifetime{--rc:#c2410c;--rc-bg:rgba(249,115,2
           <span class="device__hint" id="hwidHint">You can reset once every 3 days.</span>
         </div>
       </div>
+      <dl class="device__info" id="deviceInfo" hidden>
+        <div><dt>Linked since</dt><dd id="devLinked">—</dd></div>
+        <div><dt>Last used</dt><dd id="devSeen">—</dd></div>
+        <div><dt>Next reset</dt><dd id="devNext">—</dd></div>
+      </dl>
       <p class="redeem__msg" id="deviceMsg" role="status" aria-live="polite" hidden></p>
     </section>
 
@@ -305,6 +387,18 @@ html[data-theme="light"] .role-tag--lifetime{--rc:#c2410c;--rc-bg:rgba(249,115,2
         <button class="btn btn--primary redeem__btn" id="redeemButton" type="submit" disabled>Redeem</button>
       </form>
       <p class="redeem__msg" id="redeemMsg" role="status" aria-live="polite" hidden></p>
+    </section>
+
+    <section class="card keys rise" id="keysCard" style="--d:.32s" aria-labelledby="keysTitle" hidden>
+      <h2 id="keysTitle">Your keys</h2>
+      <div class="keys__unused" id="unusedWrap" hidden>
+        <p class="keys__label">Not redeemed yet <span>Redeem one, or copy it to gift a friend.</span></p>
+        <ul class="keys__list" id="unusedList"></ul>
+      </div>
+      <div id="historyWrap" hidden>
+        <p class="keys__label">Redeemed</p>
+        <ul class="keys__list" id="historyList"></ul>
+      </div>
     </section>
 
     <div class="grid grid--2">
@@ -332,6 +426,11 @@ html[data-theme="light"] .role-tag--lifetime{--rc:#c2410c;--rc-bg:rgba(249,115,2
       </section>
     </div>
 
+    <section class="card news rise" style="--d:.38s" id="news" aria-labelledby="newsTitle" hidden>
+      <div class="card__head"><h2 id="newsTitle">What’s new</h2><a href="/#changelog">Full changelog</a></div>
+      <ol class="news__list" id="newsList"></ol>
+    </section>
+
     <section class="card rise" style="--d:.4s" id="details">
       <h2>Account details</h2>
       <dl class="details">
@@ -339,6 +438,7 @@ html[data-theme="light"] .role-tag--lifetime{--rc:#c2410c;--rc-bg:rgba(249,115,2
         <div><dt>Discord username</dt><dd data-user="handle" class="skel">@loading</dd></div>
         <div><dt>Discord ID</dt><dd><code data-user="id" class="skel">000000000000000000</code><button class="copy" type="button" id="copyId">Copy</button></dd></div>
         <div><dt>Email</dt><dd data-user="email">—</dd></div>
+        <div><dt>Member since</dt><dd data-user="created">—</dd></div>
         <div><dt>Last sign-in</dt><dd data-user="lastSignIn">—</dd></div>
       </dl>
       <p class="hint">Your plan starts when you redeem a key. Each licence works on one PC, and you can reset it here once every 3 days.</p>
@@ -381,7 +481,9 @@ html[data-theme="light"] .role-tag--lifetime{--rc:#c2410c;--rc-bg:rgba(249,115,2
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js?v=202611300330"></script>
 <script src="lithium-auth.js?v=202611300330" defer></script>
-<script src="account.js?v=202611300340" defer></script>
+<script src="status-data.js?v=202611300400" defer></script>
+<script src="changelog-data.js?v=202611300400" defer></script>
+<script src="account.js?v=202611300410" defer></script>
 
 <script>
 /* Downloads are paused: buttons stay visible but just say "Coming soon". */

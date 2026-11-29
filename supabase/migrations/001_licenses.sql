@@ -28,6 +28,7 @@ alter table public.license_keys add column if not exists line_item_id text;
 alter table public.license_keys add column if not exists buyer_email text;
 alter table public.license_keys add column if not exists dm_sent_at timestamptz;
 alter table public.license_keys add column if not exists sale_announced_at timestamptz;
+alter table public.license_keys add column if not exists buyer_user uuid references auth.users (id) on delete set null;
 create index if not exists license_keys_line_item_idx on public.license_keys (line_item_id);
 
 -- -----------------------------------------------------------------------------
@@ -294,6 +295,7 @@ grant execute on function public.find_discord_user_by_id(uuid) to service_role;
 alter table public.entitlements add column if not exists hwid_hash text;
 alter table public.entitlements add column if not exists hwid_bound_at timestamptz;
 alter table public.entitlements add column if not exists hwid_reset_at timestamptz;
+alter table public.entitlements add column if not exists hwid_last_seen_at timestamptz;
 
 create or replace function public.reset_hwid_for(p_user uuid)
 returns table (ok boolean, next_reset_at timestamptz, reason text)
@@ -384,10 +386,12 @@ begin
   end if;
 
   if v.hwid_hash is null then
-    update public.entitlements set hwid_hash = p_hwid_hash, hwid_bound_at = now(), updated_at = now()
+    update public.entitlements set hwid_hash = p_hwid_hash, hwid_bound_at = now(), hwid_last_seen_at = now(), updated_at = now()
      where user_id = v_user;
   elsif v.hwid_hash <> p_hwid_hash then
     return query select false, 'HWID_MISMATCH'::text, v.plan, v.expires_at; return;
+  else
+    update public.entitlements set hwid_last_seen_at = now() where user_id = v_user;
   end if;
 
   return query select true, null::text, v.plan, v.expires_at;
@@ -395,6 +399,32 @@ end;
 $$;
 revoke all on function public.check_license(text, text) from public, anon, authenticated;
 grant execute on function public.check_license(text, text) to service_role;
+
+-- -----------------------------------------------------------------------------
+-- Dashboard: keys you bought but haven't redeemed yet (yours to redeem or gift).
+-- Matches the account the checkout was tagged with, or the email you paid with.
+-- -----------------------------------------------------------------------------
+create or replace function public.my_unused_keys()
+returns table (key text, plan text, created_at timestamptz, order_id text)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select k.key, k.plan, k.created_at, k.order_id
+    from public.license_keys k
+   where k.redeemed_by is null
+     and auth.uid() is not null
+     and (
+       k.buyer_user = auth.uid()
+       or (k.buyer_email is not null
+           and lower(k.buyer_email) = (select lower(u.email) from auth.users u where u.id = auth.uid()))
+     )
+   order by k.created_at desc
+   limit 20;
+$$;
+revoke all on function public.my_unused_keys() from public, anon;
+grant execute on function public.my_unused_keys() to authenticated;
 
 -- -----------------------------------------------------------------------------
 -- Table access for the Data API. Newer Supabase projects don't grant this

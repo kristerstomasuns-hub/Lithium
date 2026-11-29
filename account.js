@@ -28,8 +28,14 @@
   }
 
   /* ---------------- Plan + role status ---------------- */
+  var lastEnt = null, entLoaded = false;
+  var keyInfo = { unused: [], history: [], loaded: false };
+
   function render(ent) {
+    lastEnt = ent || null; entLoaded = true;
     var active = ent && (!ent.expires_at || new Date(ent.expires_at) > new Date());
+    renderPlanBar(active ? ent : null);
+    renderSetup();
     $('planDot').className = 'dot ' + (active ? 'dot--ok' : 'dot--off');
     $('roleDot').className = 'dot ' + (active && ent.role_synced ? 'dot--ok' : 'dot--off');
 
@@ -71,9 +77,166 @@
     if (buy && ent.plan === 'lifetime') buy.classList.remove('is-on');
   }
 
+  /* ---------------- Time left + Extend ---------------- */
+  function renderPlanBar(ent) {
+    var bar = $('planBar'), fill = $('planBarFill'), ext = $('planExtend');
+    if (!bar) return;
+    if (!ent || !ent.expires_at) { bar.hidden = true; ext.hidden = true; return; }
+    var end = new Date(ent.expires_at).getTime();
+    var startAt = ent.starts_at ? new Date(ent.starts_at).getTime() : end - 30 * 86400000;
+    var total = Math.max(1, end - startAt), left = Math.max(0, end - Date.now());
+    var pct = Math.max(2, Math.min(100, left / total * 100));
+    bar.hidden = false;
+    bar.classList.toggle('is-low', left < 3 * 86400000);
+    requestAnimationFrame(function () { fill.style.width = pct.toFixed(1) + '%'; });
+    ext.hidden = false;
+    ext.replaceChildren();
+    var a = document.createElement('a');
+    a.className = 'mini-btn';
+    a.href = 'account.html?plan=' + encodeURIComponent(ent.plan) + '#buyCard';
+    a.textContent = 'Extend';
+    var note = document.createElement('span');
+    note.textContent = 'Extra time adds on top';
+    ext.append(a, note);
+  }
+
+  /* ---------------- Setup checklist ---------------- */
+  function renderSetup() {
+    var card = $('setup');
+    if (!card || !entLoaded) return;
+    var ent = lastEnt;
+    var active = ent && (!ent.expires_at || new Date(ent.expires_at) > new Date());
+    var hasKey = active || keyInfo.unused.length > 0 || keyInfo.history.length > 0;
+    var steps = [
+      { done: true, title: 'Sign in with Discord', text: 'You’re signed in.' },
+      { done: hasKey, title: 'Get a plan', text: 'Pick a plan and check out. Your key arrives in your Discord DMs.', href: '/#pricing', cta: 'See plans' },
+      { done: !!active, title: 'Redeem your key', text: 'Paste it in “Redeem a key” below.', href: '#redeem', cta: 'Redeem' },
+      { done: !!(active && ent.role_synced), title: 'Get your Discord role', text: 'Join our Discord and your plan role is added automatically.', href: DISCORD_INVITE, cta: 'Join Discord', ext: true },
+      { done: !!(ent && ent.hwid_bound_at), title: 'Link your PC', text: 'Open Lithium on your PC and it links automatically.' }
+    ];
+    var done = steps.filter(function (s) { return s.done; }).length;
+    if (done === steps.length) { card.hidden = true; return; }
+    card.hidden = false;
+    $('setupCount').textContent = done + ' of ' + steps.length + ' done';
+    $('setupBar').style.width = (done / steps.length * 100) + '%';
+    var list = $('setupList');
+    list.replaceChildren();
+    var nextShown = false;
+    steps.forEach(function (s) {
+      var li = document.createElement('li');
+      li.className = 'setup__step' + (s.done ? ' is-done' : '');
+      var mark = document.createElement('span'); mark.className = 'setup__mark'; mark.setAttribute('aria-hidden', 'true');
+      var body = document.createElement('span'); body.className = 'setup__body';
+      var b = document.createElement('b'); b.textContent = s.title;
+      body.append(b);
+      if (!s.done) {
+        var p = document.createElement('span'); p.textContent = s.text; body.append(p);
+      }
+      li.append(mark, body);
+      if (!s.done && s.href && !nextShown) {
+        var a = document.createElement('a');
+        a.className = 'mini-btn'; a.href = s.href; a.textContent = s.cta;
+        if (s.ext) { a.target = '_blank'; a.rel = 'noopener'; }
+        li.append(a);
+      }
+      if (!s.done) { if (!nextShown) li.classList.add('is-next'); nextShown = true; }
+      li.setAttribute('aria-label', s.title + (s.done ? ' (done)' : ''));
+      list.append(li);
+    });
+  }
+
+  /* ---------------- Your keys: unused + history ---------------- */
+  function maskKey(key) {
+    var parts = String(key).split('-');
+    return parts.length === 5 ? 'LITH-•••••-•••••-•••••-' + parts[4] : key;
+  }
+
+  function planIcon(plan) {
+    var img = document.createElement('img');
+    img.src = 'images/plan-' + (PLAN_NAMES[plan] ? plan : 'pro') + '.svg';
+    img.alt = ''; img.width = 32; img.height = 32; img.className = 'keys__ico';
+    return img;
+  }
+
+  function keyRow(plan, key, sub) {
+    var li = document.createElement('li');
+    li.className = 'keys__row';
+    var text = document.createElement('span'); text.className = 'keys__text';
+    var b = document.createElement('b'); b.textContent = PLAN_NAMES[plan] || plan;
+    var code = document.createElement('code'); code.textContent = maskKey(key);
+    var small = document.createElement('small'); small.textContent = sub;
+    text.append(b, code, small);
+    li.append(planIcon(plan), text);
+    return li;
+  }
+
+  function renderKeys() {
+    var card = $('keysCard');
+    if (!card) return;
+    var unused = keyInfo.unused, hist = keyInfo.history;
+    card.hidden = !unused.length && !hist.length;
+    $('unusedWrap').hidden = !unused.length;
+    $('historyWrap').hidden = !hist.length;
+
+    var ul = $('unusedList'); ul.replaceChildren();
+    unused.forEach(function (k) {
+      var li = keyRow(k.plan, k.key, 'Bought ' + formatDate(k.created_at));
+      li.classList.add('is-unused');
+      var acts = document.createElement('span'); acts.className = 'keys__acts';
+      var redeemBtn = document.createElement('button');
+      redeemBtn.type = 'button'; redeemBtn.className = 'mini-btn'; redeemBtn.textContent = 'Redeem';
+      redeemBtn.addEventListener('click', function () {
+        input.value = k.key; refresh();
+        $('redeem').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (!button.disabled) form.requestSubmit ? form.requestSubmit() : button.click();
+      });
+      var copyBtn = document.createElement('button');
+      copyBtn.type = 'button'; copyBtn.className = 'copy'; copyBtn.textContent = 'Copy to gift';
+      copyBtn.addEventListener('click', function () {
+        (navigator.clipboard ? navigator.clipboard.writeText(k.key) : Promise.reject()).then(function () {
+          copyBtn.textContent = 'Copied';
+        }, function () { copyBtn.textContent = k.key; }).then(function () {
+          setTimeout(function () { copyBtn.textContent = 'Copy to gift'; }, 1800);
+        });
+      });
+      acts.append(copyBtn, redeemBtn);
+      li.append(acts);
+      ul.append(li);
+    });
+
+    var hl = $('historyList'); hl.replaceChildren();
+    hist.forEach(function (r) {
+      var sub = 'Redeemed ' + formatDate(r.redeemed_at) + (r.plan === 'lifetime' ? ' · never expires' : r.expires_at ? ' · plan ran to ' + formatDate(r.expires_at) : '');
+      hl.append(keyRow(r.plan, r.key, sub));
+    });
+  }
+
+  function loadKeys() {
+    if (!auth) return;
+    var c = auth.client;
+    Promise.all([
+      c.rpc('my_unused_keys').then(function (r) { if (r.error) console.warn('[Lithium] my_unused_keys:', r.error.message); return r.data || []; }),
+      c.from('redemptions').select('key, plan, redeemed_at, expires_at').order('redeemed_at', { ascending: false }).limit(10)
+        .then(function (r) { if (r.error) console.warn('[Lithium] redemptions:', r.error.message); return r.data || []; })
+    ]).then(function (res) {
+      keyInfo = { unused: res[0], history: res[1], loaded: true };
+      renderKeys();
+      renderSetup();
+    });
+  }
+
   /* ---------------- Device lock (HWID) ---------------- */
   var HWID_COOLDOWN_MS = 3 * 86400000;
   var hwidTimer = null, confirmTimer = null;
+
+  function ago(value) {
+    var s = Math.max(0, (Date.now() - new Date(value).getTime()) / 1000);
+    if (s < 90) return 'Just now';
+    if (s < 3600) return Math.round(s / 60) + ' min ago';
+    if (s < 86400) return Math.round(s / 3600) + ' h ago';
+    if (s < 86400 * 7) return Math.round(s / 86400) + (Math.round(s / 86400) === 1 ? ' day ago' : ' days ago');
+    return formatDate(value);
+  }
 
   function untilText(ms) {
     var d = Math.floor(ms / 86400000), h = Math.floor(ms % 86400000 / 3600000), m = Math.ceil(ms % 3600000 / 60000);
@@ -83,8 +246,9 @@
   }
 
   function renderDevice(ent) {
-    var btn = $('hwidReset'), status = $('deviceStatus'), hint = $('hwidHint');
+    var btn = $('hwidReset'), status = $('deviceStatus'), hint = $('hwidHint'), info = $('deviceInfo');
     if (!btn) return;
+    if (info) info.hidden = !(ent && ent.hwid_bound_at);
     clearInterval(hwidTimer);
     btn.classList.remove('is-confirm');
     btn.textContent = 'Reset HWID';
@@ -105,10 +269,15 @@
         hint.textContent = 'Nothing to reset yet.';
       } else if (wait > 0) {
         btn.disabled = true;
-        hint.textContent = 'Next reset in ' + untilText(wait);
+        hint.textContent = 'You can reset once every 3 days.';
       } else {
         btn.disabled = false;
         hint.textContent = 'You can reset once every 3 days.';
+      }
+      if (ent.hwid_bound_at) {
+        $('devLinked').textContent = formatDate(ent.hwid_bound_at);
+        $('devSeen').textContent = ent.hwid_last_seen_at ? ago(ent.hwid_last_seen_at) : 'Not yet';
+        $('devNext').textContent = wait > 0 ? 'in ' + untilText(wait) : 'Available now';
       }
     }
     tick();
@@ -158,10 +327,16 @@
 
   function loadStatus() {
     if (!auth) return Promise.resolve();
-    return auth.client
-      .from('entitlements')
-      .select('plan, expires_at, role_synced, hwid_bound_at, hwid_reset_at')
-      .maybeSingle()
+    var cols = 'plan, starts_at, expires_at, role_synced, hwid_bound_at, hwid_reset_at';
+    function q(withSeen) {
+      return auth.client.from('entitlements').select(cols + (withSeen ? ', hwid_last_seen_at' : '')).maybeSingle();
+    }
+    return q(true)
+      .then(function (res) {
+        // Database not updated yet (no hwid_last_seen_at column): fall back quietly.
+        if (res.error && /hwid_last_seen_at/.test(res.error.message || '')) return q(false);
+        return res;
+      })
       .then(function (res) {
         if (res.error) {
           console.error('[Lithium] Could not read your plan:', res.error);
@@ -253,6 +428,7 @@
       void card.offsetWidth;
       card.classList.add('is-success');
       loadStatus();
+      loadKeys();
     });
   });
 
@@ -326,6 +502,50 @@
     if (buy) buy.classList.remove('is-on');
   })();
 
+  /* ---------------- Lithium status (status-data.js) ---------------- */
+  (function () {
+    var s = window.LITHIUM_STATUS;
+    if (!s || !$('statusValue')) return;
+    var map = {
+      working: { dot: 'dot--ok', label: 'Working' },
+      updating: { dot: 'dot--warn', label: 'Updating' },
+      down: { dot: 'dot--bad', label: 'Down' }
+    };
+    var st = map[s.state] || map.working;
+    $('statusDot').className = 'dot ' + st.dot;
+    $('statusValue').textContent = st.label;
+    var bits = [];
+    if (s.note) bits.push(s.note);
+    else if (s.roblox) bits.push('Roblox ' + s.roblox);
+    if (s.updated) bits.push('updated ' + formatDate(s.updated + 'T12:00:00'));
+    $('statusSub').textContent = bits.join(' · ');
+  })();
+
+  /* ---------------- What's new (changelog-data.js) ---------------- */
+  (function () {
+    var log = window.LITHIUM_CHANGELOG;
+    var card = $('news'), list = $('newsList');
+    if (!card || !Array.isArray(log) || !log.length) return;
+    log.slice(0, 3).forEach(function (e, i) {
+      var li = document.createElement('li');
+      li.className = 'news__item';
+      var v = document.createElement('span'); v.className = 'news__v'; v.textContent = 'v' + e.version;
+      var body = document.createElement('div'); body.className = 'news__body';
+      var b = document.createElement('b'); b.textContent = e.title || '';
+      var when = document.createElement('small'); when.textContent = e.date ? formatDate(e.date + 'T12:00:00') : '';
+      body.append(b, when);
+      if (Array.isArray(e.items) && e.items.length) {
+        var ul = document.createElement('ul');
+        e.items.forEach(function (t) { var x = document.createElement('li'); x.textContent = t; ul.append(x); });
+        body.append(ul);
+      }
+      if (i === 0) li.classList.add('is-latest');
+      li.append(v, body);
+      list.append(li);
+    });
+    card.hidden = false;
+  })();
+
   /* ---------------- Start once signed in ---------------- */
   function maskEmail(email) {
     var at = email.indexOf('@');
@@ -344,6 +564,7 @@
     }
     refresh();
     loadStatus();
+    loadKeys();
     setupCheckout();
   }
   if (window.lithiumAuth) start(window.lithiumAuth);

@@ -351,6 +351,11 @@ Deno.serve(async (req) => {
     account = Array.isArray(found) && found.length ? found[0] : null;
   }
   console.log("komerza-delivery buyer:", account ? `discord ${account.discord_id}` : "not matched to an account");
+  if (account?.user_id) {
+    // Remember who bought these keys, so unused ones show on their dashboard.
+    const { error: e } = await admin.from("license_keys").update({ buyer_user: account.user_id }).in("key", keys).is("buyer_user", null);
+    if (e) console.error("saving buyer_user failed (re-run the SQL file?)", e.message);
+  }
   if (account?.discord_id) {
     const discordId = account.discord_id;
     background((async () => {
