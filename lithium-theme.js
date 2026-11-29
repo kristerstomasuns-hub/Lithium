@@ -44,5 +44,16 @@
     apply(current(), false);
   }
 
+  /* No "#" in the address bar on any page. Sign-in data in the hash
+     (#access_token, #error) is left alone until the sign-in code has read it. */
+  function cleanHash() {
+    if (!location.hash && !/#$/.test(location.href)) return;
+    if (/access_token|refresh_token|error/.test(location.hash)) return;
+    if (history.replaceState) history.replaceState(history.state, '', location.pathname + location.search);
+  }
+  window.addEventListener('load', function () { setTimeout(cleanHash, 0); });
+  window.addEventListener('lithium:signed-in', function () { setTimeout(cleanHash, 0); });
+  window.addEventListener('hashchange', function () { setTimeout(cleanHash, 0); });
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

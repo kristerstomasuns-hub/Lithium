@@ -95,7 +95,7 @@
     ext.replaceChildren();
     var a = document.createElement('a');
     a.className = 'mini-btn';
-    a.href = '/dashboard?plan=' + encodeURIComponent(ent.plan) + '#buyCard';
+    a.href = '/dashboard?plan=' + encodeURIComponent(ent.plan);
     a.textContent = 'Extend';
     var note = document.createElement('span');
     note.textContent = 'Extra time adds on top';

@@ -593,7 +593,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 }
 @media (prefers-reduced-motion:reduce){.cats{transition:none;animation:none!important}}
 </style>
-<link rel="stylesheet" href="lithium-theme.css?v=202611300500">
+<link rel="stylesheet" href="lithium-theme.css?v=202611300510">
 </head>
 <body>
 
@@ -1027,7 +1027,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="footer__big" aria-hidden="true">LITHIUM</div>
 </footer>
 
-<script src="compat-data.js?v=202611300500"></script>
+<script src="compat-data.js?v=202611300510"></script>
 <script>
 (function () {
   'use strict';
@@ -1114,7 +1114,8 @@ button{font:inherit;color:inherit;cursor:pointer}
       }
       return el.getBoundingClientRect().top + window.scrollY - offset;
     });
-    if (history.replaceState) history.replaceState(null, '', hash === '#top' ? location.pathname + location.search : hash);
+    // Keep the address clean (no #section): just glide there.
+    if (history.replaceState && location.hash) history.replaceState(null, '', location.pathname + location.search);
     return true;
   }
   doc.addEventListener('click', function (e) {
@@ -1127,6 +1128,8 @@ button{font:inherit;color:inherit;cursor:pointer}
     if (!hash) return;
     if (glideToHash(hash)) e.preventDefault();
   });
+  /* Hash typed or changed on this page (e.g. /#faq): glide there, then drop the # */
+  window.addEventListener('hashchange', function () { if (location.hash.length > 1) glideToHash(location.hash); });
   /* Arriving from another page with a #section: start at the top, then glide down */
   if (window.__glideTo) {
     window.addEventListener('load', function () {
@@ -1718,7 +1721,7 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
   });
 });
 </script>
-<script src="lithium-bg.js?v=202611300500" defer></script>
-<script src="lithium-theme.js?v=202611300500" defer></script>
+<script src="lithium-bg.js?v=202611300510" defer></script>
+<script src="lithium-theme.js?v=202611300510" defer></script>
 </body>
 </html>
