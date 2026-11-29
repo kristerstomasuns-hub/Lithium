@@ -9,6 +9,30 @@
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
 
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/dashboard
+  Cache-Control: public, max-age=0, must-revalidate
+
+/login
+  Cache-Control: public, max-age=0, must-revalidate
+
+/signup
+  Cache-Control: public, max-age=0, must-revalidate
+
+/reseller
+  Cache-Control: public, max-age=0, must-revalidate
+
+/terms
+  Cache-Control: public, max-age=0, must-revalidate
+
+/privacy
+  Cache-Control: public, max-age=0, must-revalidate
+
+/docs
+  Cache-Control: public, max-age=0, must-revalidate
+
 /*.js
   Cache-Control: public, max-age=0, must-revalidate
 

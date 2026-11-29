@@ -135,7 +135,7 @@ function activatedMessage(plan: string, expiresAt: string | null, role: RoleResu
     : "Your role will be added as soon as you're in our server.";
   return {
     embed: { title: `✅ ${name} activated`, description: `Thanks for your purchase! ${until}\n${roleLine}` },
-    button: { label: "Open dashboard", url: `${SITE_URL}/account.html` },
+    button: { label: "Open dashboard", url: `${SITE_URL}/dashboard` },
   };
 }
 
@@ -238,7 +238,7 @@ async function accountFor(discordId: string): Promise<string | null> {
   return Array.isArray(data) && data.length ? data[0].user_id : null;
 }
 
-const signInButton: Button = { label: "Sign in on the website", url: `${SITE_URL}/dashboard.html` };
+const signInButton: Button = { label: "Sign in on the website", url: `${SITE_URL}/login` };
 const noAccount = {
   embed: {
     title: "No Lithium account yet",
@@ -297,7 +297,7 @@ async function handleButton(id: string, discordId: string, token: string): Promi
         }
         return {
           embed: { title: "✅ Linked", description: "This Discord is linked to your Lithium account." },
-          buttons: [{ label: "Open dashboard", url: `${SITE_URL}/account.html` }],
+          buttons: [{ label: "Open dashboard", url: `${SITE_URL}/dashboard` }],
         };
       });
 
@@ -310,9 +310,9 @@ async function handleButton(id: string, discordId: string, token: string): Promi
             "Checkout opens on the website. Your key is DMed to you after paying.",
         },
         [
-          { label: "Starter", url: `${SITE_URL}/dashboard.html?plan=starter` },
-          { label: "Pro", url: `${SITE_URL}/dashboard.html?plan=pro` },
-          { label: "Lifetime", url: `${SITE_URL}/dashboard.html?plan=lifetime` },
+          { label: "Starter", url: `${SITE_URL}/login?plan=starter` },
+          { label: "Pro", url: `${SITE_URL}/login?plan=pro` },
+          { label: "Lifetime", url: `${SITE_URL}/login?plan=lifetime` },
         ],
       );
 

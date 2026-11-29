@@ -95,7 +95,7 @@
     ext.replaceChildren();
     var a = document.createElement('a');
     a.className = 'mini-btn';
-    a.href = 'account.html?plan=' + encodeURIComponent(ent.plan) + '#buyCard';
+    a.href = '/dashboard?plan=' + encodeURIComponent(ent.plan) + '#buyCard';
     a.textContent = 'Extend';
     var note = document.createElement('span');
     note.textContent = 'Extra time adds on top';
@@ -519,7 +519,7 @@
         var opts = {
           items: [item],
           theme: 'dark',
-          returnUrl: location.origin + '/account.html?purchased=' + selectedPlan,
+          returnUrl: location.origin + '/dashboard?purchased=' + selectedPlan,
           metadata: {
             lithium_user: auth && auth.session ? auth.session.user.id : '',
             discord_id: auth && auth.profile ? auth.profile.id : '',

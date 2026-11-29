@@ -105,7 +105,8 @@
         var result = await client.auth.signInWithOAuth({
           provider: 'discord',
           options: {
-            redirectTo: new URL('account.html' + planQuery(), window.location.href).href,
+            // Supabase only returns to allow-listed URLs; /account.html is allowed and redirects to /dashboard.
+            redirectTo: new URL('/account.html' + planQuery(), window.location.href).href,
             scopes: 'identify email guilds.join'
           }
         });
@@ -125,7 +126,7 @@
     try {
       var result = await client.auth.signOut();
       if (result.error) throw result.error;
-      window.location.replace('dashboard.html?signedout=1');
+      window.location.replace('/login?signedout=1');
     } catch (error) {
       setMessage('We could not sign you out just now. Try again.', 'error');
       signOut.disabled = false;
@@ -156,8 +157,8 @@
   }
 
   client.auth.onAuthStateChange(function (event, session) {
-    if (event === 'SIGNED_IN' && loginView && session) window.location.replace('account.html' + planQuery());
-    if (event === 'SIGNED_OUT' && accountView) window.location.replace('dashboard.html?signedout=1');
+    if (event === 'SIGNED_IN' && loginView && session) window.location.replace('/dashboard' + planQuery());
+    if (event === 'SIGNED_OUT' && accountView) window.location.replace('/login?signedout=1');
   });
 
   client.auth.getSession().then(function (response) {
@@ -167,11 +168,11 @@
     }
     var session = response.data && response.data.session;
     if (loginView && session) {
-      window.location.replace('account.html' + planQuery());
+      window.location.replace('/dashboard' + planQuery());
       return;
     }
     if (accountView && !session) {
-      window.location.replace('dashboard.html?reason=signin' + (planQuery() ? '&' + planQuery().slice(1) : ''));
+      window.location.replace('/login?reason=signin' + (planQuery() ? '&' + planQuery().slice(1) : ''));
       return;
     }
     if (!accountView || !session || !session.user) return;

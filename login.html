@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#05050b">
-<meta name="description" content="Sign in to your Lithium reseller account with Discord.">
-<title>Reseller access · Lithium</title>
+<meta name="description" content="Sign in to your Lithium account with Discord.">
+<title>Sign in · Lithium</title>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,9 +80,9 @@ h1{margin:0;font-size:clamp(34px,6vw,44px);line-height:1.05;letter-spacing:-.045
 @media (max-width:520px){.auth-panel{padding:20px;border-radius:8px}.plan{flex-wrap:wrap}.top{padding:16px 0}}
 @media (prefers-reduced-motion:reduce){.js .rise,.js .mark{opacity:1;transform:none;animation:none}}
 </style>
-<link rel="stylesheet" href="lithium-motion.css?v=202611300330">
-<script src="lithium-motion.js?v=202611300330"></script>
-<link rel="stylesheet" href="lithium-theme.css?v=202611300410">
+<link rel="stylesheet" href="lithium-motion.css?v=202611300500">
+<script src="lithium-motion.js?v=202611300500"></script>
+<link rel="stylesheet" href="lithium-theme.css?v=202611300500">
 </head>
 <body>
 <div class="grid-bg" aria-hidden="true"></div>
@@ -96,9 +96,9 @@ h1{margin:0;font-size:clamp(34px,6vw,44px);line-height:1.05;letter-spacing:-.045
 <main data-auth-view="login">
   <div class="wrap">
     <div class="mark rise"><img src="lithium-bolt.png" alt="" width="26" height="31"></div>
-    <p class="eyebrow rise" id="authEyebrow" style="--d:.06s">Reseller portal</p>
-    <h1 class="rise" id="authTitle" style="--d:.12s">Reseller access</h1>
-    <p class="sub rise" id="authSub" style="--d:.18s">Sign in with Discord to open your Lithium account. Reseller permissions are added by the team.</p>
+    <p class="eyebrow rise" id="authEyebrow" style="--d:.06s">Lithium account</p>
+    <h1 class="rise" id="authTitle" style="--d:.12s">Welcome back</h1>
+    <p class="sub rise" id="authSub" style="--d:.18s">Sign in with Discord to manage your account, plan and downloads.</p>
 
     <section class="auth-panel rise" style="--d:.26s" aria-label="Sign in with Discord">
       <div class="plan" id="planSummary" aria-live="polite">
@@ -108,17 +108,17 @@ h1{margin:0;font-size:clamp(34px,6vw,44px);line-height:1.05;letter-spacing:-.045
       </div>
       <p class="auth-message" id="authMessage" role="status" aria-live="polite" hidden></p>
       <button class="discord" type="button" data-discord-login data-idle-label="Continue with Discord"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.7 5.2A18 18 0 0 0 15.3 3.8l-.6 1.2a16.5 16.5 0 0 0-5.4 0l-.6-1.2a18 18 0 0 0-4.4 1.4C1.5 9.4.7 13.5 1.1 17.5a18.2 18.2 0 0 0 5.5 2.8l1.2-2a11.7 11.7 0 0 1-1.8-.9l.4-.3c3.5 1.6 7.3 1.6 10.8 0l.4.3a11.7 11.7 0 0 1-1.8.9l1.2 2a18.2 18.2 0 0 0 5.5-2.8c.5-4.6-.8-8.6-3.6-12.3ZM8.7 15.3c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Zm6.6 0c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Z"/></svg><span data-button-label>Continue with Discord</span></button>
-      <ul class="perks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Your Discord password stays with Discord</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Use the same Discord account on future visits</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Reseller access is enabled by the team</li></ul>
+      <ul class="perks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Your Discord password stays with Discord</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>New accounts are created automatically</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Manage your plan and downloads in one place</li></ul>
     </section>
 
-    <p class="switch rise" style="--d:.34s">Looking for regular sign-in? <a href="dashboard.html">Open account sign-in</a></p>
+    <p class="switch rise" style="--d:.34s">New to Lithium? <a href="/signup">Create an account</a></p>
     <p class="legal rise" style="--d:.4s">Independent third-party software. Roblox does not permit third-party executors; using one may put your account at risk.</p>
   </div>
 </main>
 
 <footer class="foot">
   <span>© Lithium</span>
-  <nav aria-label="Footer"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="docs.html">Help</a><a href="https://discord.gg/projectlithium" target="_blank" rel="noopener">Discord</a></nav>
+  <nav aria-label="Footer"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/docs">Help</a><a href="https://discord.gg/projectlithium" target="_blank" rel="noopener">Discord</a></nav>
 </footer>
 
 <script>
@@ -136,9 +136,9 @@ h1{margin:0;font-size:clamp(34px,6vw,44px);line-height:1.05;letter-spacing:-.045
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js?v=202611300330"></script>
-<script src="lithium-auth.js?v=202611300330" defer></script>
-<script src="lithium-bg.js?v=202611300330" defer></script>
-<script src="lithium-theme.js?v=202611300330" defer></script>
+<script src="supabase-config.js?v=202611300500"></script>
+<script src="lithium-auth.js?v=202611300500" defer></script>
+<script src="lithium-bg.js?v=202611300500" defer></script>
+<script src="lithium-theme.js?v=202611300500" defer></script>
 </body>
 </html>

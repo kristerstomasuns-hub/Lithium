@@ -127,7 +127,7 @@ function activatedMessage(plan: string, expiresAt: string | null, role: RoleResu
     : "Your role will be added as soon as you're in our server.";
   return {
     embed: { title: `✅ ${name} activated`, description: `Thanks for your purchase! ${until}\n${roleLine}` },
-    button: { label: "Open dashboard", url: `${SITE_URL}/account.html` },
+    button: { label: "Open dashboard", url: `${SITE_URL}/dashboard` },
   };
 }
 // ---------------------------------------------------------------------------

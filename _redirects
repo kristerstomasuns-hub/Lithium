@@ -1,2 +1,8 @@
-/dashboard /dashboard.html 200
-/register /register.html 200
+# Clean page addresses. Cloudflare Pages already serves /terms, /privacy, /docs,
+# /login, /dashboard and /signup from their .html files and keeps ?query strings.
+/account.html      /dashboard  301
+/account           /dashboard  301
+/create-account.html /signup   301
+/create-account    /signup     301
+/register.html     /reseller   301
+/register          /reseller   301

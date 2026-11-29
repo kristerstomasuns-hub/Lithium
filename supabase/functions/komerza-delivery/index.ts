@@ -140,7 +140,7 @@ function activatedMessage(plan: string, expiresAt: string | null, role: RoleResu
     : "Your role will be added as soon as you're in our server.";
   return {
     embed: { title: `✅ ${name} activated`, description: `Thanks for your purchase! ${until}\n${roleLine}` },
-    button: { label: "Open dashboard", url: `${SITE_URL}/account.html` },
+    button: { label: "Open dashboard", url: `${SITE_URL}/dashboard` },
   };
 }
 // ---------------------------------------------------------------------------
@@ -218,7 +218,7 @@ function keyMessage(plan: string, keys: string[]) {
         `Redeem it on your dashboard to start your ${DURATIONS[plan] ?? ""} plan and get the **${name}** role. ` +
         "Keys don't expire until they're redeemed, so you can also gift one.",
     },
-    button: { label: "Redeem now", url: `${SITE_URL}/account.html` },
+    button: { label: "Redeem now", url: `${SITE_URL}/dashboard` },
   };
 }
 const SECRETS = (Deno.env.get("KOMERZA_WEBHOOK_SECRETS") ?? "")
@@ -408,7 +408,7 @@ Deno.serve(async (req) => {
     if (!ok) await admin.from("license_keys").update({ sale_announced_at: null }).eq("key", keys[0]);
   })());
 
-  const items = keys.map((key) => `${key} (redeem it at ${SITE_URL}/account.html while signed in with Discord)`);
+  const items = keys.map((key) => `${key} (redeem it at ${SITE_URL}/dashboard while signed in with Discord)`);
   return new Response(JSON.stringify({ items }), {
     status: 200,
     headers: { "Content-Type": "application/json" },
