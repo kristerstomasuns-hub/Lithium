@@ -250,21 +250,6 @@ main{flex:1;padding:56px 0 72px}
 
     <p class="thanks" id="thanksMsg" role="status" hidden></p>
 
-    <section class="card redeem rise" id="redeem" style="--d:.08s" aria-labelledby="redeemTitle">
-      <div class="redeem__head">
-        <div>
-          <h2 id="redeemTitle">Redeem a key</h2>
-          <p class="redeem__sub">After you pay, your key is sent to your Discord DMs and your email. Paste it here to start your plan and get your Discord role.</p>
-        </div>
-      </div>
-      <form class="redeem__form" id="redeemForm" autocomplete="off" novalidate>
-        <label class="sr-only" for="redeemInput">License key</label>
-        <input class="redeem__input" id="redeemInput" name="key" inputmode="latin" spellcheck="false" autocapitalize="characters" placeholder="LITH-XXXXX-XXXXX-XXXXX-XXXXX" maxlength="40">
-        <button class="btn btn--primary redeem__btn" id="redeemButton" type="submit" disabled>Redeem</button>
-      </form>
-      <p class="redeem__msg" id="redeemMsg" role="status" aria-live="polite" hidden></p>
-    </section>
-
     <div class="grid grid--3">
       <section class="card rise" style="--d:.1s">
         <div class="stat__label">Website account</div>
@@ -296,6 +281,21 @@ main{flex:1;padding:56px 0 72px}
         </div>
       </div>
       <p class="redeem__msg" id="deviceMsg" role="status" aria-live="polite" hidden></p>
+    </section>
+
+    <section class="card redeem rise" id="redeem" style="--d:.3s" aria-labelledby="redeemTitle">
+      <div class="redeem__head">
+        <div>
+          <h2 id="redeemTitle">Redeem a key</h2>
+          <p class="redeem__sub">After you pay, your key is sent to your Discord DMs and your email. Paste it here to start your plan and get your Discord role.</p>
+        </div>
+      </div>
+      <form class="redeem__form" id="redeemForm" autocomplete="off" novalidate>
+        <label class="sr-only" for="redeemInput">License key</label>
+        <input class="redeem__input" id="redeemInput" name="key" inputmode="latin" spellcheck="false" autocapitalize="characters" placeholder="LITH-XXXXX-XXXXX-XXXXX-XXXXX" maxlength="40">
+        <button class="btn btn--primary redeem__btn" id="redeemButton" type="submit" disabled>Redeem</button>
+      </form>
+      <p class="redeem__msg" id="redeemMsg" role="status" aria-live="polite" hidden></p>
     </section>
 
     <div class="grid grid--2">
