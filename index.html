@@ -519,27 +519,30 @@ button{font:inherit;color:inherit;cursor:pointer}
 .is-tilting{transition:transform .15s linear!important}
 /* Compatibility (sUNC) */
 .compat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden}
-.compat__score{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:34px;border-right:1px solid var(--line);min-height:330px;overflow:hidden}
-.compat__score::before{content:"";position:absolute;inset:-40% -30% auto auto;width:360px;height:360px;background:radial-gradient(circle,rgba(139,92,246,.16),transparent 65%);pointer-events:none}
-.ring{position:absolute;top:30px;right:30px;width:92px;height:92px}
-.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ring circle{fill:none;stroke:rgba(255,255,255,.07);stroke-width:7}
-.ring .ring__fill{stroke:var(--violet-hi);stroke-linecap:round;stroke-dasharray:0 100;transition:stroke-dasharray 1.6s var(--ease)}
-.compat[data-state="done"] .ring .ring__fill{stroke:var(--green)}
-.compat__big{margin:0;font-size:clamp(72px,9vw,116px);font-weight:600;letter-spacing:-.06em;line-height:.9;font-variant-numeric:tabular-nums}
-.compat__big small{margin-left:4px;font-size:.32em;letter-spacing:0;color:var(--violet-hi)}
+.compat__score{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:34px;border-right:1px solid var(--line);overflow:hidden}
+.compat__score::before{content:"";position:absolute;left:50%;top:46%;width:420px;height:420px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(139,92,246,.14),transparent 62%);pointer-events:none;transition:background 1s}
+.compat[data-state="done"] .compat__score::before{background:radial-gradient(circle,rgba(52,211,153,.12),transparent 62%)}
+.gauge{position:relative;width:min(300px,100%);aspect-ratio:1}
+.gauge svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.gauge circle{fill:none}
+.gauge__ticks{stroke:rgba(255,255,255,.12);stroke-width:5;stroke-dasharray:.35 1.65}
+.gauge__track{stroke:rgba(255,255,255,.06);stroke-width:12}
+.gauge__fill{stroke:var(--violet-hi);stroke-width:12;stroke-linecap:round;stroke-dasharray:0 100;transition:stroke-dasharray 1.5s var(--ease)}
+.compat[data-state="done"] .gauge__fill{stroke:url(#gaugeGrad);filter:drop-shadow(0 0 10px rgba(52,211,153,.45))}
+.gauge__in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.compat__big{margin:0;display:flex;align-items:flex-start;font-size:clamp(64px,7vw,92px);font-weight:600;letter-spacing:-.06em;line-height:1;font-variant-numeric:tabular-nums}
+.compat__big small{margin:.18em 0 0 4px;font-size:.36em;letter-spacing:0;color:var(--violet-hi)}
 .compat[data-state="done"] .compat__big small{color:var(--green)}
-.compat__cap{margin:14px 0 0;color:var(--muted);font-size:14px}
-.compat__bar{margin-top:20px;height:4px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden}
-.compat__bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--violet-hi));border-radius:inherit;transition:width 1.6s var(--ease)}
-.compat[data-state="done"] .compat__bar span{background:linear-gradient(90deg,#10b981,var(--green))}
+.gauge__sub{margin:6px 0 0;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.compat__cap{margin:0;color:var(--muted);font-size:14px;text-align:center}
 .compat[data-state="pending"] .compat__big small,.compat[data-state="pending"] .badge .icon{display:none}
-.compat[data-state="pending"] .compat__big{font-size:clamp(56px,7vw,92px);background:linear-gradient(90deg,rgba(255,255,255,.35),#fff 50%,rgba(255,255,255,.35));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 3s linear infinite;line-height:1.1;padding-bottom:.06em}
-.compat[data-state="pending"] .ring__fill{display:block;stroke-dasharray:22 100;animation:ringSpin 1.6s linear infinite;transform-origin:60px 60px}
-.compat[data-state="pending"] .compat__bar span{width:30%;animation:barSlide 1.8s var(--ease) infinite}
-.compat[data-state="pending"] .cat__n b{color:var(--dim)}
+.compat[data-state="pending"] .compat__big{font-size:clamp(34px,3.6vw,44px);letter-spacing:-.03em;background:linear-gradient(90deg,rgba(255,255,255,.35),#fff 50%,rgba(255,255,255,.35));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 3s linear infinite}
+.compat[data-state="pending"] .gauge__fill{stroke-dasharray:22 100;animation:ringSpin 1.6s linear infinite;transform-origin:100px 100px}
 @keyframes ringSpin{to{transform:rotate(360deg)}}
-@keyframes barSlide{0%{transform:translateX(-110%)}100%{transform:translateX(360%)}}
+.gauge.is-pop .compat__big{animation:gaugePop .6s var(--ease)}
+@keyframes gaugePop{40%{transform:scale(1.06)}}
+
+.compat[data-state="pending"] .cat__n b{color:var(--dim)}
 #compatLink[hidden]{display:none}
 .compat__result{padding:34px}
 .badge{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border:1px solid rgba(167,139,250,.3);border-radius:6px;background:rgba(139,92,246,.1);color:var(--violet-hi);font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
@@ -575,7 +578,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .compat__note{margin:26px auto 0;max-width:560px;text-align:center;color:var(--dim);font-size:13.5px;line-height:1.6}
 @media (max-width:900px){
   .compat{grid-template-columns:1fr}
-  .compat__score{border-right:0;border-bottom:1px solid var(--line);min-height:260px}
+  .compat__score{border-right:0;border-bottom:1px solid var(--line)}
   .cats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cat:nth-child(3n){border-right:1px solid var(--line)}
   .cat:nth-child(2n){border-right:0}
@@ -585,7 +588,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   .cats{grid-template-columns:1fr}
   .cat{border-right:0!important}
 }
-@media (prefers-reduced-motion:reduce){.ring .ring__fill,.compat__bar span,.cats{transition:none;animation:none!important}.compat__big{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.gauge__fill,.cats{transition:none;animation:none!important}.compat__big{animation:none!important}}
 </style>
 </head>
 <body>
@@ -770,10 +773,19 @@ button{font:inherit;color:inherit;cursor:pointer}
 
     <div class="compat" id="compatPanel" data-state="pending">
       <div class="compat__score" data-reveal>
-        <div class="ring" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="ring__fill" id="compatRing" cx="60" cy="60" r="52" pathLength="100"/></svg></div>
-        <p class="compat__big"><span id="compatPct">Testing</span><small>%</small></p>
+        <div class="gauge">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <defs><linearGradient id="gaugeGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ee7b7"/><stop offset="1" stop-color="#10b981"/></linearGradient></defs>
+            <circle class="gauge__ticks" cx="100" cy="100" r="92" pathLength="100"/>
+            <circle class="gauge__track" cx="100" cy="100" r="80"/>
+            <circle class="gauge__fill" id="compatRing" cx="100" cy="100" r="80" pathLength="100"/>
+          </svg>
+          <div class="gauge__in">
+            <p class="compat__big"><span id="compatPct">Testing</span><small>%</small></p>
+            <p class="gauge__sub" id="compatSub">sUNC</p>
+          </div>
+        </div>
         <p class="compat__cap"><span id="compatCap">sUNC run in progress</span></p>
-        <div class="compat__bar"><span id="compatBar"></span></div>
       </div>
       <div class="compat__result" data-reveal>
         <span class="badge" id="compatBadge"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Results pending</span></span>
@@ -1261,6 +1273,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     var set = function (id, v) { var el = document.getElementById(id); if (el && v) el.textContent = v; };
     panel.setAttribute('data-state', 'done');
     set('compatCap', 'sUNC behavioural pass rate');
+    set('compatSub', passed + ' / ' + total);
     set('compatPassed', passed + ' / ' + total);
     set('compatVer', data.version);
     set('compatTime', data.runTime);
@@ -1281,14 +1294,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 
     var numEl = document.getElementById('compatPct');
     var run = function () {
-      document.getElementById('compatRing').style.strokeDasharray = pct + ' 100';
-      document.getElementById('compatBar').style.width = pct + '%';
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { numEl.textContent = pct; return; }
+      var ring = document.getElementById('compatRing');
+      ring.style.transition = 'none';
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { numEl.textContent = pct; ring.style.strokeDasharray = pct + ' 100'; return; }
       var t0 = performance.now();
       (function tick(now) {
-        var k = Math.min(1, (now - t0) / 1400), e = 1 - Math.pow(1 - k, 3);
+        var k = Math.min(1, (now - t0) / 1500), e = 1 - Math.pow(1 - k, 3);
         numEl.textContent = k < 1 ? Math.round(pct * e) : pct;
+        ring.style.strokeDasharray = (pct * e).toFixed(2) + ' 100';
         if (k < 1) requestAnimationFrame(tick);
+        else numEl.closest('.gauge').classList.add('is-pop');
       })(t0);
     };
     if ('IntersectionObserver' in window) {
