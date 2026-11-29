@@ -1,278 +1,56 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#06040c">
-<meta name="description" content="Sign in to your Lithium account.">
-<title>Sign in · Lithium</title>
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" href="logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
-<script>
-try {
-  var savedTheme = localStorage.getItem('lithium.theme');
-  if (savedTheme === 'light') document.documentElement.setAttribute('data-theme', 'light');
-} catch (error) {}
-</script>
-<style>
-:root{--font:"Gotham","Gotham SSm","Montserrat","Segoe UI",system-ui,sans-serif;--violet:#8b5cf6;--violet-2:#7c3aed;--radius:9px}
-html[data-theme="dark"]{
-  color-scheme:dark;
-  --page:#06040c;--card:#0c0914;--text:#f5f2fb;--muted:#a8a1bb;--dim:#7f7894;
-  --line:rgba(167,139,250,.14);--field:#08050f;--field-line:rgba(167,139,250,.16);
-  --btn:#f4f4f5;--btn-text:#08080a;--dock:#0c0914;--glow:rgba(124,58,237,.22);
-  --shadow:0 30px 90px rgba(0,0,0,.5);--active:rgba(139,92,246,.18);
-}
-html[data-theme="light"]{
-  color-scheme:light;
-  --page:#f5f2f8;--card:#ffffff;--text:#0c0816;--muted:#6d6780;--dim:#6f6a80;
-  --line:#e6e0f0;--field:#faf8fd;--field-line:#e2dcee;
-  --btn:#0c0816;--btn-text:#ffffff;--dock:#ffffff;--glow:rgba(124,58,237,.12);
-  --shadow:0 30px 90px rgba(60,40,100,.12);--active:rgba(139,92,246,.12);
-}
-*,*::before,*::after{box-sizing:border-box}
-html,body{min-height:100%}
-body{
-  margin:0;background:var(--page);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.55;
-  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
-  transition:background .3s ease,color .3s ease;overflow-x:hidden;
-}
-body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 62% 52% at 50% 0%,var(--glow),transparent 68%);transition:background .3s ease}
-a{color:inherit;text-decoration:none}
-button,input{font:inherit}
-:focus-visible{outline:2px solid var(--violet);outline-offset:2px;border-radius:5px}
-.sprite{position:absolute;width:0;height:0;overflow:hidden}
-.icon{display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.icon--discord{fill:currentColor;stroke:none}
-.auth{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:52px 20px 30px}
-.card{
-  width:min(404px,100%);background:var(--card);border:1px solid var(--line);border-radius:18px;
-  padding:34px 32px 30px;box-shadow:var(--shadow);
-  transition:background .3s ease,border-color .3s ease,box-shadow .3s ease;
-}
-.card__mark{display:block;width:32px;height:42px;object-fit:contain;margin:0 auto 16px;transition:filter .3s ease}
-html[data-theme="light"] .card__mark{filter:brightness(.35) saturate(1.1)}
-.card h1{margin:0;text-align:center;font-size:26px;line-height:1.2;letter-spacing:-.02em;font-weight:600}
-.card__sub{margin:6px 0 26px;text-align:center;color:var(--muted);font-size:13.5px}
-.field{margin-bottom:16px}
-.field label{display:block;margin-bottom:7px;font-size:13px;font-weight:500;color:var(--text)}
-.field input{
-  width:100%;height:44px;padding:0 13px;border:1px solid var(--field-line);border-radius:var(--radius);
-  background:var(--field);color:var(--text);font-size:14px;
-  transition:border-color .2s ease,box-shadow .2s ease,background .3s ease,color .3s ease;
-}
-.field input::placeholder{color:var(--dim)}
-.field input:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 3px rgba(139,92,246,.14)}
-.field.has-error input{border-color:#f87171}
-.field-error{display:none;margin-top:6px;font-size:12px;color:#f87171}
-.field.has-error .field-error{display:block}
-.forgot{display:inline-block;margin:-6px 0 18px;padding:13px 0;font-size:12.5px;color:var(--muted);transition:color .2s ease}
-.forgot:hover{color:var(--text)}
-.btn-auth{
-  display:flex;align-items:center;justify-content:center;width:100%;height:46px;border:0;border-radius:var(--radius);
-  background:var(--btn);color:var(--btn-text);font-weight:600;font-size:14.5px;cursor:pointer;
-  transition:transform .2s ease,box-shadow .2s ease,background .3s ease,color .3s ease,opacity .2s ease;
-  box-shadow:0 10px 26px rgba(0,0,0,.18);
-}
-.btn-auth:hover{transform:translateY(-1px);box-shadow:0 14px 32px rgba(0,0,0,.24)}
-.btn-auth:active{transform:translateY(0) scale(.97)}
-.btn-auth:disabled{opacity:.7;cursor:wait;transform:none}
-.legal{margin:16px 0 0;text-align:center;font-size:11px;line-height:1.6;color:var(--dim)}
-.legal a{color:var(--muted);text-decoration:underline;text-underline-offset:2px;white-space:nowrap;transition:color .2s ease}
-.legal a:hover{color:var(--text)}
-.or{display:flex;align-items:center;gap:12px;margin:22px 0 18px;font-size:10px;letter-spacing:.14em;color:var(--dim)}
-.or::before,.or::after{content:"";height:1px;flex:1;background:var(--line)}
-.btn-discord{
-  display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:46px;
-  border:1px solid var(--line);border-radius:var(--radius);background:transparent;
-  color:var(--dim);font-size:14px;font-weight:500;cursor:not-allowed;opacity:.75;
-  transition:border-color .3s ease,color .3s ease;
-}
-.btn-discord .icon--discord{width:17px;height:17px;opacity:.7}
-.soon{margin-left:2px;padding:2px 6px;border:1px solid var(--line);border-radius:999px;font-size:9px;letter-spacing:.08em;color:var(--dim)}
-.note{display:none;margin:14px 0 0;text-align:center;font-size:12.5px;line-height:1.5;color:var(--muted)}
-.note.is-visible{display:block}
-.note.is-error{color:#f87171}
-.note.is-ok{color:#34d399}
-.create{margin:22px 0 0;font-size:13.5px;color:var(--muted);text-align:center}
-.create a{color:var(--text);border-bottom:1px solid var(--line);padding:13px 0 14px;white-space:nowrap;transition:border-color .2s ease}
-.create a:hover{border-color:var(--violet)}
-.dock{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:28px}
-.dock__home{
-  display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
-  background:var(--dock);color:var(--muted);
-  transition:color .2s ease,border-color .2s ease,background .3s ease,transform .18s ease;
-}
-.dock__home:hover{color:var(--text);border-color:var(--violet)}
-.dock__home:active{transform:scale(.96)}
-.dock__group{
-  display:flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;
-  background:var(--dock);transition:background .3s ease,border-color .3s ease;
-}
-.dock__btn{
-  display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:999px;background:transparent;
-  color:var(--dim);cursor:pointer;transition:color .2s ease,background .2s ease,transform .18s ease;
-}
-.dock__btn:hover{color:var(--text)}
-.dock__btn:active{transform:scale(.94)}
-.dock__btn.is-active{background:var(--active);color:var(--violet)}
-html[data-theme="light"] .dock__btn.is-active{color:var(--violet-2)}
-html.theme-switch *,html.theme-switch *::before,html.theme-switch *::after{transition:none!important}
-@media (max-width:480px){
-  .auth{padding:32px 16px 24px}
-  .card{padding:28px 22px 24px;border-radius:16px}
-  .card h1{font-size:24px}
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#090a10">
+  <meta name="description" content="Sign in to your Lithium website account with Discord.">
+  <title>Sign in · Lithium</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="lithium-design.css">
+  <link rel="stylesheet" href="lithium-auth.css">
 </head>
 <body>
-
-<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.6 12 3.6l8.5 7"/><path d="M5.6 9.6V20h12.8V9.6"/><path d="M9.8 20v-5.4h4.4V20"/></symbol>
-  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2 12h2M20 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></symbol>
-  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
-  <symbol id="i-discord" viewBox="0 0 24 24"><path d="M20.317 4.369a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.009c.12.099.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.891.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></symbol>
-</svg>
-
-<main class="auth">
-  <section class="card" aria-labelledby="authTitle">
-    <img class="card__mark" src="lithium-bolt.png" alt="" width="32" height="42">
-    <h1 id="authTitle">Welcome back</h1>
-    <p class="card__sub">Sign in to your Lithium account to continue.</p>
-
-    <form id="signIn" novalidate>
-      <div class="field" id="identityField">
-        <label for="identity">Email or username</label>
-        <input id="identity" name="identity" type="text" placeholder="username" autocomplete="username" spellcheck="false" aria-describedby="identityError">
-        <p class="field-error" id="identityError">Enter your email or username.</p>
+  <header class="account-topbar"><div class="account-topbar__inner">
+    <a class="brand" href="index.html" aria-label="Lithium home"><img class="brand__mark" src="lithium-bolt.png" alt="" width="20" height="24"><span class="brand__word">LITH<span>I</span>UM</span></a>
+    <a class="back-home" href="index.html"><span aria-hidden="true">←</span> Back to site</a>
+  </div></header>
+  <main class="auth-layout" data-auth-view="login">
+    <aside class="auth-story" aria-label="Lithium account information">
+      <div class="auth-story__content">
+        <p class="auth-eyebrow"><span class="auth-eyebrow__line"></span> LITHIUM ACCOUNT</p>
+        <h1>Your workspace,<br><em>within reach.</em></h1>
+        <p class="auth-story__lead">Use your Discord account to create or access your Lithium website account. Your Discord password stays with Discord.</p>
+        <ul class="auth-points">
+          <li><span class="auth-point__mark">01</span><span>One-click Discord sign-in</span></li>
+          <li><span class="auth-point__mark">02</span><span>Your Discord identity is linked to your Lithium account</span></li>
+          <li><span class="auth-point__mark">03</span><span>New users are registered automatically</span></li>
+        </ul>
       </div>
-
-      <div class="field" id="passwordField">
-        <label for="password">Password</label>
-        <input id="password" name="password" type="password" placeholder="••••••••" autocomplete="current-password" aria-describedby="passwordError">
-        <p class="field-error" id="passwordError">Enter your password.</p>
+      <p class="auth-story__legal">Independent third-party software. Roblox does not permit third-party executors; using one may put your account at risk.</p>
+    </aside>
+    <section class="auth-panel" aria-labelledby="authTitle">
+      <div class="auth-panel__head">
+        <span class="auth-panel__mark" aria-hidden="true">ϟ</span>
+        <p class="auth-panel__eyebrow" id="authEyebrow">WELCOME BACK</p>
+        <h2 id="authTitle">Sign in</h2>
+        <p class="auth-panel__sub" id="authSub">Continue securely with your Discord account.</p>
       </div>
-
-      <a class="forgot" href="https://discord.gg/projectlithium" target="_blank" rel="noopener" id="forgotLink">Forgot password?</a>
-
-      <button class="btn-auth" type="submit" id="signInBtn">Sign in</button>
-
-      <p class="legal">By continuing, you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p>
-
-      <div class="or">OR</div>
-
-      <button class="btn-discord" type="button" disabled>
-        <svg class="icon icon--discord" aria-hidden="true"><use href="#i-discord"/></svg>
-        Continue with Discord
-        <span class="soon">SOON</span>
-      </button>
-
-      <p class="note" id="formNote" role="status" aria-live="polite"></p>
-    </form>
-  </section>
-
-  <p class="create">Don’t have an account? <a href="register.html" id="createLink">Create one</a></p>
-
-  <div class="dock" role="group" aria-label="Navigation and theme">
-    <a class="dock__home" href="index.html" aria-label="Back to Lithium" title="Back to Lithium"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg></a>
-    <div class="dock__group">
-      <button class="dock__btn" type="button" data-theme="light" aria-label="Light theme" title="Light" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></button>
-      <button class="dock__btn is-active" type="button" data-theme="dark" aria-label="Dark theme" title="Dark" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
-    </div>
-  </div>
-</main>
-
-<script>
-(function () {
-  'use strict';
-
-  var doc = document;
-  var root = doc.documentElement;
-  var THEME_KEY = 'lithium.theme';
-  var themeButtons = Array.prototype.slice.call(doc.querySelectorAll('.dock__btn[data-theme]'));
-
-  function applyTheme(theme) {
-    root.classList.add('theme-switch');
-    root.setAttribute('data-theme', theme);
-    try {
-      localStorage.setItem(THEME_KEY, theme);
-    } catch (error) {}
-    themeButtons.forEach(function (button) {
-      var active = button.getAttribute('data-theme') === theme;
-      button.classList.toggle('is-active', active);
-      button.setAttribute('aria-pressed', active ? 'true' : 'false');
-    });
-    window.requestAnimationFrame(function () {
-      window.requestAnimationFrame(function () {
-        root.classList.remove('theme-switch');
-      });
-    });
-  }
-
-  applyTheme(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
-  themeButtons.forEach(function (button) {
-    button.addEventListener('click', function () {
-      applyTheme(button.getAttribute('data-theme'));
-    });
-  });
-
-  var form = doc.getElementById('signIn');
-  var identity = doc.getElementById('identity');
-  var password = doc.getElementById('password');
-  var identityField = doc.getElementById('identityField');
-  var passwordField = doc.getElementById('passwordField');
-  var note = doc.getElementById('formNote');
-  var signInButton = doc.getElementById('signInBtn');
-
-  function setNote(text, kind) {
-    note.textContent = text || '';
-    note.className = 'note' + (text ? ' is-visible' : '') + (kind ? ' ' + kind : '');
-  }
-
-  function setError(field, invalid) {
-    field.classList.toggle('has-error', invalid);
-    field.querySelector('input').setAttribute('aria-invalid', invalid ? 'true' : 'false');
-  }
-
-  form.addEventListener('submit', function (event) {
-    event.preventDefault();
-    var identityOk = identity.value.trim().length > 0;
-    var passwordOk = password.value.length > 0;
-
-    setError(identityField, !identityOk);
-    setError(passwordField, !passwordOk);
-    setNote('');
-
-    if (!identityOk || !passwordOk) {
-      (identityOk ? password : identity).focus();
-      return;
-    }
-
-    signInButton.disabled = true;
-    signInButton.textContent = 'Signing in…';
-    window.setTimeout(function () {
-      signInButton.disabled = false;
-      signInButton.textContent = 'Sign in';
-      setNote("Demo build — authentication isn’t connected yet.");
-    }, 900);
-  });
-
-  identity.addEventListener('input', function () {
-    if (identity.value.trim()) setError(identityField, false);
-  });
-  password.addEventListener('input', function () {
-    if (password.value) setError(passwordField, false);
-  });
-
-  doc.getElementById('forgotLink').addEventListener('click', function (event) {
-    event.preventDefault();
-    setNote('Password reset is coming soon.');
-  });
-})();
-</script>
+      <p class="auth-message" id="authMessage" role="status" aria-live="polite">Discord sign-in is being configured. You can connect an account when setup is complete.</p>
+      <button class="auth-submit discord-submit" type="button" data-discord-login data-idle-label="Continue with Discord" disabled><svg class="discord-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M19.7 5.2A18 18 0 0 0 15.3 3.8l-.6 1.2a16.5 16.5 0 0 0-5.4 0l-.6-1.2a18 18 0 0 0-4.4 1.4C1.5 9.4.7 13.5 1.1 17.5a18.2 18.2 0 0 0 5.5 2.8l1.2-2a11.7 11.7 0 0 1-1.8-.9l.4-.3c3.5 1.6 7.3 1.6 10.8 0l.4.3a11.7 11.7 0 0 1-1.8.9l1.2 2a18.2 18.2 0 0 0 5.5-2.8c.5-4.6-.8-8.6-3.6-12.3ZM8.7 15.3c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Zm6.6 0c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Z"/></svg><span data-button-label>Continue with Discord</span><span aria-hidden="true">↗</span></button>
+      <p class="auth-switch">New to Lithium? <a href="create-account.html">Create an account</a></p>
+      <div class="auth-separator"><span>ACCOUNT HELP</span></div>
+      <a class="auth-support" href="https://discord.gg/projectlithium" target="_blank" rel="noopener noreferrer">Need help with your account? <span>Visit our Discord ↗</span></a>
+      <p class="auth-footnote">Purchases will be completed on Komerza. Signing in here does not itself purchase or activate desktop access.</p>
+    </section>
+  </main>
+  <footer class="account-footer"><span>© Lithium</span><span><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="docs.html">Help</a></span></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="lithium-auth.js" defer></script>
 </body>
 </html>

@@ -50,27 +50,29 @@
   <p class="updated">Last updated: 29 November 2026</p>
 
   <h2>The short version</h2>
-  <p>The Lithium marketing site is a static site. It does not create accounts, process payments, or run an analytics tracker. The dashboard and registration forms on this site are interface demos and are not connected to a live account system.</p>
+  <p>The marketing site is static and does not run an analytics tracker. Discord sign-in is designed to create a Lithium website account through Supabase Auth. When Komerza checkout links are enabled, payment is completed on Komerza's hosted checkout, not on this site.</p>
 
   <h2>What the site loads</h2>
   <ul>
-    <li>The site loads the Montserrat font from Google Fonts. Google may receive your IP address and user agent as part of that request.</li>
+    <li>The site loads Manrope and IBM Plex Mono fonts from Google Fonts. Google may receive your IP address and browser information for those requests.</li>
     <li>The interface preview is served from this site. It runs locally in your browser and does not send your scripts anywhere.</li>
-    <li>The site contains links to Discord. Opening Discord is governed by Discord's own privacy policy.</li>
+    <li>When you choose Discord sign-in, Discord and Supabase process the authentication request. Lithium receives profile fields returned by Discord (such as your Discord user ID, username, and any shared email) to maintain your website account. Lithium does not receive your Discord password.</li>
+    <li>Supabase stores and manages the Lithium authentication session. Review Supabase's privacy information and Discord's privacy policy for their processing details.</li>
+    <li>Checkout links open Komerza. Payment details are entered on Komerza and are handled under Komerza's privacy and sales terms.</li>
   </ul>
 
   <h2>What the desktop app stores</h2>
   <ul>
     <li>Scripts you create or import are stored locally in the app's scripts and autoexec folders on your Windows machine.</li>
     <li>Editor preferences such as font size, tab size and theme are stored locally on your machine.</li>
-    <li>The app does not include a Lithium account, cloud sync or telemetry service.</li>
+    <li>The app does not currently consume the website account session or provide cloud sync.</li>
   </ul>
 
   <h2>Payments and accounts</h2>
-  <p>The site's plan buttons lead to the download section. No payment is taken on this site. If a purchase flow is connected in the future, the payment provider's terms and privacy policy will apply to the payment details you enter.</p>
+  <p>Plan buttons will open hosted Komerza checkout once product URLs are configured. Lithium does not collect payment card or bank details on this website. A completed payment is not yet linked to desktop-app access. For account access, contact us through Discord; for purchase data, use the provider's account and privacy processes.</p>
 
   <h2>Your choices</h2>
-  <p>You can clear the app's local data by deleting the scripts, autoexec and settings files the app writes, or by removing the app. You can block Google Fonts in your browser if you prefer.</p>
+  <p>You can revoke the Lithium OAuth connection from your Discord Authorized Apps settings. Contact Lithium through Discord if you need help with your website account. You can block third-party fonts in your browser if you prefer.</p>
 
   <h2>Contact</h2>
   <p>Privacy questions: <a href="https://discord.gg/projectlithium" target="_blank" rel="noopener">join the Discord</a>.</p>

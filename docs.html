@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#090a10">
+  <meta name="description" content="Lithium documentation is being prepared. Find current help and product details here.">
+  <title>Documentation · Lithium</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="lithium-design.css">
+  <style>
+    .docs-shell{min-height:100vh;display:flex;flex-direction:column}
+    .docs-nav{height:72px;border-bottom:1px solid var(--border);display:flex;align-items:center}
+    .docs-nav__inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .docs-main{width:min(1120px,calc(100% - 56px));margin:auto;padding:clamp(64px,10vw,130px) 0;flex:1}
+    .docs-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.7fr);gap:clamp(36px,8vw,100px);align-items:center}
+    .docs-copy{max-width:650px}
+    .docs-mark{width:46px;height:54px;object-fit:contain;margin-bottom:30px;filter:drop-shadow(0 0 22px rgba(165,148,255,.35))}
+    .docs-title{margin:0;font-size:clamp(44px,7vw,76px);line-height:1;letter-spacing:-.07em;font-weight:800;text-wrap:balance}
+    .docs-lead{max-width:580px;margin:22px 0 0;color:var(--muted);font-size:17px;line-height:1.8}
+    .docs-status{display:inline-flex;align-items:center;gap:9px;padding:8px 12px;margin:28px 0 0;border:1px solid var(--border-strong);border-radius:999px;color:#d6d1f3;background:rgba(165,148,255,.07);font:500 10px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+    .docs-status::before{content:"";width:7px;height:7px;border-radius:50%;background:#b3a7ff;box-shadow:0 0 12px rgba(179,167,255,.6)}
+    .docs-links{display:grid;gap:12px;padding:22px;border:1px solid var(--border);border-radius:16px;background:linear-gradient(145deg,rgba(20,23,33,.92),rgba(14,16,24,.98));box-shadow:var(--shadow)}
+    .docs-links h2{margin:0 0 4px;font-size:14px;letter-spacing:-.02em}
+    .docs-link{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;padding:0 14px;border:1px solid var(--border);border-radius:10px;color:#dce0ea;background:rgba(255,255,255,.02);font-size:13px;font-weight:700;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+    .docs-link:hover{transform:translateY(-1px);border-color:var(--border-strong);background:rgba(255,255,255,.05)}
+    .docs-link span:last-child{color:var(--violet);font-size:17px}
+    .docs-footer{padding:22px 0;border-top:1px solid var(--border);color:var(--dim);font-size:12px}
+    @media(max-width:760px){.docs-main{width:calc(100% - 36px)}.docs-grid{grid-template-columns:1fr}.docs-nav{height:64px}.docs-links{max-width:540px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <div class="docs-shell">
+    <header class="docs-nav"><div class="container docs-nav__inner">
+      <a class="brand" href="index.html" aria-label="Lithium home"><img class="brand__mark" src="lithium-bolt.png" alt="" width="20" height="24"><span class="brand__word">LITH<span>I</span>UM</span></a>
+      <a class="btn btn--ghost btn--sm" href="index.html">Back to home</a>
+    </div></header>
+    <main class="docs-main">
+      <div class="docs-grid">
+        <section class="docs-copy" aria-labelledby="docsTitle">
+          <img class="docs-mark" src="lithium-bolt.png" alt="" width="46" height="54">
+          <p class="eyebrow">Lithium documentation</p>
+          <h1 class="docs-title" id="docsTitle">Good docs are<br>worth the wait.</h1>
+          <p class="docs-lead">The documentation library is being prepared. For now, the FAQ has current product and setup notes, and the community page is the place to ask for help.</p>
+          <span class="docs-status">Documentation in progress</span>
+        </section>
+        <nav class="docs-links" aria-label="Available help">
+          <h2>Find help now</h2>
+          <a class="docs-link" href="index.html#faq"><span>Frequently asked questions</span><span aria-hidden="true">↗</span></a>
+          <a class="docs-link" href="terms.html"><span>Terms and product limitations</span><span aria-hidden="true">↗</span></a>
+          <a class="docs-link" href="privacy.html"><span>Privacy information</span><span aria-hidden="true">↗</span></a>
+          <a class="docs-link" href="https://discord.gg/projectlithium" target="_blank" rel="noopener"><span>Ask in the community</span><span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </main>
+    <footer class="docs-footer"><div class="container">Lithium is an independent project and is not affiliated with Roblox Corporation. Use of third-party executors may put Roblox accounts at risk.</div></footer>
+  </div>
+</body>
+</html>

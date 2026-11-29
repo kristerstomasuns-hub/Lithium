@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#090a10">
+  <meta name="description" content="Create your Lithium website account using Discord.">
+  <title>Create account · Lithium</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="lithium-design.css">
+  <link rel="stylesheet" href="lithium-auth.css">
+</head>
+<body>
+  <header class="account-topbar"><div class="account-topbar__inner">
+    <a class="brand" href="index.html" aria-label="Lithium home"><img class="brand__mark" src="lithium-bolt.png" alt="" width="20" height="24"><span class="brand__word">LITH<span>I</span>UM</span></a>
+    <a class="back-home" href="dashboard.html"><span aria-hidden="true">←</span> Back to sign in</a>
+  </div></header>
+  <main class="auth-layout" data-auth-view="login">
+    <aside class="auth-story" aria-label="About Lithium accounts"><div class="auth-story__content">
+      <p class="auth-eyebrow"><span class="auth-eyebrow__line"></span> GET STARTED</p>
+      <h1>One Discord.<br><em>Your Lithium account.</em></h1>
+      <p class="auth-story__lead">Your first Discord sign-in creates your Lithium website account automatically. Return with the same Discord account whenever you sign in.</p>
+      <ul class="auth-points"><li><span class="auth-point__mark">01</span><span>Continue with Discord</span></li><li><span class="auth-point__mark">02</span><span>Approve the requested profile access</span></li><li><span class="auth-point__mark">03</span><span>Return to your Lithium account page</span></li></ul>
+    </div><p class="auth-story__legal">Discord handles your password and authentication. Lithium does not receive your Discord password.</p></aside>
+    <section class="auth-panel" aria-labelledby="authTitle">
+      <div class="auth-panel__head"><span class="auth-panel__mark" aria-hidden="true">ϟ</span><p class="auth-panel__eyebrow">NEW ACCOUNT</p><h2 id="authTitle">Create account</h2><p class="auth-panel__sub">No separate Lithium password is needed.</p></div>
+      <p class="auth-message" id="authMessage" role="status" aria-live="polite">Discord sign-in is being configured. You can create an account when setup is complete.</p>
+      <button class="auth-submit discord-submit" type="button" data-discord-login data-idle-label="Create account with Discord" disabled><svg class="discord-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M19.7 5.2A18 18 0 0 0 15.3 3.8l-.6 1.2a16.5 16.5 0 0 0-5.4 0l-.6-1.2a18 18 0 0 0-4.4 1.4C1.5 9.4.7 13.5 1.1 17.5a18.2 18.2 0 0 0 5.5 2.8l1.2-2a11.7 11.7 0 0 1-1.8-.9l.4-.3c3.5 1.6 7.3 1.6 10.8 0l.4.3a11.7 11.7 0 0 1-1.8.9l1.2 2a18.2 18.2 0 0 0 5.5-2.8c.5-4.6-.8-8.6-3.6-12.3ZM8.7 15.3c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Zm6.6 0c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Z"/></svg><span data-button-label>Create account with Discord</span><span aria-hidden="true">↗</span></button>
+      <p class="auth-switch">Already have an account? <a href="dashboard.html">Sign in</a></p>
+      <p class="auth-footnote">Purchases are completed separately through Komerza checkout when the store links are configured.</p>
+    </section>
+  </main>
+  <footer class="account-footer"><span>© Lithium</span><span><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="docs.html">Help</a></span></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="lithium-auth.js" defer></script>
+  <script>if (!location.search) history.replaceState(null, '', 'create-account.html?mode=create');</script>
+</body>
+</html>

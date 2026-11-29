@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#090a10">
+  <meta name="description" content="Your Lithium account linked with Discord."><title>Your account · Lithium</title>
+  <link rel="icon" href="favicon.ico" sizes="any"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap"><link rel="stylesheet" href="lithium-design.css"><link rel="stylesheet" href="lithium-auth.css">
+</head>
+<body>
+  <header class="account-topbar"><div class="account-topbar__inner"><a class="brand" href="index.html" aria-label="Lithium home"><img class="brand__mark" src="lithium-bolt.png" alt="" width="20" height="24"><span class="brand__word">LITH<span>I</span>UM</span></a><a class="back-home" href="index.html"><span aria-hidden="true">←</span> Back to site</a></div></header>
+  <main class="auth-layout" data-auth-view="account">
+    <aside class="auth-story" aria-label="Lithium account"><div class="auth-story__content"><p class="auth-eyebrow"><span class="auth-eyebrow__line"></span> ACCOUNT PORTAL</p><h1>Good to have<br><em>you here.</em></h1><p class="auth-story__lead">Your Lithium account is connected to Discord. Use the same Discord profile to return.</p><div class="account-preview" aria-hidden="true"><div class="account-preview__top"><span class="account-preview__bolt">ϟ</span><span>ACCOUNT STATUS</span><span class="account-preview__status">CONNECTED</span></div><div class="account-preview__line account-preview__line--wide"></div><div class="account-preview__line account-preview__line--short"></div><div class="account-preview__bottom"><span>DISCORD SIGN-IN</span><span class="account-preview__dots"><i></i><i></i><i></i></span></div></div></div><p class="auth-story__legal">A website sign-in does not currently activate or verify desktop-app access.</p></aside>
+    <section class="auth-panel" aria-labelledby="authTitle">
+      <div class="auth-panel__head"><span class="auth-panel__mark" aria-hidden="true">ϟ</span><p class="auth-panel__eyebrow">SIGNED IN</p><h2 id="authTitle">Your account</h2><p class="auth-panel__sub">Your identity is provided by Discord.</p></div>
+      <p class="auth-message" id="authMessage" role="status" aria-live="polite">Checking your account session…</p>
+      <div class="account-summary"><div class="account-summary__row"><span class="account-summary__label">Discord name</span><span class="account-summary__value" id="discordUsername">Loading…</span></div><div class="account-summary__row"><span class="account-summary__label">Discord account ID</span><span class="account-summary__value" id="discordUserId">Loading…</span></div></div>
+      <div class="account-actions"><a class="auth-submit" href="index.html#pricing"><span>Review access plans</span><span aria-hidden="true">→</span></a><button class="auth-secondary" type="button" id="signOutButton" disabled>Sign out</button></div>
+      <p class="auth-footnote">Checkout takes place on Komerza. A completed purchase is not yet linked to desktop-app entitlement checks.</p>
+    </section>
+  </main>
+  <footer class="account-footer"><span>© Lithium</span><span><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="docs.html">Help</a></span></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="lithium-auth.js" defer></script>
+</body>
+</html>

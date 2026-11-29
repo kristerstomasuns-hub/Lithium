@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <script>document.documentElement.classList.add('js');</script>
 <style>
 /* ==========================================================================
@@ -436,6 +436,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   .js [data-reveal].is-visible{animation:none!important}
 }
 </style>
+<link rel="stylesheet" href="lithium-design.css">
 </head>
 <body>
 
@@ -473,7 +474,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     </nav>
     <div class="nav__actions">
       <a class="btn btn--ghost btn--sm" href="dashboard.html" id="dashboardBtn" title="Sign in">Sign in</a>
-      <a class="btn btn--primary btn--sm" href="#download"><svg class="icon icon--win" aria-hidden="true"><use href="#i-windows"/></svg> Download</a>
+      <a class="btn btn--primary btn--sm" href="#pricing"><svg class="icon icon--win" aria-hidden="true"><use href="#i-windows"/></svg> View plans</a>
       <button class="nav__toggle" type="button" id="navToggle" aria-label="Open menu" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -489,21 +490,22 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="container hero__inner">
     <div class="status">
       <span class="status__dot" aria-hidden="true"></span>
-      <span>Version 1.0.0 <span class="status__sep" aria-hidden="true">·</span> Windows 10/11</span>
+      <span><strong>WINDOWS 10 / 11</strong><span class="status__sep" aria-hidden="true">·</span> LITHIUM 1.0.0</span>
     </div>
-    <h1>A clean Luau executor<br>for Windows.</h1>
-    <p class="hero__lead">A lightweight Windows executor with script tabs, autoexec and a clean editor. Open it, paste a script, and run.</p>
+    <h1>A focused workspace<br>for <em>Luau scripts.</em></h1>
+    <p class="hero__lead">Script tabs, AutoExec and a clean editor in one lightweight Windows app. Explore the interface, compare access terms, and decide whether Lithium fits your setup.</p>
     <div class="hero__actions">
-      <a class="btn btn--primary" href="#pricing">Choose a plan</a>
-      <a class="btn btn--ghost" href="https://discord.gg/projectlithium" target="_blank" rel="noopener"><svg class="icon icon--discord" aria-hidden="true"><use href="#i-discord"/></svg> Discord</a>
+      <a class="btn btn--primary" href="#pricing">Explore access plans <span class="btn__arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn--ghost" href="#preview">Try the web demo</a>
     </div>
+    <p class="hero__risk">Independent third-party software. Roblox does not permit third-party executors; using one may put your account at risk.</p>
   </div>
 
   <!-- LIVE INTERFACE PREVIEW -->
   <div class="container preview" id="preview" data-reveal>
     <div class="preview__head">
       <span class="preview__label"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-bolt"/></svg> Interface preview</span>
-      <span class="preview__live"><span class="live-dot" aria-hidden="true"></span> Interactive demo — simulated Roblox backend</span>
+      <span class="preview__live"><span class="live-dot" aria-hidden="true"></span> Work in progress · simulated Roblox backend</span>
     </div>
     <div class="preview__frame">
       <div id="demo-viewport">
@@ -515,7 +517,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <a href="app/index.html" target="_blank" rel="noopener">Desktop interface · Open full size →</a>
     </div>
     <div class="preview__foot">
-      <span>Simulated execution — press ▶ in the rail or Ctrl+Enter. The desktop app connects to Roblox.</span>
+      <span>Explore the interface and try its simulated controls. Roblox execution is not available in this browser demo.</span>
       <a href="app/index.html" target="_blank" rel="noopener">Open full size <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
     </div>
   </div>
@@ -588,14 +590,14 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="section__head" data-reveal>
       <p class="eyebrow">Pricing</p>
       <h2 class="section__title">Simple pricing</h2>
-      <p class="section__lead">Full executor access. Pick the term that suits you.</p>
+      <p class="section__lead">Choose your access term. Payment will open on Komerza's hosted checkout.</p>
     </div>
     <div class="plans" data-stagger>
       <article class="plan" data-reveal>
         <div class="plan__head"><h3 class="plan__name">Starter</h3></div>
         <p class="plan__tagline">Perfect for testing</p>
         <div class="plan__price-row"><span class="plan__price" data-price="5">$5</span><span class="plan__period">/ 7 days</span></div>
-        <a class="btn btn--ghost" href="#download">Get Starter — $5 / 7 days</a>
+        <a class="btn btn--ghost" href="#pricing" data-komerza-plan="starter" data-komerza-label="Continue to Komerza — Starter" aria-disabled="true">Checkout setup in progress</a>
         <div class="plan__divider"></div>
         <ul class="plan__features">
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Full script execution</span></li>
@@ -610,7 +612,7 @@ button{font:inherit;color:inherit;cursor:pointer}
         <div class="plan__head"><h3 class="plan__name">Pro</h3></div>
         <p class="plan__tagline">30 days of access</p>
         <div class="plan__price-row"><span class="plan__price" data-price="10">$10</span><span class="plan__period">/ 30 days</span></div>
-        <a class="btn btn--primary" href="#download">Get Pro — $10 / 30 days</a>
+        <a class="btn btn--primary" href="#pricing" data-komerza-plan="pro" data-komerza-label="Continue to Komerza — Pro" aria-disabled="true">Checkout setup in progress</a>
         <div class="plan__divider"></div>
         <ul class="plan__features">
           <li class="plan__feature--plus"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Everything in Starter</span></li>
@@ -624,7 +626,7 @@ button{font:inherit;color:inherit;cursor:pointer}
         <div class="plan__head"><h3 class="plan__name">Lifetime</h3></div>
         <p class="plan__tagline">Pay once, keep it</p>
         <div class="plan__price-row"><span class="plan__price" data-price="20">$20</span><span class="plan__period">/ one-time</span></div>
-        <a class="btn btn--ghost" href="#download">Get Lifetime — $20</a>
+        <a class="btn btn--ghost" href="#pricing" data-komerza-plan="lifetime" data-komerza-label="Continue to Komerza — Lifetime" aria-disabled="true">Checkout setup in progress</a>
         <div class="plan__divider"></div>
         <ul class="plan__features">
           <li class="plan__feature--plus"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Everything in Pro</span></li>
@@ -635,7 +637,7 @@ button{font:inherit;color:inherit;cursor:pointer}
         </ul>
       </article>
     </div>
-    <p class="plans__note">1 PC per licence · access ends when the term ends · lifetime is one-time, no renewal · no warranty — see <a href="terms.html">Terms</a>.</p>
+    <p class="plans__note" id="checkoutStatus" role="status" aria-live="polite">Komerza product links will be enabled here when the store is configured. <span>1 PC per licence · see <a href="terms.html">Terms</a>.</span></p>
   </div>
 </section>
 
@@ -714,9 +716,10 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="cta" data-reveal>
       <p class="eyebrow eyebrow--center">Download</p>
       <h2>Get Lithium</h2>
-      <p class="cta__lead">Download for Windows 10/11, then create your account in the app. Already set up? Sign in. Only download Lithium from this page or our Discord.</p>
+      <p class="cta__lead">Download for Windows 10/11 from the official source. Sign in with Discord for your website account; paid access will be delivered through the configured Komerza products.</p>
       <div class="cta__actions">
         <a class="btn btn--primary" href="downloads/Lithium-1.0.0.exe" download><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download for Windows</a>
+        <a class="btn btn--ghost" href="dashboard.html">Open account portal</a>
         <a class="btn btn--ghost" href="https://discord.gg/projectlithium" target="_blank" rel="noopener"><svg class="icon icon--discord" aria-hidden="true"><use href="#i-discord"/></svg> Join the Discord</a>
       </div>
       <div class="cta__meta"><span>Version 1.0.0</span><span>Windows</span><span>From $5 / 7 days</span><span>Updated November 29, 2026</span></div>
@@ -759,7 +762,7 @@ button{font:inherit;color:inherit;cursor:pointer}
         <a href="#changelog">Changelog</a>
         <a href="#faq">FAQ</a>
         <a href="https://discord.gg/projectlithium" target="_blank" rel="noopener">Discord</a>
-        <a href="#faq">Docs</a>
+        <a href="docs.html">Docs <span class="footer__soon">Soon</span></a>
         <a href="terms.html">Terms</a>
         <a href="privacy.html">Privacy</a>
       </div>
@@ -964,5 +967,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   });
 })();
 </script>
+<script src="komerza-config.js"></script>
+<script src="komerza-checkout.js" defer></script>
 </body>
 </html>
