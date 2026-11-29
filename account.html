@@ -257,10 +257,10 @@ main{flex:1;padding:56px 0 72px}
         <div class="dl">
           <span class="dl__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M4.5 20h15"/></svg></span>
           <span class="dl__text"><strong>Lithium for Windows</strong><span>v1.0.0 · 9.1 MB · Windows 10/11</span></span>
-          <a class="btn btn--primary" href="downloads/Lithium-1.0.0.exe" download>
+          <button class="btn btn--primary" type="button" data-soon title="Downloads open soon">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.6 10.6 4.5v7.1H3zM11.8 4.35 21 3v8.6h-9.2zM3 12.8h7.6v7.1L3 18.8zM11.8 12.8H21V21l-9.2-1.35z"/></svg>
             Download
-          </a>
+          </button>
         </div>
         <p class="hint">Only download Lithium from this site or our Discord. The build is unsigned, so Windows may show a SmartScreen warning the first time.</p>
       </section>
@@ -337,5 +337,18 @@ main{flex:1;padding:56px 0 72px}
 <script src="supabase-config.js?v=202611291940"></script>
 <script src="lithium-auth.js?v=202611291940" defer></script>
 <script src="account.js?v=202611291940" defer></script>
+
+<script>
+/* Downloads are paused: buttons stay visible but just say "Coming soon". */
+document.querySelectorAll('[data-soon]').forEach(function (btn) {
+  var original = btn.innerHTML, timer = null;
+  btn.addEventListener('click', function (e) {
+    e.preventDefault();
+    clearTimeout(timer);
+    btn.textContent = 'Coming soon';
+    timer = setTimeout(function () { btn.innerHTML = original; }, 1600);
+  });
+});
+</script>
 </body>
 </html>

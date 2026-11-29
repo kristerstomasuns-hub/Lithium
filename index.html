@@ -815,7 +815,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <h2 class="title">Get Lithium</h2>
       <p class="lead">Download for Windows 10/11 from the official source.</p>
       <div class="cta__actions">
-        <a class="btn btn--primary" href="downloads/Lithium-1.0.0.exe" download><svg class="icon icon--dl" aria-hidden="true"><use href="#i-download"/></svg> Download for Windows</a>
+        <button class="btn btn--primary" type="button" data-soon title="Downloads open soon"><svg class="icon icon--dl" aria-hidden="true"><use href="#i-download"/></svg> Download for Windows</button>
         <a class="btn btn--ghost" href="https://discord.gg/projectlithium" target="_blank" rel="noopener"><svg class="icon icon--discord" aria-hidden="true"><use href="#i-discord"/></svg> Join the Discord</a>
         <a class="btn btn--ghost" href="dashboard.html">Open account portal</a>
       </div>
@@ -1354,6 +1354,19 @@ button{font:inherit;color:inherit;cursor:pointer}
     scroller.add(event.data.top || 0);
   });
 })();
+</script>
+
+<script>
+/* Downloads are paused: buttons stay visible but just say "Coming soon". */
+document.querySelectorAll('[data-soon]').forEach(function (btn) {
+  var original = btn.innerHTML, timer = null;
+  btn.addEventListener('click', function (e) {
+    e.preventDefault();
+    clearTimeout(timer);
+    btn.textContent = 'Coming soon';
+    timer = setTimeout(function () { btn.innerHTML = original; }, 1600);
+  });
+});
 </script>
 </body>
 </html>
