@@ -31,9 +31,9 @@ button{font:inherit;color:inherit}
 .brand b{font-size:14px;font-weight:600;letter-spacing:.26em}
 .brand b span{color:var(--violet-hi)}
 .top__right{display:flex;align-items:center;gap:10px}
-.chip{display:inline-flex;align-items:center;gap:9px;padding:4px 12px 4px 4px;border:1px solid var(--line-2);border-radius:999px;background:rgba(255,255,255,.03);font-size:13.5px;max-width:220px}
+.chip{display:inline-flex;align-items:center;gap:9px;padding:4px 12px 4px 4px;border:1px solid var(--line-2);border-radius:8px;background:rgba(255,255,255,.03);font-size:13.5px;max-width:220px}
 .chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pill-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:0 16px;border:1px solid var(--line-2);border-radius:999px;background:rgba(255,255,255,.03);font-size:13.5px;color:#e4e2ec;cursor:pointer;transition:background .25s,border-color .25s}
+.pill-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:0 16px;border:1px solid var(--line-2);border-radius:8px;background:rgba(255,255,255,.03);font-size:13.5px;color:#e4e2ec;cursor:pointer;transition:background .25s,border-color .25s}
 .pill-btn:hover:not(:disabled){background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22)}
 .pill-btn:disabled{opacity:.5;cursor:default}
 
@@ -53,7 +53,7 @@ main{flex:1;padding:56px 0 72px}
 .hero h1{margin:0;font-size:clamp(30px,4.6vw,44px);line-height:1.05;letter-spacing:-.04em;font-weight:600;overflow-wrap:anywhere}
 .hero__meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:10px;font-size:14px;color:var(--muted)}
 .hero__meta code{font-family:var(--mono);font-size:12.5px;color:var(--dim)}
-.badge{display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border-radius:999px;border:1px solid rgba(52,211,153,.3);background:rgba(52,211,153,.08);color:#a7f3d0;font-size:12.5px}
+.badge{display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border-radius:8px;border:1px solid rgba(52,211,153,.3);background:rgba(52,211,153,.08);color:#a7f3d0;font-size:12.5px}
 .badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
 
 .notice{margin:0 0 22px;padding:12px 16px;border:1px solid rgba(167,139,250,.25);border-radius:7px;background:rgba(139,92,246,.07);color:#d6d1ea;font-size:14px}
@@ -91,7 +91,7 @@ main{flex:1;padding:56px 0 72px}
 .buy__email[hidden]{display:none}
 .buy__actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 
-.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 20px;border:1px solid transparent;border-radius:999px;font-size:14px;font-weight:500;white-space:nowrap;cursor:pointer;transition:transform .35s var(--ease),background .25s,border-color .25s,box-shadow .35s var(--ease)}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 20px;border:1px solid transparent;border-radius:8px;font-size:14px;font-weight:500;white-space:nowrap;cursor:pointer;transition:transform .35s var(--ease),background .25s,border-color .25s,box-shadow .35s var(--ease)}
 .btn svg{width:16px;height:16px}
 .btn--primary{background:#fff;color:#0a0810;box-shadow:0 10px 30px -10px rgba(167,139,250,.6)}
 .btn--primary:hover{transform:translateY(-1px);box-shadow:0 16px 40px -10px rgba(167,139,250,.8)}
@@ -100,7 +100,7 @@ main{flex:1;padding:56px 0 72px}
 .btn[aria-disabled="true"]{opacity:.55;pointer-events:none;box-shadow:none}
 
 /* small pill button inside stat cards */
-.mini-btn{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:7px 14px;border-radius:999px;background:#fff;color:#0a0810;font-size:13px;font-weight:500;box-shadow:0 8px 22px -10px rgba(167,139,250,.7);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.mini-btn{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:7px 14px;border-radius:8px;background:#fff;color:#0a0810;font-size:13px;font-weight:500;box-shadow:0 8px 22px -10px rgba(167,139,250,.7);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
 .mini-btn:hover{transform:translateY(-1px);box-shadow:0 12px 28px -10px rgba(167,139,250,.9)}
 .mini-btn span{transition:transform .35s var(--ease)}
 .mini-btn:hover span{transform:translateX(3px)}
@@ -116,7 +116,7 @@ main{flex:1;padding:56px 0 72px}
 .redeem h2{margin:0}
 .redeem__sub{margin:6px 0 18px;font-size:14px;color:var(--muted)}
 .redeem__form{display:flex;gap:10px}
-.redeem__input{flex:1;min-width:0;height:50px;padding:0 18px;border:1px solid var(--line-2);border-radius:999px;background:rgba(0,0,0,.35);color:#fff;font-family:var(--mono);font-size:15px;letter-spacing:.06em;outline:none;transition:border-color .25s,box-shadow .25s}
+.redeem__input{flex:1;min-width:0;height:50px;padding:0 18px;border:1px solid var(--line-2);border-radius:8px;background:rgba(0,0,0,.35);color:#fff;font-family:var(--mono);font-size:15px;letter-spacing:.06em;outline:none;transition:border-color .25s,box-shadow .25s}
 .redeem__input::placeholder{color:#57526a}
 .redeem__input:focus{border-color:rgba(167,139,250,.6);box-shadow:0 0 0 4px rgba(139,92,246,.15)}
 .redeem__btn{min-width:120px;height:50px}
@@ -158,7 +158,7 @@ main{flex:1;padding:56px 0 72px}
 .details dt{color:var(--dim)}
 .details dd{margin:0;text-align:right;color:#e4e2ec;overflow-wrap:anywhere}
 .details code{font-family:var(--mono);font-size:12.5px}
-.copy{margin-left:8px;padding:2px 8px;border:1px solid var(--line-2);border-radius:999px;background:none;font-size:11.5px;color:var(--muted);cursor:pointer}
+.copy{margin-left:8px;padding:2px 8px;border:1px solid var(--line-2);border-radius:8px;background:none;font-size:11.5px;color:var(--muted);cursor:pointer}
 .copy:hover{color:#fff;border-color:rgba(255,255,255,.25)}
 
 .foot{border-top:1px solid var(--line)}
