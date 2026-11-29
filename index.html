@@ -26,7 +26,7 @@
    ========================================================================== */
 :root{
   --bg:#050407;
-  --surface:rgba(255,255,255,.025);
+  --surface:rgba(13,12,18,.9);
   --surface-solid:#0b0910;
   --line:rgba(255,255,255,.07);
   --line-2:rgba(255,255,255,.12);
@@ -101,8 +101,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn--primary:hover{box-shadow:0 0 0 1px rgba(255,255,255,.2),0 12px 28px -12px rgba(167,139,250,.42)}
 .btn:hover .icon--arrow{transform:translateX(3px)}
 .btn:hover .icon--dl{transform:translateY(2px)}
-.btn--ghost{background:rgba(255,255,255,.04);border-color:var(--line-2);color:#ecebf1}
-.btn--ghost:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22)}
+.btn--ghost{background:rgba(18,16,24,.88);border-color:var(--line-2);color:#ecebf1}
+.btn--ghost:hover{background:rgba(28,26,36,.92);border-color:rgba(255,255,255,.22)}
 .btn--sm{padding:10px 16px;min-height:40px;font-size:13.5px}
 .btn--block{width:100%}
 
@@ -362,7 +362,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .release time{display:block;font-size:12.5px;color:var(--dim)}
 .faq{display:flex;flex-direction:column;gap:10px}
 .faq__item{border:1px solid var(--line);border-radius:8px;background:var(--surface);transition:border-color .4s,background .4s}
-.faq__item.is-open{border-color:var(--line-2);background:rgba(255,255,255,.04)}
+.faq__item.is-open{border-color:var(--line-2);background:rgba(18,16,24,.94)}
 .faq__q{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;padding:22px 24px;background:none;border:0;text-align:left;font-size:16.5px;font-weight:500;color:var(--text)}
 .faq__q i{position:relative;flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--line-2);transition:transform .5s var(--ease),background .4s,border-color .4s}
 .faq__q i::before,.faq__q i::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.5px;border-radius:2px;background:#fff;transform:translate(-50%,-50%)}
