@@ -51,8 +51,13 @@
     }
 
     if (ent.role_synced) {
-      $('roleValue').textContent = 'Given';
-      $('roleSub').textContent = PLAN_NAMES[ent.plan] + ' role in our Discord';
+      var tag = document.createElement('span');
+      tag.className = 'role-tag role-tag--' + ent.plan;
+      var ico = document.createElement('img');
+      ico.src = 'images/plan-' + ent.plan + '.svg'; ico.alt = ''; ico.width = 22; ico.height = 22;
+      tag.append(ico, PLAN_NAMES[ent.plan] || ent.plan);
+      $('roleValue').replaceChildren(tag);
+      $('roleSub').textContent = 'Given in our Discord';
     } else {
       $('roleValue').textContent = 'Pending';
       $('roleSub').innerHTML = '<a href="' + DISCORD_INVITE + '" target="_blank" rel="noopener" style="color:var(--violet-hi)">Join our Discord</a> · <button class="link-btn" type="button" id="roleRetry">Check again</button>';

@@ -78,6 +78,14 @@ main{flex:1;padding:56px 0 72px}
 .card__head a:hover{color:#ddd6fe}
 .stat__label{font-size:12.5px;color:var(--dim)}
 .stat__value{margin-top:6px;font-size:22px;font-weight:600;letter-spacing:-.02em}
+.role-tag{display:inline-flex;align-items:center;gap:8px;padding:3px 12px 3px 4px;border-radius:8px;border:1px solid var(--rc-b);background:var(--rc-bg);color:var(--rc);font-size:17px;font-weight:600;letter-spacing:-.01em;vertical-align:middle}
+.role-tag img{width:24px;height:24px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}
+.role-tag--starter{--rc:#d4d6e4;--rc-bg:rgba(180,184,204,.1);--rc-b:rgba(180,184,204,.28)}
+.role-tag--pro{--rc:#c4b5fd;--rc-bg:rgba(139,92,246,.12);--rc-b:rgba(167,139,250,.35)}
+.role-tag--lifetime{--rc:#fdba74;--rc-bg:rgba(249,115,22,.1);--rc-b:rgba(251,146,60,.35)}
+html[data-theme="light"] .role-tag--starter{--rc:#3f4256;--rc-bg:rgba(63,66,86,.07)}
+html[data-theme="light"] .role-tag--pro{--rc:#5b21b6;--rc-bg:rgba(139,92,246,.1)}
+html[data-theme="light"] .role-tag--lifetime{--rc:#c2410c;--rc-bg:rgba(249,115,22,.1)}
 .stat__sub{margin-top:2px;font-size:13px;color:var(--muted)}
 .dot{display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;vertical-align:2px}
 .dot--ok{background:var(--green);box-shadow:0 0 5px rgba(52,211,153,.2)}
@@ -373,7 +381,7 @@ main{flex:1;padding:56px 0 72px}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js?v=202611300330"></script>
 <script src="lithium-auth.js?v=202611300330" defer></script>
-<script src="account.js?v=202611300330" defer></script>
+<script src="account.js?v=202611300340" defer></script>
 
 <script>
 /* Downloads are paused: buttons stay visible but just say "Coming soon". */
