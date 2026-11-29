@@ -23,8 +23,9 @@ Supabase → **SQL Editor** → New query → paste all of `supabase/migrations/
 
 1. Discord Developer Portal → your app (the one used for sign-in is fine) → **Bot** → **Reset Token** → copy it. Never put it on the website.
 2. **OAuth2 → URL Generator**: scopes `bot`; permissions **Manage Roles** and **Create Instant Invite**. Open the URL and add the bot to your server.
-3. In your server: create roles **Starter**, **Pro**, **Lifetime**. In Server Settings → Roles, **drag the bot's role above these three** (Discord blocks it otherwise).
-4. Turn on Developer Mode (User Settings → Advanced). Right-click your server → **Copy Server ID**; right-click each role → **Copy Role ID**.
+3. Give the bot **View Channel**, **Send Messages** and **Embed Links** in your sales channel (it posts "🛒 New purchase" there).
+4. In your server: create roles **Starter**, **Pro**, **Lifetime**. In Server Settings → Roles, **drag the bot's role above these three** (Discord blocks it otherwise).
+5. Turn on Developer Mode (User Settings → Advanced). Right-click your server → **Copy Server ID**; right-click each role → **Copy Role ID**.
 
 ## 3. Edge Functions (5 min)
 
@@ -52,6 +53,7 @@ Then Supabase → **Edge Functions → Secrets**, add:
 | `KOMERZA_WEBHOOK_SECRETS` | Komerza webhook secret(s) from step 4, comma-separated if each variant has its own |
 | `CRON_SECRET` | any long random string you make up |
 | `SITE_URL` | optional, defaults to `https://lithium-exec.com` (used in DM buttons) |
+| `DISCORD_SALES_CHANNEL_ID` | optional, defaults to `1542554204307193977`; the channel where the bot posts each purchase |
 
 ## 4. Komerza (5 min)
 

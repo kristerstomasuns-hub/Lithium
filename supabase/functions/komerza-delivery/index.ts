@@ -146,6 +146,59 @@ function activatedMessage(plan: string, expiresAt: string | null, role: RoleResu
 // ---------------------------------------------------------------------------
 
 const PLANS = new Set(["starter", "pro", "lifetime"]);
+const SALES_CHANNEL_ID = Deno.env.get("DISCORD_SALES_CHANNEL_ID") ?? "1542554204307193977";
+
+function maskEmail(email: string | null): string {
+  if (!email) return "unknown";
+  const at = email.indexOf("@");
+  return at > 1 ? email[0] + "•••" + email.slice(at) : email;
+}
+
+function money(amount: unknown, currency: unknown): string {
+  const n = Number(amount);
+  if (!isFinite(n)) return "—";
+  const cur = String(currency || "USD").toUpperCase();
+  try {
+    return new Intl.NumberFormat("en-US", { style: "currency", currency: cur }).format(n);
+  } catch {
+    return `${n.toFixed(2)} ${cur}`;
+  }
+}
+
+/** Posts a "new purchase" message to the sales channel. */
+async function announceSale(info: {
+  plan: string;
+  quantity: number;
+  discordId: string | null;
+  email: string | null;
+  total: unknown;
+  currency: unknown;
+  orderId: string | null;
+}): Promise<boolean> {
+  if (!BOT_TOKEN || !SALES_CHANNEL_ID) return false;
+  const name = PLAN_NAMES[info.plan] ?? info.plan;
+  const buyer = info.discordId ? `<@${info.discordId}>` : `Not linked (${maskEmail(info.email)})`;
+  const res = await discord(`/channels/${SALES_CHANNEL_ID}/messages`, {
+    method: "POST",
+    body: JSON.stringify({
+      allowed_mentions: { parse: [] }, // show the name, don't ping anyone
+      embeds: [{
+        title: "🛒 New purchase",
+        color: VIOLET,
+        fields: [
+          { name: "Buyer", value: buyer, inline: true },
+          { name: "Plan", value: `${name}${info.quantity > 1 ? ` × ${info.quantity}` : ""}`, inline: true },
+          { name: "Paid", value: money(info.total, info.currency), inline: true },
+          { name: "Order", value: info.orderId ? `\`${info.orderId}\`` : "—", inline: false },
+        ],
+        footer: { text: "Lithium" },
+        timestamp: new Date().toISOString(),
+      }],
+    }),
+  });
+  if (!res.ok) console.error("Sales channel post failed", res.status, await res.text().catch(() => ""));
+  return res.ok;
+}
 const DURATIONS: Record<string, string> = { starter: "7-day", pro: "30-day", lifetime: "lifetime" };
 
 function keyMessage(plan: string, keys: string[]) {
@@ -236,7 +289,13 @@ Deno.serve(async (req) => {
     lineItemId?: string;
     quantity?: number;
     metadata?: Meta;
-    order?: { id?: string; customer?: { email?: string }; metadata?: Meta };
+    order?: {
+      id?: string;
+      totalPrice?: number | string;
+      currency?: string;
+      customer?: { email?: string; name?: string };
+      metadata?: Meta;
+    };
   };
   try {
     payload = JSON.parse(raw);
@@ -308,6 +367,27 @@ Deno.serve(async (req) => {
       }
     })());
   }
+
+  // 3) Tell the team in the sales channel (once per order line).
+  background((async () => {
+    const { data: claimed } = await admin
+      .from("license_keys")
+      .update({ sale_announced_at: new Date().toISOString() })
+      .eq("key", keys[0])
+      .is("sale_announced_at", null)
+      .select("key");
+    if (!claimed?.length) return; // already announced on an earlier try
+    const ok = await announceSale({
+      plan,
+      quantity,
+      discordId: account?.discord_id ?? null,
+      email,
+      total: payload.order?.totalPrice,
+      currency: payload.order?.currency,
+      orderId: payload.order?.id ?? null,
+    });
+    if (!ok) await admin.from("license_keys").update({ sale_announced_at: null }).eq("key", keys[0]);
+  })());
 
   const items = keys.map((key) => `${key} (redeem it at ${SITE_URL}/account.html while signed in with Discord)`);
   return new Response(JSON.stringify({ items }), {
