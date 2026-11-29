@@ -1,0 +1,112 @@
+/* Lithium background: slow indigo/blue particle network behind the page. */
+(function () {
+  if (window.__lithiumBg) return;
+  window.__lithiumBg = true;
+
+  var canvas = document.createElement('canvas');
+  canvas.className = 'lbg';
+  canvas.setAttribute('aria-hidden', 'true');
+  canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.2s ease';
+  var ctx = canvas.getContext('2d', { alpha: true });
+  if (!ctx) return;
+
+  var DPR = Math.min(window.devicePixelRatio || 1, 1.5);
+  var W = 0, H = 0, pts = [], LINK = 130, LINK2 = LINK * LINK;
+  var mouse = { x: -9999, y: -9999, on: false };
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var speed = calm ? 0.35 : 1;
+  var running = true, raf = 0, last = 0, scrollY = window.scrollY, drift = 0;
+
+  // indigo -> blue -> violet
+  var COLORS = [[129, 140, 248], [96, 165, 250], [167, 139, 250], [147, 197, 253]];
+
+  function size() {
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    LINK = W < 640 ? 100 : 130; LINK2 = LINK * LINK;
+    var target = Math.max(24, Math.min(90, Math.round(W * H / 17000)));
+    while (pts.length < target) pts.push(make(Math.random() * W, Math.random() * H));
+    if (pts.length > target) pts.length = target;
+  }
+
+  function make(x, y) {
+    var a = Math.random() * Math.PI * 2, v = 0.08 + Math.random() * 0.18;
+    return { x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 0.8 + Math.random() * 1.1, c: COLORS[(Math.random() * COLORS.length) | 0] };
+  }
+
+  function frame(now) {
+    raf = 0;
+    if (!running) return;
+    var dt = Math.min(48, now - (last || now)) / 16.67; last = now;
+
+    // scroll gives a gentle parallax drift
+    var sy = window.scrollY, ds = sy - scrollY; scrollY = sy;
+    drift = drift * 0.9 + ds * 0.012;
+
+    ctx.clearRect(0, 0, W, H);
+    var i, j, p, q, dx, dy, d2, k;
+
+    for (i = 0; i < pts.length; i++) {
+      p = pts[i];
+      p.x += p.vx * dt * speed;
+      p.y += (p.vy * speed - drift) * dt;
+      if (mouse.on) {
+        dx = mouse.x - p.x; dy = mouse.y - p.y; d2 = dx * dx + dy * dy;
+        if (d2 < 32000 && d2 > 1) { k = 0.006 * dt; p.x += dx * k * 0.15; p.y += dy * k * 0.15; }
+      }
+      if (p.x < -20) p.x = W + 20; else if (p.x > W + 20) p.x = -20;
+      if (p.y < -20) p.y = H + 20; else if (p.y > H + 20) p.y = -20;
+    }
+
+    ctx.lineWidth = 1;
+    for (i = 0; i < pts.length; i++) {
+      p = pts[i];
+      for (j = i + 1; j < pts.length; j++) {
+        q = pts[j]; dx = p.x - q.x; dy = p.y - q.y; d2 = dx * dx + dy * dy;
+        if (d2 < LINK2) {
+          k = 1 - Math.sqrt(d2) / LINK;
+          ctx.strokeStyle = 'rgba(' + p.c[0] + ',' + p.c[1] + ',' + p.c[2] + ',' + (k * 0.16).toFixed(3) + ')';
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+        }
+      }
+      if (mouse.on) {
+        dx = p.x - mouse.x; dy = p.y - mouse.y; d2 = dx * dx + dy * dy;
+        if (d2 < 32000) {
+          k = 1 - Math.sqrt(d2) / 179;
+          ctx.strokeStyle = 'rgba(165,180,252,' + (k * 0.28).toFixed(3) + ')';
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+        }
+      }
+    }
+    for (i = 0; i < pts.length; i++) {
+      p = pts[i];
+      ctx.fillStyle = 'rgba(' + p.c[0] + ',' + p.c[1] + ',' + p.c[2] + ',.55)';
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832); ctx.fill();
+    }
+    raf = requestAnimationFrame(frame);
+  }
+
+  function start() { if (!raf && running) { last = 0; raf = requestAnimationFrame(frame); } }
+
+  function init() {
+    document.body.insertBefore(canvas, document.body.firstChild);
+    size();
+    requestAnimationFrame(function () { canvas.style.opacity = '1'; });
+    start();
+    var t;
+    window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(size, 150); }, { passive: true });
+    window.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch') return;
+      mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = true;
+    }, { passive: true });
+    document.addEventListener('pointerleave', function () { mouse.on = false; });
+    window.addEventListener('blur', function () { mouse.on = false; });
+    document.addEventListener('visibilitychange', function () {
+      running = !document.hidden;
+      if (running) start(); else { cancelAnimationFrame(raf); raf = 0; }
+    });
+  }
+
+  if (document.body) init(); else document.addEventListener('DOMContentLoaded', init);
+})();
