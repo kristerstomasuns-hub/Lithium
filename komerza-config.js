@@ -1,7 +1,7 @@
-/* Public hosted-checkout URLs only. Add the exact product URLs from your Komerza store.
-   These are customer-facing links, never API keys or account credentials. */
+/* Public Komerza product pages for each plan (customer-facing links only,
+   never API keys). The account page's Checkout button opens these. */
 window.LITHIUM_KOMERZA_CHECKOUTS = {
-  starter: "",
-  pro: "",
-  lifetime: ""
+  starter: "https://lithiumexec.mykomerza.com/product?id=lithium-weekly",
+  pro: "https://lithiumexec.mykomerza.com/product?id=lithium-monthly",
+  lifetime: "https://lithiumexec.mykomerza.com/product?id=lithium-lifetime"
 };
