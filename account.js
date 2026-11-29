@@ -133,7 +133,9 @@
     if (!a) return;
     e.preventDefault();
     var box = $('redeem');
-    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    var aim = function () { var r = box.getBoundingClientRect(); return r.top + window.scrollY - (window.innerHeight - r.height) / 2; };
+    if (window.lithiumScroll) window.lithiumScroll.to(aim);
+    else box.scrollIntoView({ behavior: 'smooth', block: 'center' });
     setTimeout(function () {
       try { input.focus({ preventScroll: true }); } catch (err) { input.focus(); }
       box.classList.remove('is-flash'); void box.offsetWidth; box.classList.add('is-flash');
@@ -228,7 +230,9 @@
       redeemBtn.type = 'button'; redeemBtn.className = 'mini-btn'; redeemBtn.textContent = 'Redeem';
       redeemBtn.addEventListener('click', function () {
         input.value = k.key; refresh();
-        $('redeem').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        var rb = $('redeem');
+        if (window.lithiumScroll) window.lithiumScroll.to(function () { var r = rb.getBoundingClientRect(); return r.top + window.scrollY - (window.innerHeight - r.height) / 2; });
+        else rb.scrollIntoView({ behavior: 'smooth', block: 'center' });
         if (!button.disabled) form.requestSubmit ? form.requestSubmit() : button.click();
       });
       var copyBtn = document.createElement('button');
