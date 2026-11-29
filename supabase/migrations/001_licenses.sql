@@ -296,3 +296,6 @@ grant select on public.entitlements, public.redemptions to authenticated;
 revoke all on public.license_keys from anon, authenticated;
 grant all on public.license_keys, public.entitlements, public.redemptions to service_role;
 grant usage, select on all sequences in schema public to service_role;
+
+-- Make the Data API notice new columns/functions right away.
+notify pgrst, 'reload schema';
