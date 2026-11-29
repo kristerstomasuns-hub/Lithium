@@ -517,6 +517,69 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* 3D hover tilt */
 .tile,.plan{transform-style:preserve-3d}
 .is-tilting{transition:transform .15s linear!important}
+/* Compatibility (sUNC) */
+.compat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden}
+.compat__score{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:34px;border-right:1px solid var(--line);min-height:330px;overflow:hidden}
+.compat__score::before{content:"";position:absolute;inset:-40% -30% auto auto;width:360px;height:360px;background:radial-gradient(circle,rgba(139,92,246,.16),transparent 65%);pointer-events:none}
+.ring{position:absolute;top:30px;right:30px;width:92px;height:92px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke:rgba(255,255,255,.07);stroke-width:7}
+.ring .ring__fill{stroke:var(--violet-hi);stroke-linecap:round;stroke-dasharray:0 100;transition:stroke-dasharray 1.6s var(--ease)}
+.compat[data-state="done"] .ring .ring__fill{stroke:var(--green)}
+.compat__big{margin:0;font-size:clamp(72px,9vw,116px);font-weight:600;letter-spacing:-.06em;line-height:.9;font-variant-numeric:tabular-nums}
+.compat__big small{margin-left:4px;font-size:.32em;letter-spacing:0;color:var(--violet-hi)}
+.compat[data-state="done"] .compat__big small{color:var(--green)}
+.compat__cap{margin:14px 0 0;color:var(--muted);font-size:14px}
+.compat__bar{margin-top:20px;height:4px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden}
+.compat__bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--violet-hi));border-radius:inherit;transition:width 1.6s var(--ease)}
+.compat[data-state="done"] .compat__bar span{background:linear-gradient(90deg,#10b981,var(--green))}
+.compat[data-state="pending"] .compat__big small,.compat[data-state="pending"] .badge .icon,.compat[data-state="pending"] .ring__fill{display:none}
+.compat[data-state="pending"] .compat__big{color:var(--dim)}
+#compatLink[hidden]{display:none}
+.compat__result{padding:34px}
+.badge{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border:1px solid rgba(167,139,250,.3);border-radius:6px;background:rgba(139,92,246,.1);color:var(--violet-hi);font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.badge .icon{width:13px;height:13px;stroke-width:2.4}
+.compat[data-state="done"] .badge{border-color:rgba(52,211,153,.3);background:rgba(52,211,153,.08);color:var(--green)}
+.compat__result h3{margin:18px 0 8px;font-size:clamp(22px,2.2vw,28px);font-weight:600;letter-spacing:-.03em}
+.compat__result>p{margin:0;max-width:520px;color:var(--muted);font-size:15px;line-height:1.6}
+.compat__meta{margin:24px 0 20px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;max-width:520px}
+.compat__meta div{display:flex;justify-content:space-between;gap:16px;padding:11px 14px;font-size:14px}
+.compat__meta div+div{border-top:1px solid var(--line)}
+.compat__meta dt{color:var(--dim)}
+.compat__meta dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.cats{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;max-height:560px;transition:max-height .9s var(--ease)}
+.cats.is-open{max-height:2600px}
+.cat{padding:24px 26px 26px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface)}
+.cat:nth-child(3n){border-right:0}
+.cat header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+.cat h3{margin:0;font-size:16px;font-weight:600;letter-spacing:-.01em}
+.cat__n{font-family:var(--mono);font-size:12.5px;color:var(--dim)}
+.cat__n b{font-weight:500;color:var(--text)}
+.cat.is-full .cat__n b{color:var(--green)}
+.cat ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.cat li{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.cat li i{flex:none;width:14px;height:14px;border-radius:4px;border:1px solid var(--line-2);background:rgba(255,255,255,.03);transition:background .3s,border-color .3s}
+.cat li.ok i{border-color:transparent;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23050407' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/10px no-repeat}
+.cat li.fail i{border-color:transparent;background:#f87171 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23050407' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7 7 17'/%3E%3C/svg%3E") center/9px no-repeat}
+.cat li.fail{color:#fca5a5}
+.cats__fade{position:absolute;inset:auto 0 0;height:160px;background:linear-gradient(transparent,var(--bg));pointer-events:none;transition:opacity .5s}
+.cats.is-open .cats__fade{opacity:0}
+.cats__more{display:flex;justify-content:center;margin-top:-22px;position:relative;z-index:1}
+.cats.is-open+.cats__more{margin-top:18px}
+.compat__note{margin:26px auto 0;max-width:560px;text-align:center;color:var(--dim);font-size:13.5px;line-height:1.6}
+@media (max-width:900px){
+  .compat{grid-template-columns:1fr}
+  .compat__score{border-right:0;border-bottom:1px solid var(--line);min-height:260px}
+  .cats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cat:nth-child(3n){border-right:1px solid var(--line)}
+  .cat:nth-child(2n){border-right:0}
+}
+@media (max-width:560px){
+  .compat__score,.compat__result{padding:24px}
+  .cats{grid-template-columns:1fr}
+  .cat{border-right:0!important}
+}
+@media (prefers-reduced-motion:reduce){.ring .ring__fill,.compat__bar span,.cats{transition:none}}
 </style>
 </head>
 <body>
@@ -690,6 +753,89 @@ button{font:inherit;color:inherit;cursor:pointer}
   </div>
 </section>
 
+<!-- COMPATIBILITY -->
+<section class="section" id="compat">
+  <div class="container">
+    <div class="section__head" data-reveal>
+      <p class="eyebrow">Compatibility</p>
+      <h2 class="title">Checked against sUNC</h2>
+      <p class="lead">sUNC is an independent test that checks every executor global behaves like the real runtime, not just that it exists. Here is how Lithium does, function by function.</p>
+    </div>
+
+    <div class="compat" id="compatPanel" data-state="pending">
+      <div class="compat__score" data-reveal>
+        <div class="ring" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="ring__fill" id="compatRing" cx="60" cy="60" r="52" pathLength="100"/></svg></div>
+        <p class="compat__big"><span id="compatPct">–</span><small>%</small></p>
+        <p class="compat__cap">sUNC behavioural pass rate</p>
+        <div class="compat__bar"><span id="compatBar"></span></div>
+      </div>
+      <div class="compat__result" data-reveal>
+        <span class="badge" id="compatBadge"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Results pending</span></span>
+        <h3 id="compatHead">Full results are on the way.</h3>
+        <p id="compatText">We are running the latest build through sUNC. The full breakdown appears here as soon as it is done.</p>
+        <dl class="compat__meta">
+          <div><dt>Executor</dt><dd>Lithium</dd></div>
+          <div><dt>Globals passed</dt><dd id="compatPassed">– / 86</dd></div>
+          <div><dt>sUNC version</dt><dd id="compatVer">–</dd></div>
+          <div><dt>Run time</dt><dd id="compatTime">–</dd></div>
+          <div><dt>Tested</dt><dd id="compatDate">–</dd></div>
+        </dl>
+        <a class="btn btn--ghost btn--sm" id="compatLink" href="#" target="_blank" rel="noopener" hidden>View on sUNC <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
+      </div>
+    </div>
+
+    <div class="cats" id="compatCats" data-stagger>
+        <article class="cat" data-reveal>
+          <header><h3>Closures</h3><span class="cat__n"><b>–</b>/10</span></header>
+          <ul><li data-fn="checkcaller"><i aria-hidden="true"></i>checkcaller</li><li data-fn="clonefunction"><i aria-hidden="true"></i>clonefunction</li><li data-fn="getscriptclosure"><i aria-hidden="true"></i>getscriptclosure</li><li data-fn="hookfunction"><i aria-hidden="true"></i>hookfunction</li><li data-fn="iscclosure"><i aria-hidden="true"></i>iscclosure</li><li data-fn="islclosure"><i aria-hidden="true"></i>islclosure</li><li data-fn="isexecutorclosure"><i aria-hidden="true"></i>isexecutorclosure</li><li data-fn="newcclosure"><i aria-hidden="true"></i>newcclosure</li><li data-fn="getfunctionhash"><i aria-hidden="true"></i>getfunctionhash</li><li data-fn="restorefunction"><i aria-hidden="true"></i>restorefunction</li></ul>
+        </article>
+        <article class="cat" data-reveal>
+          <header><h3>Debug</h3><span class="cat__n"><b>–</b>/11</span></header>
+          <ul><li data-fn="debug.getconstant"><i aria-hidden="true"></i>debug.getconstant</li><li data-fn="debug.getconstants"><i aria-hidden="true"></i>debug.getconstants</li><li data-fn="debug.getinfo"><i aria-hidden="true"></i>debug.getinfo</li><li data-fn="debug.getproto"><i aria-hidden="true"></i>debug.getproto</li><li data-fn="debug.getprotos"><i aria-hidden="true"></i>debug.getprotos</li><li data-fn="debug.getstack"><i aria-hidden="true"></i>debug.getstack</li><li data-fn="debug.getupvalue"><i aria-hidden="true"></i>debug.getupvalue</li><li data-fn="debug.getupvalues"><i aria-hidden="true"></i>debug.getupvalues</li><li data-fn="debug.setconstant"><i aria-hidden="true"></i>debug.setconstant</li><li data-fn="debug.setstack"><i aria-hidden="true"></i>debug.setstack</li><li data-fn="debug.setupvalue"><i aria-hidden="true"></i>debug.setupvalue</li></ul>
+        </article>
+        <article class="cat" data-reveal>
+          <header><h3>Filesystem</h3><span class="cat__n"><b>–</b>/10</span></header>
+          <ul><li data-fn="readfile"><i aria-hidden="true"></i>readfile</li><li data-fn="writefile"><i aria-hidden="true"></i>writefile</li><li data-fn="appendfile"><i aria-hidden="true"></i>appendfile</li><li data-fn="loadfile"><i aria-hidden="true"></i>loadfile</li><li data-fn="isfile"><i aria-hidden="true"></i>isfile</li><li data-fn="delfile"><i aria-hidden="true"></i>delfile</li><li data-fn="makefolder"><i aria-hidden="true"></i>makefolder</li><li data-fn="isfolder"><i aria-hidden="true"></i>isfolder</li><li data-fn="delfolder"><i aria-hidden="true"></i>delfolder</li><li data-fn="listfiles"><i aria-hidden="true"></i>listfiles</li></ul>
+        </article>
+        <article class="cat" data-reveal>
+          <header><h3>Scripts</h3><span class="cat__n"><b>–</b>/10</span></header>
+          <ul><li data-fn="getscriptbytecode"><i aria-hidden="true"></i>getscriptbytecode</li><li data-fn="getscripthash"><i aria-hidden="true"></i>getscripthash</li><li data-fn="getscripts"><i aria-hidden="true"></i>getscripts</li><li data-fn="getrunningscripts"><i aria-hidden="true"></i>getrunningscripts</li><li data-fn="getscriptfromthread"><i aria-hidden="true"></i>getscriptfromthread</li><li data-fn="getcallingscript"><i aria-hidden="true"></i>getcallingscript</li><li data-fn="getsenv"><i aria-hidden="true"></i>getsenv</li><li data-fn="getloadedmodules"><i aria-hidden="true"></i>getloadedmodules</li><li data-fn="loadstring"><i aria-hidden="true"></i>loadstring</li><li data-fn="decompile"><i aria-hidden="true"></i>decompile</li></ul>
+        </article>
+        <article class="cat" data-reveal>
+          <header><h3>Instances</h3><span class="cat__n"><b>–</b>/10</span></header>
+          <ul><li data-fn="getinstances"><i aria-hidden="true"></i>getinstances</li><li data-fn="getnilinstances"><i aria-hidden="true"></i>getnilinstances</li><li data-fn="gethui"><i aria-hidden="true"></i>gethui</li><li data-fn="getconnections"><i aria-hidden="true"></i>getconnections</li><li data-fn="getcallbackvalue"><i aria-hidden="true"></i>getcallbackvalue</li><li data-fn="fireclickdetector"><i aria-hidden="true"></i>fireclickdetector</li><li data-fn="fireproximityprompt"><i aria-hidden="true"></i>fireproximityprompt</li><li data-fn="firetouchinterest"><i aria-hidden="true"></i>firetouchinterest</li><li data-fn="firesignal"><i aria-hidden="true"></i>firesignal</li><li data-fn="replicatesignal"><i aria-hidden="true"></i>replicatesignal</li></ul>
+        </article>
+        <article class="cat" data-reveal>
+          <header><h3>Metatables</h3><span class="cat__n"><b>–</b>/6</span></header>
+          <ul><li data-fn="getrawmetatable"><i aria-hidden="true"></i>getrawmetatable</li><li data-fn="setrawmetatable"><i aria-hidden="true"></i>setrawmetatable</li><li data-fn="getnamecallmethod"><i aria-hidden="true"></i>getnamecallmethod</li><li data-fn="hookmetamethod"><i aria-hidden="true"></i>hookmetamethod</li><li data-fn="isreadonly"><i aria-hidden="true"></i>isreadonly</li><li data-fn="setreadonly"><i aria-hidden="true"></i>setreadonly</li></ul>
+        </article>
+        <article class="cat" data-reveal>
+          <header><h3>Drawing</h3><span class="cat__n"><b>–</b>/7</span></header>
+          <ul><li data-fn="Drawing.new"><i aria-hidden="true"></i>Drawing.new</li><li data-fn="Drawing.Fonts"><i aria-hidden="true"></i>Drawing.Fonts</li><li data-fn="isrenderobj"><i aria-hidden="true"></i>isrenderobj</li><li data-fn="getrenderproperty"><i aria-hidden="true"></i>getrenderproperty</li><li data-fn="setrenderproperty"><i aria-hidden="true"></i>setrenderproperty</li><li data-fn="cleardrawcache"><i aria-hidden="true"></i>cleardrawcache</li><li data-fn="getcustomasset"><i aria-hidden="true"></i>getcustomasset</li></ul>
+        </article>
+        <article class="cat" data-reveal>
+          <header><h3>Environment</h3><span class="cat__n"><b>–</b>/7</span></header>
+          <ul><li data-fn="getrenv"><i aria-hidden="true"></i>getrenv</li><li data-fn="getgenv"><i aria-hidden="true"></i>getgenv</li><li data-fn="getgc"><i aria-hidden="true"></i>getgc</li><li data-fn="filtergc"><i aria-hidden="true"></i>filtergc</li><li data-fn="getthreadidentity"><i aria-hidden="true"></i>getthreadidentity</li><li data-fn="setthreadidentity"><i aria-hidden="true"></i>setthreadidentity</li><li data-fn="identifyexecutor"><i aria-hidden="true"></i>identifyexecutor</li></ul>
+        </article>
+        <article class="cat" data-reveal>
+          <header><h3>Reflection</h3><span class="cat__n"><b>–</b>/4</span></header>
+          <ul><li data-fn="gethiddenproperty"><i aria-hidden="true"></i>gethiddenproperty</li><li data-fn="sethiddenproperty"><i aria-hidden="true"></i>sethiddenproperty</li><li data-fn="isscriptable"><i aria-hidden="true"></i>isscriptable</li><li data-fn="setscriptable"><i aria-hidden="true"></i>setscriptable</li></ul>
+        </article>
+        <article class="cat" data-reveal>
+          <header><h3>Cache</h3><span class="cat__n"><b>–</b>/5</span></header>
+          <ul><li data-fn="cache.iscached"><i aria-hidden="true"></i>cache.iscached</li><li data-fn="cache.invalidate"><i aria-hidden="true"></i>cache.invalidate</li><li data-fn="cache.replace"><i aria-hidden="true"></i>cache.replace</li><li data-fn="cloneref"><i aria-hidden="true"></i>cloneref</li><li data-fn="compareinstances"><i aria-hidden="true"></i>compareinstances</li></ul>
+        </article>
+        <article class="cat" data-reveal>
+          <header><h3>Network &amp; data</h3><span class="cat__n"><b>–</b>/6</span></header>
+          <ul><li data-fn="request"><i aria-hidden="true"></i>request</li><li data-fn="WebSocket.connect"><i aria-hidden="true"></i>WebSocket.connect</li><li data-fn="lz4compress"><i aria-hidden="true"></i>lz4compress</li><li data-fn="lz4decompress"><i aria-hidden="true"></i>lz4decompress</li><li data-fn="base64_encode"><i aria-hidden="true"></i>base64_encode</li><li data-fn="base64_decode"><i aria-hidden="true"></i>base64_decode</li></ul>
+        </article>
+      <div class="cats__fade" aria-hidden="true"></div>
+    </div>
+    <div class="cats__more"><button class="btn btn--ghost btn--sm" type="button" id="compatMore" aria-expanded="false" aria-controls="compatCats">Show all 86 functions</button></div>
+    <p class="compat__note">A failed check does not always mean a function is missing. It may work but miss one of the suite's stricter behaviour checks.</p>
+  </div>
+</section>
+
 <!-- HOW IT WORKS -->
 <section class="section" id="how">
   <div class="container">
@@ -847,6 +993,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="footer__big" aria-hidden="true">LITHIUM</div>
 </footer>
 
+<script src="compat-data.js?v=202611292300"></script>
 <script>
 (function () {
   'use strict';
@@ -1066,6 +1213,81 @@ button{font:inherit;color:inherit;cursor:pointer}
       });
     });
   }
+
+  /* sUNC results */
+  (function () {
+    var panel = document.getElementById('compatPanel');
+    if (!panel) return;
+    var data = window.LITHIUM_SUNC || {};
+    var cats = document.getElementById('compatCats');
+    var more = document.getElementById('compatMore');
+    var items = $$('li[data-fn]', cats);
+    var total = items.length;
+    var failed = {};
+    (data.failed || []).forEach(function (n) { failed[String(n).trim().toLowerCase()] = 1; });
+    var tested = !!data.tested;
+    var passed = 0;
+
+    $$('.cat', cats).forEach(function (cat) {
+      var lis = $$('li[data-fn]', cat), ok = 0;
+      if (!tested) return;
+      lis.forEach(function (li) {
+        var bad = failed[li.getAttribute('data-fn').toLowerCase()];
+        li.classList.add(bad ? 'fail' : 'ok');
+        if (!bad) ok++;
+      });
+      cat.querySelector('.cat__n b').textContent = ok;
+      if (ok === lis.length) cat.classList.add('is-full');
+      passed += ok;
+    });
+
+    more.addEventListener('click', function () {
+      var open = cats.classList.toggle('is-open');
+      more.setAttribute('aria-expanded', open ? 'true' : 'false');
+      more.textContent = open ? 'Show less' : 'Show all ' + total + ' functions';
+      if (!open && cats.getBoundingClientRect().top < 0) {
+        window.scrollTo(0, cats.getBoundingClientRect().top + window.scrollY - 110);
+      }
+    });
+
+    if (!tested) return;
+    var pct = Math.round(passed / total * 1000) / 10;
+    var set = function (id, v) { var el = document.getElementById(id); if (el && v) el.textContent = v; };
+    panel.setAttribute('data-state', 'done');
+    set('compatPassed', passed + ' / ' + total);
+    set('compatVer', data.version);
+    set('compatTime', data.runTime);
+    if (data.date) {
+      var d = new Date(data.date + 'T12:00:00');
+      set('compatDate', isNaN(d) ? data.date : d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }));
+    }
+    document.querySelector('#compatBadge span').textContent = 'Verified result';
+    set('compatHead', passed === total ? 'All ' + total + ' globals passed.' : passed + ' of ' + total + ' globals passed.');
+    set('compatText', passed === total
+      ? 'No checks failed. Filesystem, debug, drawing, signals and the rest behave the way your scripts expect.'
+      : (total - passed) + ' of the stricter checks did not pass yet. Everything else behaves the way your scripts expect.');
+    var link = document.getElementById('compatLink');
+    if (data.link && /^https:\/\//.test(data.link)) { link.href = data.link; link.hidden = false; }
+
+    var numEl = document.getElementById('compatPct');
+    var run = function () {
+      document.getElementById('compatRing').style.strokeDasharray = pct + ' 100';
+      document.getElementById('compatBar').style.width = pct + '%';
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { numEl.textContent = pct; return; }
+      var t0 = performance.now();
+      (function tick(now) {
+        var k = Math.min(1, (now - t0) / 1400), e = 1 - Math.pow(1 - k, 3);
+        numEl.textContent = k < 1 ? Math.round(pct * e) : pct;
+        if (k < 1) requestAnimationFrame(tick);
+      })(t0);
+    };
+    if ('IntersectionObserver' in window) {
+      var co = new IntersectionObserver(function (en) {
+        if (en[0].isIntersecting) { co.disconnect(); run(); }
+      }, { threshold: 0.35 });
+      co.observe(panel);
+    } else run();
+  })();
 
   /* Stagger */
   $$('[data-stagger]').forEach(function (group) {
