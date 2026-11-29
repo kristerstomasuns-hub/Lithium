@@ -406,10 +406,25 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media (max-width:400px){
   .brand__word{display:none}
 }
+.status__sep{margin:0 6px;color:var(--dim)}
+.skip-link{position:fixed;top:12px;left:12px;z-index:1000;padding:10px 14px;border-radius:8px;background:var(--text);color:var(--bg);font-size:13px;font-weight:600;transform:translateY(-160%);transition:transform .2s ease}
+.skip-link:focus{transform:translateY(0)}
+
+/* ==========================================================================
+   Reduced motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .hero__inner > *{opacity:1!important;translate:none!important;animation:none!important}
+  .js [data-reveal]{opacity:1!important}
+  .js [data-reveal].is-visible{animation:none!important}
+}
 </style>
 </head>
 <body>
 
+<a class="skip-link" href="#main">Skip to content</a>
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
   <symbol id="i-bolt" viewBox="0 0 100 116"><path d="M62 2 8 66h36l-14 48 62-70H54z"/></symbol>
   <symbol id="i-windows" viewBox="0 0 24 24"><path d="M3 5.6 10.6 4.5v7.1H3zM11.8 4.35 21 3v8.6h-9.2zM3 12.8h7.6v7.1L3 18.8zM11.8 12.8H21V21l-9.2-1.35z"/></symbol>
@@ -449,7 +464,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   </div>
 </header>
 
-<main>
+<main id="main">
 
 <!-- HERO -->
 <section class="hero" id="top">
@@ -459,12 +474,12 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="container hero__inner">
     <div class="status">
       <span class="status__dot" aria-hidden="true"></span>
-      <span>Status: <strong>UNDETECTED</strong> on Roblox version 0.748.0.7481526</span>
+      <span>Version 1.0.0 <span class="status__sep" aria-hidden="true">·</span> Windows 10/11</span>
     </div>
-    <h1>A cleaner way to run<br>your scripts.</h1>
-    <p class="hero__lead">Lithium is a lightweight executor with a simple interface. Open it, paste your script, and run it.</p>
+    <h1>A clean Luau executor<br>for Windows.</h1>
+    <p class="hero__lead">A lightweight Windows executor with script tabs, autoexec and a clean editor. Open it, paste a script, and run.</p>
     <div class="hero__actions">
-      <a class="btn btn--primary" href="#pricing">Purchase</a>
+      <a class="btn btn--primary" href="#pricing">Choose a plan</a>
       <a class="btn btn--ghost" href="https://discord.gg/projectlithium" target="_blank" rel="noopener"><svg class="icon icon--discord" aria-hidden="true"><use href="#i-discord"/></svg> Discord</a>
     </div>
   </div>
@@ -498,8 +513,8 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="grid features" data-stagger>
       <article class="card" data-reveal>
         <div class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg></div>
-        <h3>Fast startup</h3>
-        <p>Opens quickly and gets to the editor straight away.</p>
+        <h3>Native Windows app</h3>
+        <p>Runs as a desktop app on Windows 10 and 11.</p>
       </article>
       <article class="card" data-reveal>
         <div class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-layout"/></svg></div>
@@ -561,7 +576,7 @@ button{font:inherit;color:inherit;cursor:pointer}
         <div class="plan__head"><h3 class="plan__name">Starter</h3></div>
         <p class="plan__tagline">Perfect for testing</p>
         <div class="plan__price-row"><span class="plan__price" data-price="5">$5</span><span class="plan__period">/ 7 days</span></div>
-        <button type="button" class="btn btn--ghost" data-plan="starter">Start now</button>
+        <a class="btn btn--ghost" href="#download">Start now</a>
         <div class="plan__divider"></div>
         <ul class="plan__features">
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Full script execution</span></li>
@@ -573,10 +588,10 @@ button{font:inherit;color:inherit;cursor:pointer}
       </article>
 
       <article class="plan plan--featured" data-reveal>
-        <div class="plan__head"><h3 class="plan__name">Pro</h3><span class="pill">Best value</span></div>
-        <p class="plan__tagline">Most popular choice</p>
+        <div class="plan__head"><h3 class="plan__name">Pro</h3></div>
+        <p class="plan__tagline">30 days of access</p>
         <div class="plan__price-row"><span class="plan__price" data-price="10">$10</span><span class="plan__period">/ 30 days</span></div>
-        <button type="button" class="btn btn--primary" data-plan="pro">Start now</button>
+        <a class="btn btn--primary" href="#download">Start now</a>
         <div class="plan__divider"></div>
         <ul class="plan__features">
           <li class="plan__feature--plus"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Everything in Starter</span></li>
@@ -590,7 +605,7 @@ button{font:inherit;color:inherit;cursor:pointer}
         <div class="plan__head"><h3 class="plan__name">Lifetime</h3></div>
         <p class="plan__tagline">Pay once, keep it</p>
         <div class="plan__price-row"><span class="plan__price" data-price="20">$20</span><span class="plan__period">/ one-time</span></div>
-        <button type="button" class="btn btn--ghost" data-plan="lifetime">Start now</button>
+        <a class="btn btn--ghost" href="#download">Start now</a>
         <div class="plan__divider"></div>
         <ul class="plan__features">
           <li class="plan__feature--plus"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Everything in Pro</span></li>
@@ -681,10 +696,10 @@ button{font:inherit;color:inherit;cursor:pointer}
       <h2>Already have a plan?</h2>
       <p class="cta__lead">Download the latest Windows build below, or ask a question in the Discord first. Only download Lithium from this page or our Discord.</p>
       <div class="cta__actions">
-        <a class="btn btn--primary" href="#"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download for Windows</a>
+        <a class="btn btn--primary" href="downloads/Lithium-1.0.0.exe" download><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download for Windows</a>
         <a class="btn btn--ghost" href="https://discord.gg/projectlithium" target="_blank" rel="noopener"><svg class="icon icon--discord" aria-hidden="true"><use href="#i-discord"/></svg> Join the Discord</a>
       </div>
-      <div class="cta__meta"><span>Version 1.0.0</span><span>Windows</span><span>From $5 / week</span><span>Updated November 28, 2026</span></div>
+      <div class="cta__meta"><span>Version 1.0.0</span><span>Windows</span><span>From $5 / 7 days</span><span>Updated November 29, 2026</span></div>
     </div>
   </div>
 </section>
@@ -724,9 +739,9 @@ button{font:inherit;color:inherit;cursor:pointer}
         <a href="#changelog">Changelog</a>
         <a href="#faq">FAQ</a>
         <a href="https://discord.gg/projectlithium" target="_blank" rel="noopener">Discord</a>
-        <a href="#">Docs</a>
-        <a href="#">Terms</a>
-        <a href="#">Privacy</a>
+        <a href="#faq">Docs</a>
+        <a href="terms.html">Terms</a>
+        <a href="privacy.html">Privacy</a>
       </div>
     </div>
     <p class="footer__made">Made by the Lithium team</p>
