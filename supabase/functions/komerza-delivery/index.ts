@@ -114,7 +114,10 @@ async function dm(
     method: "POST",
     body: JSON.stringify({ recipient_id: discordId }),
   });
-  if (!channel.ok) return false;
+  if (!channel.ok) {
+    console.error("Discord open-DM failed", channel.status, await channel.text().catch(() => ""));
+    return false;
+  }
   const { id } = await channel.json();
   const res = await discord(`/channels/${id}/messages`, {
     method: "POST",
@@ -125,6 +128,7 @@ async function dm(
         : [],
     }),
   });
+  if (!res.ok) console.error("Discord send-DM failed", res.status, await res.text().catch(() => ""));
   return res.ok;
 }
 
@@ -272,27 +276,32 @@ Deno.serve(async (req) => {
   let account: { user_id: string; discord_id: string } | null = null;
   const taggedUser = typeof meta?.lithium_user === "string" ? meta.lithium_user : "";
   if (/^[0-9a-f-]{36}$/i.test(taggedUser)) {
-    const { data: found } = await admin.rpc("find_discord_user_by_id", { p_user: taggedUser });
+    const { data: found, error: e } = await admin.rpc("find_discord_user_by_id", { p_user: taggedUser });
+    if (e) console.error("find_discord_user_by_id failed (re-run the SQL file?)", e.message);
     account = Array.isArray(found) && found.length ? found[0] : null;
   }
   if (!account && email) {
-    const { data: found } = await admin.rpc("find_discord_user_by_email", { p_email: email });
+    const { data: found, error: e } = await admin.rpc("find_discord_user_by_email", { p_email: email });
+    if (e) console.error("find_discord_user_by_email failed (re-run the SQL file?)", e.message);
     account = Array.isArray(found) && found.length ? found[0] : null;
   }
+  console.log("komerza-delivery buyer:", account ? `discord ${account.discord_id}` : "not matched to an account");
   if (account?.discord_id) {
     const discordId = account.discord_id;
     background((async () => {
       // Claim keys not DMed yet, so a Komerza retry never DMs twice.
-      const { data: claimed } = await admin
+      const { data: claimed, error: claimError } = await admin
         .from("license_keys")
         .update({ dm_sent_at: new Date().toISOString() })
         .in("key", keys)
         .is("dm_sent_at", null)
         .select("key");
+      if (claimError) console.error("marking key as DMed failed (re-run the SQL file?)", claimError.message);
       const toSend = (claimed ?? []).map((k: { key: string }) => k.key);
       if (!toSend.length) return;
       const msg = keyMessage(plan, toSend);
       const sent = await dm(discordId, msg.embed, msg.button);
+      console.log("komerza-delivery DM to", discordId, sent ? "sent" : "FAILED (bot token, not in a shared server, or DMs closed)");
       if (!sent) {
         // DMs closed: un-claim so it isn't marked as delivered.
         await admin.from("license_keys").update({ dm_sent_at: null }).in("key", toSend);

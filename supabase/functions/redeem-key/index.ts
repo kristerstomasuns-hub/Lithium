@@ -107,7 +107,10 @@ async function dm(
     method: "POST",
     body: JSON.stringify({ recipient_id: discordId }),
   });
-  if (!channel.ok) return false;
+  if (!channel.ok) {
+    console.error("Discord open-DM failed", channel.status, await channel.text().catch(() => ""));
+    return false;
+  }
   const { id } = await channel.json();
   const res = await discord(`/channels/${id}/messages`, {
     method: "POST",
@@ -118,6 +121,7 @@ async function dm(
         : [],
     }),
   });
+  if (!res.ok) console.error("Discord send-DM failed", res.status, await res.text().catch(() => ""));
   return res.ok;
 }
 

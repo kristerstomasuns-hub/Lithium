@@ -72,7 +72,7 @@
       .then(function (res) {
         if (res.error) {
           console.error('[Lithium] Could not read your plan:', res.error);
-          $('planSub').textContent = 'Couldn’t load your plan. Refresh to try again.';
+          $('planSub').textContent = 'Couldn’t load your plan (' + (res.error.code || '') + ' ' + (res.error.message || 'unknown error') + ')';
           return;
         }
         render(res.data);
