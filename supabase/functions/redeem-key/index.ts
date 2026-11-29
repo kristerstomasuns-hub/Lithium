@@ -2,20 +2,137 @@
 // redeem-key — Supabase Edge Function
 //
 // POST { key: "LITH-XXXXX-XXXXX-XXXXX-XXXXX", provider_token?: string }
-//   → redeems the key for the signed-in user and gives their Discord role.
+//   → redeems the key for the signed-in user, gives their Discord role and
+//     DMs them a confirmation.
 // POST { action: "sync", provider_token?: string }
-//   → re-tries giving the role for the user's current plan (e.g. after they
-//     joined the Discord server).
+//   → re-tries giving the role for the user's current plan.
 //
 // Always answers HTTP 200 with JSON: { ok: true, ... } or { ok: false, error, message }.
 //
-// Secrets (Supabase → Edge Functions → Secrets):
-//   DISCORD_BOT_TOKEN, DISCORD_GUILD_ID,
-//   DISCORD_ROLE_STARTER, DISCORD_ROLE_PRO, DISCORD_ROLE_LIFETIME
-// SUPABASE_URL / SUPABASE_ANON_KEY / SUPABASE_SERVICE_ROLE_KEY are provided by Supabase.
+// Secrets: DISCORD_BOT_TOKEN, DISCORD_GUILD_ID, DISCORD_ROLE_STARTER,
+//          DISCORD_ROLE_PRO, DISCORD_ROLE_LIFETIME, (optional) SITE_URL
 // =============================================================================
 
 import { createClient } from "npm:@supabase/supabase-js@2";
+
+declare const EdgeRuntime: { waitUntil(p: Promise<unknown>): void } | undefined;
+const background = (p: Promise<unknown>) =>
+  typeof EdgeRuntime !== "undefined" ? EdgeRuntime.waitUntil(p) : p.catch(() => {});
+
+// ---------------------------------------------------------------------------
+// Discord helpers (the same block is used in all three functions)
+// ---------------------------------------------------------------------------
+const DISCORD_API = Deno.env.get("DISCORD_API_BASE") ?? "https://discord.com/api/v10";
+const BOT_TOKEN = Deno.env.get("DISCORD_BOT_TOKEN") ?? "";
+const GUILD_ID = Deno.env.get("DISCORD_GUILD_ID") ?? "";
+const SITE_URL = (Deno.env.get("SITE_URL") ?? "https://lithium-exec.com").replace(/\/+$/, "");
+const ROLES: Record<string, string> = {
+  starter: Deno.env.get("DISCORD_ROLE_STARTER") ?? "",
+  pro: Deno.env.get("DISCORD_ROLE_PRO") ?? "",
+  lifetime: Deno.env.get("DISCORD_ROLE_LIFETIME") ?? "",
+};
+const PLAN_NAMES: Record<string, string> = { starter: "Starter", pro: "Pro", lifetime: "Lifetime" };
+const VIOLET = 0x8b5cf6;
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+async function discord(path: string, init: RequestInit = {}): Promise<Response> {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const res = await fetch(DISCORD_API + path, {
+      ...init,
+      headers: {
+        Authorization: `Bot ${BOT_TOKEN}`,
+        "Content-Type": "application/json",
+        "X-Audit-Log-Reason": "Lithium licence",
+        ...(init.headers ?? {}),
+      },
+    });
+    if (res.status !== 429) return res;
+    const wait = Number((await res.clone().json().catch(() => ({})))?.retry_after ?? 1);
+    await sleep(Math.min(10, wait) * 1000 + 100);
+  }
+  return new Response(null, { status: 429 });
+}
+
+type RoleResult = "added" | "not_in_server" | "not_configured" | "failed";
+
+/** Gives the member exactly the role for `plan` (removing the other plan
+ *  roles). Adds them to the server first when we have their OAuth token. */
+async function giveRole(discordId: string, plan: string, accessToken?: string): Promise<RoleResult> {
+  if (!BOT_TOKEN || !GUILD_ID || !ROLES[plan]) return "not_configured";
+  const member = await discord(`/guilds/${GUILD_ID}/members/${discordId}`);
+  if (member.status === 404) {
+    if (!accessToken) return "not_in_server";
+    const join = await discord(`/guilds/${GUILD_ID}/members/${discordId}`, {
+      method: "PUT",
+      body: JSON.stringify({ access_token: accessToken, roles: [ROLES[plan]] }),
+    });
+    if (join.status === 201) return "added";
+    if (join.status !== 204) return "not_in_server";
+  } else if (!member.ok) {
+    return "failed";
+  }
+  for (const [other, roleId] of Object.entries(ROLES)) {
+    if (other !== plan && roleId) {
+      await discord(`/guilds/${GUILD_ID}/members/${discordId}/roles/${roleId}`, { method: "DELETE" });
+    }
+  }
+  const add = await discord(`/guilds/${GUILD_ID}/members/${discordId}/roles/${ROLES[plan]}`, { method: "PUT" });
+  return add.status === 204 ? "added" : "failed";
+}
+
+/** Removes every plan role. True when they're all gone (or the member left). */
+async function removeRoles(discordId: string): Promise<boolean> {
+  let allGone = true;
+  for (const roleId of Object.values(ROLES)) {
+    if (!roleId) continue;
+    const res = await discord(`/guilds/${GUILD_ID}/members/${discordId}/roles/${roleId}`, { method: "DELETE" });
+    if (res.status !== 204 && res.status !== 404) allGone = false;
+  }
+  return allGone;
+}
+
+function fmtDate(iso: string): string {
+  return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+}
+
+/** Sends a DM with an embed and a link button. False if their DMs are closed. */
+async function dm(
+  discordId: string,
+  embed: { title: string; description: string; color?: number },
+  button?: { label: string; url: string },
+): Promise<boolean> {
+  if (!BOT_TOKEN) return false;
+  const channel = await discord("/users/@me/channels", {
+    method: "POST",
+    body: JSON.stringify({ recipient_id: discordId }),
+  });
+  if (!channel.ok) return false;
+  const { id } = await channel.json();
+  const res = await discord(`/channels/${id}/messages`, {
+    method: "POST",
+    body: JSON.stringify({
+      embeds: [{ color: VIOLET, footer: { text: "Lithium" }, timestamp: new Date().toISOString(), ...embed }],
+      components: button
+        ? [{ type: 1, components: [{ type: 2, style: 5, label: button.label, url: button.url }] }]
+        : [],
+    }),
+  });
+  return res.ok;
+}
+
+function activatedMessage(plan: string, expiresAt: string | null, role: RoleResult) {
+  const name = PLAN_NAMES[plan] ?? plan;
+  const until = expiresAt ? `It's active until **${fmtDate(expiresAt)}**.` : "It never expires.";
+  const roleLine = role === "added"
+    ? `You now have the **${name}** role in our server.`
+    : "Your role will be added as soon as you're in our server.";
+  return {
+    embed: { title: `✅ ${name} activated`, description: `Thanks for your purchase! ${until}\n${roleLine}` },
+    button: { label: "Open dashboard", url: `${SITE_URL}/account.html` },
+  };
+}
+// ---------------------------------------------------------------------------
 
 const ALLOWED_ORIGINS = [
   "https://lithium-exec.com",
@@ -23,8 +140,6 @@ const ALLOWED_ORIGINS = [
   "http://127.0.0.1:8000",
   "http://localhost:8000",
 ];
-
-const PLAN_NAMES: Record<string, string> = { starter: "Starter", pro: "Pro", lifetime: "Lifetime" };
 
 function cors(req: Request): Record<string, string> {
   const origin = req.headers.get("Origin") ?? "";
@@ -43,63 +158,6 @@ function reply(req: Request, body: Record<string, unknown>): Response {
   });
 }
 
-// ---------------------------------------------------------------------------
-// Discord
-// ---------------------------------------------------------------------------
-const DISCORD_API = "https://discord.com/api/v10";
-const BOT_TOKEN = Deno.env.get("DISCORD_BOT_TOKEN") ?? "";
-const GUILD_ID = Deno.env.get("DISCORD_GUILD_ID") ?? "";
-const ROLES: Record<string, string> = {
-  starter: Deno.env.get("DISCORD_ROLE_STARTER") ?? "",
-  pro: Deno.env.get("DISCORD_ROLE_PRO") ?? "",
-  lifetime: Deno.env.get("DISCORD_ROLE_LIFETIME") ?? "",
-};
-
-function discord(path: string, init: RequestInit = {}): Promise<Response> {
-  return fetch(DISCORD_API + path, {
-    ...init,
-    headers: {
-      Authorization: `Bot ${BOT_TOKEN}`,
-      "Content-Type": "application/json",
-      "X-Audit-Log-Reason": "Lithium licence",
-      ...(init.headers ?? {}),
-    },
-  });
-}
-
-type RoleResult = "added" | "not_in_server" | "not_configured" | "failed";
-
-/** Makes sure the member has exactly the role for `plan`. Adds them to the
- *  server first when we have their OAuth token (guilds.join scope). */
-async function giveRole(discordId: string, plan: string, accessToken?: string): Promise<RoleResult> {
-  if (!BOT_TOKEN || !GUILD_ID || !ROLES[plan]) return "not_configured";
-
-  const member = await discord(`/guilds/${GUILD_ID}/members/${discordId}`);
-  if (member.status === 404) {
-    if (!accessToken) return "not_in_server";
-    const join = await discord(`/guilds/${GUILD_ID}/members/${discordId}`, {
-      method: "PUT",
-      body: JSON.stringify({ access_token: accessToken, roles: [ROLES[plan]] }),
-    });
-    if (join.status === 201) return "added";
-    if (join.status !== 204) return "not_in_server";
-  } else if (!member.ok) {
-    return "failed";
-  }
-
-  // Remove the other plan roles, then add this plan's role.
-  for (const [other, roleId] of Object.entries(ROLES)) {
-    if (other !== plan && roleId) {
-      await discord(`/guilds/${GUILD_ID}/members/${discordId}/roles/${roleId}`, { method: "DELETE" });
-    }
-  }
-  const add = await discord(`/guilds/${GUILD_ID}/members/${discordId}/roles/${ROLES[plan]}`, { method: "PUT" });
-  return add.status === 204 ? "added" : "failed";
-}
-
-// ---------------------------------------------------------------------------
-// Handler
-// ---------------------------------------------------------------------------
 const MESSAGES: Record<string, string> = {
   KEY_INVALID: "That key doesn't exist. Check it against the email from your purchase.",
   KEY_USED: "That key has already been redeemed.",
@@ -116,7 +174,6 @@ function fail(req: Request, code: string): Response {
 }
 
 function discordIdOf(user: {
-  id: string;
   identities?: Array<{ provider: string; id?: string; identity_data?: Record<string, unknown> }>;
   user_metadata?: Record<string, unknown>;
 }): string | null {
@@ -142,7 +199,6 @@ Deno.serve(async (req) => {
   const anonKey = Deno.env.get("SUPABASE_ANON_KEY")!;
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 
-  // Who is calling?
   const authHeader = req.headers.get("Authorization") ?? "";
   const userClient = createClient(url, anonKey, { global: { headers: { Authorization: authHeader } } });
   const { data: userData, error: userError } = await userClient.auth.getUser();
@@ -192,15 +248,19 @@ Deno.serve(async (req) => {
   }
   const row = Array.isArray(data) ? data[0] : data;
   const plan = row.r_plan as string;
+  const expiresAt = (row.r_expires_at as string | null) ?? null;
 
   const role = await giveRole(discordId, plan, accessToken);
   if (role === "added") await admin.from("entitlements").update({ role_synced: true }).eq("user_id", user.id);
+
+  const msg = activatedMessage(plan, expiresAt, role);
+  background(dm(discordId, msg.embed, msg.button));
 
   return reply(req, {
     ok: true,
     plan,
     plan_name: PLAN_NAMES[plan],
-    expires_at: row.r_expires_at,
+    expires_at: expiresAt,
     previous_plan: row.r_previous_plan,
     role,
   });

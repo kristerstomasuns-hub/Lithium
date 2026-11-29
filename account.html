@@ -86,6 +86,9 @@ main{flex:1;padding:56px 0 72px}
 .buy__text{flex:1;min-width:0}
 .buy__text strong{display:block;font-size:17px}
 .buy__text span{font-size:14px;color:var(--muted)}
+.buy__email{display:block;margin-top:6px;font-size:13px!important;color:#ddd6fe!important}
+.buy__email b{color:#fff;font-weight:500}
+.buy__email[hidden]{display:none}
 .buy__actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 
 .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 20px;border:1px solid transparent;border-radius:999px;font-size:14px;font-weight:500;white-space:nowrap;cursor:pointer;transition:transform .35s var(--ease),background .25s,border-color .25s,box-shadow .35s var(--ease)}
@@ -173,8 +176,8 @@ main{flex:1;padding:56px 0 72px}
 }
 @media (prefers-reduced-motion:reduce){.js .rise{opacity:1;transform:none;animation:none}.skel{animation:none}}
 </style>
-<link rel="stylesheet" href="lithium-motion.css?v=202611291915">
-<script src="lithium-motion.js?v=202611291915"></script>
+<link rel="stylesheet" href="lithium-motion.css?v=202611291940">
+<script src="lithium-motion.js?v=202611291940"></script>
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
@@ -208,7 +211,7 @@ main{flex:1;padding:56px 0 72px}
 
     <section class="buy rise" id="buyCard" style="--d:.06s" aria-label="Selected plan">
       <img class="buy__icon" id="buyImg" src="images/plan-pro.svg" alt="" width="56" height="56">
-      <span class="buy__text"><strong id="buyTitle">Pro plan selected</strong><span id="buyPrice">$10 / 30 days</span></span>
+      <span class="buy__text"><strong id="buyTitle">Pro plan selected</strong><span id="buyPrice">$10 / 30 days</span><span class="buy__email" id="buyEmail" hidden></span></span>
       <span class="buy__actions">
         <a class="btn btn--primary" id="buyButton" href="#" aria-disabled="true">Checkout coming soon</a>
         <a class="btn btn--ghost" href="/#pricing">Change plan</a>
@@ -219,7 +222,7 @@ main{flex:1;padding:56px 0 72px}
       <div class="redeem__head">
         <div>
           <h2 id="redeemTitle">Redeem a key</h2>
-          <p class="redeem__sub">Bought a plan? Your key was emailed to you. Paste it here to activate it and get your Discord role.</p>
+          <p class="redeem__sub">Paid with the email on your Discord account? Your plan activates automatically. Otherwise, paste the key from your purchase email here.</p>
         </div>
       </div>
       <form class="redeem__form" id="redeemForm" autocomplete="off" novalidate>
@@ -304,7 +307,7 @@ main{flex:1;padding:56px 0 72px}
   if (plan) {
     document.getElementById('buyImg').src = 'images/plan-' + key + '.svg';
     document.getElementById('buyTitle').textContent = plan[0] + ' plan selected';
-    document.getElementById('buyPrice').textContent = plan[1] + ' · your key is emailed after payment';
+    document.getElementById('buyPrice').textContent = plan[1];
     document.getElementById('buyCard').classList.add('is-on');
     var links = window.LITHIUM_KOMERZA_CHECKOUTS || {};
     var url = links[key];
@@ -329,10 +332,10 @@ main{flex:1;padding:56px 0 72px}
   });
 })();
 </script>
-<script src="komerza-config.js?v=202611291915"></script>
+<script src="komerza-config.js?v=202611291940"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js?v=202611291915"></script>
-<script src="lithium-auth.js?v=202611291915" defer></script>
-<script src="account.js?v=202611291915" defer></script>
+<script src="supabase-config.js?v=202611291940"></script>
+<script src="lithium-auth.js?v=202611291940" defer></script>
+<script src="account.js?v=202611291940" defer></script>
 </body>
 </html>

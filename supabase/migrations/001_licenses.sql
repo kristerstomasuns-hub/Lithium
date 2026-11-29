@@ -38,9 +38,11 @@ create table if not exists public.entitlements (
   starts_at    timestamptz not null default now(),
   expires_at   timestamptz,
   role_synced  boolean not null default false,
+  reminded_at  timestamptz,
   updated_at   timestamptz not null default now()
 );
 alter table public.entitlements enable row level security;
+alter table public.entitlements add column if not exists reminded_at timestamptz;
 
 drop policy if exists "Users read their own entitlement" on public.entitlements;
 create policy "Users read their own entitlement"
@@ -226,6 +228,7 @@ begin
         starts_at   = case when v_active then e.starts_at else now() end,
         expires_at  = excluded.expires_at,
         role_synced = false,
+        reminded_at = null,
         updated_at  = now();
 
   insert into public.redemptions (user_id, key, plan, expires_at)
@@ -237,3 +240,26 @@ $$;
 
 revoke all on function public.redeem_license_key(text, uuid, text) from public, anon, authenticated;
 grant execute on function public.redeem_license_key(text, uuid, text) to service_role;
+
+-- -----------------------------------------------------------------------------
+-- Find the Lithium (Discord) account that uses an email address.
+-- Used to activate a Komerza purchase automatically for signed-in buyers.
+-- -----------------------------------------------------------------------------
+create or replace function public.find_discord_user_by_email(p_email text)
+returns table (user_id uuid, discord_id text)
+language sql
+stable
+security definer
+set search_path = public, auth
+as $$
+  select u.id,
+         coalesce(i.identity_data ->> 'provider_id', i.identity_data ->> 'sub', i.provider_id)
+    from auth.users u
+    join auth.identities i on i.user_id = u.id and i.provider = 'discord'
+   where lower(u.email) = lower(trim(coalesce(p_email, '')))
+     and coalesce(p_email, '') <> ''
+   order by u.last_sign_in_at desc nulls last
+   limit 1;
+$$;
+revoke all on function public.find_discord_user_by_email(text) from public, anon, authenticated;
+grant execute on function public.find_discord_user_by_email(text) to service_role;

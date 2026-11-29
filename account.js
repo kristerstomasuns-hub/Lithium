@@ -157,9 +157,21 @@
   });
 
   /* ---------------- Start once signed in ---------------- */
+  function maskEmail(email) {
+    var at = email.indexOf('@');
+    return at > 1 ? email.charAt(0) + '•••' + email.slice(at) : email;
+  }
+
   function start(detail) {
     if (auth) return;
     auth = detail;
+    /* Tell buyers which email makes the purchase activate automatically */
+    var email = detail.profile && detail.profile.email;
+    var hint = $('buyEmail');
+    if (hint && email) {
+      hint.innerHTML = 'Pay with <b>' + maskEmail(email) + '</b> at checkout and it activates on your account automatically.';
+      hint.hidden = false;
+    }
     refresh();
     loadStatus();
   }

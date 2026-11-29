@@ -2,11 +2,15 @@
 
 How it works once set up:
 
-1. A visitor picks a plan → signs in with Discord → lands on **account.html** with that plan selected.
+1. A visitor picks a plan → signs in with Discord → lands on **account.html** with that plan selected. The page tells them which email to pay with (the one on their Discord account).
 2. **Checkout →** opens the Komerza product page for that plan.
-3. After payment Komerza calls `komerza-delivery`, which creates a fresh key in Supabase. Komerza shows it on the order page and **emails it** to the buyer.
-4. The buyer pastes the key into **Redeem a key** on their dashboard. `redeem-key` checks it, starts their plan (Starter 7 days, Pro 30 days, Lifetime forever; extra keys stack) and gives the matching **Discord role** (it also adds them to the server if they aren't in it yet).
-5. `sync-roles` runs on a schedule: removes roles from plans that ran out, and gives roles to people who joined the server after redeeming.
+3. After payment Komerza calls `komerza-delivery`, which creates a key in Supabase and:
+   - **if the buyer paid with their Discord account's email:** activates the plan on their account straight away, gives the Discord role and the bot **DMs them** ("✅ Pro activated · active until …"). The emailed key just says "already activated".
+   - **otherwise:** Komerza emails the key; they paste it into **Redeem a key** on the dashboard, which activates it, gives the role and DMs them.
+4. Starter adds 7 days, Pro 30 days, Lifetime never expires; extra purchases stack onto the remaining time.
+5. `sync-roles` runs every 15 minutes: DMs a reminder 3 days before a plan ends, removes the role and DMs "your plan has ended" when it does, and gives roles to anyone who joined the server late.
+
+The bot can only DM people who share a server with it and allow DMs; sign-in adds buyers to your server automatically, and the dashboard and email still work if a DM can't be delivered.
 
 Everything secret (bot token, webhook secret) lives in Supabase. The website only has public values.
 
@@ -48,6 +52,7 @@ Then Supabase → **Edge Functions → Secrets**, add:
 | `DISCORD_ROLE_LIFETIME` | Lifetime role ID |
 | `KOMERZA_WEBHOOK_SECRETS` | Komerza webhook secret(s) from step 4, comma-separated if each variant has its own |
 | `CRON_SECRET` | any long random string you make up |
+| `SITE_URL` | optional, defaults to `https://lithium-exec.com` (used in DM buttons) |
 
 ## 4. Komerza (5 min)
 
