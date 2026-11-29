@@ -143,3 +143,24 @@ html[data-theme="light"] .docs-shell{--border:rgba(20,22,50,.1);--border-strong:
 
 html[data-theme="light"] .buy__icon,html[data-theme="light"] .plan__img,html[data-theme="light"] .plan__badge{filter:drop-shadow(0 8px 12px rgba(79,70,229,.25))}
 html[data-theme="light"] .buy .btn--ghost{border:1px solid rgba(20,22,50,.15)}
+
+/* light mode: every button is dark */
+html[data-theme="light"] .btn,html[data-theme="light"] .btn--primary,html[data-theme="light"] .btn--ghost,
+html[data-theme="light"] .pill-btn,html[data-theme="light"] .mini-btn,html[data-theme="light"] .back,
+html[data-theme="light"] .copy,html[data-theme="light"] .redeem__btn,html[data-theme="light"] .buy .btn--ghost{
+  background:#12131f;color:#fff;border-color:#12131f;box-shadow:0 8px 20px -12px rgba(20,22,50,.5)}
+html[data-theme="light"] .btn:hover,html[data-theme="light"] .btn--ghost:hover,html[data-theme="light"] .pill-btn:hover,
+html[data-theme="light"] .mini-btn:hover,html[data-theme="light"] .back:hover,html[data-theme="light"] .copy:hover,html[data-theme="light"] .redeem__btn:hover{
+  background:#272a3f;color:#fff;border-color:#272a3f}
+html[data-theme="light"] .btn .icon,html[data-theme="light"] .pill-btn svg,html[data-theme="light"] .back svg{color:#fff}
+html[data-theme="light"] .btn:disabled,html[data-theme="light"] .btn[aria-disabled="true"],html[data-theme="light"] .pill-btn:disabled,
+html[data-theme="light"] .redeem__btn:disabled{background:#4a4c60;border-color:#4a4c60;color:rgba(255,255,255,.75);box-shadow:none}
+
+/* home: readable lists and mobile menu */
+html[data-theme="light"] .plan__features{color:#2a2c40}
+html[data-theme="light"] .nav__me{color:#12131f}
+@media (max-width:860px){
+  html.js[data-theme="light"] .nav__links{background:rgba(255,255,255,.97);box-shadow:0 30px 60px -24px rgba(20,22,50,.35)}
+  html.js[data-theme="light"] .nav__links a{color:#12131f}
+  html[data-theme="light"] .nav__inner,html[data-theme="light"] .nav.is-scrolled .nav__inner{background:rgba(255,255,255,.85)}
+}
