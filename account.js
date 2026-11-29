@@ -35,7 +35,7 @@
 
     if (!active) {
       $('planValue').textContent = 'None yet';
-      $('planSub').innerHTML = '<a href="/#pricing" style="color:var(--violet-hi)">Choose a plan →</a>';
+      $('planSub').innerHTML = '<a class="mini-btn" href="/#pricing">Choose a plan <span aria-hidden="true">→</span></a>';
       $('roleValue').textContent = 'None';
       $('roleSub').textContent = 'Comes with your plan';
       return;

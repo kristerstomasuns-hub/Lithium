@@ -99,6 +99,12 @@ main{flex:1;padding:56px 0 72px}
 .btn--ghost:hover{background:rgba(255,255,255,.08)}
 .btn[aria-disabled="true"]{opacity:.55;pointer-events:none;box-shadow:none}
 
+/* small pill button inside stat cards */
+.mini-btn{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:7px 14px;border-radius:999px;background:#fff;color:#0a0810;font-size:13px;font-weight:500;box-shadow:0 8px 22px -10px rgba(167,139,250,.7);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.mini-btn:hover{transform:translateY(-1px);box-shadow:0 12px 28px -10px rgba(167,139,250,.9)}
+.mini-btn span{transition:transform .35s var(--ease)}
+.mini-btn:hover span{transform:translateX(3px)}
+
 /* thank-you after checkout */
 .thanks{margin:0 0 14px;padding:14px 18px;border:1px solid rgba(52,211,153,.3);border-radius:16px;background:rgba(52,211,153,.08);color:#c6f6e2;font-size:14.5px}
 .thanks[hidden]{display:none}
@@ -181,9 +187,9 @@ main{flex:1;padding:56px 0 72px}
 }
 @media (prefers-reduced-motion:reduce){.js .rise{opacity:1;transform:none;animation:none}.skel{animation:none}}
 </style>
-<link rel="stylesheet" href="lithium-motion.css?v=202611292110">
-<script src="lithium-motion.js?v=202611292110"></script>
-<script src="komerza-config.js?v=202611292110"></script>
+<link rel="stylesheet" href="lithium-motion.css?v=202611292135">
+<script src="lithium-motion.js?v=202611292135"></script>
+<script src="komerza-config.js?v=202611292135"></script>
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
@@ -250,7 +256,7 @@ main{flex:1;padding:56px 0 72px}
       <section class="card rise" style="--d:.16s">
         <div class="stat__label">Access plan</div>
         <div class="stat__value"><span class="dot dot--off" id="planDot"></span><span id="planValue">None yet</span></div>
-        <div class="stat__sub" id="planSub"><a href="/#pricing" style="color:var(--violet-hi)">Choose a plan →</a></div>
+        <div class="stat__sub" id="planSub"><a class="mini-btn" href="/#pricing">Choose a plan <span aria-hidden="true">→</span></a></div>
       </section>
       <section class="card rise" style="--d:.22s">
         <div class="stat__label">Discord role</div>
@@ -331,9 +337,9 @@ main{flex:1;padding:56px 0 72px}
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js?v=202611292110"></script>
-<script src="lithium-auth.js?v=202611292110" defer></script>
-<script src="account.js?v=202611292110" defer></script>
+<script src="supabase-config.js?v=202611292135"></script>
+<script src="lithium-auth.js?v=202611292135" defer></script>
+<script src="account.js?v=202611292135" defer></script>
 
 <script>
 /* Downloads are paused: buttons stay visible but just say "Coming soon". */
