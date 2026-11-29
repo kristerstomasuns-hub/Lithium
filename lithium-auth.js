@@ -13,6 +13,12 @@
     message.hidden = !text;
   }
 
+  /* Keep the plan someone picked on the pricing page through sign-in. */
+  function planQuery() {
+    var plan = (new URLSearchParams(window.location.search).get('plan') || '').toLowerCase();
+    return /^(starter|pro|lifetime)$/.test(plan) ? '?plan=' + plan : '';
+  }
+
   function disableLoginButtons(disabled) {
     doc.querySelectorAll('[data-discord-login]').forEach(function (button) {
       button.disabled = disabled;
@@ -29,7 +35,7 @@
   }
 
   function setupMessage() {
-    setMessage('Discord sign-in is not configured yet. Add the Supabase project URL and publishable key, then enable Discord under Supabase Auth providers.', 'error');
+    setMessage('Sign-in is being set up and will be available soon. Questions? Ask in our Discord.', 'error');
   }
 
   doc.querySelectorAll('[data-discord-login]').forEach(function (button) {
@@ -43,7 +49,7 @@
         var result = await client.auth.signInWithOAuth({
           provider: 'discord',
           options: {
-            redirectTo: new URL('account.html', window.location.href).href,
+            redirectTo: new URL('account.html' + planQuery(), window.location.href).href,
             scopes: 'identify email'
           }
         });
@@ -90,11 +96,11 @@
     var sub = doc.getElementById('authSub');
     if (sub) sub.textContent = 'Your first Discord sign-in creates your Lithium account automatically.';
     var eyebrow = doc.getElementById('authEyebrow');
-    if (eyebrow) eyebrow.textContent = 'NEW ACCOUNT';
+    if (eyebrow) eyebrow.textContent = 'Get started';
   }
 
   client.auth.onAuthStateChange(function (event, session) {
-    if (event === 'SIGNED_IN' && loginView && session) window.location.replace('account.html');
+    if (event === 'SIGNED_IN' && loginView && session) window.location.replace('account.html' + planQuery());
     if (event === 'SIGNED_OUT' && accountView) window.location.replace('dashboard.html?signedout=1');
   });
 
@@ -105,7 +111,7 @@
     }
     var session = response.data && response.data.session;
     if (loginView && session) {
-      window.location.replace('account.html');
+      window.location.replace('account.html' + planQuery());
       return;
     }
     if (accountView && !session) {
