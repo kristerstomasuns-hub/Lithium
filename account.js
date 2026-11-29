@@ -69,7 +69,14 @@
       .from('entitlements')
       .select('plan, expires_at, role_synced')
       .maybeSingle()
-      .then(function (res) { if (!res.error) render(res.data); });
+      .then(function (res) {
+        if (res.error) {
+          console.error('[Lithium] Could not read your plan:', res.error);
+          $('planSub').textContent = 'Couldn’t load your plan. Refresh to try again.';
+          return;
+        }
+        render(res.data);
+      });
   }
 
   /* ---------------- Calling the redeem-key function ---------------- */

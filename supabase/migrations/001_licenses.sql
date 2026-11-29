@@ -264,3 +264,14 @@ as $$
 $$;
 revoke all on function public.find_discord_user_by_email(text) from public, anon, authenticated;
 grant execute on function public.find_discord_user_by_email(text) to service_role;
+
+-- -----------------------------------------------------------------------------
+-- Table access for the Data API. Newer Supabase projects don't grant this
+-- automatically: signed-in users may READ their own plan and history (RLS
+-- above limits it to their own rows); keys are never readable from the browser.
+-- -----------------------------------------------------------------------------
+grant usage on schema public to anon, authenticated, service_role;
+grant select on public.entitlements, public.redemptions to authenticated;
+revoke all on public.license_keys from anon, authenticated;
+grant all on public.license_keys, public.entitlements, public.redemptions to service_role;
+grant usage, select on all sequences in schema public to service_role;
