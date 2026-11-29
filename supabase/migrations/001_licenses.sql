@@ -295,7 +295,7 @@ alter table public.entitlements add column if not exists hwid_hash text;
 alter table public.entitlements add column if not exists hwid_bound_at timestamptz;
 alter table public.entitlements add column if not exists hwid_reset_at timestamptz;
 
-create or replace function public.reset_my_hwid()
+create or replace function public.reset_hwid_for(p_user uuid)
 returns table (ok boolean, next_reset_at timestamptz, reason text)
 language plpgsql
 security definer
@@ -305,7 +305,7 @@ declare
   v public.entitlements%rowtype;
   cooldown constant interval := interval '3 days';
 begin
-  select * into v from public.entitlements where user_id = auth.uid() for update;
+  select * into v from public.entitlements where user_id = p_user for update;
   if not found or (v.expires_at is not null and v.expires_at <= now()) then
     return query select false, null::timestamptz, 'NO_PLAN'::text; return;
   end if;
@@ -317,12 +317,45 @@ begin
   end if;
   update public.entitlements
      set hwid_hash = null, hwid_bound_at = null, hwid_reset_at = now(), updated_at = now()
-   where user_id = auth.uid();
+   where user_id = p_user;
   return query select true, now() + cooldown, null::text;
 end;
 $$;
+revoke all on function public.reset_hwid_for(uuid) from public, anon, authenticated;
+grant execute on function public.reset_hwid_for(uuid) to service_role;
+
+-- Dashboard button: resets the signed-in user's own HWID.
+create or replace function public.reset_my_hwid()
+returns table (ok boolean, next_reset_at timestamptz, reason text)
+language sql
+security definer
+set search_path = public
+as $$
+  select * from public.reset_hwid_for(auth.uid());
+$$;
 revoke all on function public.reset_my_hwid() from public, anon;
 grant execute on function public.reset_my_hwid() to authenticated;
+
+-- Discord panel: find the Lithium account for a Discord user ID.
+create or replace function public.find_user_by_discord_id(p_discord text)
+returns table (user_id uuid, discord_id text)
+language sql
+stable
+security definer
+set search_path = public, auth
+as $$
+  select i.user_id,
+         coalesce(i.identity_data ->> 'provider_id', i.identity_data ->> 'sub', i.provider_id)
+    from auth.identities i
+   where i.provider = 'discord'
+     and p_discord <> ''
+     and (i.provider_id = p_discord
+          or i.identity_data ->> 'provider_id' = p_discord
+          or i.identity_data ->> 'sub' = p_discord)
+   limit 1;
+$$;
+revoke all on function public.find_user_by_discord_id(text) from public, anon, authenticated;
+grant execute on function public.find_user_by_discord_id(text) to service_role;
 
 -- Used by the license-check function (desktop app).
 create or replace function public.check_license(p_key text, p_hwid_hash text)

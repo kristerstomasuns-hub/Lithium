@@ -14,3 +14,6 @@ verify_jwt = false
 
 [functions.license-check]
 verify_jwt = false
+
+[functions.discord-interactions]
+verify_jwt = false

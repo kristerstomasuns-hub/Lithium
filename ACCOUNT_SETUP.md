@@ -122,3 +122,14 @@ Responses (always HTTP 200):
 | `{ "ok": false, "error": "KEY_INVALID" }` | Unknown key |
 
 Every error also includes a ready-to-show `message`. The first PC that checks in is linked. Users can reset from the dashboard's **Device (HWID)** card once every 3 days.
+
+## Discord account panel (Link · Purchase · Redeem · Reset · Stats)
+
+1. Deploy `supabase/functions/discord-interactions` with JWT verification **off**.
+2. Discord Developer Portal → your app → **General Information**: copy **Application ID** and **Public Key**. In Supabase Secrets add `DISCORD_APP_ID` and `DISCORD_PUBLIC_KEY`.
+3. Same page → **Interactions Endpoint URL**: `https://osavauxqnqfecpxahwgp.supabase.co/functions/v1/discord-interactions` → Save (Discord tests it; it must save without an error).
+4. Register the `/panel` command once by opening in your browser:
+   `https://osavauxqnqfecpxahwgp.supabase.co/functions/v1/discord-interactions?setup=YOUR_CRON_SECRET`
+5. In Discord, go to the channel for the panel and type `/panel` (admins only).
+
+Buttons: **Link** opens Discord authorization for the site and lands on the dashboard signed in; **Purchase** opens pricing; **Redeem** opens a key pop-up; **Reset** resets the HWID (3-day cooldown); **Stats** shows plan, days left, role and PC link. Replies are private (only the clicker sees them).
