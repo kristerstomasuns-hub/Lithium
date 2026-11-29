@@ -370,13 +370,20 @@ Deno.serve(async (req) => {
 
   // 3) Tell the team in the sales channel (once per order line).
   background((async () => {
-    const { data: claimed } = await admin
+    const { data: claimed, error: claimError } = await admin
       .from("license_keys")
       .update({ sale_announced_at: new Date().toISOString() })
       .eq("key", keys[0])
       .is("sale_announced_at", null)
       .select("key");
-    if (!claimed?.length) return; // already announced on an earlier try
+    if (claimError) {
+      console.error("Sales post skipped: re-run the SQL file (sale_announced_at missing?)", claimError.message);
+      return;
+    }
+    if (!claimed?.length) {
+      console.log("Sales post: already announced for this order");
+      return;
+    }
     const ok = await announceSale({
       plan,
       quantity,
@@ -386,6 +393,7 @@ Deno.serve(async (req) => {
       currency: payload.order?.currency,
       orderId: payload.order?.id ?? null,
     });
+    console.log("Sales post to channel", SALES_CHANNEL_ID, ok ? "sent" : "FAILED");
     if (!ok) await admin.from("license_keys").update({ sale_announced_at: null }).eq("key", keys[0]);
   })());
 
