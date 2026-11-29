@@ -105,8 +105,8 @@ html[data-theme="light"] .badge{color:#047857}
 html[data-theme="light"] .notice{color:#1d4ed8}
 html[data-theme="light"] .notice[data-kind="error"]{color:#92400e}
 html[data-theme="light"] .card__head a:hover{color:#5b21b6}
-html[data-theme="light"] .buy__email{color:#5b21b6}
-html[data-theme="light"] .buy__email b{color:#12131f}
+html[data-theme="light"] .buy__email{color:#4b4e66!important}
+html[data-theme="light"] .buy__email b{color:#12131f;font-weight:600}
 html[data-theme="light"] .btn--ghost{color:#12131f}
 html[data-theme="light"] .device__text p b{color:#12131f}
 html[data-theme="light"] .thanks{color:#047857}
@@ -140,3 +140,6 @@ html[data-theme="light"] .eyebrow{color:#5b21b6}
 html[data-theme="light"] #main .eyebrow{color:var(--muted)}
 html[data-theme="light"] .docs-nav,html[data-theme="light"] .docs-footer{--border:rgba(20,22,50,.09)}
 html[data-theme="light"] .docs-shell{--border:rgba(20,22,50,.1);--border-strong:rgba(20,22,50,.18);--muted:#4b4e66;--dim:#5f627c}
+
+html[data-theme="light"] .buy__icon,html[data-theme="light"] .plan__img,html[data-theme="light"] .plan__badge{filter:drop-shadow(0 8px 12px rgba(79,70,229,.25))}
+html[data-theme="light"] .buy .btn--ghost{border:1px solid rgba(20,22,50,.15)}
