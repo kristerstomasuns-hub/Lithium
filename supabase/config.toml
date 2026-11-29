@@ -1,0 +1,13 @@
+# Settings picked up by `supabase functions deploy`.
+# Komerza and the scheduler don't send a Supabase login token, so these two
+# functions check their own secret instead (X-Signature / x-cron-secret).
+project_id = "osavauxqnqfecpxahwgp"
+
+[functions.redeem-key]
+verify_jwt = true
+
+[functions.komerza-delivery]
+verify_jwt = false
+
+[functions.sync-roles]
+verify_jwt = false

@@ -1,0 +1,239 @@
+-- =============================================================================
+-- Lithium licences: keys, plans and redemptions
+-- Run this once in Supabase → SQL Editor (paste the whole file, click Run).
+-- Safe to re-run: everything uses IF NOT EXISTS / CREATE OR REPLACE.
+-- =============================================================================
+
+create extension if not exists pgcrypto with schema extensions;
+
+-- -----------------------------------------------------------------------------
+-- License keys. Generated here, uploaded to Komerza as stock, emailed to buyers.
+-- No RLS policies: browsers can never read or list keys.
+-- -----------------------------------------------------------------------------
+create table if not exists public.license_keys (
+  key          text primary key,
+  plan         text not null check (plan in ('starter', 'pro', 'lifetime')),
+  note         text,
+  created_at   timestamptz not null default now(),
+  redeemed_by  uuid references auth.users (id) on delete set null,
+  redeemed_at  timestamptz,
+  -- Filled when Komerza's Dynamic delivery asked for the key:
+  order_id     text,
+  line_item_id text,
+  buyer_email  text
+);
+alter table public.license_keys enable row level security;
+alter table public.license_keys add column if not exists order_id text;
+alter table public.license_keys add column if not exists line_item_id text;
+alter table public.license_keys add column if not exists buyer_email text;
+create index if not exists license_keys_line_item_idx on public.license_keys (line_item_id);
+
+-- -----------------------------------------------------------------------------
+-- One row per user: their current plan and when it ends (NULL = lifetime).
+-- -----------------------------------------------------------------------------
+create table if not exists public.entitlements (
+  user_id      uuid primary key references auth.users (id) on delete cascade,
+  discord_id   text not null,
+  plan         text not null check (plan in ('starter', 'pro', 'lifetime')),
+  starts_at    timestamptz not null default now(),
+  expires_at   timestamptz,
+  role_synced  boolean not null default false,
+  updated_at   timestamptz not null default now()
+);
+alter table public.entitlements enable row level security;
+
+drop policy if exists "Users read their own entitlement" on public.entitlements;
+create policy "Users read their own entitlement"
+  on public.entitlements for select to authenticated
+  using ((select auth.uid()) = user_id);
+
+-- -----------------------------------------------------------------------------
+-- History of every redeemed key.
+-- -----------------------------------------------------------------------------
+create table if not exists public.redemptions (
+  id           bigint generated always as identity primary key,
+  user_id      uuid not null references auth.users (id) on delete cascade,
+  key          text not null,
+  plan         text not null,
+  redeemed_at  timestamptz not null default now(),
+  expires_at   timestamptz
+);
+alter table public.redemptions enable row level security;
+
+drop policy if exists "Users read their own redemptions" on public.redemptions;
+create policy "Users read their own redemptions"
+  on public.redemptions for select to authenticated
+  using ((select auth.uid()) = user_id);
+
+-- -----------------------------------------------------------------------------
+-- One new random key: LITH-XXXXX-XXXXX-XXXXX-XXXXX (100 random bits, no 0/O/1/I)
+-- -----------------------------------------------------------------------------
+create or replace function public.new_license_key()
+returns text
+language plpgsql
+volatile
+set search_path = public, extensions
+as $$
+declare
+  alphabet constant text := 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  b bytea := gen_random_bytes(20);
+  k text := 'LITH';
+  g int;
+begin
+  for g in 0..19 loop
+    if g % 5 = 0 then k := k || '-'; end if;
+    k := k || substr(alphabet, (get_byte(b, g) % 32) + 1, 1);
+  end loop;
+  return k;
+end;
+$$;
+revoke all on function public.new_license_key() from public, anon, authenticated;
+
+-- -----------------------------------------------------------------------------
+-- Keys for a Komerza order line (called by the komerza-delivery function).
+-- Asking again for the same line item returns the SAME keys, so Komerza's
+-- retries never create duplicates.
+-- -----------------------------------------------------------------------------
+create or replace function public.issue_license_keys(
+  p_plan text, p_count int, p_line_item text, p_order text default null, p_email text default null)
+returns setof text
+language plpgsql
+security definer
+set search_path = public, extensions
+as $$
+declare
+  v_have int;
+  k text;
+begin
+  if p_plan not in ('starter', 'pro', 'lifetime') then raise exception 'BAD_PLAN'; end if;
+  if p_count < 1 or p_count > 100 then raise exception 'BAD_COUNT'; end if;
+  if coalesce(p_line_item, '') = '' then raise exception 'NO_LINE_ITEM'; end if;
+
+  -- Serialise concurrent retries of the same line item.
+  perform pg_advisory_xact_lock(hashtext('lithium-line:' || p_line_item));
+
+  select count(*) into v_have from public.license_keys where line_item_id = p_line_item;
+  while v_have < p_count loop
+    k := public.new_license_key();
+    begin
+      insert into public.license_keys (key, plan, note, order_id, line_item_id, buyer_email)
+      values (k, p_plan, 'komerza', p_order, p_line_item, p_email);
+      v_have := v_have + 1;
+    exception when unique_violation then
+      -- astronomically unlikely; loop makes a new one
+    end;
+  end loop;
+
+  return query
+    select key from public.license_keys where line_item_id = p_line_item order by created_at, key limit p_count;
+end;
+$$;
+revoke all on function public.issue_license_keys(text, int, text, text, text) from public, anon, authenticated;
+grant execute on function public.issue_license_keys(text, int, text, text, text) to service_role;
+
+-- -----------------------------------------------------------------------------
+-- Manual keys (giveaways, support, testing):
+--   select * from public.generate_license_keys('pro', 5, 'giveaway');
+-- -----------------------------------------------------------------------------
+create or replace function public.generate_license_keys(p_plan text, p_count int, p_note text default null)
+returns setof text
+language plpgsql
+security definer
+set search_path = public, extensions
+as $$
+declare
+  k text;
+  i int;
+begin
+  if p_plan not in ('starter', 'pro', 'lifetime') then
+    raise exception 'Plan must be starter, pro or lifetime';
+  end if;
+  if p_count < 1 or p_count > 1000 then
+    raise exception 'Count must be between 1 and 1000';
+  end if;
+  for i in 1..p_count loop
+    loop
+      k := public.new_license_key();
+      begin
+        insert into public.license_keys (key, plan, note) values (k, p_plan, p_note);
+        exit;
+      exception when unique_violation then
+      end;
+    end loop;
+    return next k;
+  end loop;
+end;
+$$;
+revoke all on function public.generate_license_keys(text, int, text) from public, anon, authenticated;
+
+-- -----------------------------------------------------------------------------
+-- Redeem a key (called only by the redeem-key Edge Function).
+--  * Starter adds 7 days, Pro adds 30 days, Lifetime never expires.
+--  * Time stacks: redeeming while active extends from the current end date.
+--  * An active Pro stays Pro if a Starter key is added on top.
+-- Errors: KEY_INVALID, KEY_USED, ALREADY_LIFETIME
+-- -----------------------------------------------------------------------------
+create or replace function public.redeem_license_key(p_key text, p_user uuid, p_discord text)
+returns table (r_plan text, r_expires_at timestamptz, r_previous_plan text)
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_key      text := upper(regexp_replace(coalesce(p_key, ''), '\s', '', 'g'));
+  v_cur      public.entitlements%rowtype;
+  v_has      boolean;
+  v_active   boolean;
+  v_plan     text;
+  v_new_plan text;
+  v_new_exp  timestamptz;
+  v_base     timestamptz;
+begin
+  select * into v_cur from public.entitlements where user_id = p_user for update;
+  v_has := found;
+  v_active := v_has and (v_cur.expires_at is null or v_cur.expires_at > now());
+
+  if v_has and v_cur.plan = 'lifetime' then
+    raise exception 'ALREADY_LIFETIME';
+  end if;
+
+  update public.license_keys
+     set redeemed_by = p_user, redeemed_at = now()
+   where key = v_key and redeemed_by is null
+  returning license_keys.plan into v_plan;
+
+  if v_plan is null then
+    if exists (select 1 from public.license_keys where key = v_key) then
+      raise exception 'KEY_USED';
+    end if;
+    raise exception 'KEY_INVALID';
+  end if;
+
+  if v_plan = 'lifetime' then
+    v_new_plan := 'lifetime';
+    v_new_exp := null;
+  else
+    v_base := case when v_active then v_cur.expires_at else now() end;
+    v_new_exp := v_base + case v_plan when 'starter' then interval '7 days' else interval '30 days' end;
+    v_new_plan := case when v_active and v_cur.plan = 'pro' then 'pro' else v_plan end;
+  end if;
+
+  insert into public.entitlements as e (user_id, discord_id, plan, starts_at, expires_at, role_synced, updated_at)
+  values (p_user, p_discord, v_new_plan, now(), v_new_exp, false, now())
+  on conflict (user_id) do update
+    set discord_id  = excluded.discord_id,
+        plan        = excluded.plan,
+        starts_at   = case when v_active then e.starts_at else now() end,
+        expires_at  = excluded.expires_at,
+        role_synced = false,
+        updated_at  = now();
+
+  insert into public.redemptions (user_id, key, plan, expires_at)
+  values (p_user, v_key, v_plan, v_new_exp);
+
+  return query select v_new_plan, v_new_exp, case when v_active then v_cur.plan end;
+end;
+$$;
+
+revoke all on function public.redeem_license_key(text, uuid, text) from public, anon, authenticated;
+grant execute on function public.redeem_license_key(text, uuid, text) to service_role;

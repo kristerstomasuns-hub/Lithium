@@ -106,7 +106,7 @@
           provider: 'discord',
           options: {
             redirectTo: new URL('account.html' + planQuery(), window.location.href).href,
-            scopes: 'identify email'
+            scopes: 'identify email guilds.join'
           }
         });
         if (result.error) throw result.error;
@@ -184,5 +184,8 @@
     if (idEl) idEl.textContent = profile.id;
     if (signOut) signOut.disabled = false;
     setMessage('You are signed in with Discord.', 'success');
+    /* Let page scripts (account.js) use the signed-in client. */
+    window.lithiumAuth = { client: client, session: session, profile: profile };
+    window.dispatchEvent(new CustomEvent('lithium:signed-in', { detail: window.lithiumAuth }));
   });
 })();

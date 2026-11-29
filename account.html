@@ -96,6 +96,28 @@ main{flex:1;padding:56px 0 72px}
 .btn--ghost:hover{background:rgba(255,255,255,.08)}
 .btn[aria-disabled="true"]{opacity:.55;pointer-events:none;box-shadow:none}
 
+/* redeem */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.redeem{margin-bottom:14px;border-color:rgba(167,139,250,.22)}
+.redeem h2{margin:0}
+.redeem__sub{margin:6px 0 18px;font-size:14px;color:var(--muted)}
+.redeem__form{display:flex;gap:10px}
+.redeem__input{flex:1;min-width:0;height:50px;padding:0 18px;border:1px solid var(--line-2);border-radius:999px;background:rgba(0,0,0,.35);color:#fff;font-family:var(--mono);font-size:15px;letter-spacing:.06em;outline:none;transition:border-color .25s,box-shadow .25s}
+.redeem__input::placeholder{color:#57526a}
+.redeem__input:focus{border-color:rgba(167,139,250,.6);box-shadow:0 0 0 4px rgba(139,92,246,.15)}
+.redeem__btn{min-width:120px;height:50px}
+.redeem__btn:disabled{opacity:.5;cursor:default;transform:none;box-shadow:none}
+.redeem__msg{margin:14px 0 0;padding:12px 16px;border-radius:14px;font-size:14px;line-height:1.5;border:1px solid var(--line-2);background:rgba(255,255,255,.03);color:#e4e2ec}
+.redeem__msg[hidden]{display:none}
+.redeem__msg[data-kind="ok"]{border-color:rgba(52,211,153,.3);background:rgba(52,211,153,.08);color:#c6f6e2}
+.redeem__msg[data-kind="err"]{border-color:rgba(251,113,133,.3);background:rgba(251,113,133,.07);color:#fecdd3}
+.redeem__msg a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.redeem.is-success{animation:pop .7s var(--ease)}
+@keyframes pop{0%{box-shadow:0 0 0 0 rgba(52,211,153,.5)}100%{box-shadow:0 0 0 18px rgba(52,211,153,0)}}
+.link-btn{padding:0;border:0;background:none;color:var(--violet-hi);font:inherit;cursor:pointer}
+.link-btn:hover{color:#ddd6fe}
+@media (max-width:560px){.redeem__form{flex-direction:column}.redeem__btn{width:100%}}
+
 /* download */
 .dl{display:flex;align-items:center;gap:16px}
 .dl__icon{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,rgba(196,181,253,.25),rgba(124,58,237,.25));border:1px solid rgba(167,139,250,.3)}
@@ -151,8 +173,8 @@ main{flex:1;padding:56px 0 72px}
 }
 @media (prefers-reduced-motion:reduce){.js .rise{opacity:1;transform:none;animation:none}.skel{animation:none}}
 </style>
-<link rel="stylesheet" href="lithium-motion.css?v=202611291845">
-<script src="lithium-motion.js?v=202611291845"></script>
+<link rel="stylesheet" href="lithium-motion.css?v=202611291915">
+<script src="lithium-motion.js?v=202611291915"></script>
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
@@ -193,6 +215,21 @@ main{flex:1;padding:56px 0 72px}
       </span>
     </section>
 
+    <section class="card redeem rise" id="redeem" style="--d:.08s" aria-labelledby="redeemTitle">
+      <div class="redeem__head">
+        <div>
+          <h2 id="redeemTitle">Redeem a key</h2>
+          <p class="redeem__sub">Bought a plan? Your key was emailed to you. Paste it here to activate it and get your Discord role.</p>
+        </div>
+      </div>
+      <form class="redeem__form" id="redeemForm" autocomplete="off" novalidate>
+        <label class="sr-only" for="redeemInput">License key</label>
+        <input class="redeem__input" id="redeemInput" name="key" inputmode="latin" spellcheck="false" autocapitalize="characters" placeholder="LITH-XXXXX-XXXXX-XXXXX-XXXXX" maxlength="40">
+        <button class="btn btn--primary redeem__btn" id="redeemButton" type="submit" disabled>Redeem</button>
+      </form>
+      <p class="redeem__msg" id="redeemMsg" role="status" aria-live="polite" hidden></p>
+    </section>
+
     <div class="grid grid--3">
       <section class="card rise" style="--d:.1s">
         <div class="stat__label">Website account</div>
@@ -201,13 +238,13 @@ main{flex:1;padding:56px 0 72px}
       </section>
       <section class="card rise" style="--d:.16s">
         <div class="stat__label">Access plan</div>
-        <div class="stat__value"><span class="dot dot--off"></span>None yet</div>
-        <div class="stat__sub"><a href="/#pricing" style="color:var(--violet-hi)">Choose a plan →</a></div>
+        <div class="stat__value"><span class="dot dot--off" id="planDot"></span><span id="planValue">None yet</span></div>
+        <div class="stat__sub" id="planSub"><a href="/#pricing" style="color:var(--violet-hi)">Choose a plan →</a></div>
       </section>
       <section class="card rise" style="--d:.22s">
-        <div class="stat__label">Desktop app</div>
-        <div class="stat__value"><span class="dot dot--off"></span>Not linked</div>
-        <div class="stat__sub">Linking comes with your plan</div>
+        <div class="stat__label">Discord role</div>
+        <div class="stat__value"><span class="dot dot--off" id="roleDot"></span><span id="roleValue">None</span></div>
+        <div class="stat__sub" id="roleSub">Comes with your plan</div>
       </section>
     </div>
 
@@ -267,7 +304,7 @@ main{flex:1;padding:56px 0 72px}
   if (plan) {
     document.getElementById('buyImg').src = 'images/plan-' + key + '.svg';
     document.getElementById('buyTitle').textContent = plan[0] + ' plan selected';
-    document.getElementById('buyPrice').textContent = plan[1] + ' · finish your purchase below';
+    document.getElementById('buyPrice').textContent = plan[1] + ' · your key is emailed after payment';
     document.getElementById('buyCard').classList.add('is-on');
     var links = window.LITHIUM_KOMERZA_CHECKOUTS || {};
     var url = links[key];
@@ -277,7 +314,7 @@ main{flex:1;padding:56px 0 72px}
       btn.target = '_blank';
       btn.rel = 'noopener noreferrer';
       btn.removeAttribute('aria-disabled');
-      btn.textContent = 'Complete purchase →';
+      btn.textContent = 'Checkout →';
     }
   }
   /* Copy Discord ID */
@@ -292,9 +329,10 @@ main{flex:1;padding:56px 0 72px}
   });
 })();
 </script>
-<script src="komerza-config.js?v=202611291845"></script>
+<script src="komerza-config.js?v=202611291915"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js?v=202611291845"></script>
-<script src="lithium-auth.js?v=202611291845" defer></script>
+<script src="supabase-config.js?v=202611291915"></script>
+<script src="lithium-auth.js?v=202611291915" defer></script>
+<script src="account.js?v=202611291915" defer></script>
 </body>
 </html>

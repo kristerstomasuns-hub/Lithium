@@ -1,32 +1,92 @@
-# Discord account and Komerza checkout setup
+# Lithium: accounts, keys and Discord roles
 
-The website uses Supabase Auth for Discord OAuth. Visitors use one Discord identity to create and sign in to a Lithium website account. Supabase handles the OAuth exchange; the browser never receives the Discord client secret.
+How it works once set up:
 
-## Enable Discord sign-in
+1. A visitor picks a plan → signs in with Discord → lands on **account.html** with that plan selected.
+2. **Checkout →** opens the Komerza product page for that plan.
+3. After payment Komerza calls `komerza-delivery`, which creates a fresh key in Supabase. Komerza shows it on the order page and **emails it** to the buyer.
+4. The buyer pastes the key into **Redeem a key** on their dashboard. `redeem-key` checks it, starts their plan (Starter 7 days, Pro 30 days, Lifetime forever; extra keys stack) and gives the matching **Discord role** (it also adds them to the server if they aren't in it yet).
+5. `sync-roles` runs on a schedule: removes roles from plans that ran out, and gives roles to people who joined the server after redeeming.
 
-1. Create a Supabase project.
-2. In Supabase Authentication → Sign In / Providers → Discord, enable Discord and copy the callback URL shown there. It has the form `https://<project-ref>.supabase.co/auth/v1/callback`.
-3. Create a Discord application in the Discord Developer Portal. Add that Supabase callback URL to the Discord application's OAuth2 redirect URLs. Copy its client ID and client secret into the Discord provider settings in Supabase. Do not put the Discord client secret in this repository.
-4. In Supabase Authentication → URL Configuration, set the Site URL to `https://lithium-exec.com` and allow `https://lithium-exec.com/account.html` plus the local preview URL during testing (for example `http://127.0.0.1:8000/account.html`).
-5. Put the Supabase Project URL and public publishable key in `supabase-config.js`. The publishable key is meant for browser use; never add a service-role key or Discord secret to a public file.
-6. Test first-time Discord sign-in, repeat sign-in, cancel/error handling, account display, session persistence, sign-out, and the production redirect.
+Everything secret (bot token, webhook secret) lives in Supabase. The website only has public values.
 
-The browser requests Discord `identify email` scopes. A first successful OAuth sign-in creates the Supabase user automatically. The account page displays the Discord name and provider user ID returned by Supabase.
+---
 
-## Add hosted Komerza checkout links
+## 1. Database (2 min)
 
-Create and configure the three current offers in your Komerza store, then copy each hosted product checkout URL into `komerza-config.js`:
+Supabase → **SQL Editor** → New query → paste all of `supabase/migrations/001_licenses.sql` → **Run**.
 
-- `starter` — $5 / 7 days
-- `pro` — $10 / 30 days
-- `lifetime` — $20 one-time
+## 2. Discord bot (5 min)
 
-Only customer-facing HTTPS checkout URLs belong in that public file. Do not put merchant dashboard credentials, API keys, or webhooks secrets there. The links remain disabled until a valid HTTPS URL is added for each offer. The plan cards then open the corresponding Komerza checkout in a new tab.
+1. Discord Developer Portal → your app (the one used for sign-in is fine) → **Bot** → **Reset Token** → copy it. Never put it on the website.
+2. **OAuth2 → URL Generator**: scopes `bot`; permissions **Manage Roles** and **Create Instant Invite**. Open the URL and add the bot to your server.
+3. In your server: create roles **Starter**, **Pro**, **Lifetime**. In Server Settings → Roles, **drag the bot's role above these three** (Discord blocks it otherwise).
+4. Turn on Developer Mode (User Settings → Advanced). Right-click your server → **Copy Server ID**; right-click each role → **Copy Role ID**.
 
-The fourth offer has not been specified yet; add it to the pricing page and this map after its name, price, duration, and Komerza product link are known.
+## 3. Edge Functions (5 min)
 
-## Current boundary
+With the Supabase CLI (`npm i -g supabase`), from the `lithium-website` folder:
 
-This repository does not contain the Supabase project URL/key or Komerza product URLs, so OAuth and checkout are prepared but not active until those values are configured. Live OAuth was not testable without the project and Discord app. A successful Komerza payment is not currently synchronized to desktop-app entitlements; license delivery/verification must be connected to the desktop app before describing paid access as activated.
+```bash
+supabase login
+supabase link --project-ref osavauxqnqfecpxahwgp
+supabase functions deploy redeem-key
+supabase functions deploy komerza-delivery --no-verify-jwt
+supabase functions deploy sync-roles --no-verify-jwt
+```
 
-References: [Supabase Discord provider setup](https://supabase.com/docs/guides/auth/social-sign-in/auth-discord), [Komerza hosted checkout](https://komerza.com/features/checkout).
+(Or create each function in Supabase → **Edge Functions → Deploy a new function → Via editor**, paste the file, and turn **Verify JWT** off for `komerza-delivery` and `sync-roles`.)
+
+Then Supabase → **Edge Functions → Secrets**, add:
+
+| Name | Value |
+| --- | --- |
+| `DISCORD_BOT_TOKEN` | bot token from step 2 |
+| `DISCORD_GUILD_ID` | server ID |
+| `DISCORD_ROLE_STARTER` | Starter role ID |
+| `DISCORD_ROLE_PRO` | Pro role ID |
+| `DISCORD_ROLE_LIFETIME` | Lifetime role ID |
+| `KOMERZA_WEBHOOK_SECRETS` | Komerza webhook secret(s) from step 4, comma-separated if each variant has its own |
+| `CRON_SECRET` | any long random string you make up |
+
+## 4. Komerza (5 min)
+
+For each plan variant (Starter / Pro / Lifetime):
+
+1. Delivery method: **Dynamic Delivery**.
+2. Webhook URL (note the plan at the end):
+   - `https://osavauxqnqfecpxahwgp.supabase.co/functions/v1/komerza-delivery?plan=starter`
+   - `…/komerza-delivery?plan=pro`
+   - `…/komerza-delivery?plan=lifetime`
+3. Generate the webhook secret → add it to `KOMERZA_WEBHOOK_SECRETS`.
+4. Optional: also add **Instructions** delivery: "Redeem your key at https://lithium-exec.com/account.html".
+
+Then put each variant's public checkout link into `komerza-config.js`. The **Checkout** button turns on automatically.
+
+## 5. Schedule role clean-up (2 min)
+
+Supabase → **Integrations → Cron** → enable → **Create job**:
+- Schedule: every 15 minutes (`*/15 * * * *`)
+- Type: **Supabase Edge Function** → `sync-roles`, method POST
+- Header: `x-cron-secret` = your `CRON_SECRET`
+
+## 6. Test
+
+1. SQL Editor: `select * from generate_license_keys('starter', 1, 'test');` copy the key.
+2. Sign in on the site → Redeem the key → you should see "Starter activated" and get the Starter role.
+3. Make it expire now: `update entitlements set expires_at = now() where plan = 'starter';` then run the cron job once (Cron → Run). The role should disappear.
+4. Do a real (or 100%-discount) Komerza order and check the key arrives by email. Komerza → **Webhook Execution Logs** shows each call.
+
+## Handy SQL
+
+```sql
+-- Keys for giveaways / support
+select * from generate_license_keys('pro', 5, 'giveaway');
+
+-- Who has what
+select e.plan, e.expires_at, e.role_synced, u.raw_user_meta_data->>'full_name' as name
+from entitlements e join auth.users u on u.id = e.user_id order by e.updated_at desc;
+
+-- Look up a key
+select * from license_keys where key = 'LITH-XXXXX-XXXXX-XXXXX-XXXXX';
+```

@@ -1,0 +1,168 @@
+/* Account page: live plan status, key redemption and Discord role retry.
+   Waits for lithium-auth.js to finish signing in, then uses its client. */
+(function () {
+  'use strict';
+
+  var PLAN_NAMES = { starter: 'Starter', pro: 'Pro', lifetime: 'Lifetime' };
+  var DISCORD_INVITE = 'https://discord.gg/projectlithium';
+  var $ = function (id) { return document.getElementById(id); };
+
+  var form = $('redeemForm');
+  var input = $('redeemInput');
+  var button = $('redeemButton');
+  var msg = $('redeemMsg');
+  var auth = null;
+
+  function formatDate(value) {
+    return new Date(value).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+  }
+
+  function daysLeft(value) {
+    return Math.max(0, Math.ceil((new Date(value) - Date.now()) / 86400000));
+  }
+
+  function say(html, kind) {
+    msg.innerHTML = html;
+    msg.dataset.kind = kind || '';
+    msg.hidden = !html;
+  }
+
+  /* ---------------- Plan + role status ---------------- */
+  function render(ent) {
+    var active = ent && (!ent.expires_at || new Date(ent.expires_at) > new Date());
+    $('planDot').className = 'dot ' + (active ? 'dot--ok' : 'dot--off');
+    $('roleDot').className = 'dot ' + (active && ent.role_synced ? 'dot--ok' : 'dot--off');
+
+    if (!active) {
+      $('planValue').textContent = 'None yet';
+      $('planSub').innerHTML = '<a href="/#pricing" style="color:var(--violet-hi)">Choose a plan →</a>';
+      $('roleValue').textContent = 'None';
+      $('roleSub').textContent = 'Comes with your plan';
+      return;
+    }
+
+    $('planValue').textContent = PLAN_NAMES[ent.plan] || ent.plan;
+    if (ent.expires_at) {
+      var left = daysLeft(ent.expires_at);
+      $('planSub').textContent = 'Ends ' + formatDate(ent.expires_at) + ' · ' + left + (left === 1 ? ' day' : ' days') + ' left';
+    } else {
+      $('planSub').textContent = 'Never expires';
+    }
+
+    if (ent.role_synced) {
+      $('roleValue').textContent = 'Given';
+      $('roleSub').textContent = PLAN_NAMES[ent.plan] + ' role in our Discord';
+    } else {
+      $('roleValue').textContent = 'Pending';
+      $('roleSub').innerHTML = '<a href="' + DISCORD_INVITE + '" target="_blank" rel="noopener" style="color:var(--violet-hi)">Join our Discord</a> · <button class="link-btn" type="button" id="roleRetry">Check again</button>';
+      $('roleRetry').addEventListener('click', syncRole);
+    }
+
+    /* Hide the "plan selected" checkout card once they own a plan that covers it */
+    var buy = $('buyCard');
+    if (buy && ent.plan === 'lifetime') buy.classList.remove('is-on');
+  }
+
+  function loadStatus() {
+    if (!auth) return Promise.resolve();
+    return auth.client
+      .from('entitlements')
+      .select('plan, expires_at, role_synced')
+      .maybeSingle()
+      .then(function (res) { if (!res.error) render(res.data); });
+  }
+
+  /* ---------------- Calling the redeem-key function ---------------- */
+  function callServer(body) {
+    body.provider_token = auth.session && auth.session.provider_token ? auth.session.provider_token : undefined;
+    return auth.client.functions.invoke('redeem-key', { body: body }).then(function (res) {
+      if (res.error) {
+        return { ok: false, message: 'We couldn’t reach the server. Check your connection and try again.' };
+      }
+      return res.data || { ok: false, message: 'Unexpected response. Try again.' };
+    });
+  }
+
+  function roleNote(role) {
+    if (role === 'added') return ' Your Discord role is ready.';
+    if (role === 'not_in_server') {
+      return ' <a href="' + DISCORD_INVITE + '" target="_blank" rel="noopener">Join our Discord</a> and your role will be added automatically within the hour.';
+    }
+    return ' Your Discord role will be added shortly.';
+  }
+
+  function syncRole() {
+    var retry = $('roleRetry');
+    if (retry) { retry.disabled = true; retry.textContent = 'Checking…'; }
+    callServer({ action: 'sync' }).then(function (data) {
+      if (data.ok && data.role === 'added') say('Your Discord role has been given.', 'ok');
+      else if (data.ok) say('Still waiting for you to join the server.' + roleNote(data.role), '');
+      else say(data.message, 'err');
+      loadStatus();
+    });
+  }
+
+  /* ---------------- Redeem form ---------------- */
+  function cleanKey(value) {
+    var raw = String(value).toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (raw.indexOf('LITH') === 0) raw = raw.slice(4);
+    raw = raw.slice(0, 20);
+    if (!raw) return '';
+    return 'LITH-' + raw.match(/.{1,5}/g).join('-');
+  }
+
+  function keyComplete(key) { return /^LITH(-[A-Z0-9]{5}){4}$/.test(key); }
+
+  /* While typing: just uppercase. On paste / leaving the field: tidy into
+     LITH-XXXXX-XXXXX-XXXXX-XXXXX. The button enables as soon as it's valid. */
+  function refresh() {
+    button.disabled = !auth || !keyComplete(cleanKey(input.value));
+  }
+  input.addEventListener('input', function (e) {
+    var pos = input.selectionStart;
+    var upper = input.value.toUpperCase();
+    if (upper !== input.value) { input.value = upper; input.setSelectionRange(pos, pos); }
+    if (e.inputType === 'insertFromPaste') input.value = cleanKey(input.value) || input.value;
+    refresh();
+    if (msg.dataset.kind === 'err') say('', '');
+  });
+  input.addEventListener('blur', function () {
+    var tidy = cleanKey(input.value);
+    if (tidy && keyComplete(tidy)) input.value = tidy;
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var key = cleanKey(input.value);
+    if (!auth || !keyComplete(key)) return;
+    button.disabled = true;
+    button.textContent = 'Checking…';
+    say('', '');
+    callServer({ key: key }).then(function (data) {
+      button.textContent = 'Redeem';
+      if (!data.ok) {
+        say(data.message || 'That didn’t work. Try again.', 'err');
+        refresh();
+        return;
+      }
+      var until = data.expires_at ? ' — active until ' + formatDate(data.expires_at) + '.' : ' — it never expires.';
+      say('<strong>' + (data.plan_name || 'Plan') + ' activated</strong>' + until + roleNote(data.role), 'ok');
+      input.value = '';
+      var card = $('redeem');
+      card.classList.remove('is-success');
+      void card.offsetWidth;
+      card.classList.add('is-success');
+      loadStatus();
+    });
+  });
+
+  /* ---------------- Start once signed in ---------------- */
+  function start(detail) {
+    if (auth) return;
+    auth = detail;
+    refresh();
+    loadStatus();
+  }
+  if (window.lithiumAuth) start(window.lithiumAuth);
+  window.addEventListener('lithium:signed-in', function (e) { start(e.detail); });
+})();
