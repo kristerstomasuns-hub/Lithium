@@ -22,8 +22,8 @@ img { max-width: 100%; }
 .lm-aurora { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; contain: strict; opacity: 0; transition: opacity 1.2s ease; }
 .lm-aurora.is-on { opacity: 1; }
 .lm-aurora span { position: absolute; border-radius: 50%; will-change: transform; }
-.lm-aurora span:nth-child(1) { width: 60vmax; height: 60vmax; left: -18vmax; top: -30vmax; background: radial-gradient(circle, rgba(124,58,237,.30), rgba(124,58,237,.07) 42%, transparent 68%); animation: lmDrift1 22s ease-in-out infinite alternate; }
-.lm-aurora span:nth-child(2) { width: 50vmax; height: 50vmax; right: -16vmax; bottom: -26vmax; background: radial-gradient(circle, rgba(139,92,246,.22), rgba(139,92,246,.05) 42%, transparent 68%); animation: lmDrift2 26s ease-in-out infinite alternate; }
+.lm-aurora span:nth-child(1) { width: 60vmax; height: 60vmax; left: -18vmax; top: -30vmax; background: radial-gradient(circle, rgba(124,58,237,.17), rgba(124,58,237,.04) 42%, transparent 68%); animation: lmDrift1 22s ease-in-out infinite alternate; }
+.lm-aurora span:nth-child(2) { width: 50vmax; height: 50vmax; right: -16vmax; bottom: -26vmax; background: radial-gradient(circle, rgba(139,92,246,.12), rgba(139,92,246,.03) 42%, transparent 68%); animation: lmDrift2 26s ease-in-out infinite alternate; }
 html.lm-paused .lm-aurora span { animation-play-state: paused; }
 
 /* ---------- Entrance helpers ---------- */
@@ -50,7 +50,7 @@ html.lm .auth-panel > :nth-child(3) { animation-delay: .54s; }
 html.lm .auth-panel > :nth-child(4) { animation-delay: .6s; }
 html.lm .auth-panel > :nth-child(n+5) { animation-delay: .66s; }
 html.lm .auth-panel__mark { position: relative; animation: lmFloat 6s ease-in-out 1.2s infinite; }
-html.lm .auth-panel__mark::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; box-shadow: 0 0 0 0 rgba(165,148,255,.45); animation: lmPing 2.8s var(--lm-ease) 1.4s infinite; }
+html.lm .auth-panel__mark::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; box-shadow: 0 0 0 0 rgba(165,148,255,.25); animation: lmPing 2.8s var(--lm-ease) 1.4s infinite; }
 html.lm .account-footer { animation: lmFade 1s ease .8s both; }
 
 /* Account dashboard */
@@ -98,7 +98,7 @@ html.lm .lm-show { opacity: 1; transform: none; transition: opacity .8s var(--lm
 
 /* ---------- Interactive bits ---------- */
 .lm-spot { position: absolute; inset: 0; z-index: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .4s ease;
-  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(165,148,255,.10), transparent 55%); }
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(165,148,255,.06), transparent 55%); }
 .lm-spot-host:hover > .lm-spot { opacity: 1; }
 .lm-spot-host > :not(.lm-spot) { position: relative; z-index: 1; }
 
@@ -118,7 +118,7 @@ html.lm body.lm-leaving { opacity: 0; }
 @keyframes lmRise { from { opacity: 0; transform: translateY(26px) scale(.98); } to { opacity: 1; transform: none; } }
 @keyframes lmFade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes lmFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-@keyframes lmPing { 0% { box-shadow: 0 0 0 0 rgba(165,148,255,.45); } 70%, 100% { box-shadow: 0 0 0 12px rgba(165,148,255,0); } }
+@keyframes lmPing { 0% { box-shadow: 0 0 0 0 rgba(165,148,255,.25); } 70%, 100% { box-shadow: 0 0 0 12px rgba(165,148,255,); } }
 @keyframes lmBlink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 @keyframes lmDrift1 { to { transform: translate(14vw, 10vh) scale(1.12); } }
 @keyframes lmDrift2 { to { transform: translate(-12vw, -12vh) scale(.92); } }
