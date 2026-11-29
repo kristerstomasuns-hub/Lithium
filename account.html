@@ -152,6 +152,21 @@ html[data-theme="light"] .tbar,html[data-theme="light"] .setup__bar{background:r
 html[data-theme="light"] .keys__row{background:#fff}
 html[data-theme="light"] .keys__row.is-unused{background:rgba(99,102,241,.05)}
 html[data-theme="light"] .news__v{color:#4338ca}
+.cur-key{display:flex;align-items:center;gap:8px;margin-top:12px;padding:7px 8px 7px 12px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.02)}
+.cur-key code{flex:1;min-width:0;font-family:var(--mono);font-size:12.5px;letter-spacing:.02em;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cur-key__copy{flex:none;display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:6px;background:none;color:var(--dim);cursor:pointer;transition:background .2s,color .2s}
+.cur-key__copy:hover{background:rgba(255,255,255,.06);color:var(--text)}
+.cur-key__copy svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cur-key__copy.is-done{color:var(--green)}
+.plan-btns{display:flex;flex-wrap:wrap;gap:8px}
+.plan-btns .mini-btn{margin-top:6px}
+.mini-btn--ghost{background:transparent!important;color:var(--text)!important;border:1px solid var(--line-2);box-shadow:none!important}
+.mini-btn--ghost:hover{background:rgba(255,255,255,.06)!important}
+html[data-theme="light"] .cur-key{background:#fff}
+html[data-theme="light"] .cur-key__copy:hover{background:rgba(20,22,50,.06)}
+html[data-theme="light"] .mini-btn--ghost{background:#12131f!important;color:#fff!important;border-color:#12131f}
+.redeem.is-flash{animation:redeemFlash 1.2s ease}
+@keyframes redeemFlash{0%,100%{border-color:var(--line)}30%{border-color:rgba(129,140,248,.7);box-shadow:0 0 0 4px rgba(129,140,248,.12)}}
 .stat__sub{margin-top:2px;font-size:13px;color:var(--muted)}
 .dot{display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;vertical-align:2px}
 .dot--ok{background:var(--green);box-shadow:0 0 5px rgba(52,211,153,.2)}
@@ -352,6 +367,10 @@ html[data-theme="light"] .news__v{color:#4338ca}
         <div class="stat__label">Discord role</div>
         <div class="stat__value"><span class="dot dot--off" id="roleDot"></span><span id="roleValue">None</span></div>
         <div class="stat__sub" id="roleSub">Comes with your plan</div>
+        <div class="cur-key" id="curKey" hidden>
+          <code id="curKeyText">LITH-•••••-•••••-•••••-•••••</code>
+          <button class="cur-key__copy" type="button" id="curKeyCopy" aria-label="Copy your current key" title="Copy key"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button>
+        </div>
       </section>
     </div>
 
@@ -375,7 +394,19 @@ html[data-theme="light"] .news__v{color:#4338ca}
       <p class="redeem__msg" id="deviceMsg" role="status" aria-live="polite" hidden></p>
     </section>
 
-    <section class="card redeem rise" id="redeem" style="--d:.3s" aria-labelledby="redeemTitle">
+    <section class="card keys rise" id="keysCard" style="--d:.32s" aria-labelledby="keysTitle" hidden>
+      <h2 id="keysTitle">Your keys</h2>
+      <div class="keys__unused" id="unusedWrap" hidden>
+        <p class="keys__label">Not redeemed yet <span>Redeem one, or copy it to gift a friend.</span></p>
+        <ul class="keys__list" id="unusedList"></ul>
+      </div>
+      <div id="historyWrap" hidden>
+        <p class="keys__label">Redeemed</p>
+        <ul class="keys__list" id="historyList"></ul>
+      </div>
+    </section>
+
+    <section class="card redeem rise" id="redeem" style="--d:.34s" aria-labelledby="redeemTitle">
       <div class="redeem__head">
         <div>
           <h2 id="redeemTitle">Redeem a key</h2>
@@ -387,18 +418,6 @@ html[data-theme="light"] .news__v{color:#4338ca}
         <button class="btn btn--primary redeem__btn" id="redeemButton" type="submit" disabled>Redeem</button>
       </form>
       <p class="redeem__msg" id="redeemMsg" role="status" aria-live="polite" hidden></p>
-    </section>
-
-    <section class="card keys rise" id="keysCard" style="--d:.32s" aria-labelledby="keysTitle" hidden>
-      <h2 id="keysTitle">Your keys</h2>
-      <div class="keys__unused" id="unusedWrap" hidden>
-        <p class="keys__label">Not redeemed yet <span>Redeem one, or copy it to gift a friend.</span></p>
-        <ul class="keys__list" id="unusedList"></ul>
-      </div>
-      <div id="historyWrap" hidden>
-        <p class="keys__label">Redeemed</p>
-        <ul class="keys__list" id="historyList"></ul>
-      </div>
     </section>
 
     <div class="grid grid--2">
@@ -483,7 +502,7 @@ html[data-theme="light"] .news__v{color:#4338ca}
 <script src="lithium-auth.js?v=202611300330" defer></script>
 <script src="status-data.js?v=202611300400" defer></script>
 <script src="changelog-data.js?v=202611300400" defer></script>
-<script src="account.js?v=202611300410" defer></script>
+<script src="account.js?v=202611300430" defer></script>
 
 <script>
 /* Downloads are paused: buttons stay visible but just say "Coming soon". */

@@ -36,13 +36,15 @@
     var active = ent && (!ent.expires_at || new Date(ent.expires_at) > new Date());
     renderPlanBar(active ? ent : null);
     renderSetup();
+    renderCurKey();
     $('planDot').className = 'dot ' + (active ? 'dot--ok' : 'dot--off');
     $('roleDot').className = 'dot ' + (active && ent.role_synced ? 'dot--ok' : 'dot--off');
 
     if (!active) {
       renderDevice(null);
       $('planValue').textContent = 'None yet';
-      $('planSub').innerHTML = '<a class="mini-btn" href="/#pricing">Choose a plan <span aria-hidden="true">→</span></a>';
+      $('planSub').innerHTML = '<span class="plan-btns"><a class="mini-btn" href="/#pricing">Choose a plan <span aria-hidden="true">→</span></a>' +
+        '<a class="mini-btn mini-btn--ghost" href="#redeem" data-to-redeem>Redeem a key</a></span>';
       $('roleValue').textContent = 'None';
       $('roleSub').textContent = 'Comes with your plan';
       return;
@@ -100,6 +102,44 @@
     ext.append(a, note);
   }
 
+  /* ---------------- Current key (under Discord role) ---------------- */
+  function renderCurKey() {
+    var box = $('curKey');
+    if (!box) return;
+    var ent = lastEnt;
+    var active = ent && (!ent.expires_at || new Date(ent.expires_at) > new Date());
+    var latest = keyInfo.history[0];
+    if (!active || !latest) { box.hidden = true; return; }
+    box.hidden = false;
+    $('curKeyText').textContent = maskKey(latest.key);
+    box.dataset.key = latest.key;
+  }
+  var curCopy = $('curKeyCopy');
+  if (curCopy) curCopy.addEventListener('click', function () {
+    var key = $('curKey').dataset.key;
+    if (!key) return;
+    var done = function () {
+      curCopy.classList.add('is-done');
+      curCopy.title = 'Copied';
+      setTimeout(function () { curCopy.classList.remove('is-done'); curCopy.title = 'Copy key'; }, 1600);
+    };
+    if (navigator.clipboard) navigator.clipboard.writeText(key).then(done, function () { window.prompt('Your key:', key); });
+    else window.prompt('Your key:', key);
+  });
+
+  /* "Redeem a key" buttons: glide down to the redeem box and focus it */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-to-redeem]');
+    if (!a) return;
+    e.preventDefault();
+    var box = $('redeem');
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(function () {
+      try { input.focus({ preventScroll: true }); } catch (err) { input.focus(); }
+      box.classList.remove('is-flash'); void box.offsetWidth; box.classList.add('is-flash');
+    }, 550);
+  });
+
   /* ---------------- Setup checklist ---------------- */
   function renderSetup() {
     var card = $('setup');
@@ -110,7 +150,7 @@
     var steps = [
       { done: true, title: 'Sign in with Discord', text: 'You’re signed in.' },
       { done: hasKey, title: 'Get a plan', text: 'Pick a plan and check out. Your key arrives in your Discord DMs.', href: '/#pricing', cta: 'See plans' },
-      { done: !!active, title: 'Redeem your key', text: 'Paste it in “Redeem a key” below.', href: '#redeem', cta: 'Redeem' },
+      { done: !!active, title: 'Redeem your key', text: 'Paste it in “Redeem a key” below.', href: '#redeem', cta: 'Redeem', redeem: true },
       { done: !!(active && ent.role_synced), title: 'Get your Discord role', text: 'Join our Discord and your plan role is added automatically.', href: DISCORD_INVITE, cta: 'Join Discord', ext: true },
       { done: !!(ent && ent.hwid_bound_at), title: 'Link your PC', text: 'Open Lithium on your PC and it links automatically.' }
     ];
@@ -137,6 +177,7 @@
         var a = document.createElement('a');
         a.className = 'mini-btn'; a.href = s.href; a.textContent = s.cta;
         if (s.ext) { a.target = '_blank'; a.rel = 'noopener'; }
+        if (s.redeem) a.setAttribute('data-to-redeem', '');
         li.append(a);
       }
       if (!s.done) { if (!nextShown) li.classList.add('is-next'); nextShown = true; }
@@ -222,6 +263,7 @@
       keyInfo = { unused: res[0], history: res[1], loaded: true };
       renderKeys();
       renderSetup();
+      renderCurKey();
     });
   }
 
