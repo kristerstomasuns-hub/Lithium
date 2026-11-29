@@ -888,7 +888,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </section>
 
 <!-- PRICING -->
-<section class="section" id="pricing">
+<section class="section" id="pricing" data-glide-center=".plans">
   <div class="container">
     <div class="section__head" data-reveal>
       <p class="eyebrow">Pricing</p>
@@ -1092,7 +1092,16 @@ button{font:inherit;color:inherit;cursor:pointer}
     var el = hash && hash.length > 1 ? doc.getElementById(decodeURIComponent(hash.slice(1))) : null;
     if (!el) return false;
     var offset = hash === '#top' ? 0 : 84;
-    scroller.to(function () { return el.getBoundingClientRect().top + window.scrollY - offset; });
+    var focus = el.getAttribute('data-glide-center') ? el.querySelector(el.getAttribute('data-glide-center')) : null;
+    scroller.to(function () {
+      if (focus) {
+        // centre the key content (e.g. the plan cards) in the space below the nav
+        var r = focus.getBoundingClientRect(), room = window.innerHeight - offset;
+        var pad = r.height < room - 40 ? (room - r.height) / 2 : 20;
+        return r.top + window.scrollY - offset - pad;
+      }
+      return el.getBoundingClientRect().top + window.scrollY - offset;
+    });
     if (history.replaceState) history.replaceState(null, '', hash === '#top' ? location.pathname + location.search : hash);
     return true;
   }
