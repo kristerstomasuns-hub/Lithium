@@ -85,7 +85,12 @@
     if (!window.supabase || typeof window.supabase.createClient !== 'function') return false;
     if (!/^https:\/\//.test(config.url || '') || !config.publishableKey) return false;
     client = window.supabase.createClient(config.url, config.publishableKey, {
-      auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true }
+      auth: {
+        autoRefreshToken: true, persistSession: true, detectSessionInUrl: true,
+        /* No cross-tab lock: a frozen background tab (Opera/Chrome tab sleeping)
+           can hold the browser lock forever and leave every new page stuck. */
+        lock: function (name, timeout, fn) { return fn(); }
+      }
     });
     return true;
   }
@@ -162,9 +167,16 @@
     if (event === 'SIGNED_OUT' && accountView) window.location.replace('/login?signedout=1');
   });
 
-  client.auth.getSession().then(function (response) {
+  /* Never hang on the session check: give up after 8 seconds with a clear message. */
+  var sessionCheck = Promise.race([
+    client.auth.getSession(),
+    new Promise(function (resolve) { setTimeout(function () { resolve({ error: { message: 'timeout' } }); }, 8000); })
+  ]).catch(function (e) { return { error: e || { message: 'error' } }; });
+
+  sessionCheck.then(function (response) {
     if (response.error) {
-      setMessage('We could not check your sign-in session. Reload and try again.', 'error');
+      setMessage('We could not check your sign-in session. Reload the page and try again.', 'error');
+      window.dispatchEvent(new CustomEvent('lithium:auth-failed'));
       return;
     }
     var session = response.data && response.data.session;

@@ -39,6 +39,9 @@
         return { ok: false, message: 'We couldn’t reach the server. Check your connection and try again.' };
       }
       return res.data || { ok: false, message: 'Unexpected response. Try again.' };
+    }).catch(function (e) {
+      console.warn('[Lithium] free-key request failed', e);
+      return { ok: false, message: 'We couldn’t reach the server. Check your connection and reload the page.' };
     });
   }
 
@@ -82,8 +85,10 @@
 
   function refresh() {
     return call({ action: 'status' }).then(function (st) {
+      st = st || {};
       if (st.offline) { notOn(); return; }
-      if (!st.ok) { say(st.message, 'error'); return; }
+      if ($('authMessage').textContent === 'Loading…') say('', '');
+      if (!st.ok) { say(st.message || 'Something went wrong. Reload and try again.', 'error'); return; }
       if (!st.configured) {
         console.warn('[Lithium] free-key is deployed but has no route set up. Add WORKINK_LINK + WORKINK_LINK_ID, or LOOTLABS_LINK + LOOTLABS_API_TOKEN, in Edge Functions → Secrets.');
         notOn(); return;
@@ -98,6 +103,9 @@
       }
       renderRoutes(st);
       if (st.plan === 'free' && st.expires_at) $('freeSub').textContent = 'Your free key ends ' + formatWhen(st.expires_at) + '. Do the checkpoints to get a fresh 24 hours.';
+    }).catch(function (e) {
+      console.warn('[Lithium] free page error', e);
+      say('Something went wrong loading this page. Reload and try again.', 'error');
     });
   }
 
@@ -162,9 +170,16 @@
   function start(detail) {
     if (auth) return;
     auth = detail;
-    say('', '');
-    verifyReturn().then(refresh);
+    say('Loading…', 'info');
+    verifyReturn().then(refresh, refresh);
   }
+
+  /* Never leave an empty box: if nothing has shown after 10 seconds, say so. */
+  setTimeout(function () {
+    if (document.querySelector('.free-view.is-on') || !$('authMessage').hidden) return;
+    say('This page didn’t finish loading. Reload it, and if that doesn’t help, sign out and back in.', 'error');
+  }, 10000);
+  window.addEventListener('lithium:auth-failed', function () { show('viewSignin'); });
 
   window.addEventListener('lithium:signed-out', function () {
     show('viewSignin');
