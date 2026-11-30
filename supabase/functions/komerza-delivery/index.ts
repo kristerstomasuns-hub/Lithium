@@ -186,29 +186,18 @@ async function announceSale(info: {
 }): Promise<boolean> {
   if (!BOT_TOKEN || !SALES_CHANNEL_ID) return false;
   const name = PLAN_NAMES[info.plan] ?? info.plan;
-  const buyer = info.discordId ? `<@${info.discordId}>` : `Not linked (${maskEmail(info.email)})`;
+  const buyer = info.discordId ? `<@${info.discordId}>` : `unlinked buyer (${maskEmail(info.email)})`;
   const unix = Math.floor(Date.now() / 1000);
-  // Discord shows <t:…> in each reader's own time zone.
-  const when = `<t:${unix}:f> (<t:${unix}:R>)`;
-  const plural = info.quantity > 1 ? ` × ${info.quantity}` : "";
+  const plural = info.quantity > 1 ? ` ×${info.quantity}` : "";
+  const paid = money(info.total, info.currency);
+  // One compact line, e.g. "🛒 @Timmy bought **Pro** · $10.00 · 2 minutes ago" (<t:…:R> shows in each reader's time).
+  const line = `🛒 ${buyer} bought **${name}**${plural}${paid !== "—" ? ` · ${paid}` : ""} · <t:${unix}:R>`;
   const res = await discord(`/channels/${SALES_CHANNEL_ID}/messages`, {
     method: "POST",
     body: JSON.stringify({
       allowed_mentions: { parse: [] }, // show the name, don't ping anyone
-      content: `🛒 ${buyer} bought **${name}**${plural} · <t:${unix}:f>`,
-      embeds: [{
-        title: "🛒 New purchase",
-        color: VIOLET,
-        fields: [
-          { name: "Buyer", value: buyer, inline: true },
-          { name: "Plan", value: `${name}${plural}`, inline: true },
-          { name: "Paid", value: money(info.total, info.currency), inline: true },
-          { name: "When", value: when, inline: false },
-          { name: "Order", value: info.orderId ? `\`${info.orderId}\`` : "—", inline: false },
-        ],
-        footer: { text: "Lithium" },
-        timestamp: new Date().toISOString(),
-      }],
+      content: line,
+      flags: 1 << 2, // no link previews
     }),
   });
   if (!res.ok) console.error("Sales channel post failed", res.status, await res.text().catch(() => ""));
