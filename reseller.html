@@ -138,7 +138,7 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
 
 <script>
 (function () {
-  var PLANS = { starter: ['Starter', '$5 / 7 days'], pro: ['Pro', '$10 / 30 days'], lifetime: ['Lifetime', '$30 one-time'] };
+  var PLANS = { free: ['Free', '$0 / 24 hours'], starter: ['Starter', '$5 / 7 days'], pro: ['Pro', '$10 / 30 days'], lifetime: ['Lifetime', '$30 one-time'] };
   var key = (new URLSearchParams(location.search).get('plan') || '').toLowerCase();
   var plan = PLANS[key];
   if (!plan) return;
@@ -147,12 +147,12 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
   document.getElementById('planImg').src = 'images/plan-' + key + '.svg';
   document.getElementById('planSummary').classList.add('is-on');
   var sub = document.getElementById('authSub');
-  if (sub) sub.textContent = 'Sign in with Discord to continue your ' + plan[0] + ' purchase.';
+  if (sub) sub.textContent = key === 'free' ? 'Sign in with Discord to get your free 24-hour key.' : 'Sign in with Discord to continue your ' + plan[0] + ' purchase.';
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js?v=202611301840"></script>
-<script src="lithium-auth.js?v=202611302205" defer></script>
+<script src="lithium-auth.js?v=202612010045" defer></script>
 <script src="lithium-bg.js?v=202611301840" defer></script>
 <script src="lithium-theme.js?v=202611301840" defer></script>
 </body>

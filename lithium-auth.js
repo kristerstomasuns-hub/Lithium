@@ -19,6 +19,14 @@
     return /^(starter|pro|lifetime)$/.test(plan) ? '?plan=' + plan : '';
   }
 
+  /* "Get free key" on the pricing page sends people to /login?plan=free. */
+  function wantsFree() {
+    return (new URLSearchParams(window.location.search).get('plan') || '').toLowerCase() === 'free';
+  }
+  function afterLogin() {
+    return wantsFree() ? '/free' : '/dashboard' + planQuery();
+  }
+
   /* Pulls the Discord display name, @username, ID and avatar out of a Supabase user. */
   function discordProfile(user) {
     var identity = (user.identities || []).find(function (item) { return item.provider === 'discord'; });
@@ -111,7 +119,7 @@
           provider: 'discord',
           options: {
             // Supabase only returns to allow-listed URLs; /account.html is allowed and redirects to /dashboard.
-            redirectTo: new URL('/account.html' + (button.getAttribute('data-return') === 'free' ? '?next=free' : planQuery()), window.location.href).href,
+            redirectTo: new URL('/account.html' + (button.getAttribute('data-return') === 'free' || wantsFree() ? '?next=free' : planQuery()), window.location.href).href,
             scopes: 'identify email guilds.join'
           }
         });
@@ -163,7 +171,7 @@
   }
 
   client.auth.onAuthStateChange(function (event, session) {
-    if (event === 'SIGNED_IN' && loginView && session) window.location.replace('/dashboard' + planQuery());
+    if (event === 'SIGNED_IN' && loginView && session) window.location.replace(afterLogin());
     if (event === 'SIGNED_OUT' && accountView) window.location.replace('/login?signedout=1');
   });
 
@@ -186,11 +194,12 @@
       return;
     }
     if (freeView && !session) {
+      window.lithiumSignedOut = true;
       window.dispatchEvent(new CustomEvent('lithium:signed-out'));
       return;
     }
     if (loginView && session) {
-      window.location.replace('/dashboard' + planQuery());
+      window.location.replace(afterLogin());
       return;
     }
     if (accountView && !session) {

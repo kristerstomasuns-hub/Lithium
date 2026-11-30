@@ -211,10 +211,17 @@
   }, 10000);
   window.addEventListener('lithium:auth-failed', function () { show('viewSignin'); });
 
-  window.addEventListener('lithium:signed-out', function () {
+  function signedOut() {
+    if (!wkToken && !llNonce) {
+      // Not signed in: use the normal sign-in page, which comes back here afterwards.
+      window.location.replace('/login?plan=free');
+      return;
+    }
     show('viewSignin');
-    if (wkToken || llNonce) say('Sign in again to continue where you left off.', 'info');
-  });
+    say('Sign in again to continue where you left off.', 'info');
+  }
+  window.addEventListener('lithium:signed-out', signedOut);
+  if (window.lithiumSignedOut) signedOut();
   if (window.lithiumAuth) start(window.lithiumAuth);
   window.addEventListener('lithium:signed-in', function (e) { start(e.detail); });
 })();
