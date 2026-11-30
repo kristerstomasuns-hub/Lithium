@@ -73,7 +73,7 @@
     if (ent.plan === 'free') {
       $('roleDot').className = 'dot dot--off';
       $('roleValue').textContent = 'None';
-      $('roleSub').innerHTML = 'Free has no role. <a href="/#pricing" style="color:var(--violet-hi)">Upgrade</a> to get one.';
+      $('roleSub').innerHTML = 'Free has no role. <a class="sub-link" href="/#pricing">Upgrade</a> to get one.';
     } else if (ent.role_synced) {
       var tag = document.createElement('span');
       tag.className = 'role-tag role-tag--' + ent.plan;
@@ -84,7 +84,7 @@
       $('roleSub').textContent = 'Given in our Discord';
     } else {
       $('roleValue').textContent = 'Pending';
-      $('roleSub').innerHTML = '<a href="' + DISCORD_INVITE + '" target="_blank" rel="noopener" style="color:var(--violet-hi)">Join our Discord</a> · <button class="link-btn" type="button" id="roleRetry">Check again</button>';
+      $('roleSub').innerHTML = 'Join <a class="sub-link" href="' + DISCORD_INVITE + '" target="_blank" rel="noopener">our Discord</a>, then <button class="sub-link" type="button" id="roleRetry">check again</button>.';
       $('roleRetry').addEventListener('click', syncRole);
     }
 

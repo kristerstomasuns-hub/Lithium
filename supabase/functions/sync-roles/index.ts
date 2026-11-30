@@ -56,17 +56,24 @@ type RoleResult = "added" | "not_in_server" | "not_configured" | "failed";
 /** Gives the member exactly the role for `plan` (removing the other plan
  *  roles). Adds them to the server first when we have their OAuth token. */
 async function giveRole(discordId: string, plan: string, accessToken?: string): Promise<RoleResult> {
-  if (!BOT_TOKEN || !GUILD_ID || !ROLES[plan]) return "not_configured";
+  if (!BOT_TOKEN || !GUILD_ID || !ROLES[plan]) {
+    console.error("giveRole: not configured", { bot: !!BOT_TOKEN, guild: !!GUILD_ID, plan, role: !!ROLES[plan] });
+    return "not_configured";
+  }
   const member = await discord(`/guilds/${GUILD_ID}/members/${discordId}`);
   if (member.status === 404) {
-    if (!accessToken) return "not_in_server";
+    if (!accessToken) { console.warn("giveRole: member not in server", discordId); return "not_in_server"; }
     const join = await discord(`/guilds/${GUILD_ID}/members/${discordId}`, {
       method: "PUT",
       body: JSON.stringify({ access_token: accessToken, roles: [ROLES[plan]] }),
     });
     if (join.status === 201) return "added";
-    if (join.status !== 204) return "not_in_server";
+    if (join.status !== 204) {
+      console.error("giveRole: join failed", discordId, join.status, await join.text().catch(() => ""));
+      return "not_in_server";
+    }
   } else if (!member.ok) {
+    console.error("giveRole: member lookup failed", discordId, member.status, await member.text().catch(() => ""));
     return "failed";
   }
   for (const [other, roleId] of Object.entries(ROLES)) {
@@ -75,7 +82,9 @@ async function giveRole(discordId: string, plan: string, accessToken?: string): 
     }
   }
   const add = await discord(`/guilds/${GUILD_ID}/members/${discordId}/roles/${ROLES[plan]}`, { method: "PUT" });
-  return add.status === 204 ? "added" : "failed";
+  if (add.status === 204) return "added";
+  console.error("giveRole: add role failed (is the bot's role above the plan roles?)", discordId, plan, add.status, await add.text().catch(() => ""));
+  return "failed";
 }
 
 /** Removes every plan role. True when they're all gone (or the member left). */
@@ -232,11 +241,14 @@ Deno.serve(async (req) => {
     .or(`expires_at.is.null,expires_at.gt.${nowIso}`)
     .limit(200);
 
+  let notInServer = 0;
   for (const p of pending ?? []) {
-    if ((await giveRole(p.discord_id, p.plan)) === "added") {
+    const r = await giveRole(p.discord_id, p.plan);
+    if (r === "added") {
       await admin.from("entitlements").update({ role_synced: true }).eq("user_id", p.user_id);
       granted++;
-    }
+    } else if (r === "not_in_server") notInServer++;
+    else failed++;
   }
 
   // Re-checks the database right before a role is taken away, so a key
@@ -294,7 +306,12 @@ Deno.serve(async (req) => {
       if (res.ok) {
         const member = await res.json().catch(() => null) as { roles?: string[] } | null;
         if (member && !(member.roles ?? []).includes(roleId)) {
-          if ((await giveRole(c.discord_id, c.plan)) === "added") restored++;
+          if ((await giveRole(c.discord_id, c.plan)) === "added") {
+            restored++;
+            await admin.from("entitlements").update({ role_synced: true }).eq("user_id", c.user_id);
+          }
+        } else if (member) {
+          await admin.from("entitlements").update({ role_synced: true }).eq("user_id", c.user_id).eq("role_synced", false);
         }
       }
     }
@@ -331,7 +348,7 @@ Deno.serve(async (req) => {
     after = members[members.length - 1].user?.id ?? after;
   }
 
-  return new Response(JSON.stringify({ reminded, removed, granted, unlinked, restored, stripped, failed, membersScan }), {
+  return new Response(JSON.stringify({ reminded, removed, granted, notInServer, unlinked, restored, stripped, failed, membersScan }), {
     headers: { "Content-Type": "application/json" },
   });
 });

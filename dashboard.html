@@ -253,6 +253,9 @@ main[data-auth-view="account"] .notice:not([data-kind]),main[data-auth-view="acc
 @keyframes pop{0%{box-shadow:0 0 0 0 rgba(52,211,153,.112)}100%{box-shadow:0 0 0 18px rgba(52,211,153,)}}
 .link-btn{padding:0;border:0;background:none;color:var(--violet-hi);font:inherit;cursor:pointer}
 .link-btn:hover{color:#f1e5e3}
+.sub-link{padding:0;border:0;background:none;font:inherit;color:var(--text);cursor:pointer;text-decoration:underline;text-decoration-color:rgba(255,255,255,.28);text-underline-offset:3px}
+.sub-link:hover{text-decoration-color:currentColor}
+html[data-theme="light"] .sub-link{text-decoration-color:rgba(0,0,0,.3)}
 @media (max-width:560px){.redeem__form{flex-direction:column}.redeem__btn{width:100%}}
 
 /* download */
@@ -416,9 +419,9 @@ html[data-theme="light"] .thanks{background:#fff!important}
 html[data-theme="light"] #buyCard.is-on{background:#fff!important}
 @media (max-width:560px){#buyCard .buy__actions{flex-direction:column;align-items:stretch;gap:12px}#buyCard .buy__change{text-align:center}}
 </style>
-<script src="komerza-config.js?v=202611301705"></script>
-<link rel="stylesheet" href="lithium-motion.css?v=202611301705">
-<link rel="stylesheet" href="lithium-theme.css?v=202611301705">
+<script src="komerza-config.js?v=202611301710"></script>
+<link rel="stylesheet" href="lithium-motion.css?v=202611301710">
+<link rel="stylesheet" href="lithium-theme.css?v=202611301710">
 </head>
 <body>
 
@@ -600,11 +603,11 @@ html[data-theme="light"] #buyCard.is-on{background:#fff!important}
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js?v=202611301705"></script>
-<script src="lithium-auth.js?v=202611301705" defer></script>
-<script src="status-data.js?v=202611301705" defer></script>
-<script src="changelog-data.js?v=202611301705" defer></script>
-<script src="account.js?v=202611301705" defer></script>
+<script src="supabase-config.js?v=202611301710"></script>
+<script src="lithium-auth.js?v=202611301710" defer></script>
+<script src="status-data.js?v=202611301710" defer></script>
+<script src="changelog-data.js?v=202611301710" defer></script>
+<script src="account.js?v=202611301710" defer></script>
 
 <script>
 /* Downloads are paused: buttons stay visible but just say "Coming soon". */
@@ -618,6 +621,6 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
   });
 });
 </script>
-<script src="lithium-theme.js?v=202611301705" defer></script>
+<script src="lithium-theme.js?v=202611301710" defer></script>
 </body>
 </html>
