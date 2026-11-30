@@ -2074,3 +2074,5 @@ button.sb-item:hover {
 .brand-mark,.home__brand img,.boot__mark{filter:none!important}
 .home__brand img{border-radius:0}
 .boot__mark{height:auto;aspect-ratio:1}
+.boot{background:#000!important}
+.boot__bar span{background:#fff!important;box-shadow:none!important}
