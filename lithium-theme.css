@@ -243,3 +243,6 @@ img,.free-ico,.keys__ico{filter:none!important}
 /* visible keyboard focus everywhere */
 :focus-visible{outline:2px solid var(--text);outline-offset:2px}
 .docs-shell .container{margin-inline:auto}
+html[data-theme="light"] .nav__me,html[data-theme="light"] .nav__me:hover{background:#1b1716!important;color:#fff!important}
+html[data-theme="light"] .nav__face{background:#4a4342;color:#fff}
+.avatar--xs,.avatar--xl,.avatar{box-shadow:none!important;outline:0!important;border:0!important}

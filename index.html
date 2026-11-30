@@ -725,8 +725,13 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
 #faq{padding-bottom:80px}
 .faq__item.is-open .faq__q i{background:transparent!important;border-color:var(--line-2)!important}
 .faq__q i::before,.faq__q i::after{background:var(--text)!important}
+/* signed-in nav button: avatar + "Dashboard", same shape as Sign in, no ring */
+.nav__me,.nav__me:hover{position:static;display:inline-flex;align-items:center;gap:8px;width:auto;height:auto;margin:0;padding-left:8px!important;border-radius:8px;overflow:visible;transform:none!important;box-shadow:none!important;background:rgba(23,20,19,.88);color:#efeded;font-size:13px}
+.nav__face{position:relative;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;overflow:hidden;background:#2a2828;color:#d9d6d5;font-size:11px;font-weight:600;flex:none}
+.nav__face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (max-width:860px){.nav__actions .nav__me{display:inline-flex}}
 </style>
-<link rel="stylesheet" href="lithium-theme.css?v=202611301215">
+<link rel="stylesheet" href="lithium-theme.css?v=202611301230">
 </head>
 <body data-bg-hero>
 
@@ -1088,7 +1093,7 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
   </div>
 </footer>
 
-<script src="compat-data.js?v=202611301215"></script>
+<script src="compat-data.js?v=202611301230"></script>
 <script>
 (function () {
   'use strict';
@@ -1218,19 +1223,23 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
     var avatar = meta.avatar_url || meta.picture || '';
     if (!/^https:\/\/cdn\.discordapp\.com\//.test(avatar)) avatar = '';
     var me = doc.createElement('a');
-    me.className = 'nav__me';
+    me.className = 'btn btn--ghost btn--sm nav__me';
+    me.id = 'dashboardBtn';
     me.href = '/dashboard';
-    me.title = display;
-    me.setAttribute('aria-label', 'Your account (' + display + ')');
-    me.textContent = display.charAt(0).toUpperCase();
+    me.title = 'Signed in as ' + display;
+    var face = doc.createElement('span');
+    face.className = 'nav__face';
+    face.setAttribute('aria-hidden', 'true');
+    face.textContent = display.charAt(0).toUpperCase();
     if (avatar) {
       var img = doc.createElement('img');
       img.alt = '';
       img.referrerPolicy = 'no-referrer';
-      img.src = avatar + (avatar.indexOf('?') === -1 ? '?size=96' : '');
+      img.src = avatar + (avatar.indexOf('?') === -1 ? '?size=64' : '');
       img.onerror = function () { img.remove(); };
-      me.appendChild(img);
+      face.appendChild(img);
     }
+    me.append(face, 'Dashboard');
     btn.replaceWith(me);
     var mobile = $('#mobileAccountLink');
     if (mobile) { mobile.textContent = 'Your account'; mobile.href = '/dashboard'; }
@@ -1744,7 +1753,7 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
   });
 });
 </script>
-<script src="lithium-bg.js?v=202611301215" defer></script>
-<script src="lithium-theme.js?v=202611301215" defer></script>
+<script src="lithium-bg.js?v=202611301230" defer></script>
+<script src="lithium-theme.js?v=202611301230" defer></script>
 </body>
 </html>
