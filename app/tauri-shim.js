@@ -132,7 +132,7 @@ end)
    * Simulated executor state
    * ------------------------------------------------------------------ */
 
-  /* The demo behaves like a healthy setup: Roblox is open and Lithium is
+  /* The demo behaves like a healthy setup: the client is open and Lithium is
      already attached, so every button succeeds. */
   const state = {
     injected: true,
@@ -188,7 +188,7 @@ end)
       return [
         {
           version: "0.748.0.7481526",
-          path: "C:\\Users\\you\\AppData\\Local\\Roblox\\Versions\\version-6f8f0d450e2a4b3d",
+          path: "C:\\Users\\you\\AppData\\Local\\Client\\Versions\\version-6f8f0d450e2a4b3d",
         },
       ];
     },

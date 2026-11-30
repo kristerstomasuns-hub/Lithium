@@ -1,9 +1,9 @@
 /*
-  Lithium status, shown on everyone's dashboard. Update it after each Roblox update.
-    state:   'working'  (green)  Lithium works with the current Roblox version
-             'updating' (yellow) Roblox updated; we're updating Lithium
+  Lithium status, shown on everyone's dashboard. Update it after each client update.
+    state:   'working'  (green)  Lithium works with the current client version
+             'updating' (yellow) the client updated; we're updating Lithium
              'down'     (red)    Lithium doesn't work right now
-    roblox:  the Roblox version Lithium supports
+    roblox:  the client version Lithium supports
     note:    optional short message, e.g. 'Update out in a few hours'
     updated: the day you last changed this, 'YYYY-MM-DD'
 */

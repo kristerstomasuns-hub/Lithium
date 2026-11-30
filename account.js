@@ -657,7 +657,7 @@
     $('statusValue').textContent = st.label;
     var bits = [];
     if (s.note) bits.push(s.note);
-    else if (s.roblox) bits.push('Roblox ' + s.roblox);
+    else if (s.roblox) bits.push('Client ' + s.roblox);
     if (s.updated) bits.push('updated ' + formatDate(s.updated + 'T12:00:00'));
     $('statusSub').textContent = bits.join(' · ');
   })();

@@ -298,7 +298,7 @@ end)
     timer = setTimeout(dismiss, 4200);
   }
 
-  /* The module's TCP port answers only while it is loaded in Roblox. */
+  /* The module's TCP port answers only while it is loaded in the client. */
   async function refreshStatus(announce = false) {
     if (!inTauri()) {
       return null;
@@ -323,7 +323,7 @@ end)
     }
 
     setInstance(
-      injected ? "Injected" : robloxOpen ? "Roblox open" : "No instances",
+      injected ? "Injected" : robloxOpen ? "Client open" : "No instances",
       injected ? "ok" : robloxOpen ? "idle" : "off"
     );
     const step = $("#step-instance");
@@ -331,7 +331,7 @@ end)
     $("#step-instance .step__desc").textContent = injected
       ? "Lithium is injected — execute scripts now."
       : robloxOpen
-        ? "Roblox is open — inject Lithium to execute scripts."
+        ? "The client is open — inject Lithium to execute scripts."
         : "Launch the game to establish a connection.";
 
     if (announce && !launchPolling) {
@@ -341,7 +341,7 @@ end)
       } else if (wasInjected && !injected) {
         notify("Not injected", "warn");
       } else if (wasRobloxOpen && !robloxOpen) {
-        notify("Roblox isn't open", "warn");
+        notify("The client isn't open", "warn");
       }
     }
 
@@ -368,7 +368,7 @@ end)
         log("Commands:", "term-line--muted");
         log("  help      list available commands", "term-line--muted");
         log("  status    executor and instance state", "term-line--muted");
-        log("  launch    launch Roblox and inject Lithium", "term-line--muted");
+        log("  launch    launch the client and inject Lithium", "term-line--muted");
         log("  execute   run the active script in the game", "term-line--muted");
         log("  version   print the Lithium version", "term-line--muted");
         log("  clear     clear the terminal", "term-line--muted");
@@ -451,7 +451,7 @@ end)
     refreshStepCount();
   }
 
-  /* Finds the newest installed Roblox version folder and fills in the path. */
+  /* Finds the newest installed client version folder and fills in the path. */
   async function detectRoblox(options = {}) {
     const manual = Boolean(options.manual);
     const pathInput = $("#game-path");
@@ -459,14 +459,14 @@ end)
 
     if (manual) {
       setTerminal(true);
-      log("> Scanning for Roblox installations…", "term-line--muted");
+      log("> Scanning for client installations…", "term-line--muted");
     }
 
     if (!inTauri()) {
-      pathInput.value = "C:\\Program Files\\Roblox\\Versions\\version-6f8f0d450e2a4b3d";
+      pathInput.value = "C:\\Program Files\\Client\\Versions\\version-6f8f0d450e2a4b3d";
       setStepDone(step, true);
       if (manual) {
-        log("  Browser preview — Roblox detection runs in the desktop build.", "term-line--muted");
+        log("  Browser preview — Client detection runs in the desktop build.", "term-line--muted");
       }
       return;
     }
@@ -478,19 +478,19 @@ end)
       if (newest) {
         pathInput.value = newest.path;
         setStepDone(step, true);
-        log("✓ Roblox " + newest.version + " detected", "term-line--ok");
+        log("✓ Client " + newest.version + " detected", "term-line--ok");
         if (installs.length > 1) {
           log("  Ignored " + (installs.length - 1) + " older version(s).", "term-line--muted");
         }
       } else {
         pathInput.value = "";
-        pathInput.placeholder = "No Roblox installation found";
+        pathInput.placeholder = "No client installation found";
         setStepDone(step, false);
-        log("No Roblox installation found — install Roblox or set the path manually.", "term-line--err");
+        log("No client installation found. Install it or set the path manually.", "term-line--err");
       }
     } catch (error) {
       setStepDone(step, false);
-      log("Roblox detection failed: " + error, "term-line--err");
+      log("Client detection failed: " + error, "term-line--err");
     }
   }
 
@@ -537,8 +537,8 @@ end)
 
       if (result && result.finished) {
         if (result.code === 2) {
-          notify("Roblox isn't open", "warn");
-          log("✗ Roblox isn't open — start Roblox, then inject.", "term-line--err");
+          notify("The client isn't open", "warn");
+          log("✗ The client isn't open — start the client, then inject.", "term-line--err");
           return;
         }
         if (result.code === 3) {
@@ -641,7 +641,7 @@ end)
   $("#game-path").addEventListener("keydown", (event) => {
     if (event.key === "Enter") {
       event.currentTarget.blur();
-      log("Roblox path updated: " + event.currentTarget.value, "term-line--muted");
+      log("Client path updated: " + event.currentTarget.value, "term-line--muted");
     }
   });
 
@@ -1250,7 +1250,7 @@ end)
     if (inTauri() && (!status || !status.injected)) {
       notify("Not injected", "err");
       setTerminal(true);
-      log("✗ Not injected — inject into Roblox before executing.", "term-line--err");
+      log("✗ Not injected — inject before executing.", "term-line--err");
       return;
     }
 
@@ -1537,7 +1537,7 @@ end)
     if (inTauri() && (!status || !status.injected)) {
       notify("Not injected", "err");
       setTerminal(true);
-      log("✗ Not injected — inject into Roblox before executing.", "term-line--err");
+      log("✗ Not injected — inject before executing.", "term-line--err");
       return;
     }
 
@@ -1782,11 +1782,11 @@ end)
     await Promise.race([loadScriptFiles(), sleep(2000)]);
 
     if (settings.detectRoblox) {
-      status.textContent = "Scanning Roblox installations…";
+      status.textContent = "Scanning client installations…";
       // Never let a stalled IPC call keep the loading screen up forever.
       await Promise.race([detectRoblox(), sleep(4000)]);
     } else {
-      log("Roblox scan skipped (disabled in Settings).", "term-line--muted");
+      log("Client scan skipped (disabled in Settings).", "term-line--muted");
     }
 
     const elapsed = Date.now() - started;

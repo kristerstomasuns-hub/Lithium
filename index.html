@@ -6,12 +6,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
-<meta name="description" content="Lithium is a Roblox executor for Windows. It passes 81 of 86 sUNC checks, keeps scripts in tabs and runs your autoexec folder. Free 24-hour keys, or plans from $5.">
-<title>Lithium · Roblox executor for Windows</title>
+<meta name="description" content="Lithium is a Lua executor for Windows. It passes 81 of 86 sUNC checks, keeps scripts in tabs and runs your autoexec folder. Free 24-hour keys, or plans from $5.">
+<title>Lithium · Lua executor for Windows</title>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="images/lithium-bolt.svg"><link rel="icon" type="image/png" href="logo.png">
-<meta property="og:title" content="Lithium · Roblox executor for Windows">
-<meta property="og:description" content="Roblox executor for Windows. 81 of 86 sUNC checks pass. Free 24-hour keys, or plans from $5.">
+<meta property="og:title" content="Lithium · Lua executor for Windows">
+<meta property="og:description" content="Lua executor for Windows. 81 of 86 sUNC checks pass. Free 24-hour keys, or plans from $5.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lithium-exec.com/">
 <link rel="canonical" href="https://lithium-exec.com/">
@@ -735,7 +735,7 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
 .chips li{padding:11px 0!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:none!important;font-size:14.5px!important;font-weight:400!important;color:var(--muted)!important}
 .chips .icon{display:none!important}
 </style>
-<link rel="stylesheet" href="lithium-theme.css?v=202611301745">
+<link rel="stylesheet" href="lithium-theme.css?v=202611301800">
 </head>
 <body data-bg-hero>
 
@@ -788,7 +788,7 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
 
   <div class="container hero__inner">
     <h1 id="heroTitle" data-split>Paste a script. <span class="w--accent">Press Run.</span></h1>
-    <p class="hero__lead fade-in" style="--d:.55s">Lithium is a Roblox executor for Windows. It passes 81 of 86 sUNC checks, keeps your scripts in tabs, and runs anything in autoexec on its own.</p>
+    <p class="hero__lead fade-in" style="--d:.55s">Lithium is a Lua executor for Windows. It passes 81 of 86 sUNC checks, keeps your scripts in tabs, and runs anything in autoexec on its own.</p>
     <div class="hero__actions fade-in" style="--d:.7s">
       <a class="btn btn--primary" href="#pricing">See plans <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <a class="btn btn--ghost" href="https://discord.gg/projectlithium" target="_blank" rel="noopener"><svg class="icon icon--discord" aria-hidden="true"><use href="#i-discord"/></svg> Join the Discord</a>
@@ -798,7 +798,7 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
       <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Free, or from $5 / 7 days</span>
       <a class="hero__ver" href="#changelog">v1.0.0 release notes</a>
     </div>
-    <p class="hero__risk fade-in" style="--d:.95s">Independent third-party software. Roblox does not permit third-party executors; using one may put your account at risk.</p>
+    <p class="hero__risk fade-in" style="--d:.95s">Independent third-party software. Use it at your own risk.</p>
   </div>
 
   <!-- LIVE INTERFACE PREVIEW -->
@@ -815,7 +815,7 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
       <a href="app/" target="_blank" rel="noopener">Try the interactive demo <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
     </div>
     <div class="preview__foot">
-      <span class="live"><i aria-hidden="true"></i> Work in progress · explore the interface and try its simulated controls. Roblox execution is not available in this browser demo.</span>
+      <span class="live"><i aria-hidden="true"></i> Work in progress · explore the interface and try its simulated controls. Script execution is not available in this browser demo.</span>
       <a href="app/" target="_blank" rel="noopener">Open full size <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
     </div>
   </div>
@@ -932,11 +932,11 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
       </div>
     </div>
     <div class="frow">
-      <figure class="frow__img"><img src="images/shots/launch.webp" alt="The Lithium home screen checking the Roblox install, Lithium files and injection" width="1200" height="820" loading="lazy" decoding="async"></figure>
+      <figure class="frow__img"><img src="images/shots/launch.webp" alt="The Lithium home screen checking the client, Lithium files and injection" width="1200" height="820" loading="lazy" decoding="async"></figure>
       <div class="frow__text">
-        <h2 class="frow__title">Open Roblox, press Launch.</h2>
-        <p>The home screen finds your Roblox install, checks that Lithium’s files are current, and shows when it has attached. If something is missing, it tells you which step.</p>
-        <ul class="chips"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Finds Roblox</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>File check</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Update check</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Injection status</li></ul>
+        <h2 class="frow__title">Open the client, press Launch.</h2>
+        <p>The home screen finds your client install, checks that Lithium’s files are current, and shows when it has attached. If something is missing, it tells you which step.</p>
+        <ul class="chips"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Finds the client</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>File check</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Update check</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Injection status</li></ul>
       </div>
     </div>
   </div>
@@ -1017,29 +1017,29 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
       <p class="lead">Can’t find an answer? Ask in the Discord and the team will help.</p>
       <div class="release" id="changelog">
         <span class="release__v">v1.0.0</span>
-        <span>First public release for Windows. Supports Roblox 0.748.0.7481526.<time datetime="2026-11-28">November 28, 2026</time></span>
+        <span>First public release for Windows. Supports client 0.748.0.7481526.<time datetime="2026-11-28">November 28, 2026</time></span>
       </div>
     </div>
     <div class="faq" id="faqList">
       <div class="faq__item is-open">
         <button class="faq__q" type="button" aria-expanded="true" aria-controls="faqA1" id="faqQ1"><span>What do I need to run Lithium?</span><i aria-hidden="true"></i></button>
-        <div class="faq__a" id="faqA1" role="region" aria-labelledby="faqQ1"><div class="faq__a-inner"><p>A Windows 10 or 11 PC and the Roblox desktop client from roblox.com. Lithium is built for Roblox 0.748.0.7481526; your dashboard shows whether it’s working with the current version.</p></div></div>
+        <div class="faq__a" id="faqA1" role="region" aria-labelledby="faqQ1"><div class="faq__a-inner"><p>A Windows 10 or 11 PC. Lithium is built for client version 0.748.0.7481526; your dashboard shows whether it’s working with the current version.</p></div></div>
       </div>
       <div class="faq__item">
         <button class="faq__q" type="button" aria-expanded="false" aria-controls="faqA2" id="faqQ2"><span>My antivirus or SmartScreen warns me. Is it safe?</span><i aria-hidden="true"></i></button>
         <div class="faq__a" id="faqA2" role="region" aria-labelledby="faqQ2"><div class="faq__a-inner"><p>Executors attach to another program, which is exactly what antivirus tools look for, so most of them flag every executor. Our build also isn’t code-signed yet, so Windows SmartScreen warns you the first time. Only download Lithium from this site or our Discord. Copies anywhere else aren’t ours, and we can’t vouch for them.</p></div></div>
       </div>
       <div class="faq__item">
-        <button class="faq__q" type="button" aria-expanded="false" aria-controls="faqA3" id="faqQ3"><span>Can my Roblox account get banned?</span><i aria-hidden="true"></i></button>
-        <div class="faq__a" id="faqA3" role="region" aria-labelledby="faqQ3"><div class="faq__a-inner"><p>Yes, it can. Roblox doesn’t allow third-party executors, and no executor is undetectable. Use an alt account for anything risky, and don’t run scripts you don’t trust.</p></div></div>
+        <button class="faq__q" type="button" aria-expanded="false" aria-controls="faqA3" id="faqQ3"><span>Can my account get banned?</span><i aria-hidden="true"></i></button>
+        <div class="faq__a" id="faqA3" role="region" aria-labelledby="faqQ3"><div class="faq__a-inner"><p>Yes, it can. No executor is undetectable. Use an alt account for anything risky, and don’t run scripts you don’t trust.</p></div></div>
       </div>
       <div class="faq__item">
         <button class="faq__q" type="button" aria-expanded="false" aria-controls="faqA4" id="faqQ4"><span>Which scripts will work?</span><i aria-hidden="true"></i></button>
         <div class="faq__a" id="faqA4" role="region" aria-labelledby="faqQ4"><div class="faq__a-inner"><p>Lithium passes 81 of 86 sUNC checks. The five that don’t pass yet are gethiddenproperty, sethiddenproperty, getscriptbytecode, decompile and the strict loadstring test, so scripts that depend on those may not work fully. The full list is in the sUNC results above.</p></div></div>
       </div>
       <div class="faq__item">
-        <button class="faq__q" type="button" aria-expanded="false" aria-controls="faqA5" id="faqQ5"><span>Roblox updated and Lithium stopped working. What now?</span><i aria-hidden="true"></i></button>
-        <div class="faq__a" id="faqA5" role="region" aria-labelledby="faqQ5"><div class="faq__a-inner"><p>Roblox updates often break executors for a while. Check the status on your dashboard or in our Discord; we ship a fix as an app update. You don’t need to do anything with your key.</p></div></div>
+        <button class="faq__q" type="button" aria-expanded="false" aria-controls="faqA5" id="faqQ5"><span>The client updated and Lithium stopped working. What now?</span><i aria-hidden="true"></i></button>
+        <div class="faq__a" id="faqA5" role="region" aria-labelledby="faqQ5"><div class="faq__a-inner"><p>Client updates often break executors for a while. Check the status on your dashboard or in our Discord; we ship a fix as an app update. You don’t need to do anything with your key.</p></div></div>
       </div>
       <div class="faq__item">
         <button class="faq__q" type="button" aria-expanded="false" aria-controls="faqA6" id="faqQ6"><span>I paid. Where’s my key?</span><i aria-hidden="true"></i></button>
@@ -1091,7 +1091,7 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
           <img class="brand__mark" src="images/lithium-bolt.svg" alt="" width="17" height="23">
           <span class="brand__word">Lithium</span>
         </a>
-        <p>A Roblox executor for Windows. Paste a script, press Run.</p>
+        <p>A Lua executor for Windows. Paste a script, press Run.</p>
         <a class="footer__discord" href="https://discord.gg/projectlithium" target="_blank" rel="noopener" aria-label="Lithium Discord"><svg class="icon" aria-hidden="true"><use href="#i-discord"/></svg></a>
       </div>
       <nav class="footer__col" aria-label="Get Lithium"><h4>Get Lithium</h4><a href="#download">Download</a><a href="#pricing">Pricing</a><a href="/free">Free key</a><a href="/dashboard">Dashboard</a></nav>
@@ -1100,13 +1100,13 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
       <nav class="footer__col" aria-label="Legal"><h4>Legal</h4><a href="/terms">Terms</a><a href="/privacy">Privacy</a></nav>
     </div>
     <div class="footer__bottom">
-      <p>Lithium is an independent project and is not affiliated with, endorsed by, or sponsored by Roblox Corporation. Roblox is a trademark of Roblox Corporation. Third-party executors are against the Roblox Terms of Use, so use Lithium at your own risk.</p>
+      <p>Lithium is independent third-party software. Use it at your own risk.</p>
       <p>The only official site is lithium-exec.com. © 2026 Lithium.</p>
     </div>
   </div>
 </footer>
 
-<script src="compat-data.js?v=202611301745"></script>
+<script src="compat-data.js?v=202611301800"></script>
 <script>
 (function () {
   'use strict';
@@ -1716,7 +1716,7 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
   });
 });
 </script>
-<script src="lithium-bg.js?v=202611301745" defer></script>
-<script src="lithium-theme.js?v=202611301745" defer></script>
+<script src="lithium-bg.js?v=202611301800" defer></script>
+<script src="lithium-theme.js?v=202611301800" defer></script>
 </body>
 </html>

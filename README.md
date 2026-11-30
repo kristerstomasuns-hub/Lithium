@@ -10,7 +10,7 @@ Static site for the Lithium desktop product, its interactive interface preview, 
 - `/account.html` — signed-in Discord identity and sign-out
 - `/register.html` — reseller access page using the Discord account flow (reseller permissions are not configured)
 - `/docs.html` — temporary documentation landing page
-- `/app/` — browser-based interface demo with simulated Roblox behavior
+- `/app/` — browser-based interface demo with simulated client behavior
 
 ## Local preview
 
@@ -34,5 +34,5 @@ The production site is configured through GitHub Pages from the `main` branch an
 
 ## Notes
 
-- The `/app/` preview is a static UI demo using a Tauri shim and simulated Roblox backend. It does not execute Roblox actions in the browser.
+- The `/app/` preview is a static UI demo using a Tauri shim and simulated client backend. It does not execute scripts in the browser.
 - `downloads/Lithium-1.0.0.exe` is the current Windows download linked from the site.
