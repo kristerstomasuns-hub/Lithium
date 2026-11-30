@@ -685,8 +685,11 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
 .gauge__fill,.compat[data-state="done"] .gauge__fill{stroke:#1fb07a;filter:none!important;transition:none!important;animation:none!important}
 .compat[data-state="pending"] .gauge__fill{stroke-dasharray:0 100!important}
 .gauge.is-pop .compat__big{animation:none}
+.compat__score::before{display:none!important}
+.compat .badge,.compat[data-state="done"] .badge{border:0!important;background:none!important;padding:0!important}
+.btn--primary,.btn--primary:hover{box-shadow:none!important}
 </style>
-<link rel="stylesheet" href="lithium-theme.css?v=202611301045">
+<link rel="stylesheet" href="lithium-theme.css?v=202611301100">
 </head>
 <body data-bg-hero>
 
@@ -1078,7 +1081,7 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
   </div>
 </footer>
 
-<script src="compat-data.js?v=202611301045"></script>
+<script src="compat-data.js?v=202611301100"></script>
 <script>
 (function () {
   'use strict';
@@ -1748,7 +1751,7 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
   });
 });
 </script>
-<script src="lithium-bg.js?v=202611301045" defer></script>
-<script src="lithium-theme.js?v=202611301045" defer></script>
+<script src="lithium-bg.js?v=202611301100" defer></script>
+<script src="lithium-theme.js?v=202611301100" defer></script>
 </body>
 </html>

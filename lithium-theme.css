@@ -205,3 +205,5 @@ main[data-auth-view="login"] .eyebrow,main[data-auth-view="signup"] .eyebrow,#au
 body::before,.hero__bg,.hero__grid{background:none!important}
 .docs-copy .eyebrow{display:none!important}
 .docs-title{letter-spacing:-.03em!important}
+html[data-theme="light"] .compat .badge,html[data-theme="light"] .compat[data-state="done"] .badge{border:0!important;background:none!important}
+.btn--primary,.btn--primary:hover,html[data-theme="light"] .btn--primary,html[data-theme="light"] .btn--primary:hover{box-shadow:none!important}
