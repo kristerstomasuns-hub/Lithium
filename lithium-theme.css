@@ -253,3 +253,5 @@ html,body{scroll-behavior:auto!important}
 .back__ico{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:none}
 .back span{display:none}
 .back .back__ico,html[data-theme="light"] .back svg,html[data-theme="light"] .back .back__ico{color:inherit!important}
+html[data-theme="light"] .chips li{background:none!important;color:var(--muted)!important}
+html[data-theme="light"] .hero h1 .w--accent{color:var(--text)!important;-webkit-text-fill-color:currentColor!important;background:none!important}
