@@ -545,7 +545,7 @@
 
     btn.removeAttribute('aria-disabled');
     var price = (($('buyPrice') && $('buyPrice').textContent) || '').split(' ')[0];
-    var payLabel = price ? 'Pay ' + price + ' →' : 'Checkout →';
+    var payLabel = price ? 'Pay ' + price : 'Checkout';
     btn.textContent = payLabel;
     btn.addEventListener('mouseenter', function () { loadKomerza().catch(function () {}); }, { once: true });
     btn.addEventListener('click', function () {
@@ -697,7 +697,7 @@
     var email = detail.profile && detail.profile.email;
     var hint = $('buyEmail');
     if (hint && email) {
-      hint.innerHTML = 'Pay with <b>' + maskEmail(email) + '</b> at checkout and our bot will DM you your key on Discord.';
+      hint.innerHTML = 'Use <b>' + maskEmail(email) + '</b> at checkout and the key also lands in your Discord DMs.';
       hint.hidden = false;
     }
     refresh();
