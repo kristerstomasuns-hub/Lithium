@@ -29,7 +29,10 @@
   window.addEventListener('lithium:theme', theme);
 
   function size() {
-    W = window.innerWidth; H = window.innerHeight;
+    // Measure the canvas itself: innerWidth includes the scrollbar, the canvas doesn't,
+    // which stretched the drawing and put the mouse effect a little off the pointer.
+    var r = canvas.getBoundingClientRect();
+    W = Math.max(1, r.width || document.documentElement.clientWidth); H = Math.max(1, r.height || document.documentElement.clientHeight);
     canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     LINK = W < 640 ? 100 : 130; LINK2 = LINK * LINK;
@@ -113,7 +116,9 @@
     window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(size, 150); }, { passive: true });
     window.addEventListener('pointermove', function (e) {
       if (e.pointerType === 'touch') return;
-      mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = true;
+      var r = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; mouse.on = true;
+      if (Math.abs(r.width - W) > 1 || Math.abs(r.height - H) > 1) size();
     }, { passive: true });
     document.addEventListener('pointerleave', function () { mouse.on = false; });
     window.addEventListener('blur', function () { mouse.on = false; });
