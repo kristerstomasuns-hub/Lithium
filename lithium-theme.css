@@ -281,11 +281,11 @@ html[data-theme="light"] body .auth-message[data-kind="success"],html[data-theme
 html[data-theme="light"] body .auth-message[data-kind="error"]::before,html[data-theme="light"] body .notice[data-kind="error"]::before{background:rgba(40,31,30,.08);color:#1b1716}
 
 /* Chosen-plan box on sign-in pages: neutral, no red */
-.plan{border:1px solid rgba(255,255,255,.08)!important;border-radius:12px!important;background:#0d0c0c!important;padding:12px 14px!important}
-.plan__text strong{color:#fff}
-.plan a{display:inline-flex;align-items:center;align-self:center;line-height:1;font-size:13px;font-weight:500;color:#bdb6b4!important;padding:7px 2px 5px;border:0;background:none;text-decoration:none;transition:color .15s}
-.plan a:hover{color:#fff!important}
-html[data-theme="light"] .plan{border-color:rgba(0,0,0,.1)!important;background:#fff!important}
-html[data-theme="light"] .plan__text strong{color:#1b1716}
-html[data-theme="light"] .plan a{color:#5c5452!important}
-html[data-theme="light"] .plan a:hover{color:#1b1716!important}
+#planSummary.plan{border:1px solid rgba(255,255,255,.08)!important;border-radius:12px!important;background:#0d0c0c!important;padding:12px 14px!important}
+#planSummary .plan__text strong{color:#fff}
+#planSummary a{display:inline-flex;align-items:center;align-self:center;line-height:1;font-size:13px;font-weight:500;color:#bdb6b4!important;padding:7px 2px 5px;border:0;background:none;text-decoration:none;transition:color .15s}
+#planSummary a:hover{color:#fff!important}
+html[data-theme="light"] #planSummary.plan{border-color:rgba(0,0,0,.1)!important;background:#fff!important}
+html[data-theme="light"] #planSummary .plan__text strong{color:#1b1716}
+html[data-theme="light"] #planSummary a{color:#5c5452!important}
+html[data-theme="light"] #planSummary a:hover{color:#1b1716!important}
