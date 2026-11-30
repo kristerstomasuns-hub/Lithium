@@ -435,6 +435,9 @@ html[data-theme="light"] #buyCard.is-on{background:#fff!important}
 .buymodal #buyCard .buy__pay{width:100%;min-height:46px;justify-content:center;font-size:15px;font-weight:600;border-radius:10px}
 .buymodal #buyCard .buy__change{text-align:center;font-size:13.5px;color:var(--dim);text-decoration:none}
 .buymodal #buyCard .buy__change:hover{color:var(--text)}
+.buymodal #buyCard .buy__note{margin:0;padding:12px 14px;border:1px solid rgba(255,255,255,.08);border-radius:10px;background:rgba(255,255,255,.03);font-size:13.5px;line-height:1.5;color:var(--muted)}
+.buymodal #buyCard .buy__note b{color:var(--text);font-weight:600}
+html[data-theme="light"] .buymodal #buyCard .buy__note{border-color:rgba(0,0,0,.08);background:rgba(0,0,0,.025)}
 .buymodal .buy__fine{margin:2px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.07);text-align:center;font-size:12px;color:var(--dim)}
 .buymodal__x{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:8px;background:none;color:var(--dim);cursor:pointer}
 .buymodal__x:hover{background:rgba(255,255,255,.06);color:var(--text)}
@@ -644,6 +647,7 @@ html[data-theme="light"] .dcard.redeem .redeem__input{background:#fff}
                 <span id="buyPrice">$10 / 30 days</span>
               </div>
             </div>
+            <p class="buy__note" id="buyNote" hidden></p>
             <p class="buy__email" id="buyEmail" hidden></p>
             <div class="buy__actions">
               <button class="btn btn--primary buy__pay" id="buyButton" type="button" aria-disabled="true">Checkout coming soon</button>
@@ -834,15 +838,18 @@ html[data-theme="light"] .dcard.redeem .redeem__input{background:#fff}
 <script>
 (function () {
   /* Selected plan from the pricing page (?plan=...) */
-  var PLANS = { starter: ['Starter', '$5 / 7 days'], pro: ['Pro', '$10 / 30 days'], lifetime: ['Lifetime', '$30 one-time'] };
+  var PLANS = { free: ['Free', '$0 / 24 hours'], starter: ['Starter', '$5 / 7 days'], pro: ['Pro', '$10 / 30 days'], lifetime: ['Lifetime', '$30 one-time'] };
   var key = (new URLSearchParams(location.search).get('plan') || '').toLowerCase();
   var plan = PLANS[key];
   if (plan) {
     document.getElementById('buyImg').src = 'images/plan-' + key + '.svg';
     document.getElementById('buyTitle').textContent = plan[0] + ' plan';
     document.getElementById('buyPrice').textContent = plan[1];
-    document.getElementById('buyCard').classList.add('is-on');
-    document.body.classList.add('buy-open');
+    /* Free: account.js opens it once it knows whether they already have a plan */
+    if (key !== 'free') {
+      document.getElementById('buyCard').classList.add('is-on');
+      document.body.classList.add('buy-open');
+    }
   }
   /* Checkout popup: close with X, backdrop or Esc (drops ?plan from the address) */
   function closeBuy() {
@@ -913,11 +920,11 @@ html[data-theme="light"] .dcard.redeem .redeem__input{background:#fff}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js?v=202611301840"></script>
-<script src="lithium-auth.js?v=202612010045" defer></script>
+<script src="lithium-auth.js?v=202612010135" defer></script>
 <script src="lithium-bg.js?v=202612010105" defer></script>
 <script src="status-data.js?v=202611301840" defer></script>
 <script src="changelog-data.js?v=202611301840" defer></script>
-<script src="account.js?v=202612010020" defer></script>
+<script src="account.js?v=202612010135" defer></script>
 
 <script>
 /* Downloads are paused: buttons stay visible but just say "Coming soon". */

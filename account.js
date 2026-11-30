@@ -41,6 +41,7 @@
   function render(ent) {
     lastEnt = ent || null; entLoaded = true;
     var active = ent && (!ent.expires_at || new Date(ent.expires_at) > new Date());
+    buyNotice(active ? ent : null);
     renderPlanBar(active ? ent : null);
     var hp = $('heroPlan');
     if (hp) {
@@ -107,9 +108,67 @@
 
     renderDevice(ent);
 
-    /* Hide the "plan selected" checkout card once they own a plan that covers it */
-    var buy = $('buyCard');
-    if (buy && ent.plan === 'lifetime') { buy.classList.remove('is-on'); document.body.classList.remove('buy-open'); }
+  }
+
+  /* ---------------- "You already have it" in the checkout popup ---------------- */
+  var buyNoticeDone = false;
+  function buyNotice(cur) {
+    if (buyNoticeDone) return;
+    var sel = (new URLSearchParams(location.search).get('plan') || '').toLowerCase();
+    var card = $('buyCard');
+    if (!card || !/^(free|starter|pro|lifetime)$/.test(sel)) return;
+    if (new URLSearchParams(location.search).get('purchased')) return;
+    buyNoticeDone = true;
+    var have = cur ? cur.plan : null;
+    var haveName = have ? (PLAN_NAMES[have] || have) : '';
+    var until = cur && cur.expires_at
+      ? (have === 'free'
+        ? 'until ' + new Date(cur.expires_at).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })
+        : 'until ' + formatDate(cur.expires_at))
+      : 'forever';
+
+    /* Free with no plan yet: straight to the checkpoints */
+    if (sel === 'free' && !have) { location.replace('/free'); return; }
+
+    var note = $('buyNote'), email = $('buyEmail');
+    var open = function () { card.classList.add('is-on'); document.body.classList.add('buy-open'); };
+    var gotIt = function (label, href) {
+      var old = $('buyButton'), btn = old.cloneNode(false);
+      btn.removeAttribute('aria-disabled');
+      btn.textContent = label;
+      btn.addEventListener('click', function () {
+        if (href) location.href = href; else if (window.lithiumCloseBuy) window.lithiumCloseBuy();
+      });
+      old.replaceWith(btn);
+      if (email) email.hidden = true;
+      var fine = card.querySelector('.buy__fine'); if (fine) fine.hidden = true;
+    };
+    var say = function (title, html) {
+      $('buyTitle').textContent = title;
+      note.innerHTML = html;
+      note.hidden = false;
+    };
+
+    if (sel === 'free') {
+      if (have === 'free') {
+        say('You already have a free key', 'Your free key is active <b>' + until + '</b>. You can get a new one when it runs out. Upgrade to skip the checkpoints.');
+        gotIt('See paid plans', '/#pricing');
+      } else {
+        say('You already have ' + haveName, (have === 'lifetime' ? 'Your <b>Lifetime</b> plan never expires' : 'Your <b>' + haveName + '</b> plan is active <b>' + until + '</b>') + ', so you don’t need a free key.');
+        gotIt('Got it');
+      }
+      $('buyPrice').textContent = 'Free · 24 hours';
+      open();
+      return;
+    }
+    if (have === 'lifetime') {
+      say('You already have Lifetime', 'Your <b>Lifetime</b> plan never expires, so there’s nothing to buy.');
+      gotIt('Got it');
+    } else if (have === sel) {
+      var adds = { starter: '7 days', pro: '30 days' }[sel];
+      note.innerHTML = 'You already have <b>' + haveName + '</b> ' + until + '. Buying again adds <b>' + adds + '</b> on top.';
+      note.hidden = false;
+    }
   }
 
   /* ---------------- Time left + Extend ---------------- */
