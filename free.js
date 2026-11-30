@@ -31,7 +31,11 @@
       if (res.error) {
         var status = res.error.context && res.error.context.status;
         // Function not deployed yet (or blocked): treat as "not switched on".
-        if (status === 404 || /Failed to send|not found/i.test(res.error.message || '')) return { ok: false, offline: true };
+        if (status === 404 || /Failed to send|not found/i.test(res.error.message || '')) {
+          console.warn('[Lithium] free-key: the function isn’t deployed (or can’t be reached). Deploy it with Verify JWT on.', status || res.error.message);
+          return { ok: false, offline: true };
+        }
+        console.warn('[Lithium] free-key error', status, res.error.message);
         return { ok: false, message: 'We couldn’t reach the server. Check your connection and try again.' };
       }
       return res.data || { ok: false, message: 'Unexpected response. Try again.' };
@@ -80,7 +84,10 @@
     return call({ action: 'status' }).then(function (st) {
       if (st.offline) { notOn(); return; }
       if (!st.ok) { say(st.message, 'error'); return; }
-      if (!st.configured) { notOn(); return; }
+      if (!st.configured) {
+        console.warn('[Lithium] free-key is deployed but has no route set up. Add WORKINK_LINK + WORKINK_LINK_ID, or LOOTLABS_LINK + LOOTLABS_API_TOKEN, in Edge Functions → Secrets.');
+        notOn(); return;
+      }
       if (st.blocked === 'PAID_ACTIVE') {
         showDone(null, null, 'You already have the ' + (st.plan ? st.plan.charAt(0).toUpperCase() + st.plan.slice(1) : 'paid') + ' plan, so you don’t need a free key.');
         return;
