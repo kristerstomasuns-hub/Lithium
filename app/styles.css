@@ -2076,3 +2076,4 @@ button.sb-item:hover {
 .boot__mark{height:auto}
 .boot{background:#000!important}
 .boot__bar span{background:#fff!important;box-shadow:none!important}
+@media (max-width:760px){html,body{overflow-x:hidden}}

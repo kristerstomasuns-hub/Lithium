@@ -163,7 +163,7 @@ function reply(req: Request, body: Record<string, unknown>): Response {
 }
 
 const MESSAGES: Record<string, string> = {
-  KEY_INVALID: "That key doesn't exist. Check it against the email from your purchase.",
+  KEY_INVALID: "That key doesn't exist. Check it against your Discord DM or the receipt email.",
   KEY_USED: "That key has already been redeemed.",
   ALREADY_LIFETIME: "You already have Lifetime access, so your key wasn't used. Keep it or give it to a friend.",
   NOT_SIGNED_IN: "Your session expired. Sign in again and retry.",

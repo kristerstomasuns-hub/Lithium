@@ -164,7 +164,7 @@
     setTimeout(function () {
       try { input.focus({ preventScroll: true }); } catch (err) { input.focus(); }
       box.classList.remove('is-flash'); void box.offsetWidth; box.classList.add('is-flash');
-    }, 550);
+    }, 30);
   });
 
   /* ---------------- Setup checklist ---------------- */

@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#090707">
+<meta name="theme-color" content="#000000">
 <meta name="description" content="Lithium is a Roblox executor for Windows. It passes 81 of 86 sUNC checks, keeps scripts in tabs and runs your autoexec folder. Free 24-hour keys, or plans from $5.">
 <title>Lithium · Roblox executor for Windows</title>
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -728,7 +728,7 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
 .nav__face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media (max-width:860px){.nav__actions .nav__me{display:inline-flex}}
 </style>
-<link rel="stylesheet" href="lithium-theme.css?v=202611301300">
+<link rel="stylesheet" href="lithium-theme.css?v=202611301315">
 </head>
 <body data-bg-hero>
 
@@ -1090,7 +1090,7 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
   </div>
 </footer>
 
-<script src="compat-data.js?v=202611301300"></script>
+<script src="compat-data.js?v=202611301315"></script>
 <script>
 (function () {
   'use strict';
@@ -1169,10 +1169,10 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
     var focus = el.getAttribute('data-glide-center') ? el.querySelector(el.getAttribute('data-glide-center')) : null;
     scroller.to(function () {
       if (focus) {
-        // centre the key content (e.g. the plan cards) in the space below the nav
+        // centre the key content (e.g. the plan cards) in the space below the nav,
+        // but only when it fits; otherwise start at the section heading
         var r = focus.getBoundingClientRect(), room = window.innerHeight - offset;
-        var pad = r.height < room - 40 ? (room - r.height) / 2 : 20;
-        return r.top + window.scrollY - offset - pad;
+        if (r.height < room - 40) return r.top + window.scrollY - offset - (room - r.height) / 2;
       }
       return el.getBoundingClientRect().top + window.scrollY - offset;
     });
@@ -1750,7 +1750,7 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
   });
 });
 </script>
-<script src="lithium-bg.js?v=202611301300" defer></script>
-<script src="lithium-theme.js?v=202611301300" defer></script>
+<script src="lithium-bg.js?v=202611301315" defer></script>
+<script src="lithium-theme.js?v=202611301315" defer></script>
 </body>
 </html>
