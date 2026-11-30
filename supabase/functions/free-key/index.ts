@@ -15,7 +15,8 @@
 // Secrets (Edge Functions → Secrets):
 //   WORKINK_LINK        your Work.ink link, e.g. https://work.ink/xxxx/lithium-free
 //                       (its destination must be https://lithium-exec.com/free?wk={TOKEN}, Key System on)
-//   WORKINK_LINK_ID     optional: the numeric link ID, so tokens from your other links don't count
+//   WORKINK_LINK_ID     REQUIRED with WORKINK_LINK: the numeric link ID. Without it the Work.ink route stays off,
+//                       because a token from any other Work.ink link would otherwise pass.
 //   LOOTLABS_LINK       your LootLabs link, e.g. https://loot-link.com/s?xxxx
 //   LOOTLABS_LINK_2     optional: a second LootLabs link for step 2 (otherwise the first is reused)
 //   LOOTLABS_API_TOKEN  your LootLabs API token (64 hex characters)
@@ -85,8 +86,6 @@ function discordIdOf(user: {
   const candidates = [
     identity?.identity_data?.provider_id,
     identity?.identity_data?.sub,
-    user.user_metadata?.provider_id,
-    user.user_metadata?.sub,
     identity?.id,
   ];
   for (const c of candidates) {
@@ -112,7 +111,7 @@ async function workinkValid(token: string): Promise<"ok" | "invalid" | "provider
     if (!res.ok) return res.status >= 500 ? "provider" : "invalid";
     const data = await res.json() as { valid?: boolean; info?: { linkId?: number | string; expiresAfter?: number } };
     if (!data.valid) return "invalid";
-    if (WORKINK_LINK_ID && String(data.info?.linkId ?? "") !== WORKINK_LINK_ID) return "invalid";
+    if (!WORKINK_LINK_ID || String(data.info?.linkId ?? "") !== WORKINK_LINK_ID) return "invalid";
     if (data.info?.expiresAfter && data.info.expiresAfter < Date.now()) return "invalid";
     return "ok";
   } catch (e) {
@@ -162,7 +161,7 @@ Deno.serve(async (req) => {
   try { body = await req.json(); } catch { body = {}; }
 
   const admin = createClient(url, serviceKey, { auth: { persistSession: false } });
-  const wkOn = !!WORKINK_LINK;
+  const wkOn = !!(WORKINK_LINK && WORKINK_LINK_ID);
   const llOn = !!(LOOTLABS_LINK && LOOTLABS_TOKEN);
   const configured = wkOn || llOn;
 

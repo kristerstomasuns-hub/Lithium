@@ -198,7 +198,8 @@ begin
   v_has := found;
   v_active := v_has and (v_cur.expires_at is null or v_cur.expires_at > now());
 
-  if v_has and v_cur.plan = 'lifetime' then
+  -- Only an ACTIVE lifetime plan blocks a new key (an ended one is just old data).
+  if v_active and v_cur.plan = 'lifetime' then
     raise exception 'ALREADY_LIFETIME';
   end if;
 
@@ -261,6 +262,9 @@ as $$
     join auth.identities i on i.user_id = u.id and i.provider = 'discord'
    where lower(u.email) = lower(trim(coalesce(p_email, '')))
      and coalesce(p_email, '') <> ''
+     -- only a Discord account whose email Discord has verified, so nobody can
+     -- receive a buyer's key by putting the buyer's email on an unverified account
+     and lower(coalesce(i.identity_data ->> 'email_verified', u.raw_user_meta_data ->> 'email_verified', 'false')) = 'true'
    order by u.last_sign_in_at desc nulls last
    limit 1;
 $$;
@@ -497,7 +501,13 @@ as $$
      and (
        k.buyer_user = auth.uid()
        or (k.buyer_email is not null
-           and lower(k.buyer_email) = (select lower(u.email) from auth.users u where u.id = auth.uid()))
+           and lower(k.buyer_email) = (
+             select lower(u.email)
+               from auth.users u
+               join auth.identities i on i.user_id = u.id and i.provider = 'discord'
+              where u.id = auth.uid()
+                and lower(coalesce(i.identity_data ->> 'email_verified', u.raw_user_meta_data ->> 'email_verified', 'false')) = 'true'
+              limit 1))
      )
    order by k.created_at desc
    limit 20;
@@ -512,9 +522,70 @@ grant execute on function public.my_unused_keys() to authenticated;
 -- -----------------------------------------------------------------------------
 grant usage on schema public to anon, authenticated, service_role;
 grant select on public.entitlements, public.redemptions to authenticated;
+-- Belt and braces: signed-in users and visitors can never write plan data
+-- themselves (RLS already blocks it; this removes the privilege entirely).
+revoke insert, update, delete, truncate on public.entitlements, public.redemptions from anon, authenticated;
+revoke all on public.entitlements, public.redemptions from anon;
 revoke all on public.license_keys from anon, authenticated;
 grant all on public.license_keys, public.entitlements, public.redemptions to service_role;
 grant usage, select on all sequences in schema public to service_role;
 
 -- Make the Data API notice new columns/functions right away.
 notify pgrst, 'reload schema';
+
+
+-- =============================================================================
+-- Keep Discord roles linked to plans, both ways.
+-- The database is the source of truth; the sync-roles job makes Discord match.
+-- =============================================================================
+
+-- When a plan row disappears (expired, ended by an admin, or deleted by hand in
+-- the table editor), queue its Discord roles for removal.
+create table if not exists public.role_removals (
+  discord_id text primary key,
+  queued_at  timestamptz not null default now()
+);
+alter table public.role_removals enable row level security;
+revoke all on public.role_removals from anon, authenticated;
+grant all on public.role_removals to service_role;
+
+create or replace function public.queue_role_removal()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if old.plan <> 'free' and coalesce(old.discord_id, '') <> '' then
+    insert into public.role_removals (discord_id) values (old.discord_id)
+    on conflict (discord_id) do update set queued_at = now();
+  end if;
+  return old;
+end;
+$$;
+revoke all on function public.queue_role_removal() from public, anon, authenticated;
+
+drop trigger if exists entitlements_queue_role_removal on public.entitlements;
+create trigger entitlements_queue_role_removal
+  after delete on public.entitlements
+  for each row execute function public.queue_role_removal();
+
+-- When the sync job last checked this member's role in Discord.
+alter table public.entitlements add column if not exists role_checked_at timestamptz;
+
+-- Admin helper: end someone's plan right now (SQL editor only).
+--   select * from public.end_plan('DISCORD_USER_ID');
+-- Removes the plan; their Discord role is taken away on the next sync run.
+-- Their key history stays, so they can buy and redeem a new key straight away.
+create or replace function public.end_plan(p_discord text)
+returns table (ended_plan text, user_id uuid)
+language sql
+security definer
+set search_path = public
+as $$
+  delete from public.entitlements e
+   where e.discord_id = trim(p_discord)
+  returning e.plan, e.user_id;
+$$;
+revoke all on function public.end_plan(text) from public, anon, authenticated;
+grant execute on function public.end_plan(text) to service_role;

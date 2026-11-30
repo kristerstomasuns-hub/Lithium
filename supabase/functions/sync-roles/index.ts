@@ -7,6 +7,9 @@
 //  3. Active plans whose role isn't given yet (e.g. the buyer joined the server
 //     after paying): give the role now.
 //
+// Keeps Discord roles matching plans (the database is the source of truth):
+//   reminders → expired plans → missing roles → removed plans → roles taken away
+//   in Discord → roles held without a plan. Run it every 10 minutes.
 // Call with header  x-cron-secret: <CRON_SECRET>
 // Secrets: CRON_SECRET + the Discord secrets used by the other functions.
 // =============================================================================
@@ -26,7 +29,7 @@ const ROLES: Record<string, string> = {
   lifetime: Deno.env.get("DISCORD_ROLE_LIFETIME") ?? "",
 };
 const PLAN_NAMES: Record<string, string> = { starter: "Starter", pro: "Pro", lifetime: "Lifetime", free: "Free" };
-const VIOLET = 0x8b5cf6;
+const VIOLET = 0xd7263d; // Lithium crimson
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -135,8 +138,15 @@ function activatedMessage(plan: string, expiresAt: string | null, role: RoleResu
 const CRON_SECRET = Deno.env.get("CRON_SECRET") ?? "";
 const REMIND_BEFORE_DAYS = 3;
 
+function sameSecret(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
 Deno.serve(async (req) => {
-  if (!CRON_SECRET || req.headers.get("x-cron-secret") !== CRON_SECRET) {
+  if (!CRON_SECRET || !sameSecret(req.headers.get("x-cron-secret") ?? "", CRON_SECRET)) {
     return new Response("Forbidden", { status: 403 });
   }
   if (!BOT_TOKEN || !GUILD_ID) return new Response("Discord not configured", { status: 500 });
@@ -229,7 +239,99 @@ Deno.serve(async (req) => {
     }
   }
 
-  return new Response(JSON.stringify({ reminded, removed, granted, failed }), {
+  // Re-checks the database right before a role is taken away, so a key
+  // redeemed while this job runs is never undone.
+  const stillActive = async (discordId: string): Promise<string | null> => {
+    const { data } = await admin
+      .from("entitlements")
+      .select("plan")
+      .eq("discord_id", discordId)
+      .neq("plan", "free")
+      .or(`expires_at.is.null,expires_at.gt.${new Date().toISOString()}`)
+      .limit(1);
+    return data && data.length ? data[0].plan as string : null;
+  };
+
+  // Active plans by Discord ID (the source of truth for steps 4-6).
+  const { data: activeRows } = await admin
+    .from("entitlements")
+    .select("discord_id, plan")
+    .neq("plan", "free")
+    .or(`expires_at.is.null,expires_at.gt.${nowIso}`)
+    .limit(10000);
+  const activePlan = new Map<string, string>();
+  for (const r of activeRows ?? []) if (r.discord_id) activePlan.set(r.discord_id, r.plan);
+
+  // 4) Plans that were removed (ended by an admin, deleted in the table editor…)
+  //    → take the role away, unless they've redeemed a new plan since.
+  let unlinked = 0;
+  const { data: queue } = await admin.from("role_removals").select("discord_id").limit(200);
+  for (const q of queue ?? []) {
+    const nowActive = activePlan.has(q.discord_id) || !!(await stillActive(q.discord_id));
+    if (nowActive) activePlan.set(q.discord_id, activePlan.get(q.discord_id) ?? "");
+    if (nowActive || (await removeRoles(q.discord_id))) {
+      await admin.from("role_removals").delete().eq("discord_id", q.discord_id);
+      if (!activePlan.has(q.discord_id)) unlinked++;
+    } else {
+      failed++;
+    }
+  }
+
+  // 5) Active plan but the role was taken away in Discord → give it back.
+  //    Checks the 25 members checked longest ago on every run.
+  let restored = 0;
+  const { data: toCheck } = await admin
+    .from("entitlements")
+    .select("user_id, discord_id, plan")
+    .neq("plan", "free")
+    .or(`expires_at.is.null,expires_at.gt.${nowIso}`)
+    .order("role_checked_at", { ascending: true, nullsFirst: true })
+    .limit(25);
+  for (const c of toCheck ?? []) {
+    const roleId = ROLES[c.plan];
+    if (roleId) {
+      const res = await discord(`/guilds/${GUILD_ID}/members/${c.discord_id}`);
+      if (res.ok) {
+        const member = await res.json().catch(() => null) as { roles?: string[] } | null;
+        if (member && !(member.roles ?? []).includes(roleId)) {
+          if ((await giveRole(c.discord_id, c.plan)) === "added") restored++;
+        }
+      }
+    }
+    await admin.from("entitlements").update({ role_checked_at: nowIso }).eq("user_id", c.user_id);
+  }
+
+  // 6) Members who hold a plan role without that plan → remove it.
+  //    Needs "Server Members Intent" switched on for the bot in the Discord
+  //    Developer Portal; without it Discord answers 403 and this step is skipped.
+  let stripped = 0;
+  let membersScan = "ok";
+  const planRoleIds = new Set(Object.values(ROLES).filter(Boolean));
+  let after = "0";
+  scan: for (let page = 0; page < 10; page++) {
+    const res = await discord(`/guilds/${GUILD_ID}/members?limit=1000&after=${after}`);
+    if (!res.ok) { membersScan = `skipped (${res.status})`; break; }
+    const members = await res.json().catch(() => []) as Array<{ user?: { id: string; bot?: boolean }; roles?: string[] }>;
+    for (const m of members) {
+      const id = m.user?.id;
+      if (!id || m.user?.bot) continue;
+      const held = (m.roles ?? []).filter((r) => planRoleIds.has(r));
+      if (!held.length) continue;
+      let plan = activePlan.get(id);
+      if (!plan) plan = (await stillActive(id)) ?? undefined;
+      const shouldHave = plan ? ROLES[plan] : "";
+      if (!shouldHave) {
+        if (await removeRoles(id)) stripped++;
+      } else if (held.some((r) => r !== shouldHave)) {
+        if ((await giveRole(id, plan!)) === "added") stripped++; // removes the wrong plan role
+      }
+      if (stripped >= 50) break scan; // spread big clean-ups over several runs
+    }
+    if (members.length < 1000) break;
+    after = members[members.length - 1].user?.id ?? after;
+  }
+
+  return new Response(JSON.stringify({ reminded, removed, granted, unlinked, restored, stripped, failed, membersScan }), {
     headers: { "Content-Type": "application/json" },
   });
 });

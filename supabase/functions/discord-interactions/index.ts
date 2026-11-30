@@ -34,7 +34,7 @@ const ROLES: Record<string, string> = {
   lifetime: Deno.env.get("DISCORD_ROLE_LIFETIME") ?? "",
 };
 const PLAN_NAMES: Record<string, string> = { starter: "Starter", pro: "Pro", lifetime: "Lifetime", free: "Free" };
-const VIOLET = 0x8b5cf6;
+const VIOLET = 0xd7263d; // Lithium crimson
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -471,6 +471,13 @@ Deno.serve(async (req) => {
 
   // /panel → post the panel in this channel
   if (i.type === 2 && i.data?.name === "panel") {
+    // Discord hides /panel from non-admins, but server admins can change that in
+    // Integrations, so check here too: Administrator (0x8) or Manage Server (0x20).
+    let perms = 0n;
+    try { perms = BigInt(i.member?.permissions ?? "0"); } catch { perms = 0n; }
+    if ((perms & 0x8n) === 0n && (perms & 0x20n) === 0n) {
+      return privateReply({ title: "Admins only", description: "Only server admins can post the panel." });
+    }
     const res = await discord(`/channels/${i.channel_id}/messages`, { method: "POST", body: JSON.stringify(panelMessage()) });
     if (!res.ok) console.error("posting panel failed", res.status, await res.text().catch(() => ""));
     return privateReply({

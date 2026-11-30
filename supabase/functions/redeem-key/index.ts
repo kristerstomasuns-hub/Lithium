@@ -32,7 +32,7 @@ const ROLES: Record<string, string> = {
   lifetime: Deno.env.get("DISCORD_ROLE_LIFETIME") ?? "",
 };
 const PLAN_NAMES: Record<string, string> = { starter: "Starter", pro: "Pro", lifetime: "Lifetime", free: "Free" };
-const VIOLET = 0x8b5cf6;
+const VIOLET = 0xd7263d; // Lithium crimson
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -185,8 +185,6 @@ function discordIdOf(user: {
   const candidates = [
     identity?.identity_data?.provider_id,
     identity?.identity_data?.sub,
-    user.user_metadata?.provider_id,
-    user.user_metadata?.sub,
     identity?.id,
   ];
   for (const c of candidates) {

@@ -142,7 +142,7 @@ Buttons: **Link** opens Discord authorization for the site and lands on the dash
 3. **LootLabs:** create a link (any destination, e.g. `https://lithium-exec.com/free`; we replace it per visitor with `&data=`). Fill in your creator details and get an API token (Settings → API).
 4. **Secrets** (Edge Functions → Secrets):
    - `WORKINK_LINK` = your Work.ink link URL
-   - `WORKINK_LINK_ID` = (optional) the numeric link ID, so only that link counts
+   - `WORKINK_LINK_ID` = **required**: the numeric link ID. Without it the Work.ink route stays off, because tokens from any other Work.ink link would count.
    - `LOOTLABS_LINK` = your LootLabs link URL
    - `LOOTLABS_API_TOKEN` = your LootLabs API token
    - `LOOTLABS_LINK_2` = (optional) a second LootLabs link for step 2

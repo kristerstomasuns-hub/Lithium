@@ -153,6 +153,16 @@
     else window.prompt('Your key:', key);
   });
 
+  /* Links that jump to a section on this page (no #hash in the address bar) */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-scroll-to]');
+    if (!a) return;
+    var target = $(a.getAttribute('data-scroll-to'));
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ block: 'center' });
+  });
+
   /* "Redeem a key" buttons: glide down to the redeem box and focus it */
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-to-redeem]');
@@ -178,8 +188,8 @@
       { done: true, title: 'Sign in with Discord', text: 'You’re signed in.' },
       { done: hasKey, title: 'Get a plan', text: 'Pick a plan and check out. Your key arrives in your Discord DMs.', href: '/#pricing', cta: 'See plans' },
       { done: !!active, title: 'Redeem your key', text: 'Paste it in “Redeem a key” below.', href: '#redeem', cta: 'Redeem', redeem: true },
-      { done: !!(active && ent.role_synced), title: 'Get your Discord role', text: 'Join our Discord and your plan role is added automatically.', href: DISCORD_INVITE, cta: 'Join Discord', ext: true },
-      { done: !!(ent && ent.hwid_bound_at), title: 'Link your PC', text: 'Open Lithium on your PC and it links automatically.' }
+      { done: !!(ent && ent.hwid_bound_at), title: 'Download Lithium', text: 'Get the Windows app. It’s in the Download section on this page.', href: '#downloads', cta: 'Download', scroll: 'downloads' },
+      { done: !!(ent && ent.hwid_bound_at), title: 'Link your PC', text: 'Open Lithium and enter your key. It locks to that PC.' }
     ];
     var done = steps.filter(function (s) { return s.done; }).length;
     if (done === steps.length) { card.hidden = true; return; }
@@ -205,6 +215,7 @@
         a.className = 'mini-btn'; a.href = s.href; a.textContent = s.cta;
         if (s.ext) { a.target = '_blank'; a.rel = 'noopener'; }
         if (s.redeem) a.setAttribute('data-to-redeem', '');
+        if (s.scroll) a.setAttribute('data-scroll-to', s.scroll);
         li.append(a);
       }
       if (!s.done) { if (!nextShown) li.classList.add('is-next'); nextShown = true; }
@@ -565,11 +576,66 @@
     var bought = (new URLSearchParams(location.search).get('purchased') || '').toLowerCase();
     if (!PLANS_BUYABLE[bought]) return;
     var t = $('thanksMsg');
-    t.innerHTML = '<strong>Thanks for your purchase!</strong> Your ' + PLAN_NAMES[bought] +
-      ' key is on its way to your Discord DMs and your email. Paste it below to start your plan.';
+    var name = PLAN_NAMES[bought];
+    var setText = function (rest) {
+      t.replaceChildren();
+      var strong = document.createElement('strong'); strong.textContent = 'Thanks for your purchase!';
+      t.append(strong, ' ' + rest);
+    };
+    setText('Getting your ' + name + ' key…');
     t.hidden = false;
     var buy = $('buyCard');
     if (buy) buy.classList.remove('is-on');
+
+    var showKey = function (key) {
+      t.replaceChildren();
+      t.classList.add('thanks--key');
+      var head = document.createElement('p'); head.className = 'thanks__head';
+      var strong = document.createElement('strong'); strong.textContent = 'Thanks for your purchase!';
+      head.append(strong, ' Your ' + name + ' key:');
+      var row = document.createElement('div'); row.className = 'thanks__row';
+      var code = document.createElement('code'); code.className = 'thanks__key'; code.textContent = key;
+      var copy = document.createElement('button'); copy.type = 'button'; copy.className = 'mini-btn'; copy.textContent = 'Copy';
+      copy.addEventListener('click', function () {
+        var done = function () { copy.textContent = 'Copied'; setTimeout(function () { copy.textContent = 'Copy'; }, 1500); };
+        if (navigator.clipboard) navigator.clipboard.writeText(key).then(done, function () { window.prompt('Your key:', key); });
+        else window.prompt('Your key:', key);
+      });
+      var go = document.createElement('button'); go.type = 'button'; go.className = 'mini-btn mini-btn--solid'; go.textContent = 'Redeem now';
+      go.addEventListener('click', function () {
+        input.value = key;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        $('redeem').scrollIntoView({ block: 'center' });
+        if (!button.disabled) { if (form.requestSubmit) form.requestSubmit(); else button.click(); }
+      });
+      row.append(code, copy, go);
+      var note = document.createElement('p'); note.className = 'thanks__note';
+      note.textContent = 'It’s also in your Discord DMs and your email. Paste it below to start your plan, or redeem it with our Discord bot.';
+      t.append(head, row, note);
+    };
+
+    // Komerza's delivery call can land a few seconds after the redirect, so
+    // look for the new key for up to ~45 seconds.
+    var tries = 0, since = Date.now() - 30 * 60000;
+    (function look() {
+      tries++;
+      if (!auth) { if (tries < 30) return setTimeout(look, 1500); }
+      else {
+        auth.client.rpc('my_unused_keys').then(function (r) {
+          var rows = (r && r.data) || [];
+          var match = rows.filter(function (k) {
+            return k.plan === bought && (!k.created_at || new Date(k.created_at).getTime() >= since);
+          })[0];
+          if (match) { showKey(match.key); loadKeys(); return; }
+          if (tries < 30) setTimeout(look, 1500);
+          else setText('Your ' + name + ' key is on its way to your Discord DMs and your email. Paste it below to start your plan, or redeem it with our Discord bot.');
+        }, function () {
+          if (tries < 30) setTimeout(look, 1500);
+        });
+        return;
+      }
+      setText('Your ' + name + ' key is on its way to your Discord DMs and your email. Paste it below to start your plan, or redeem it with our Discord bot.');
+    })();
   })();
 
   /* ---------------- Lithium status (status-data.js) ---------------- */
