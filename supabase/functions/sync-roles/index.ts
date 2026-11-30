@@ -1,5 +1,5 @@
 // =============================================================================
-// sync-roles — Supabase Edge Function, run on a schedule (every 15 minutes)
+// sync-roles — Supabase Edge Function, run on a schedule (every 10 minutes)
 //
 //  1. Plans ending within 3 days: DM a renewal reminder (once).
 //  2. Plans that have run out: remove the Discord roles, DM that it ended, and
@@ -290,7 +290,7 @@ Deno.serve(async (req) => {
   }
 
   // 5) Active plan but the role was taken away in Discord → give it back.
-  //    Checks the 25 members checked longest ago on every run.
+  //    Checks every active plan on each run (up to 500, oldest-checked first).
   let restored = 0;
   const { data: toCheck } = await admin
     .from("entitlements")
@@ -298,7 +298,7 @@ Deno.serve(async (req) => {
     .neq("plan", "free")
     .or(`expires_at.is.null,expires_at.gt.${nowIso}`)
     .order("role_checked_at", { ascending: true, nullsFirst: true })
-    .limit(25);
+    .limit(500);
   for (const c of toCheck ?? []) {
     const roleId = ROLES[c.plan];
     if (roleId) {

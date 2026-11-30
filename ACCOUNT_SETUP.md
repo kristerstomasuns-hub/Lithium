@@ -7,7 +7,7 @@ How it works once set up:
 3. After payment Komerza calls `komerza-delivery`, which creates a key in Supabase. Komerza shows it on the order page and emails it. **If the buyer paid with their Discord account's email, the bot also DMs them the key** ("🎉 Thanks for buying Pro! Here's your key … Redeem now").
    The buyer pastes the key into **Redeem a key** on the dashboard, which starts the plan, gives the Discord role and DMs a confirmation. Unused keys never expire, so keys can be gifted.
 4. The plan clock starts when the key is redeemed: Starter 7 days, Pro 30 days, Lifetime never expires; extra keys stack onto the remaining time.
-5. `sync-roles` runs every 15 minutes: DMs a reminder 3 days before a plan ends, removes the role and DMs "your plan has ended" when it does, and gives roles to anyone who joined the server late.
+5. `sync-roles` runs every 10 minutes: re-checks every plan role against the database, DMs a reminder 3 days before a plan ends, removes the role and DMs "your plan has ended" when it does, and gives roles to anyone who joined the server late.
 
 The bot can only DM people who share a server with it and allow DMs; sign-in adds buyers to your server automatically, and the dashboard and email still work if a DM can't be delivered.
 
@@ -73,7 +73,7 @@ Then put each variant's public checkout link into `komerza-config.js`. The **Che
 ## 5. Schedule role clean-up (2 min)
 
 Supabase → **Integrations → Cron** → enable → **Create job**:
-- Schedule: every 15 minutes (`*/15 * * * *`)
+- Schedule: every 10 minutes (`*/10 * * * *`)
 - Type: **Supabase Edge Function** → `sync-roles`, method POST
 - Header: `x-cron-secret` = your `CRON_SECRET`
 

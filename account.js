@@ -442,7 +442,7 @@
   function roleNote(role) {
     if (role === 'added') return ' Your Discord role is ready.';
     if (role === 'not_in_server') {
-      return ' <a href="' + DISCORD_INVITE + '" target="_blank" rel="noopener">Join our Discord</a> and your role will be added automatically within the hour.';
+      return ' <a href="' + DISCORD_INVITE + '" target="_blank" rel="noopener">Join our Discord</a> and your role is added automatically within 10 minutes.';
     }
     return ' Your Discord role will be added shortly.';
   }
