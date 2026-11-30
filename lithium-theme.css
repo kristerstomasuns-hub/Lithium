@@ -187,15 +187,15 @@ html[data-theme="light"] .plan--featured .btn .icon{color:#121010}
 /* brand: element tile + plain wordmark */
 .brand__word,.brand b,.brand > span{font-family:"Schibsted Grotesk","IBM Plex Sans",system-ui,sans-serif!important;font-size:17px!important;font-weight:700!important;letter-spacing:-.02em!important;text-transform:none!important}
 .brand__word span,.brand b span,.brand > span i{color:inherit!important;font-style:normal}
-.brand img,.brand__mark{width:24px!important;height:24px!important;filter:none!important;object-fit:contain}
+.brand img,.brand__mark{width:18px!important;height:24px!important;filter:none!important;object-fit:contain}
 .cta__logo,.docs-mark{filter:none!important}
 .mark{background:none!important;border:0!important;box-shadow:none!important;width:auto!important;height:auto!important}
 .js .mark{animation:rise .9s var(--ease) forwards!important}
-.mark img{width:56px!important;height:56px!important;filter:none!important}
+.mark img{width:44px!important;height:58px!important;filter:none!important}
 .dl__icon{background:none!important;border:0!important}
 .dl__icon img{width:46px!important;height:46px!important;filter:none!important}
-.cta__logo{width:56px!important;height:56px!important;animation:none!important}
-.docs-mark{width:54px!important;height:54px!important}
+.cta__logo{width:48px!important;height:63px!important;animation:none!important}
+.docs-mark{width:41px!important;height:54px!important}
 .plan__badge,.buy__icon,.plan__img,.keys__ico{filter:none!important}
 html[data-theme="light"] .plan__badge,html[data-theme="light"] .buy__icon,html[data-theme="light"] .plan__img{filter:none!important}
 /* auth pages: no glow, no grid, no eyebrow */
@@ -213,3 +213,8 @@ html[data-theme="light"] .plan--featured .btn:hover{background:#fff!important;bo
 html[data-theme="light"] .plan:hover{border-color:var(--line)!important}
 html[data-theme="light"] .plan--featured:hover{border-color:#121010!important}
 html[data-theme="light"] .plan a:hover{color:inherit}
+/* auth pages: flat surfaces, solid heading, no shine sweep */
+main[data-auth-view] h1,.auth h1{background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--text)!important}
+.auth-panel{background:var(--surface-solid,#0e0c0b)!important;box-shadow:none!important}
+.discord::after{display:none!important}
+html:not([data-theme="light"]){--bg:#000}

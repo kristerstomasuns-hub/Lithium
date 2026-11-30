@@ -9,7 +9,7 @@
 <meta name="description" content="Lithium is a lightweight script executor for Roblox with a clean, simple interface.">
 <title>Lithium · Roblox executor for Windows</title>
 <link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/svg+xml" href="images/lithium-mark-sm.svg"><link rel="icon" type="image/png" href="logo.png">
+<link rel="icon" type="image/svg+xml" href="images/lithium-bolt.svg"><link rel="icon" type="image/png" href="logo.png">
 <meta property="og:title" content="Lithium · Roblox executor for Windows">
 <meta property="og:description" content="A clean Windows executor with script tabs, autoexec and a live editor. Download for Windows 10/11.">
 <meta property="og:type" content="website">
@@ -48,7 +48,7 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-padding-top:90px}
-html:not(.js){scroll-behavior:smooth}
+
 body{
   margin:0;background:var(--bg);color:var(--text);font-family:var(--font);
   font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
@@ -697,7 +697,7 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
 .plan .btn--ghost:hover{background:rgba(23,20,19,.88)!important;border-color:var(--line-2)!important;color:#efeded!important}
 .plan:hover .plan__badge{transform:none!important}
 </style>
-<link rel="stylesheet" href="lithium-theme.css?v=202611301115">
+<link rel="stylesheet" href="lithium-theme.css?v=202611301130">
 </head>
 <body data-bg-hero>
 
@@ -723,7 +723,7 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
 <header class="nav" id="nav">
   <div class="nav__inner">
     <a class="brand" href="#top" aria-label="Lithium home">
-      <img class="brand__mark" src="images/lithium-mark-sm.svg" alt="" width="23" height="23">
+      <img class="brand__mark" src="images/lithium-bolt.svg" alt="" width="17" height="23">
       <span class="brand__word">Lithium</span>
     </a>
     <nav class="nav__links" id="navLinks" aria-label="Primary">
@@ -1052,7 +1052,7 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
 <section class="section" id="download" style="padding-top:40px">
   <div class="container">
     <div class="cta">
-      <img class="cta__logo" src="images/lithium-mark.svg" alt="" width="66" height="66">
+      <img class="cta__logo" src="images/lithium-bolt.svg" alt="" width="50" height="66">
       <h2 class="title">Get Lithium</h2>
       <p class="lead">Download for Windows 10/11 from the official source.</p>
       <div class="cta__actions">
@@ -1071,7 +1071,7 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
     <div class="footer__grid">
       <div class="footer__about">
         <a class="brand" href="#top" aria-label="Lithium home">
-          <img class="brand__mark" src="images/lithium-mark-sm.svg" alt="" width="23" height="23">
+          <img class="brand__mark" src="images/lithium-bolt.svg" alt="" width="17" height="23">
           <span class="brand__word">Lithium</span>
         </a>
         <p>A Roblox executor for Windows. Paste a script, press Run.</p>
@@ -1089,7 +1089,7 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
   </div>
 </footer>
 
-<script src="compat-data.js?v=202611301115"></script>
+<script src="compat-data.js?v=202611301130"></script>
 <script>
 (function () {
   'use strict';
@@ -1137,7 +1137,8 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
       target = clamp(target + dy);
       start();
     }
-    if (fine) {
+    /* Wheel smoothing removed: native scrolling. */
+    if (false) {
       window.addEventListener('wheel', function (e) {
         if (e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
         if (doc.documentElement.classList.contains('nav-locked')) return;
@@ -1155,9 +1156,7 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
         var aim = typeof y === 'function' ? y : null;
         var from = window.scrollY, to = clamp(aim ? aim() : y), dist = Math.abs(to - from);
         if (dist < 2) return;
-        target = to; current = from;
-        tween = { from: from, to: to, aim: aim, start: performance.now(), dur: Math.min(1400, Math.max(550, dist * 0.45)) };
-        start();
+        window.scrollTo(0, to);
       }
     };
   })();
@@ -1746,7 +1745,7 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
   });
 });
 </script>
-<script src="lithium-bg.js?v=202611301115" defer></script>
-<script src="lithium-theme.js?v=202611301115" defer></script>
+<script src="lithium-bg.js?v=202611301130" defer></script>
+<script src="lithium-theme.js?v=202611301130" defer></script>
 </body>
 </html>
