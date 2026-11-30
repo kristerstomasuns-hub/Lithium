@@ -54,7 +54,7 @@
 
     if (!active) {
       renderDevice(null);
-      $('planValue').textContent = 'None yet';
+      $('planValue').textContent = 'No plan';
       $('planSub').innerHTML = '<span class="plan-btns"><a class="mini-btn" href="/#pricing">Choose a plan <span aria-hidden="true">→</span></a>' +
         '<a class="mini-btn mini-btn--ghost" href="#redeem" data-to-redeem>Redeem a key</a></span>';
       $('roleValue').textContent = 'None';

@@ -314,80 +314,91 @@ main[data-auth-view="account"] .notice:not([data-kind]),main[data-auth-view="acc
 h1,h2,h3,.title,.hero h1,.plan__price,.compat__big,.stat__value,.docs-title,.brand__word,.brand b{font-family:var(--font-display)}
 h1,h2,.title,.hero h1{letter-spacing:-.035em}
 
-/* ===== dashboard: settings layout, no cards ===== */
-.dash{max-width:1040px}
-.dhead{display:flex;align-items:center;gap:18px;padding:56px 0 36px}
-.dhead .avatar--xl{width:56px!important;height:56px!important;font-size:20px}
-.dhead h1{margin:0;font-family:var(--font-display);font-size:34px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
-.dhead__meta{margin:6px 0 0;color:var(--dim);font-size:14.5px}
-.dhead__sep{margin:0 4px}
-.drow{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;padding:34px 0;border-top:1px solid var(--line)}
-.drow__label h2{margin:0;font-family:var(--font-display);font-size:17px;font-weight:600;letter-spacing:-.01em;color:var(--text)}
-.drow__label p{margin:6px 0 0;font-size:13.5px;line-height:1.5;color:var(--dim)}
-.drow__label a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
-.drow__body{min-width:0;display:flex;flex-direction:column;gap:12px}
-.drow__lead{margin:0;font-size:15px;color:var(--text)}
-.kv{display:flex;align-items:baseline;justify-content:space-between;gap:20px}
-.kv__k{font-size:14px;color:var(--dim)}
-.kv__v{display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:500;color:var(--text)}
-.kv--big .kv__v{font-family:var(--font-display);font-size:26px;font-weight:600;letter-spacing:-.02em}
-.kv + .kv,.kv__sub + .kv,.plan__extend + .kv,.tbar + .kv{margin-top:14px;padding-top:16px;border-top:1px solid var(--line)}
-.kv__sub{font-size:13.5px;color:var(--dim);display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.kv--key code{font-family:var(--mono);font-size:13.5px;color:var(--muted);letter-spacing:.02em}
-.tbar{height:4px;border-radius:2px;background:var(--line-2);overflow:hidden}
+/* ===== dashboard v3: dense, two uneven columns, no filler ===== */
+body{background:var(--bg)}
+.top{background:var(--bg)!important;border-bottom:1px solid var(--line)}
+.top__inner{min-height:60px}
+.top__left{display:flex;align-items:center;gap:12px}
+.top__crumb{color:var(--line-2);font-size:18px}
+.top__page{font-size:14px;color:var(--muted)}
+.top__right{display:flex;align-items:center;gap:18px}
+.top__user{display:inline-flex;align-items:center;gap:9px;font-size:13.5px;color:var(--text)}
+.top__user .avatar--xs{width:24px!important;height:24px!important;font-size:11px}
+.top__signout{background:none;border:0;padding:6px 0;color:var(--dim);font:inherit;font-size:13.5px;cursor:pointer}
+.top__signout:hover:not(:disabled){color:var(--text)}
+.top__signout:disabled{opacity:.5;cursor:default}
+.dash{max-width:1120px;padding-bottom:72px}
+.dtitle{padding:44px 0 28px}
+.dtitle h1{margin:0;font-family:var(--font-display);font-size:30px;font-weight:600;letter-spacing:-.025em;line-height:1.15}
+.dtitle p{margin:6px 0 0;font-size:14px;color:var(--dim)}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:56px;align-items:start;border-top:1px solid var(--line)}
+.dmain,.dside{display:flex;flex-direction:column}
+.dside{padding-top:4px}
+.dsec{padding:26px 0;border-bottom:1px solid var(--line)}
+.dside .dsec{padding:22px 0}
+.dsec:last-child{border-bottom:0}
+.dsec__h{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 14px;font-family:var(--font);font-size:13px;font-weight:600;color:var(--muted)}
+.dsec__h a{font-weight:400;color:var(--dim);text-decoration:underline;text-underline-offset:3px}
+.dsec__p{margin:0 0 14px;font-size:15px;color:var(--text)}
+.dsec__small{margin:12px 0 0;font-size:13px;line-height:1.55;color:var(--dim)}
+.dsec__small b{font-weight:600;color:var(--text)}
+.dsec__small a{color:var(--text);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}
+.plan-now{display:flex;align-items:center;gap:10px}
+.plan-now__name{font-family:var(--font-display);font-size:40px;font-weight:600;letter-spacing:-.03em;line-height:1.05;color:var(--text)}
+.plan-now__name .role-tag,.plan-now__name *{color:inherit!important;font-size:inherit!important}
+.plan-now__sub{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px;font-size:14px;color:var(--dim)}
+.tbar{height:3px;margin-top:18px;border-radius:2px;background:var(--line-2);overflow:hidden}
 .tbar span{display:block;height:100%}
-.dl{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.dl__text{display:flex;flex-direction:column;gap:3px}
-.dl__text strong{font-size:15px;font-weight:600;color:var(--text)}
-.dl__text span{font-size:13.5px;color:var(--dim)}
-.dl + .kv{margin-top:8px;padding-top:16px;border-top:1px solid var(--line)}
-.hint{margin:4px 0 0;font-size:13px;line-height:1.55;color:var(--dim)}
-.device__info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:4px 0}
-.device__info dt{font-size:13px;color:var(--dim)}
-.device__info dd{margin:3px 0 0;font-size:14.5px;color:var(--text)}
-.device__actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.device__hint{font-size:13px;color:var(--dim)}
+.plan__extend{margin-top:14px}
 .redeem__form{display:flex;gap:10px}
 .redeem__input{flex:1;min-width:0}
-.details{margin:0;display:flex;flex-direction:column}
-.details > div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
-.details > div:last-child{border-bottom:0}
-.details dt{color:var(--dim)}
-.details dd{margin:0;display:flex;align-items:center;gap:10px;color:var(--text)}
-.dhelp{margin:0;padding:28px 0 64px;border-top:1px solid var(--line);font-size:14px;color:var(--dim)}
-.dhelp a{color:var(--text);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}
-.dhelp a:hover{text-decoration-color:currentColor}
-/* flatten anything still styled as a card */
-.drow,.drow.redeem,.drow.keys,.drow.news,.setup,.buy{background:none!important;border-left:0!important;border-right:0!important;border-bottom:0!important;border-radius:0!important;box-shadow:none!important}
-.setup{padding:28px 0!important;border-top:1px solid var(--line)!important}
-.buy{padding:20px 0!important;border-top:1px solid var(--line)!important}
-.drow.redeem.is-flash{outline:0}
-@media (max-width:820px){.drow{grid-template-columns:1fr;gap:16px;padding:28px 0}.device__info{grid-template-columns:1fr 1fr}.dhead{padding:36px 0 28px}}
-@media (max-width:520px){.redeem__form{flex-direction:column}.dl{flex-direction:column;align-items:flex-start}}
-/* settings layout: leftover fixes */
-.role-tag{color:var(--text)!important;font-size:inherit!important;font-weight:inherit!important;gap:8px!important}
-.role-tag img{width:20px!important;height:20px!important;filter:none!important}
-.kv--big .role-tag{font-size:inherit!important}
-.drow .device__actions{flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;text-align:left!important;width:auto!important}
-.drow .device__hint{text-align:left!important}
-#keysCard .drow__body > *,#unusedWrap,#historyWrap{border-top:0!important;padding-top:0!important;margin-top:0!important}
-.keys__unused+#historyWrap{margin-top:14px!important}
-.news__v{background:none!important;padding:0!important;color:var(--dim)!important;font-size:13px!important}
+.keys__label{margin:0 0 8px;font-size:13px;color:var(--dim)}
+.keys__unused+#historyWrap{margin-top:16px}
+.facts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 16px}
+.facts3 dt,.dl2 dt{font-size:12.5px;color:var(--dim)}
+.facts3 dd{margin:3px 0 0;font-size:14.5px;color:var(--text)}
+.device__actions{display:flex!important;flex-direction:row!important;align-items:center!important;gap:14px;flex-wrap:wrap}
+.device__hint{font-size:13px;color:var(--dim);text-align:left!important}
+.dl2{margin:0;display:flex;flex-direction:column}
+.dl2 > div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;font-size:13.5px;border-bottom:1px solid var(--line)}
+.dl2 > div:last-child{border-bottom:0}
+.dl2 dd{margin:0;display:flex;align-items:center;gap:8px;color:var(--text);min-width:0;text-align:right}
+.dl2 code{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.role-tag{color:var(--text)!important;font-size:inherit!important;font-weight:500!important;gap:7px!important}
+.role-tag img{width:18px!important;height:18px!important;filter:none!important}
+.cur-key{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:9px 0 0;border-top:1px solid var(--line);background:none!important;border-left:0!important;border-right:0!important;border-bottom:0!important;border-radius:0!important}
+.cur-key code{font-family:var(--mono);font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+.news__v{background:none!important;padding:0!important;color:var(--dim)!important;font-size:12.5px!important}
 .setup__step.is-next .setup__mark{border-color:var(--text)!important;box-shadow:none!important}
-@media (max-width:560px){.kv--key{flex-wrap:wrap}.kv--key .kv__v{width:100%;justify-content:space-between}.kv--key code{word-break:break-all}}
+.btn--block{width:100%;justify-content:center}
+/* nothing here is a card */
+.dsec,.setup,.buy,.redeem,.keys,.news,#device,#downloads,#details{background:none!important;border-left:0!important;border-right:0!important;border-top:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important}
+.setup{padding:26px 0!important}
+.buy{padding:18px 0!important;border-bottom:1px solid var(--line)!important}
+.dot{display:none!important}
+@media (max-width:900px){.dgrid{grid-template-columns:1fr;gap:0}.dside{padding-top:0}.top__page,.top__crumb{display:none}}
+@media (max-width:560px){.redeem__form{flex-direction:column}.facts3{grid-template-columns:1fr 1fr}.plan-now__name{font-size:32px}.top__user span[data-user]{display:none}}
+.keys__row,html[data-theme="light"] .keys__row{padding:10px 0!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:none!important}
+.keys__list li:last-child{border-bottom:0!important}
+.keys__ico{width:26px!important;height:26px!important}
+.redeem__input{min-height:44px}
 </style>
-<script src="komerza-config.js?v=202611301230"></script>
-<link rel="stylesheet" href="lithium-motion.css?v=202611301230">
-<link rel="stylesheet" href="lithium-theme.css?v=202611301230">
+<script src="komerza-config.js?v=202611301300"></script>
+<link rel="stylesheet" href="lithium-motion.css?v=202611301300">
+<link rel="stylesheet" href="lithium-theme.css?v=202611301300">
 </head>
 <body>
 
 <header class="top">
   <div class="container top__inner">
-    <a class="brand" href="/" aria-label="Lithium home"><img src="images/lithium-bolt.svg" alt="" width="17" height="23"><b>Lithium</b></a>
+    <div class="top__left">
+      <a class="brand" href="/" aria-label="Lithium home"><img src="images/lithium-bolt.svg" alt="" width="17" height="23"><b>Lithium</b></a>
+      <span class="top__crumb" aria-hidden="true">/</span>
+      <span class="top__page">Dashboard</span>
+    </div>
     <div class="top__right">
-      <span class="chip"><span class="avatar avatar--xs" data-user-avatar><span data-user-initial>?</span><img alt="" referrerpolicy="no-referrer"></span><span data-user="name" class="skel">Loading</span></span>
-      <button class="pill-btn" type="button" id="signOutButton" disabled><svg class="so-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="M15 8l4 4-4 4"/><path d="M19 12H9"/></svg>Sign out</button>
+      <span class="top__user"><span class="avatar avatar--xs" data-user-avatar><span data-user-initial>?</span><img alt="" referrerpolicy="no-referrer"></span><span data-user="name" class="skel">Loading</span></span>
+      <button class="top__signout" type="button" id="signOutButton" disabled>Sign out</button>
     </div>
   </div>
 </header>
@@ -395,27 +406,15 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
 <main data-auth-view="account" id="overview">
   <div class="container dash">
 
-    <section class="dhead" aria-label="Your Discord profile">
-      <span class="avatar avatar--xl" data-user-avatar><span data-user-initial>?</span><img alt="Your Discord profile picture" referrerpolicy="no-referrer"></span>
-      <div>
-        <h1><span data-user="name" class="skel">Loading</span></h1>
-        <p class="dhead__meta"><span data-user="handle" class="skel">@loading</span> <span class="dhead__sep" aria-hidden="true">·</span> <span id="heroPlan">Checking your plan…</span></p>
-      </div>
-    </section>
+    <div class="dtitle">
+      <h1>Hi, <span data-user="name" class="skel">Loading</span></h1>
+      <p><span data-user="handle" class="skel">@loading</span> · <span id="heroPlan">Checking your plan…</span></p>
+    </div>
 
     <p class="notice" id="authMessage" role="status" aria-live="polite">Checking your sign-in…</p>
 
-    <section class="setup" id="setup" aria-labelledby="setupTitle" hidden>
-      <div class="setup__head">
-        <h2 id="setupTitle">Get set up</h2>
-        <span class="setup__count" id="setupCount">0 of 5 done</span>
-      </div>
-      <div class="setup__bar"><span id="setupBar"></span></div>
-      <ol class="setup__list" id="setupList"></ol>
-    </section>
-
     <section class="buy" id="buyCard" aria-label="Selected plan">
-      <img class="buy__icon" id="buyImg" src="images/plan-pro.svg" alt="" width="44" height="44">
+      <img class="buy__icon" id="buyImg" src="images/plan-pro.svg" alt="" width="40" height="40">
       <span class="buy__text"><strong id="buyTitle">Pro plan selected</strong><span id="buyPrice">$10 / 30 days</span><span class="buy__email" id="buyEmail" hidden></span></span>
       <span class="buy__actions">
         <button class="btn btn--primary" id="buyButton" type="button" aria-disabled="true">Checkout coming soon</button>
@@ -425,107 +424,109 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
 
     <p class="thanks" id="thanksMsg" role="status" hidden></p>
 
-    <section class="drow drow--plan" aria-labelledby="planTitle">
-      <div class="drow__label"><h2 id="planTitle">Plan</h2><p>What you have, and when it ends.</p></div>
-      <div class="drow__body">
-        <div class="kv kv--big">
-          <span class="kv__k">Access</span>
-          <span class="kv__v"><span class="dot dot--off" id="planDot"></span><span id="planValue">None yet</span></span>
-        </div>
-        <div class="kv__sub" id="planSub"><a class="mini-btn" href="/#pricing">Choose a plan <span aria-hidden="true">→</span></a></div>
-        <div class="tbar" id="planBar" hidden><span id="planBarFill"></span></div>
-        <div class="plan__extend" id="planExtend" hidden></div>
-        <div class="kv">
-          <span class="kv__k">Discord role</span>
-          <span class="kv__v"><span class="dot dot--off" id="roleDot"></span><span id="roleValue">None</span></span>
-        </div>
-        <div class="kv__sub" id="roleSub">Comes with your plan</div>
-        <div class="kv kv--key" id="curKey" hidden>
-          <span class="kv__k">Current key</span>
-          <span class="kv__v"><code id="curKeyText">LITH-•••••-•••••-•••••-•••••</code><button class="cur-key__copy" type="button" id="curKeyCopy" aria-label="Copy your current key" title="Copy key"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button></span>
-        </div>
+    <div class="dgrid">
+      <div class="dmain">
+
+        <section class="dsec dsec--plan" aria-labelledby="planTitle">
+          <h2 id="planTitle" class="dsec__h">Plan</h2>
+          <div class="plan-now">
+            <span class="dot dot--off" id="planDot" hidden></span>
+            <span class="plan-now__name" id="planValue">No plan</span>
+          </div>
+          <div class="plan-now__sub" id="planSub"><a class="mini-btn" href="/#pricing">Choose a plan <span aria-hidden="true">→</span></a></div>
+          <div class="tbar" id="planBar" hidden><span id="planBarFill"></span></div>
+          <div class="plan__extend" id="planExtend" hidden></div>
+        </section>
+
+        <section class="setup dsec" id="setup" aria-labelledby="setupTitle" hidden>
+          <div class="setup__head">
+            <h2 id="setupTitle" class="dsec__h">Getting started</h2>
+            <span class="setup__count" id="setupCount">0 of 5 done</span>
+          </div>
+          <div class="setup__bar"><span id="setupBar"></span></div>
+          <ol class="setup__list" id="setupList"></ol>
+        </section>
+
+        <section class="dsec redeem" id="redeem" aria-labelledby="redeemTitle">
+          <h2 id="redeemTitle" class="dsec__h">Redeem a key</h2>
+          <form class="redeem__form" id="redeemForm" autocomplete="off" novalidate>
+            <label class="sr-only" for="redeemInput">License key</label>
+            <input class="redeem__input" id="redeemInput" name="key" inputmode="latin" spellcheck="false" autocapitalize="characters" placeholder="LITH-XXXXX-XXXXX-XXXXX-XXXXX" maxlength="40">
+            <button class="btn btn--primary redeem__btn" id="redeemButton" type="submit" disabled>Redeem</button>
+          </form>
+          <p class="redeem__msg" id="redeemMsg" role="status" aria-live="polite" hidden></p>
+        </section>
+
+        <section class="dsec keys" id="keysCard" aria-labelledby="keysTitle" hidden>
+          <h2 id="keysTitle" class="dsec__h">Keys</h2>
+          <div class="keys__unused" id="unusedWrap" hidden>
+            <p class="keys__label">Not redeemed yet. Redeem one, or copy it to gift a friend.</p>
+            <ul class="keys__list" id="unusedList"></ul>
+          </div>
+          <div id="historyWrap" hidden>
+            <p class="keys__label">Redeemed</p>
+            <ul class="keys__list" id="historyList"></ul>
+          </div>
+        </section>
+
+        <section class="dsec" id="device" aria-labelledby="deviceTitle">
+          <h2 id="deviceTitle" class="dsec__h">This PC</h2>
+          <p class="dsec__p" id="deviceStatus">Your plan works on one PC at a time.</p>
+          <dl class="facts3" id="deviceInfo" hidden>
+            <div><dt>Linked since</dt><dd id="devLinked">—</dd></div>
+            <div><dt>Last used</dt><dd id="devSeen">—</dd></div>
+            <div><dt>Next reset</dt><dd id="devNext">—</dd></div>
+          </dl>
+          <div class="device__actions">
+            <button class="btn btn--ghost btn--sm" id="hwidReset" type="button" disabled>Reset HWID</button>
+            <span class="device__hint" id="hwidHint">You can reset once every 3 days.</span>
+          </div>
+          <p class="redeem__msg" id="deviceMsg" role="status" aria-live="polite" hidden></p>
+        </section>
+
       </div>
-    </section>
 
-    <section class="drow" id="downloads" aria-labelledby="dlTitle">
-      <div class="drow__label"><h2 id="dlTitle">Download</h2><p>Windows 10 and 11.</p></div>
-      <div class="drow__body">
-        <div class="dl">
-          <span class="dl__text"><strong>Lithium 1.0.0</strong><span>9.1 MB installer</span></span>
-          <button class="btn btn--primary" type="button" data-soon title="Downloads open soon">Download</button>
-        </div>
-        <div class="kv" id="statusCard">
-          <span class="kv__k">Status</span>
-          <span class="kv__v"><span class="dot dot--off" id="statusDot"></span><span id="statusValue">Checking…</span></span>
-        </div>
-        <div class="kv__sub" id="statusSub">&nbsp;</div>
-        <p class="hint">Only download Lithium from this site or our Discord. The build isn’t signed yet, so Windows SmartScreen may warn you the first time.</p>
-      </div>
-    </section>
+      <aside class="dside">
 
-    <section class="drow" id="device" aria-labelledby="deviceTitle">
-      <div class="drow__label"><h2 id="deviceTitle">This PC</h2><p>Your key works on one PC at a time.</p></div>
-      <div class="drow__body">
-        <p class="drow__lead" id="deviceStatus">Your plan works on one PC at a time.</p>
-        <dl class="device__info" id="deviceInfo" hidden>
-          <div><dt>Linked since</dt><dd id="devLinked">—</dd></div>
-          <div><dt>Last used</dt><dd id="devSeen">—</dd></div>
-          <div><dt>Next reset</dt><dd id="devNext">—</dd></div>
-        </dl>
-        <div class="device__actions">
-          <button class="btn btn--ghost" id="hwidReset" type="button" disabled>Reset HWID</button>
-          <span class="device__hint" id="hwidHint">You can reset once every 3 days.</span>
-        </div>
-        <p class="redeem__msg" id="deviceMsg" role="status" aria-live="polite" hidden></p>
-      </div>
-    </section>
+        <section class="dsec" id="downloads" aria-labelledby="dlTitle">
+          <h2 id="dlTitle" class="dsec__h">Download</h2>
+          <button class="btn btn--primary btn--block" type="button" data-soon title="Downloads open soon">Download Lithium 1.0.0</button>
+          <p class="dsec__small">Windows 10 and 11 · 9.1 MB. Only download it here or from our Discord. The build isn’t signed yet, so SmartScreen may warn you once.</p>
+          <p class="dsec__small" id="statusCard"><span class="dot dot--off" id="statusDot" hidden></span><b id="statusValue">Checking…</b> <span id="statusSub"></span></p>
+        </section>
 
-    <section class="drow redeem" id="redeem" aria-labelledby="redeemTitle">
-      <div class="drow__label"><h2 id="redeemTitle">Redeem a key</h2><p>From your Discord DMs or the receipt email.</p></div>
-      <div class="drow__body">
-        <form class="redeem__form" id="redeemForm" autocomplete="off" novalidate>
-          <label class="sr-only" for="redeemInput">License key</label>
-          <input class="redeem__input" id="redeemInput" name="key" inputmode="latin" spellcheck="false" autocapitalize="characters" placeholder="LITH-XXXXX-XXXXX-XXXXX-XXXXX" maxlength="40">
-          <button class="btn btn--primary redeem__btn" id="redeemButton" type="submit" disabled>Redeem</button>
-        </form>
-        <p class="redeem__msg" id="redeemMsg" role="status" aria-live="polite" hidden></p>
-      </div>
-    </section>
+        <section class="dsec" aria-labelledby="roleTitle">
+          <h2 id="roleTitle" class="dsec__h">Discord</h2>
+          <dl class="dl2">
+            <div><dt>Role</dt><dd><span class="dot dot--off" id="roleDot" hidden></span><span id="roleValue">None</span></dd></div>
+          </dl>
+          <p class="dsec__small" id="roleSub">Comes with your plan</p>
+          <div class="cur-key" id="curKey" hidden>
+            <code id="curKeyText">LITH-•••••-•••••-•••••-•••••</code>
+            <button class="cur-key__copy" type="button" id="curKeyCopy" aria-label="Copy your current key" title="Copy key"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button>
+          </div>
+        </section>
 
-    <section class="drow keys" id="keysCard" aria-labelledby="keysTitle" hidden>
-      <div class="drow__label"><h2 id="keysTitle">Your keys</h2><p>Keys you bought, and the ones you’ve used.</p></div>
-      <div class="drow__body">
-        <div class="keys__unused" id="unusedWrap" hidden>
-          <p class="keys__label">Not redeemed yet <span>Redeem one, or copy it to gift a friend.</span></p>
-          <ul class="keys__list" id="unusedList"></ul>
-        </div>
-        <div id="historyWrap" hidden>
-          <p class="keys__label">Redeemed</p>
-          <ul class="keys__list" id="historyList"></ul>
-        </div>
-      </div>
-    </section>
+        <section class="dsec" id="details" aria-labelledby="detailsTitle">
+          <h2 id="detailsTitle" class="dsec__h">Account</h2>
+          <dl class="dl2 details">
+            <div><dt>Username</dt><dd data-user="handle" class="skel">@loading</dd></div>
+            <div><dt>Discord ID</dt><dd><code data-user="id" class="skel">000000000000000000</code><button class="copy" type="button" id="copyId">Copy</button></dd></div>
+            <div><dt>Email</dt><dd data-user="email">—</dd></div>
+            <div><dt>Joined</dt><dd data-user="created">—</dd></div>
+            <div><dt>Last sign-in</dt><dd data-user="lastSignIn">—</dd></div>
+          </dl>
+        </section>
 
-    <section class="drow news" id="news" aria-labelledby="newsTitle" hidden>
-      <div class="drow__label"><h2 id="newsTitle">What’s new</h2><p><a href="/#changelog">Full changelog</a></p></div>
-      <div class="drow__body"><ol class="news__list" id="newsList"></ol></div>
-    </section>
+        <section class="dsec news" id="news" aria-labelledby="newsTitle" hidden>
+          <h2 id="newsTitle" class="dsec__h">Latest update <a href="/#changelog">All</a></h2>
+          <ol class="news__list" id="newsList"></ol>
+        </section>
 
-    <section class="drow" id="details" aria-labelledby="detailsTitle">
-      <div class="drow__label"><h2 id="detailsTitle">Account</h2><p>From your Discord sign-in.</p></div>
-      <div class="drow__body">
-        <dl class="details">
-          <div><dt>Display name</dt><dd data-user="name" class="skel">Loading</dd></div>
-          <div><dt>Discord username</dt><dd data-user="handle" class="skel">@loading</dd></div>
-          <div><dt>Discord ID</dt><dd><code data-user="id" class="skel">000000000000000000</code><button class="copy" type="button" id="copyId">Copy</button></dd></div>
-          <div><dt>Email</dt><dd data-user="email">—</dd></div>
-          <div><dt>Member since</dt><dd data-user="created">—</dd></div>
-          <div><dt>Last sign-in</dt><dd data-user="lastSignIn">—</dd></div>
-        </dl>
-      </div>
-    </section>
+        <p class="dsec__small" id="support">Need help? <a href="https://discord.gg/projectlithium" target="_blank" rel="noopener noreferrer">Ask in Discord</a> or read the <a href="/docs">setup notes</a>.</p>
 
-    <p class="dhelp" id="support">Stuck? Ask in <a href="https://discord.gg/projectlithium" target="_blank" rel="noopener noreferrer">our Discord</a>, read the <a href="/docs">setup notes</a>, compare <a href="/#pricing">plans</a>, or check the <a href="/terms">terms</a>.</p>
+      </aside>
+    </div>
 
   </div>
 </main>
@@ -562,11 +563,11 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js?v=202611301230"></script>
-<script src="lithium-auth.js?v=202611301230" defer></script>
-<script src="status-data.js?v=202611301230" defer></script>
-<script src="changelog-data.js?v=202611301230" defer></script>
-<script src="account.js?v=202611301230" defer></script>
+<script src="supabase-config.js?v=202611301300"></script>
+<script src="lithium-auth.js?v=202611301300" defer></script>
+<script src="status-data.js?v=202611301300" defer></script>
+<script src="changelog-data.js?v=202611301300" defer></script>
+<script src="account.js?v=202611301300" defer></script>
 
 <script>
 /* Downloads are paused: buttons stay visible but just say "Coming soon". */
@@ -580,7 +581,6 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
   });
 });
 </script>
-<script src="lithium-bg.js?v=202611301230" defer></script>
-<script src="lithium-theme.js?v=202611301230" defer></script>
+<script src="lithium-theme.js?v=202611301300" defer></script>
 </body>
 </html>
