@@ -455,6 +455,10 @@ html[data-theme="light"] #buyCard.is-on{background:#fff!important}
 .top__signout:disabled{opacity:.5;cursor:default}
 .top__signout{display:inline-flex;align-items:center;gap:8px}
 .top__signout svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.top__signout{background:#fff!important;border-color:#fff!important;color:#0b0b0c!important;font-weight:600!important;transition:background .15s,border-color .15s}
+.top__signout:hover:not(:disabled){background:#e7e4e3!important;border-color:#e7e4e3!important}
+html[data-theme="light"] .top__signout{background:#1b1716!important;border-color:#1b1716!important;color:#fff!important}
+html[data-theme="light"] .top__signout:hover:not(:disabled){background:#3a3331!important;border-color:#3a3331!important}
 html[data-theme="light"] .dnav__item:hover{background:rgba(0,0,0,.05)}
 html[data-theme="light"] .dnav__item[aria-selected="true"]{background:#1b1716;color:#fff}
 html[data-theme="light"] .tiles>div{background:#f3f2f1}
@@ -595,7 +599,7 @@ html[data-theme="light"] .dcard.redeem .redeem__input{background:#fff}
         <div class="dnav__list" role="tablist">
           <button class="dnav__item" type="button" data-tab="overview" role="tab" aria-controls="tab-overview"><svg class="dnav__ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Overview</span></button>
           <button class="dnav__item" type="button" data-tab="plan" role="tab" aria-controls="tab-plan"><svg class="dnav__ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 10h19"/></svg><span>Subscription</span></button>
-          <button class="dnav__item" type="button" data-tab="download" role="tab" aria-controls="tab-download"><svg class="dnav__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M4.5 19.5h15"/></svg><span>Download</span></button>
+          <button class="dnav__item" type="button" data-tab="executor" role="tab" aria-controls="tab-executor"><svg class="dnav__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2.8 5 13.2h6.2l-1.4 8 8.7-10.6h-6.3l1.3-7.8Z"/></svg><span>Executor</span></button>
           <button class="dnav__item" type="button" data-tab="account" role="tab" aria-controls="tab-account"><svg class="dnav__ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg><span>Account</span></button>
         </div>
       </nav>
@@ -700,10 +704,10 @@ html[data-theme="light"] .dcard.redeem .redeem__input{background:#fff}
           </section>
         </div>
 
-        <!-- Download: app + this PC -->
-        <div class="dpanel" id="tab-download" data-panel="download" role="tabpanel" hidden>
-          <h1 class="dpanel__h">Download</h1>
-          <p class="dpanel__sub">Get the app and manage the PC your plan is linked to.</p>
+        <!-- Executor: app download + this PC -->
+        <div class="dpanel" id="tab-executor" data-panel="executor" role="tabpanel" hidden>
+          <h1 class="dpanel__h">Executor</h1>
+          <p class="dpanel__sub">Download Lithium and manage the PC your plan is linked to.</p>
           <section class="dcard app" id="downloads" aria-labelledby="appTitle">
             <div class="app__top">
               <span class="app__logo"><img src="images/lithium-bolt.svg" alt="" width="22" height="30"></span>
@@ -820,8 +824,8 @@ html[data-theme="light"] .dcard.redeem .redeem__input{background:#fff}
 (function () {
   var tabs = [].slice.call(document.querySelectorAll('.dnav__item'));
   var panels = [].slice.call(document.querySelectorAll('.dpanel'));
-  /* Old tab names still work: Keys moved into Subscription, Devices into Download, Discord into Account. */
-  var ALIAS = { keys: 'plan', devices: 'download', discord: 'account' };
+  /* Old tab names still work: Keys moved into Subscription, Download and Devices into Executor, Discord into Account. */
+  var ALIAS = { keys: 'plan', download: 'executor', devices: 'executor', discord: 'account' };
   function show(name, push) {
     if (ALIAS[name]) name = ALIAS[name];
     if (!document.querySelector('.dpanel[data-panel="' + name + '"]')) name = 'overview';

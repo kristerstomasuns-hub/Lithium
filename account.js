@@ -196,7 +196,7 @@
       { done: true, title: 'Sign in with Discord', text: 'You’re signed in.' },
       { done: hasKey, title: 'Get a plan', text: 'Pick a plan and check out. Your key arrives in your Discord DMs.', href: '/#pricing', cta: 'See plans' },
       { done: !!active, title: 'Redeem your key', text: 'Paste it under Subscription → Redeem a key.', href: '#redeem', cta: 'Redeem', redeem: true },
-      { done: !!(ent && ent.hwid_bound_at), title: 'Download Lithium', text: 'Get the Windows app from the Download tab.', href: '#downloads', cta: 'Download', scroll: 'downloads' },
+      { done: !!(ent && ent.hwid_bound_at), title: 'Download Lithium', text: 'Get the Windows app from the Executor tab.', href: '#downloads', cta: 'Download', scroll: 'downloads' },
       { done: !!(ent && ent.hwid_bound_at), title: 'Link your PC', text: 'Open Lithium and enter your key. It locks to that PC.' }
     ];
     var done = steps.filter(function (s) { return s.done; }).length;
