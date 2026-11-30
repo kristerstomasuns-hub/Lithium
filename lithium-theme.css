@@ -255,3 +255,25 @@ html,body{scroll-behavior:auto!important}
 .back .back__ico,html[data-theme="light"] .back svg,html[data-theme="light"] .back .back__ico{color:inherit!important}
 html[data-theme="light"] .chips li{background:none!important;color:var(--muted)!important}
 html[data-theme="light"] .hero h1 .w--accent{color:var(--text)!important;-webkit-text-fill-color:currentColor!important;background:none!important}
+
+/* ---------- status messages: calm and neutral (no red) ----------
+   loading/info  → small grey line with a spinner, no box
+   error         → neutral box with a small "!"
+   success       → neutral box with a green check */
+html body .auth-message,html body .notice{display:flex!important;align-items:center;justify-content:center;gap:10px;margin:0 0 16px;padding:2px 0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--dim,#a09896)!important;font-size:13.5px;line-height:1.5;text-align:center!important}
+html body .auth-message[hidden],html body .notice[hidden]{display:none!important}
+html body .auth-message:not([data-kind="error"]):not([data-kind="success"])::before,
+html body .notice:not([data-kind="error"]):not([data-kind="success"])::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.16);border-top-color:currentColor;animation:lmStatusSpin .8s linear infinite}
+html body .auth-message[data-kind="error"],html body .notice[data-kind="error"],
+html body .auth-message[data-kind="success"],html body .notice[data-kind="success"]{justify-content:flex-start;padding:12px 14px!important;border:1px solid var(--line-2,rgba(255,255,255,.13))!important;border-radius:8px!important;background:rgba(255,255,255,.03)!important;color:var(--muted,#c1bab8)!important;text-align:left!important}
+html body .auth-message[data-kind="error"]::before,html body .notice[data-kind="error"]::before{content:"!";flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.1);color:var(--text,#f8f6f6);font-size:11.5px;font-weight:700}
+html body .auth-message[data-kind="success"]::before,html body .notice[data-kind="success"]::before{content:"✓";flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:rgba(52,211,153,.14);color:#34d399;font-size:11px;font-weight:700}
+html body .dpanels>.notice[data-kind="success"]{display:none!important}
+@keyframes lmStatusSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){html body .auth-message::before,html body .notice::before{animation-duration:2.4s}}
+html[data-theme="light"] body .auth-message,html[data-theme="light"] body .notice{color:#6b6361!important}
+html[data-theme="light"] body .auth-message:not([data-kind="error"]):not([data-kind="success"])::before,
+html[data-theme="light"] body .notice:not([data-kind="error"]):not([data-kind="success"])::before{border-color:rgba(0,0,0,.14);border-top-color:currentColor}
+html[data-theme="light"] body .auth-message[data-kind="error"],html[data-theme="light"] body .notice[data-kind="error"],
+html[data-theme="light"] body .auth-message[data-kind="success"],html[data-theme="light"] body .notice[data-kind="success"]{border-color:rgba(40,31,30,.14)!important;background:#fff!important;color:#3d3735!important}
+html[data-theme="light"] body .auth-message[data-kind="error"]::before,html[data-theme="light"] body .notice[data-kind="error"]::before{background:rgba(40,31,30,.08);color:#1b1716}
