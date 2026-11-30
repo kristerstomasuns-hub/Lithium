@@ -747,9 +747,16 @@ html[data-theme="light"] .nav__actions .nav__me .nav__face{background:#ebe8e7;co
 .hero__split{display:block}
 @media (min-width:1180px){
   .hero{padding:140px 0 40px!important}
-  .hero__split{display:grid;grid-template-columns:470px minmax(0,1fr);align-items:center;gap:44px}
-  .hero h1{font-size:clamp(44px,3.9vw,58px)!important;max-width:none!important}
-  .hero__lead{max-width:470px!important}
+  .hero__split{display:grid;grid-template-columns:clamp(470px,30vw,580px) minmax(0,1fr);align-items:stretch;gap:44px}
+  /* Left column runs the full height of the preview: title lines up with the top of
+     the window, the small print lines up with the "Live demo" line under it. */
+  .hero__inner{display:flex;flex-direction:column;justify-content:space-between;padding-top:2px}
+  .hero h1{margin-top:-.1em!important}
+  .hero__actions{margin-top:0!important}
+  .hero__meta{margin-top:0!important}
+  .hero__risk{margin-top:12px!important;padding-bottom:5px}
+  .hero h1{font-size:clamp(44px,3.9vw,76px)!important;max-width:none!important}
+  .hero__lead{max-width:none!important;font-size:clamp(17px,1.15vw,21px)!important}
   .hero__meta{gap:6px 16px}
   .preview{margin-top:0!important;perspective:none;
     /* reach into the page margin, but keep 28px from the window edge */
@@ -813,18 +820,22 @@ html[data-theme="light"] .nav__actions .nav__me .nav__face{background:#ebe8e7;co
 
   <div class="container hero__split">
   <div class="hero__inner">
+    <div class="hero__top">
     <h1 id="heroTitle" data-split>Lua executor for Windows</h1>
     <p class="hero__lead fade-in" style="--d:.55s">81 of 86 sUNC checks pass. Scripts you drop in the autoexec folder run as soon as Lithium attaches.</p>
+    </div>
     <div class="hero__actions fade-in" style="--d:.7s">
       <a class="btn btn--primary" href="#pricing">See plans <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <a class="btn btn--ghost" href="https://discord.gg/projectlithium" target="_blank" rel="noopener"><svg class="icon icon--discord" aria-hidden="true"><use href="#i-discord"/></svg> Join the Discord</a>
     </div>
+    <div class="hero__bottom">
     <div class="hero__meta fade-in" style="--d:.85s">
       <span><svg class="icon icon--win" aria-hidden="true"><use href="#i-windows"/></svg> Windows 10 / 11</span>
       <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Free, or from $5 / 7 days</span>
       <a class="hero__ver" href="#changelog">v1.0.0 release notes</a>
     </div>
     <p class="hero__risk fade-in" style="--d:.95s">Independent third-party software. Use it at your own risk.</p>
+    </div>
   </div>
 
   <!-- LIVE INTERFACE PREVIEW -->
@@ -974,7 +985,6 @@ html[data-theme="light"] .nav__actions .nav__me .nav__face{background:#ebe8e7;co
   <div class="container">
     <div class="section__head">
       <h2 class="title">Plans</h2>
-      <p class="lead">Free keys last 24 hours. Paid plans skip the checkpoints.</p>
     </div>
     <div class="plans">
       <article class="plan plan--free">
