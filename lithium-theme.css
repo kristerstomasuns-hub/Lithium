@@ -207,3 +207,9 @@ body::before,.hero__bg,.hero__grid{background:none!important}
 .docs-title{letter-spacing:-.03em!important}
 html[data-theme="light"] .compat .badge,html[data-theme="light"] .compat[data-state="done"] .badge{border:0!important;background:none!important}
 .btn--primary,.btn--primary:hover,html[data-theme="light"] .btn--primary,html[data-theme="light"] .btn--primary:hover{box-shadow:none!important}
+/* plan cards stay static in light mode too */
+html[data-theme="light"] .plan .btn:hover,html[data-theme="light"] .plan .btn--ghost:hover{background:#1b1716!important;border-color:#1b1716!important;color:#fff!important}
+html[data-theme="light"] .plan--featured .btn:hover{background:#fff!important;border-color:#fff!important;color:#121010!important}
+html[data-theme="light"] .plan:hover{border-color:var(--line)!important}
+html[data-theme="light"] .plan--featured:hover{border-color:#121010!important}
+html[data-theme="light"] .plan a:hover{color:inherit}

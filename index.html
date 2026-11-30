@@ -688,8 +688,16 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
 .compat__score::before{display:none!important}
 .compat .badge,.compat[data-state="done"] .badge{border:0!important;background:none!important;padding:0!important}
 .btn--primary,.btn--primary:hover{box-shadow:none!important}
+/* plan cards: fully static, no hover response */
+.plan,.plan:hover{transform:none!important;transition:none!important}
+.plan:hover{border-color:var(--line)!important}
+.plan--featured:hover{border-color:#f2f1f0!important}
+.plan::before,.plan::after{display:none!important}
+.plan .btn,.plan .btn:hover,.plan .btn .icon,.plan .btn:hover .icon{transition:none!important;transform:none!important;box-shadow:none!important}
+.plan .btn--ghost:hover{background:rgba(23,20,19,.88)!important;border-color:var(--line-2)!important;color:#efeded!important}
+.plan:hover .plan__badge{transform:none!important}
 </style>
-<link rel="stylesheet" href="lithium-theme.css?v=202611301100">
+<link rel="stylesheet" href="lithium-theme.css?v=202611301115">
 </head>
 <body data-bg-hero>
 
@@ -939,7 +947,7 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
     <div class="plans">
       <article class="plan plan--free">
         <div class="plan__head"><span class="plan__id"><img class="plan__badge" src="images/plan-free.svg" alt="" width="44" height="44" loading="lazy"><h3 class="plan__name">Free</h3></span></div>
-        <div class="plan__price-row"><span class="plan__price" data-price="0">$0</span><span class="plan__period">/ 24 hours</span></div>
+        <div class="plan__price-row"><span class="plan__price">$0</span><span class="plan__period">/ 24 hours</span></div>
         <p class="plan__tagline">One quick ad checkpoint</p>
         <a class="btn btn--ghost btn--block" href="/free" aria-label="Get a free key">Get free key <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <ul class="plan__features">
@@ -953,7 +961,7 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
 
       <article class="plan">
         <div class="plan__head"><span class="plan__id"><img class="plan__badge" src="images/plan-starter.svg" alt="" width="44" height="44" loading="lazy"><h3 class="plan__name">Starter</h3></span></div>
-        <div class="plan__price-row"><span class="plan__price" data-price="5">$5</span><span class="plan__period">/ 7 days</span></div>
+        <div class="plan__price-row"><span class="plan__price">$5</span><span class="plan__period">/ 7 days</span></div>
         <p class="plan__tagline">Perfect for trying it out</p>
         <a class="btn btn--ghost btn--block" href="/login?plan=starter">Buy Starter <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <ul class="plan__features">
@@ -968,7 +976,7 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
       <article class="plan plan--featured">
         <span class="plan__ring" aria-hidden="true"></span>
         <div class="plan__head"><span class="plan__id"><img class="plan__badge" src="images/plan-pro.svg" alt="" width="44" height="44" loading="lazy"><h3 class="plan__name">Pro</h3></span><span class="tag">Most popular</span></div>
-        <div class="plan__price-row"><span class="plan__price" data-price="10">$10</span><span class="plan__period">/ 30 days</span></div>
+        <div class="plan__price-row"><span class="plan__price">$10</span><span class="plan__period">/ 30 days</span></div>
         <p class="plan__tagline">A full month of access</p>
         <a class="btn btn--primary btn--block" href="/login?plan=pro">Buy Pro <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <ul class="plan__features">
@@ -981,7 +989,7 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
 
       <article class="plan">
         <div class="plan__head"><span class="plan__id"><img class="plan__badge" src="images/plan-lifetime.svg" alt="" width="44" height="44" loading="lazy"><h3 class="plan__name">Lifetime</h3></span></div>
-        <div class="plan__price-row"><span class="plan__price" data-price="20">$20</span><span class="plan__period">/ one-time</span></div>
+        <div class="plan__price-row"><span class="plan__price">$20</span><span class="plan__period">/ one-time</span></div>
         <p class="plan__tagline">Pay once, keep it</p>
         <a class="btn btn--ghost btn--block" href="/login?plan=lifetime">Buy Lifetime <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <ul class="plan__features">
@@ -1081,7 +1089,7 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
   </div>
 </footer>
 
-<script src="compat-data.js?v=202611301100"></script>
+<script src="compat-data.js?v=202611301115"></script>
 <script>
 (function () {
   'use strict';
@@ -1589,19 +1597,6 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
     o.observe(el);
   }
 
-  /* Price count-up */
-  $$('.plan__price[data-price]').forEach(function (el) {
-    var target = Number(el.getAttribute('data-price')) || 0;
-    whenVisible(el, function () {
-      var start = performance.now();
-      (function frame(now) {
-        var t = Math.min(1, (now - start) / 1100);
-        el.textContent = '$' + Math.round(target * (1 - Math.pow(1 - t, 4)));
-        if (t < 1) window.requestAnimationFrame(frame);
-      })(start);
-    }, 0.6);
-  });
-
   /* Typing editor demo */
   var lines = [
     [['c', '-- hello.lua']],
@@ -1751,7 +1746,7 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
   });
 });
 </script>
-<script src="lithium-bg.js?v=202611301100" defer></script>
-<script src="lithium-theme.js?v=202611301100" defer></script>
+<script src="lithium-bg.js?v=202611301115" defer></script>
+<script src="lithium-theme.js?v=202611301115" defer></script>
 </body>
 </html>
