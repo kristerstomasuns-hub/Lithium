@@ -183,3 +183,25 @@ html[data-theme="light"] .plan--featured .tag{background:#fff;border-color:#fff;
 html[data-theme="light"] .cta{background:#fff!important}
 html[data-theme="light"] .footer__discord:hover{border-color:#1b1716}
 html[data-theme="light"] .plan--featured .btn .icon{color:#121010}
+
+/* brand: element tile + plain wordmark */
+.brand__word,.brand b,.brand > span{font-family:"Schibsted Grotesk","IBM Plex Sans",system-ui,sans-serif!important;font-size:17px!important;font-weight:700!important;letter-spacing:-.02em!important;text-transform:none!important}
+.brand__word span,.brand b span,.brand > span i{color:inherit!important;font-style:normal}
+.brand img,.brand__mark{width:24px!important;height:24px!important;filter:none!important;object-fit:contain}
+.cta__logo,.docs-mark{filter:none!important}
+.mark{background:none!important;border:0!important;box-shadow:none!important;width:auto!important;height:auto!important}
+.js .mark{animation:rise .9s var(--ease) forwards!important}
+.mark img{width:56px!important;height:56px!important;filter:none!important}
+.dl__icon{background:none!important;border:0!important}
+.dl__icon img{width:46px!important;height:46px!important;filter:none!important}
+.cta__logo{width:56px!important;height:56px!important;animation:none!important}
+.docs-mark{width:54px!important;height:54px!important}
+.plan__badge,.buy__icon,.plan__img,.keys__ico{filter:none!important}
+html[data-theme="light"] .plan__badge,html[data-theme="light"] .buy__icon,html[data-theme="light"] .plan__img{filter:none!important}
+/* auth pages: no glow, no grid, no eyebrow */
+.grid-bg,.glow,body > .glow{display:none!important}
+main[data-auth-view="login"] .eyebrow,main[data-auth-view="signup"] .eyebrow,#authEyebrow{display:none!important}
+/* no ambient glows anywhere */
+body::before,.hero__bg,.hero__grid{background:none!important}
+.docs-copy .eyebrow{display:none!important}
+.docs-title{letter-spacing:-.03em!important}

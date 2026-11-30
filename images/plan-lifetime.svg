@@ -1,13 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Lifetime plan">
-<defs>
-<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#ed3a4c"/></linearGradient>
-<radialGradient id="gl" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-<linearGradient id="r" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".5" stop-color="#fde68a"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></linearGradient>
-<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff3c4"/></linearGradient>
-</defs>
-<rect width="96" height="96" rx="26" fill="url(#bg)"/>
-<rect width="96" height="96" rx="26" fill="url(#gl)"/>
-<rect x=".75" y=".75" width="94.5" height="94.5" rx="25.25" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.5"/>
-<circle cx="48" cy="48" r="30" fill="#fde68a" opacity=".12"/><ellipse cx="48" cy="48" rx="34" ry="13" fill="none" stroke="url(#r)" stroke-width="2" transform="rotate(0 48 48)" opacity=".9"/><ellipse cx="48" cy="48" rx="34" ry="13" fill="none" stroke="url(#r)" stroke-width="2" transform="rotate(60 48 48)" opacity=".9"/><ellipse cx="48" cy="48" rx="34" ry="13" fill="none" stroke="url(#r)" stroke-width="2" transform="rotate(-60 48 48)" opacity=".9"/><circle cx="82" cy="48" r="3.2" fill="#fff"/><circle cx="31" cy="77.4" r="3.2" fill="#fff"/><circle cx="31" cy="18.6" r="3.2" fill="#fff"/>
-<path d="M54 22 30 54h15l-6 24 25-34H49z" fill="#3e0a0f" opacity=".35" transform="translate(1.5 2.5)"/><path d="M54 22 30 54h15l-6 24 25-34H49z" fill="url(#b)"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><rect x="0.75" y="0.75" width="62.5" height="62.5" rx="11" fill="#f2f0ee" stroke="#d9d5d2" stroke-width="1.5"/><path d="M13.12 13.12C10.82 10.43 6.72 10.43 6.72 13.12S10.82 15.81 13.12 13.12S19.52 10.43 19.52 13.12S15.42 15.81 13.12 13.12Z" fill="none" stroke="#6b6563" stroke-width="1.6" stroke-linejoin="round"/><path d="M19.9953125 44.8V23.706249999999997H24.5216796875V40.9767578125H34.6876953125V44.8ZM41.25078125 44.8Q39.49296875 44.8 38.54814453125 43.94306640625Q37.6033203125 43.0861328125 37.6033203125 41.4748046875V32.173046875H35.3474609375V28.979687499999997H37.6033203125V25.874218749999997L41.9685546875 24.819531249999997V28.979687499999997H44.8982421875V32.173046875H41.9685546875V40.786328125Q41.9685546875 41.2697265625 42.10771484375 41.43818359375Q42.246875 41.606640625 42.7009765625 41.606640625H45.11796875V44.8Z" fill="#141212"/></svg>

@@ -492,7 +492,7 @@
         refresh();
         return;
       }
-      var until = data.expires_at ? ' — active until ' + formatDate(data.expires_at) + '.' : ' — it never expires.';
+      var until = data.expires_at ? '. Active until ' + formatDate(data.expires_at) + '.' : '. It never expires.';
       say('<strong>' + (data.plan_name || 'Plan') + ' activated</strong>' + until + roleNote(data.role), 'ok');
       input.value = '';
       var card = $('redeem');
