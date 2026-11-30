@@ -579,12 +579,8 @@
     if (!PLANS_BUYABLE[bought]) return;
     var t = $('thanksMsg');
     var name = PLAN_NAMES[bought];
-    var setText = function (rest) {
-      t.replaceChildren();
-      var strong = document.createElement('strong'); strong.textContent = 'Thanks for your purchase!';
-      t.append(strong, ' ' + rest);
-    };
-    setText('Getting your ' + name + ' key…');
+    var setText = function (text) { t.replaceChildren(); t.textContent = text; };
+    setText('Payment received. Getting your ' + name + ' key…');
     t.hidden = false;
     var buy = $('buyCard');
     if (buy) buy.classList.remove('is-on');
@@ -593,27 +589,28 @@
       t.replaceChildren();
       t.classList.add('thanks--key');
       var head = document.createElement('p'); head.className = 'thanks__head';
-      var strong = document.createElement('strong'); strong.textContent = 'Thanks for your purchase!';
-      head.append(strong, ' Your ' + name + ' key:');
+      head.textContent = 'Your ' + name + ' key is ready.';
       var row = document.createElement('div'); row.className = 'thanks__row';
       var code = document.createElement('code'); code.className = 'thanks__key'; code.textContent = key;
-      var copy = document.createElement('button'); copy.type = 'button'; copy.className = 'mini-btn'; copy.textContent = 'Copy';
+      var copy = document.createElement('button'); copy.type = 'button'; copy.className = 'thanks__copy'; copy.textContent = 'Copy';
       copy.addEventListener('click', function () {
         var done = function () { copy.textContent = 'Copied'; setTimeout(function () { copy.textContent = 'Copy'; }, 1500); };
         if (navigator.clipboard) navigator.clipboard.writeText(key).then(done, function () { window.prompt('Your key:', key); });
         else window.prompt('Your key:', key);
       });
-      var go = document.createElement('button'); go.type = 'button'; go.className = 'mini-btn mini-btn--solid'; go.textContent = 'Redeem now';
+      row.append(code, copy);
+      var foot = document.createElement('div'); foot.className = 'thanks__foot';
+      var go = document.createElement('button'); go.type = 'button'; go.className = 'btn btn--primary thanks__go'; go.textContent = 'Redeem now';
       go.addEventListener('click', function () {
         input.value = key;
         input.dispatchEvent(new Event('input', { bubbles: true }));
         $('redeem').scrollIntoView({ block: 'center' });
         if (!button.disabled) { if (form.requestSubmit) form.requestSubmit(); else button.click(); }
       });
-      row.append(code, copy, go);
-      var note = document.createElement('p'); note.className = 'thanks__note';
-      note.textContent = 'It’s also in your Discord DMs and your email. Paste it below to start your plan, or redeem it with our Discord bot.';
-      t.append(head, row, note);
+      var note = document.createElement('span'); note.className = 'thanks__note';
+      note.textContent = 'Also sent to your Discord DMs and email.';
+      foot.append(go, note);
+      t.append(head, row, foot);
     };
 
     // Komerza's delivery call can land a few seconds after the redirect, so
@@ -630,13 +627,13 @@
           })[0];
           if (match) { showKey(match.key); loadKeys(); return; }
           if (tries < 30) setTimeout(look, 1500);
-          else setText('Your ' + name + ' key is on its way to your Discord DMs and your email. Paste it below to start your plan, or redeem it with our Discord bot.');
+          else setText('Payment received. Your ' + name + ' key is on its way to your Discord DMs and email. Paste it under Redeem a key when it arrives.');
         }, function () {
           if (tries < 30) setTimeout(look, 1500);
         });
         return;
       }
-      setText('Your ' + name + ' key is on its way to your Discord DMs and your email. Paste it below to start your plan, or redeem it with our Discord bot.');
+      setText('Payment received. Your ' + name + ' key is on its way to your Discord DMs and email. Paste it under Redeem a key when it arrives.');
     })();
   })();
 

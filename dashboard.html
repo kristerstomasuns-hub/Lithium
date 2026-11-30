@@ -383,13 +383,19 @@ body{background:var(--bg)}
 .keys__ico{width:26px!important;height:26px!important}
 .redeem__input{min-height:44px}
 .redeem.is-flash{animation:none!important}
-.thanks{padding:16px 18px!important;border-radius:8px!important}
-.thanks--key{display:flex;flex-direction:column;gap:10px}
-.thanks__head,.thanks__note{margin:0}
-.thanks__note{font-size:13.5px;opacity:.85}
-.thanks__row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.thanks__key{font-family:var(--mono);font-size:15px;letter-spacing:.03em;padding:7px 10px;border-radius:6px;background:rgba(0,0,0,.35);color:#fff;user-select:all;overflow-wrap:anywhere}
-html[data-theme="light"] .thanks__key{background:#fff;color:#1b1716}
+/* thank-you after checkout: same plain style as the order summary */
+.thanks{margin:0 0 30px!important;padding:18px 22px!important;border:1px solid var(--line-2)!important;border-radius:10px!important;background:var(--surface-solid,#0a0a0a)!important;color:var(--muted)!important;font-size:14.5px}
+html[data-theme="light"] .thanks{background:#fff!important}
+.thanks--key{display:flex;flex-direction:column;gap:12px}
+.thanks__head{margin:0;font-size:15px;color:var(--text)}
+.thanks__row{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px}
+.thanks__key{font-family:var(--mono);font-size:18px;letter-spacing:.04em;color:var(--text);background:none;padding:0;user-select:all;overflow-wrap:anywhere}
+.thanks__copy{background:none;border:0;padding:0;font:inherit;font-size:13.5px;color:var(--dim);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.thanks__copy:hover{color:var(--text)}
+.thanks__foot{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:2px}
+.thanks__go{min-height:42px;padding:0 20px;font-weight:600}
+.thanks__note{font-size:13.5px;color:var(--dim)}
+@media (max-width:480px){.thanks__key{font-size:14.5px;letter-spacing:.02em;white-space:nowrap}}
 .mini-btn--solid{background:var(--text)!important;color:var(--bg)!important;border-color:var(--text)!important}
 /* checkout: a plain order summary */
 #buyCard.is-on{display:flex!important;flex-direction:column;align-items:stretch!important;text-align:left!important;gap:12px;margin:0 0 30px!important;padding:20px 22px!important;border:1px solid var(--line-2)!important;border-radius:10px!important;background:var(--surface-solid,#0a0a0a)!important}
@@ -407,9 +413,9 @@ html[data-theme="light"] .thanks__key{background:#fff;color:#1b1716}
 html[data-theme="light"] #buyCard.is-on{background:#fff!important}
 @media (max-width:560px){#buyCard .buy__actions{flex-direction:column;align-items:stretch;gap:12px}#buyCard .buy__change{text-align:center}}
 </style>
-<script src="komerza-config.js?v=202611301415"></script>
-<link rel="stylesheet" href="lithium-motion.css?v=202611301415">
-<link rel="stylesheet" href="lithium-theme.css?v=202611301415">
+<script src="komerza-config.js?v=202611301430"></script>
+<link rel="stylesheet" href="lithium-motion.css?v=202611301430">
+<link rel="stylesheet" href="lithium-theme.css?v=202611301430">
 </head>
 <body>
 
@@ -591,11 +597,11 @@ html[data-theme="light"] #buyCard.is-on{background:#fff!important}
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js?v=202611301415"></script>
-<script src="lithium-auth.js?v=202611301415" defer></script>
-<script src="status-data.js?v=202611301415" defer></script>
-<script src="changelog-data.js?v=202611301415" defer></script>
-<script src="account.js?v=202611301415" defer></script>
+<script src="supabase-config.js?v=202611301430"></script>
+<script src="lithium-auth.js?v=202611301430" defer></script>
+<script src="status-data.js?v=202611301430" defer></script>
+<script src="changelog-data.js?v=202611301430" defer></script>
+<script src="account.js?v=202611301430" defer></script>
 
 <script>
 /* Downloads are paused: buttons stay visible but just say "Coming soon". */
@@ -609,6 +615,6 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
   });
 });
 </script>
-<script src="lithium-theme.js?v=202611301415" defer></script>
+<script src="lithium-theme.js?v=202611301430" defer></script>
 </body>
 </html>
