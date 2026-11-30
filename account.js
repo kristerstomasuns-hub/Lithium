@@ -592,9 +592,15 @@
       head.textContent = 'Your ' + name + ' key is ready.';
       var row = document.createElement('div'); row.className = 'thanks__row';
       var code = document.createElement('code'); code.className = 'thanks__key'; code.textContent = key;
-      var copy = document.createElement('button'); copy.type = 'button'; copy.className = 'thanks__copy'; copy.textContent = 'Copy';
+      var COPY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
+      var DONE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+      var copy = document.createElement('button'); copy.type = 'button'; copy.className = 'thanks__copy';
+      copy.setAttribute('aria-label', 'Copy key'); copy.title = 'Copy key'; copy.innerHTML = COPY_SVG;
       copy.addEventListener('click', function () {
-        var done = function () { copy.textContent = 'Copied'; setTimeout(function () { copy.textContent = 'Copy'; }, 1500); };
+        var done = function () {
+          copy.innerHTML = DONE_SVG; copy.title = 'Copied'; copy.classList.add('is-done');
+          setTimeout(function () { copy.innerHTML = COPY_SVG; copy.title = 'Copy key'; copy.classList.remove('is-done'); }, 1500);
+        };
         if (navigator.clipboard) navigator.clipboard.writeText(key).then(done, function () { window.prompt('Your key:', key); });
         else window.prompt('Your key:', key);
       });
