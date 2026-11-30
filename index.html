@@ -741,6 +741,24 @@ html[data-theme="light"] .nav__actions .nav__me .nav__face{background:#ebe8e7;co
 .chips{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0 28px!important}
 .chips li{padding:11px 0!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:none!important;font-size:14.5px!important;font-weight:400!important;color:var(--muted)!important}
 .chips .icon{display:none!important}
+
+/* Hero: text left, live preview right (desktop) */
+.hero__split{display:block}
+@media (min-width:1100px){
+  .hero{padding:150px 0 40px!important}
+  .hero__split{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:56px}
+  .hero h1{font-size:clamp(44px,4.3vw,64px)!important;max-width:none!important}
+  .hero__lead{max-width:470px!important}
+  .preview{margin-top:0!important;perspective:none}
+  .preview__frame{padding:6px;border-radius:12px}
+  .preview__foot{justify-content:space-between;flex-wrap:nowrap;gap:16px;padding:14px 4px 0;font-size:12px;line-height:1.45}
+  .preview__foot .live{white-space:nowrap}
+  .preview__foot a{min-height:0}
+}
+@media (min-width:1100px) and (max-width:1279px){
+  .hero__split{gap:44px}
+  .hero__meta{gap:6px 16px}
+}
 </style>
 <link rel="stylesheet" href="lithium-theme.css?v=202612010015">
 </head>
@@ -793,7 +811,8 @@ html[data-theme="light"] .nav__actions .nav__me .nav__face{background:#ebe8e7;co
 <!-- HERO -->
 <section class="hero" id="top">
 
-  <div class="container hero__inner">
+  <div class="container hero__split">
+  <div class="hero__inner">
     <h1 id="heroTitle" data-split>Lua executor for Windows</h1>
     <p class="hero__lead fade-in" style="--d:.55s">81 of 86 sUNC checks pass. Scripts you drop in the autoexec folder run as soon as Lithium attaches.</p>
     <div class="hero__actions fade-in" style="--d:.7s">
@@ -809,7 +828,7 @@ html[data-theme="light"] .nav__actions .nav__me .nav__face{background:#ebe8e7;co
   </div>
 
   <!-- LIVE INTERFACE PREVIEW -->
-  <div class="container preview fade-in" id="preview" style="--d:1s">
+  <div class="preview fade-in" id="preview" style="--d:1s">
     <div class="preview__tilt" id="previewTilt">
       <div class="preview__frame">
         <div id="demo-viewport">
@@ -822,9 +841,10 @@ html[data-theme="light"] .nav__actions .nav__me .nav__face{background:#ebe8e7;co
       <a href="app/" target="_blank" rel="noopener">Try the interactive demo <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
     </div>
     <div class="preview__foot">
-      <span class="live"><i aria-hidden="true"></i> Work in progress · explore the interface and try its simulated controls. Script execution is not available in this browser demo.</span>
+      <span class="live"><i aria-hidden="true"></i> Live demo · scripts don’t run in the browser</span>
       <a href="app/" target="_blank" rel="noopener">Open full size <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
     </div>
+  </div>
   </div>
 
 
