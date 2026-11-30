@@ -727,6 +727,13 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
 .nav__face{position:relative;display:inline-grid;place-items:center;width:20px;height:20px;margin:-2px 0;border-radius:50%;overflow:hidden;background:#2a2828;color:#d9d6d5;font-size:11px;font-weight:600;flex:none}
 .nav__face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media (max-width:860px){.nav__actions .nav__me{display:inline-flex}}
+/* cleaner signed-in button: no box, just avatar + label; Download stays the one solid button */
+.nav__actions .nav__me,.nav__actions .nav__me:hover{gap:10px;padding:8px 12px 8px 8px!important;border-color:transparent!important;background:transparent!important;color:var(--muted,#c1bab8)!important;font-weight:500;transition:color .15s,background .15s}
+.nav__actions .nav__me:hover{background:rgba(255,255,255,.06)!important;color:var(--text,#f8f6f6)!important}
+.nav__actions .nav__me .nav__face{width:24px;height:24px;margin:-4px 0;font-size:11.5px;background:#2a2828;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+html[data-theme="light"] .nav__actions .nav__me{color:#4a4341!important;background:transparent!important}
+html[data-theme="light"] .nav__actions .nav__me:hover{background:rgba(40,31,30,.06)!important;color:#1b1716!important}
+html[data-theme="light"] .nav__actions .nav__me .nav__face{background:#ebe8e7;color:#1b1716;box-shadow:0 0 0 1px rgba(40,31,30,.12)}
 .btn .icon--signin{width:15px;height:15px;margin-left:-2px}
 /* one-colour headline */
 .hero h1 .w--accent,.js .hero h1 .w--accent{color:var(--text)!important;-webkit-text-fill-color:currentColor!important;background:none!important}
