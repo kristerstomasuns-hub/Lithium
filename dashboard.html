@@ -454,6 +454,8 @@ html[data-theme="light"] #buyCard.is-on{background:#fff!important}
 .top__signout{min-height:36px;padding:0 16px;border:1px solid var(--line-2)!important;border-radius:8px!important;background:none;color:var(--text)!important;font:500 13.5px var(--font);cursor:pointer;transition:background .15s}
 .top__signout:hover:not(:disabled){background:rgba(255,255,255,.07)}
 .top__signout:disabled{opacity:.5;cursor:default}
+.top__signout{display:inline-flex;align-items:center;gap:8px}
+.top__signout svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 html[data-theme="light"] .dnav__item:hover{background:rgba(0,0,0,.05)}
 html[data-theme="light"] .dnav__item[aria-selected="true"]{background:#1b1716;color:#fff}
 html[data-theme="light"] .tiles>div{background:#f3f2f1}
@@ -481,7 +483,7 @@ html[data-theme="light"] .tiles>div{background:#f3f2f1}
       <span class="top__page">Dashboard</span>
     </div>
     <div class="top__right">
-      <button class="top__signout" type="button" id="signOutButton" disabled>Sign out</button>
+      <button class="top__signout" type="button" id="signOutButton" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H6.5A1.5 1.5 0 0 0 5 5.5v13A1.5 1.5 0 0 0 6.5 20H10"/><path d="M15 8l4 4-4 4"/><path d="M19 12H9"/></svg>Sign out</button>
     </div>
   </div>
 </header>
