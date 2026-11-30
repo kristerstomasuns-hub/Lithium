@@ -735,7 +735,7 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
 .chips li{padding:11px 0!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:none!important;font-size:14.5px!important;font-weight:400!important;color:var(--muted)!important}
 .chips .icon{display:none!important}
 </style>
-<link rel="stylesheet" href="lithium-theme.css?v=202611301800">
+<link rel="stylesheet" href="lithium-theme.css?v=202611301815">
 </head>
 <body data-bg-hero>
 
@@ -787,8 +787,8 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
 <section class="hero" id="top">
 
   <div class="container hero__inner">
-    <h1 id="heroTitle" data-split>Paste a script. <span class="w--accent">Press Run.</span></h1>
-    <p class="hero__lead fade-in" style="--d:.55s">Lithium is a Lua executor for Windows. It passes 81 of 86 sUNC checks, keeps your scripts in tabs, and runs anything in autoexec on its own.</p>
+    <h1 id="heroTitle" data-split>Lua executor for Windows</h1>
+    <p class="hero__lead fade-in" style="--d:.55s">81 of 86 sUNC checks pass. Scripts you drop in the autoexec folder run as soon as Lithium attaches.</p>
     <div class="hero__actions fade-in" style="--d:.7s">
       <a class="btn btn--primary" href="#pricing">See plans <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <a class="btn btn--ghost" href="https://discord.gg/projectlithium" target="_blank" rel="noopener"><svg class="icon icon--discord" aria-hidden="true"><use href="#i-discord"/></svg> Join the Discord</a>
@@ -828,7 +828,7 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
   <div class="container">
     <div class="section__head">
       <h2 class="title">Checked against sUNC</h2>
-      <p class="lead">sUNC is an independent test that checks every executor global behaves like the real runtime, not just that it exists. Here is how Lithium does, function by function.</p>
+      <p class="lead">sUNC is an independent test suite. It checks that each executor function behaves correctly, not only that it exists. Results per function are below.</p>
     </div>
 
     <div class="compat" id="compatPanel" data-state="pending">
@@ -918,24 +918,24 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
     <div class="frow">
       <figure class="frow__img"><img src="images/shots/editor.webp" alt="The Lithium editor with a Lua script open and the terminal below it" width="1200" height="820" loading="lazy" decoding="async"></figure>
       <div class="frow__text">
-        <h2 class="frow__title">Write it, run it, see what happened.</h2>
-        <p>Every script gets its own tab. Your saved scripts sit on the left, and the terminal underneath tells you what ran and what broke, so you are not guessing.</p>
+        <h2 class="frow__title">Editor and terminal</h2>
+        <p>Each script opens in its own tab. Saved scripts are listed on the left, and the terminal at the bottom shows what ran and any errors.</p>
         <ul class="chips"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Script tabs</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Terminal output</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Saved scripts</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Autoexec folder</li></ul>
       </div>
     </div>
     <div class="frow frow--flip">
       <figure class="frow__img"><img src="images/shots/script-hub.webp" alt="Script Hub showing ScriptBlox search results with Execute and Open buttons" width="1200" height="820" loading="lazy" decoding="async"></figure>
       <div class="frow__text">
-        <h2 class="frow__title">Search ScriptBlox without leaving the app.</h2>
-        <p>Type a game or a script name. Each result shows whether it needs a key, so you can skip the ones that do. Run it straight away, or open it in a tab and read it first.</p>
+        <h2 class="frow__title">ScriptBlox search</h2>
+        <p>Search by game or script name. Results that need a key are marked. You can run a result directly or open it in a tab to read it first.</p>
         <ul class="chips"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>ScriptBlox search</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Keyless tags</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>One-click run</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Open in a tab</li></ul>
       </div>
     </div>
     <div class="frow">
       <figure class="frow__img"><img src="images/shots/launch.webp" alt="The Lithium home screen checking the client, Lithium files and injection" width="1200" height="820" loading="lazy" decoding="async"></figure>
       <div class="frow__text">
-        <h2 class="frow__title">Open the client, press Launch.</h2>
-        <p>The home screen finds your client install, checks that Lithium’s files are current, and shows when it has attached. If something is missing, it tells you which step.</p>
+        <h2 class="frow__title">Launch screen</h2>
+        <p>The home screen finds your client install, checks Lithium’s files are up to date and shows when it has attached. If a step fails, it says which one.</p>
         <ul class="chips"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Finds the client</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>File check</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Update check</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Injection status</li></ul>
       </div>
     </div>
@@ -947,13 +947,13 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
   <div class="container">
     <div class="section__head">
       <h2 class="title">Plans</h2>
-      <p class="lead">Start free with a 24-hour key, or pick a paid plan and skip the checkpoints.</p>
+      <p class="lead">Free keys last 24 hours. Paid plans skip the checkpoints.</p>
     </div>
     <div class="plans">
       <article class="plan plan--free">
         <div class="plan__head"><span class="plan__id"><img class="plan__badge" src="images/plan-free.svg" alt="" width="44" height="44" loading="lazy"><h3 class="plan__name">Free</h3></span></div>
         <div class="plan__price-row"><span class="plan__price">$0</span><span class="plan__period">/ 24 hours</span></div>
-        <p class="plan__tagline">One quick ad checkpoint</p>
+        <p class="plan__tagline">Renew with a short ad checkpoint</p>
         <a class="btn btn--ghost btn--block" href="/free" aria-label="Get a free key">Get free key <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <ul class="plan__features">
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Full script execution</span></li>
@@ -967,7 +967,7 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
       <article class="plan">
         <div class="plan__head"><span class="plan__id"><img class="plan__badge" src="images/plan-starter.svg" alt="" width="44" height="44" loading="lazy"><h3 class="plan__name">Starter</h3></span></div>
         <div class="plan__price-row"><span class="plan__price">$5</span><span class="plan__period">/ 7 days</span></div>
-        <p class="plan__tagline">One week to try it on your games</p>
+        <p class="plan__tagline">Good for trying it out</p>
         <a class="btn btn--ghost btn--block" href="/login?plan=starter">Buy Starter <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <ul class="plan__features">
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Full script execution</span></li>
@@ -982,7 +982,7 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
         <span class="plan__ring" aria-hidden="true"></span>
         <div class="plan__head"><span class="plan__id"><img class="plan__badge" src="images/plan-pro.svg" alt="" width="44" height="44" loading="lazy"><h3 class="plan__name">Pro</h3></span><span class="tag">Most popular</span></div>
         <div class="plan__price-row"><span class="plan__price">$10</span><span class="plan__period">/ 30 days</span></div>
-        <p class="plan__tagline">A full month of access</p>
+        <p class="plan__tagline">$0.33 a day</p>
         <a class="btn btn--primary btn--block" href="/login?plan=pro">Buy Pro <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <ul class="plan__features">
           <li class="plan__feature--plus"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Everything in Starter</span></li>
@@ -995,7 +995,7 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
       <article class="plan">
         <div class="plan__head"><span class="plan__id"><img class="plan__badge" src="images/plan-lifetime.svg" alt="" width="44" height="44" loading="lazy"><h3 class="plan__name">Lifetime</h3></span></div>
         <div class="plan__price-row"><span class="plan__price">$20</span><span class="plan__period">/ one-time</span></div>
-        <p class="plan__tagline">Pay once, keep it</p>
+        <p class="plan__tagline">One payment, no renewals</p>
         <a class="btn btn--ghost btn--block" href="/login?plan=lifetime">Buy Lifetime <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <ul class="plan__features">
           <li class="plan__feature--plus"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Everything in Pro</span></li>
@@ -1091,7 +1091,7 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
           <img class="brand__mark" src="images/lithium-bolt.svg" alt="" width="17" height="23">
           <span class="brand__word">Lithium</span>
         </a>
-        <p>A Lua executor for Windows. Paste a script, press Run.</p>
+        <p>Lua executor for Windows.</p>
         <a class="footer__discord" href="https://discord.gg/projectlithium" target="_blank" rel="noopener" aria-label="Lithium Discord"><svg class="icon" aria-hidden="true"><use href="#i-discord"/></svg></a>
       </div>
       <nav class="footer__col" aria-label="Get Lithium"><h4>Get Lithium</h4><a href="#download">Download</a><a href="#pricing">Pricing</a><a href="/free">Free key</a><a href="/dashboard">Dashboard</a></nav>
@@ -1106,7 +1106,7 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
   </div>
 </footer>
 
-<script src="compat-data.js?v=202611301800"></script>
+<script src="compat-data.js?v=202611301815"></script>
 <script>
 (function () {
   'use strict';
@@ -1716,7 +1716,7 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
   });
 });
 </script>
-<script src="lithium-bg.js?v=202611301800" defer></script>
-<script src="lithium-theme.js?v=202611301800" defer></script>
+<script src="lithium-bg.js?v=202611301815" defer></script>
+<script src="lithium-theme.js?v=202611301815" defer></script>
 </body>
 </html>
