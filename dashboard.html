@@ -167,6 +167,18 @@ html[data-theme="light"] .cur-key__copy:hover{background:rgba(20,22,50,.06)}
 html[data-theme="light"] .mini-btn--ghost{background:#12131f!important;color:#fff!important;border-color:#12131f}
 .redeem.is-flash{animation:redeemFlash 1.2s ease}
 @keyframes redeemFlash{0%,100%{border-color:var(--line)}30%{border-color:rgba(129,140,248,.7);box-shadow:0 0 0 4px rgba(129,140,248,.12)}}
+
+/* hierarchy: the plan matters most; icons without decorative tiles */
+.grid--stats{grid-template-columns:1.5fr 1fr 1fr}
+main[data-auth-view="account"] .notice:not([data-kind]),main[data-auth-view="account"] .notice[data-kind="success"],main[data-auth-view="account"] .notice[data-kind="info"]{display:none}
+.card--primary .stat__value{font-size:30px}
+.hero__plan{color:var(--muted)}
+.hero__plan b{color:var(--text);font-weight:600}
+.links a i{width:auto;height:auto;border:0!important;background:none!important;border-radius:0;color:var(--indigo)}
+.device__icon{width:auto;height:auto;border:0!important;background:none!important;border-radius:0}
+.device__icon svg{width:26px;height:26px}
+@media (max-width:860px){.grid--stats{grid-template-columns:1fr 1fr}.grid--stats .card--primary{grid-column:1/-1}}
+@media (max-width:560px){.grid--stats{grid-template-columns:1fr}}
 .stat__sub{margin-top:2px;font-size:13px;color:var(--muted)}
 .dot{display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;vertical-align:2px}
 .dot--ok{background:var(--green);box-shadow:0 0 5px rgba(52,211,153,.2)}
@@ -295,10 +307,10 @@ html[data-theme="light"] .mini-btn--ghost{background:#12131f!important;color:#ff
 }
 @media (prefers-reduced-motion:reduce){.js .rise{opacity:1;transform:none;animation:none}.skel{animation:none}}
 </style>
-<link rel="stylesheet" href="lithium-motion.css?v=202611300620">
-<script src="lithium-motion.js?v=202611300620"></script>
-<script src="komerza-config.js?v=202611300620"></script>
-<link rel="stylesheet" href="lithium-theme.css?v=202611300625">
+<link rel="stylesheet" href="lithium-motion.css?v=202611300700">
+<script src="lithium-motion.js?v=202611300700"></script>
+<script src="komerza-config.js?v=202611300700"></script>
+<link rel="stylesheet" href="lithium-theme.css?v=202611300700">
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
@@ -319,11 +331,10 @@ html[data-theme="light"] .mini-btn--ghost{background:#12131f!important;color:#ff
     <section class="hero rise" aria-label="Your Discord profile">
       <span class="avatar avatar--xl" data-user-avatar><span data-user-initial>?</span><img alt="Your Discord profile picture" referrerpolicy="no-referrer"></span>
       <div class="hero__text">
-        <p class="hero__eyebrow">Your account</p>
-        <h1>Welcome, <span data-user="name" class="skel">Loading</span></h1>
+        <h1><span data-user="name" class="skel">Loading</span></h1>
         <div class="hero__meta">
           <span data-user="handle" class="skel">@loading</span>
-          <span class="badge">Signed in with Discord</span>
+          <span class="hero__plan" id="heroPlan">Checking your plan…</span>
         </div>
       </div>
     </section>
@@ -350,18 +361,18 @@ html[data-theme="light"] .mini-btn--ghost{background:#12131f!important;color:#ff
 
     <p class="thanks" id="thanksMsg" role="status" hidden></p>
 
-    <div class="grid grid--3">
-      <section class="card rise" style="--d:.1s" id="statusCard">
-        <div class="stat__label">Lithium status</div>
-        <div class="stat__value"><span class="dot dot--off" id="statusDot"></span><span id="statusValue">Checking…</span></div>
-        <div class="stat__sub" id="statusSub">&nbsp;</div>
-      </section>
-      <section class="card rise" style="--d:.16s">
+    <div class="grid grid--3 grid--stats">
+      <section class="card card--primary rise" style="--d:.16s">
         <div class="stat__label">Access plan</div>
         <div class="stat__value"><span class="dot dot--off" id="planDot"></span><span id="planValue">None yet</span></div>
         <div class="stat__sub" id="planSub"><a class="mini-btn" href="/#pricing">Choose a plan <span aria-hidden="true">→</span></a></div>
         <div class="tbar" id="planBar" hidden><span id="planBarFill"></span></div>
         <div class="plan__extend" id="planExtend" hidden></div>
+      </section>
+      <section class="card rise" style="--d:.1s" id="statusCard">
+        <div class="stat__label">Lithium status</div>
+        <div class="stat__value"><span class="dot dot--off" id="statusDot"></span><span id="statusValue">Checking…</span></div>
+        <div class="stat__sub" id="statusSub">&nbsp;</div>
       </section>
       <section class="card rise" style="--d:.22s">
         <div class="stat__label">Discord role</div>
@@ -370,7 +381,7 @@ html[data-theme="light"] .mini-btn--ghost{background:#12131f!important;color:#ff
         <div class="cur-key" id="curKey" hidden>
           <code id="curKeyText">LITH-•••••-•••••-•••••-•••••</code>
           <button class="cur-key__copy" type="button" id="curKeyCopy" aria-label="Copy your current key" title="Copy key"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button>
-        </div>
+    </div>
       </section>
     </div>
 
@@ -498,12 +509,12 @@ html[data-theme="light"] .mini-btn--ghost{background:#12131f!important;color:#ff
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js?v=202611300620"></script>
-<script src="lithium-auth.js?v=202611300620" defer></script>
-<script src="lithium-smooth.js?v=202611300620" defer></script>
-<script src="status-data.js?v=202611300620" defer></script>
-<script src="changelog-data.js?v=202611300620" defer></script>
-<script src="account.js?v=202611300620" defer></script>
+<script src="supabase-config.js?v=202611300700"></script>
+<script src="lithium-auth.js?v=202611300700" defer></script>
+<script src="lithium-smooth.js?v=202611300700" defer></script>
+<script src="status-data.js?v=202611300700" defer></script>
+<script src="changelog-data.js?v=202611300700" defer></script>
+<script src="account.js?v=202611300700" defer></script>
 
 <script>
 /* Downloads are paused: buttons stay visible but just say "Coming soon". */
@@ -517,7 +528,7 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
   });
 });
 </script>
-<script src="lithium-bg.js?v=202611300620" defer></script>
-<script src="lithium-theme.js?v=202611300620" defer></script>
+<script src="lithium-bg.js?v=202611300700" defer></script>
+<script src="lithium-theme.js?v=202611300700" defer></script>
 </body>
 </html>

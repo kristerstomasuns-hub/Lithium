@@ -7,9 +7,10 @@
 
   function apply(theme, animate) {
     if (animate) {
-      root.classList.add('theme-anim');
+      /* Switch instantly: fading every colour at once looks muddy. */
+      root.classList.add('theme-instant');
       clearTimeout(apply.t);
-      apply.t = setTimeout(function () { root.classList.remove('theme-anim'); }, 450);
+      apply.t = setTimeout(function () { root.classList.remove('theme-instant'); }, 50);
     }
     if (theme === 'light') root.setAttribute('data-theme', 'light');
     else root.removeAttribute('data-theme');

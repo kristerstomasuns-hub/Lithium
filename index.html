@@ -595,8 +595,18 @@ button{font:inherit;color:inherit;cursor:pointer}
   .cat{border-right:0!important}
 }
 @media (prefers-reduced-motion:reduce){.cats{transition:none;animation:none!important}}
+/* ---- Less template, more product (see UI vault: generic AI mistakes) ---- */
+.section__head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px 64px;align-items:end;text-align:left;margin:0 0 56px;max-width:none}
+.section__head .lead{margin:0;max-width:460px;text-wrap:pretty}
+.split .section__head{display:flex;flex-direction:column;gap:18px}
+.title,.js .title.is-split,.js .title .tw,.hero h1 .w,.js .hero h1 .w{background:none!important;-webkit-text-fill-color:currentColor;color:var(--text)}
+.hero h1 .w--accent,.js .hero h1 .w--accent{background:none!important;-webkit-text-fill-color:currentColor;color:var(--violet-hi);animation-name:wordIn}
+.js .hero h1 .w--accent{animation:wordIn 1s var(--ease) forwards;animation-delay:calc(.15s + var(--i) * .07s)}
+.cta__orb{display:none}
+.progress span,.steps__line span{background:var(--violet-hi)!important;box-shadow:none!important}
+@media (max-width:860px){.section__head{grid-template-columns:1fr;gap:14px}}
 </style>
-<link rel="stylesheet" href="lithium-theme.css?v=202611300625">
+<link rel="stylesheet" href="lithium-theme.css?v=202611300700">
 </head>
 <body>
 
@@ -655,10 +665,10 @@ button{font:inherit;color:inherit;cursor:pointer}
       First public release for Windows
       <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
     </a>
-    <h1 id="heroTitle" data-split>A focused workspace for <span class="w--accent">Luau scripts.</span></h1>
-    <p class="hero__lead fade-in" style="--d:.55s">Script tabs, AutoExec and a clean editor in one lightweight Windows app. Explore the interface, compare access terms, and decide whether Lithium fits your setup.</p>
+    <h1 id="heroTitle" data-split>Paste a script. <span class="w--accent">Press Run.</span></h1>
+    <p class="hero__lead fade-in" style="--d:.55s">Lithium is a Roblox executor for Windows. It passes 81 of 86 sUNC checks, keeps your scripts in tabs, and runs anything in autoexec on its own.</p>
     <div class="hero__actions fade-in" style="--d:.7s">
-      <a class="btn btn--primary" href="#pricing">Explore access plans <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--primary" href="#pricing">See plans <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <a class="btn btn--ghost" href="https://discord.gg/projectlithium" target="_blank" rel="noopener"><svg class="icon icon--discord" aria-hidden="true"><use href="#i-discord"/></svg> Join the Discord</a>
     </div>
     <div class="hero__meta fade-in" style="--d:.85s">
@@ -706,9 +716,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 <section class="section" id="features">
   <div class="container">
     <div class="section__head" data-reveal>
-      <p class="eyebrow">Features</p>
-      <h2 class="title">Built to stay out of your way</h2>
-      <p class="lead">Everything you need to run a script, and nothing you have to learn first.</p>
+      <h2 class="title">What’s in the app</h2>
+      <p class="lead">An editor, a script hub, tabs and autoexec. There’s no setup wizard and nothing to configure first.</p>
     </div>
 
     <div class="bento" data-stagger>
@@ -720,7 +729,7 @@ button{font:inherit;color:inherit;cursor:pointer}
             <div class="code__out" id="typeOut">Terminal ready</div>
           </div>
         </div>
-        <h3>Paste, press run, done</h3>
+        <h3>Editor and terminal</h3>
         <p>One editor, one Run button, and a script list on the side. Easy to read at a glance.</p>
       </article>
 
@@ -773,7 +782,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 <section class="section" id="compat">
   <div class="container">
     <div class="section__head" data-reveal>
-      <p class="eyebrow">Compatibility</p>
       <h2 class="title">Checked against sUNC</h2>
       <p class="lead">sUNC is an independent test that checks every executor global behaves like the real runtime, not just that it exists. Here is how Lithium does, function by function.</p>
     </div>
@@ -865,9 +873,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 <section class="section" id="how">
   <div class="container">
     <div class="section__head" data-reveal>
-      <p class="eyebrow">How it works</p>
-      <h2 class="title">Up and running in three steps</h2>
-      <p class="lead">Buy, redeem, run. That’s the whole setup.</p>
+      <h2 class="title">From checkout to your first script</h2>
+      <p class="lead">Buy a plan or grab a free key, redeem it, then open the app.</p>
     </div>
     <div class="steps" id="steps" data-stagger>
       <div class="steps__line" aria-hidden="true"><span id="stepsLine"></span></div>
@@ -894,8 +901,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <section class="section" id="pricing" data-glide-center=".plans">
   <div class="container">
     <div class="section__head" data-reveal>
-      <p class="eyebrow">Pricing</p>
-      <h2 class="title">Simple pricing</h2>
+      <h2 class="title">Plans</h2>
       <p class="lead">Start free with a 24-hour key, or pick a paid plan and skip the checkpoints.</p>
     </div>
     <div class="plans" data-stagger>
@@ -917,7 +923,7 @@ button{font:inherit;color:inherit;cursor:pointer}
         <div class="plan__head"><span class="plan__id"><img class="plan__badge" src="images/plan-starter.svg" alt="" width="44" height="44" loading="lazy"><h3 class="plan__name">Starter</h3></span></div>
         <div class="plan__price-row"><span class="plan__price" data-price="5">$5</span><span class="plan__period">/ 7 days</span></div>
         <p class="plan__tagline">Perfect for trying it out</p>
-        <a class="btn btn--ghost btn--block" href="/login?plan=starter" aria-label="Purchase Starter">Purchase <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--ghost btn--block" href="/login?plan=starter">Buy Starter <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <ul class="plan__features">
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Full script execution</span></li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Windows desktop app</span></li>
@@ -932,7 +938,7 @@ button{font:inherit;color:inherit;cursor:pointer}
         <div class="plan__head"><span class="plan__id"><img class="plan__badge" src="images/plan-pro.svg" alt="" width="44" height="44" loading="lazy"><h3 class="plan__name">Pro</h3></span><span class="tag">Most popular</span></div>
         <div class="plan__price-row"><span class="plan__price" data-price="10">$10</span><span class="plan__period">/ 30 days</span></div>
         <p class="plan__tagline">A full month of access</p>
-        <a class="btn btn--primary btn--block" href="/login?plan=pro" aria-label="Purchase Pro">Purchase <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--primary btn--block" href="/login?plan=pro">Buy Pro <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <ul class="plan__features">
           <li class="plan__feature--plus"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Everything in Starter</span></li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>30 days of access</span></li>
@@ -945,7 +951,7 @@ button{font:inherit;color:inherit;cursor:pointer}
         <div class="plan__head"><span class="plan__id"><img class="plan__badge" src="images/plan-lifetime.svg" alt="" width="44" height="44" loading="lazy"><h3 class="plan__name">Lifetime</h3></span></div>
         <div class="plan__price-row"><span class="plan__price" data-price="20">$20</span><span class="plan__period">/ one-time</span></div>
         <p class="plan__tagline">Pay once, keep it</p>
-        <a class="btn btn--ghost btn--block" href="/login?plan=lifetime" aria-label="Purchase Lifetime">Purchase <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--ghost btn--block" href="/login?plan=lifetime">Buy Lifetime <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <ul class="plan__features">
           <li class="plan__feature--plus"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Everything in Pro</span></li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Lifetime access</span></li>
@@ -962,8 +968,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <section class="section" id="faq">
   <div class="container split">
     <div class="section__head" data-reveal>
-      <p class="eyebrow">FAQ</p>
-      <h2 class="title">Common questions</h2>
+      <h2 class="title">Before you buy</h2>
       <p class="lead">Can’t find an answer? Ask in the Discord and the team will help.</p>
       <div class="release" id="changelog">
         <span class="release__v">v1.0.0</span>
@@ -1044,7 +1049,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="footer__big" aria-hidden="true">LITHIUM</div>
 </footer>
 
-<script src="compat-data.js?v=202611300620"></script>
+<script src="compat-data.js?v=202611300700"></script>
 <script>
 (function () {
   'use strict';
@@ -1738,7 +1743,7 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
   });
 });
 </script>
-<script src="lithium-bg.js?v=202611300620" defer></script>
-<script src="lithium-theme.js?v=202611300620" defer></script>
+<script src="lithium-bg.js?v=202611300700" defer></script>
+<script src="lithium-theme.js?v=202611300700" defer></script>
 </body>
 </html>

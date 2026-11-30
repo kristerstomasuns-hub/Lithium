@@ -16,7 +16,7 @@ html[data-theme="light"] .theme-switch__i--sun{opacity:1;transform:none}
 html[data-theme="light"] .theme-switch__track{background:#fff;border-color:rgba(20,22,50,.15);box-shadow:0 8px 20px -12px rgba(20,22,50,.35)}
 
 /* smooth colour change when switching */
-html.theme-anim,html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:background-color .4s ease,color .4s ease,border-color .4s ease,fill .4s ease!important}
+html.theme-instant,html.theme-instant *,html.theme-instant *::before,html.theme-instant *::after{transition:none!important}
 
 /* ===== Light theme: shared tokens ===== */
 html[data-theme="light"]{

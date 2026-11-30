@@ -35,6 +35,18 @@
     lastEnt = ent || null; entLoaded = true;
     var active = ent && (!ent.expires_at || new Date(ent.expires_at) > new Date());
     renderPlanBar(active ? ent : null);
+    var hp = $('heroPlan');
+    if (hp) {
+      hp.replaceChildren();
+      if (!active) hp.textContent = 'No plan yet';
+      else {
+        var nb = document.createElement('b'); nb.textContent = PLAN_NAMES[ent.plan] || ent.plan;
+        var left = ent.expires_at ? daysLeft(ent.expires_at) : null;
+        hp.append(nb, left === null ? ' · never expires' : ent.plan === 'free'
+          ? ' · ends ' + new Date(ent.expires_at).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })
+          : ' · ' + left + (left === 1 ? ' day' : ' days') + ' left');
+      }
+    }
     renderSetup();
     renderCurKey();
     $('planDot').className = 'dot ' + (active ? 'dot--ok' : 'dot--off');
