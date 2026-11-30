@@ -152,7 +152,13 @@
     go.disabled = true;
     setSub(go, 'Opening…');
     call({ action: 'start', step: go.getAttribute('data-step') }).then(function (r) {
-      if (r.ok && r.url) { location.href = r.url; return; }
+      if (r.ok && r.url) {
+        // Only ever leave for a full https link (a link saved without https:// would 404 on our own site).
+        var dest = String(r.url).trim();
+        if (!/^https?:\/\//i.test(dest)) dest = 'https://' + dest.replace(/^\/+/, '');
+        location.href = dest;
+        return;
+      }
       if (r.offline) { notOn(); return; }
       go.disabled = false;
       refresh();

@@ -28,11 +28,20 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const SITE_URL = (Deno.env.get("SITE_URL") ?? "https://lithium-exec.com").replace(/\/+$/, "");
-const WORKINK_LINK = Deno.env.get("WORKINK_LINK") ?? "";
-const WORKINK_LINK_ID = Deno.env.get("WORKINK_LINK_ID") ?? "";
+/** Cleans a link pasted into a secret: trims spaces/quotes/<>, adds https:// when missing. */
+function cleanLink(raw: string | undefined): string {
+  let v = String(raw ?? "").trim().replace(/^["'<\s]+|["'>\s]+$/g, "");
+  if (!v) return "";
+  if (v.startsWith("//")) v = "https:" + v;
+  else if (!/^https?:\/\//i.test(v)) v = "https://" + v.replace(/^\/+/, "");
+  try { return new URL(v).href; } catch { return ""; }
+}
+
+const WORKINK_LINK = cleanLink(Deno.env.get("WORKINK_LINK"));
+const WORKINK_LINK_ID = (Deno.env.get("WORKINK_LINK_ID") ?? "").trim();
 const WORKINK_API = Deno.env.get("WORKINK_API_BASE") ?? "https://work.ink";
-const LOOTLABS_LINK = Deno.env.get("LOOTLABS_LINK") ?? "";
-const LOOTLABS_LINK_2 = Deno.env.get("LOOTLABS_LINK_2") ?? "";
+const LOOTLABS_LINK = cleanLink(Deno.env.get("LOOTLABS_LINK"));
+const LOOTLABS_LINK_2 = cleanLink(Deno.env.get("LOOTLABS_LINK_2"));
 const LOOTLABS_TOKEN = Deno.env.get("LOOTLABS_API_TOKEN") ?? "";
 const LOOTLABS_STEPS = 2;
 const LOOTLABS_API = Deno.env.get("LOOTLABS_API_BASE") ?? "https://creators.lootlabs.gg";
@@ -208,7 +217,11 @@ Deno.serve(async (req) => {
     case "start": {
       if (!configured) return fail(req, "NOT_CONFIGURED");
       if (blocked) return fail(req, blocked);
-      if (body.step === "workink") return wkOn ? reply(req, { ok: true, url: WORKINK_LINK }) : fail(req, "ROUTE_OFF");
+      if (body.step === "workink") {
+        if (!wkOn) return fail(req, "ROUTE_OFF");
+        console.log(`workink start -> ${new URL(WORKINK_LINK).host}${new URL(WORKINK_LINK).pathname}`);
+        return reply(req, { ok: true, url: WORKINK_LINK });
+      }
       if (body.step === "lootlabs") {
         if (!llOn) return fail(req, "ROUTE_OFF");
         const link = llCount >= 1 && LOOTLABS_LINK_2 ? LOOTLABS_LINK_2 : LOOTLABS_LINK;
