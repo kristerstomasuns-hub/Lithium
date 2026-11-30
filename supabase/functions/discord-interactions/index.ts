@@ -716,9 +716,12 @@ function systemPrompt(account: string | null): string {
   ].filter(Boolean).join("\n");
 }
 
-async function aiAnswer(channelId: string, account: string | null): Promise<void> {
+/** `latest` is a reply that may not be saved in the channel yet (it is the interaction response). */
+async function aiAnswer(channelId: string, account: string | null, latest?: string): Promise<void> {
   try {
     const convo = await history(channelId);
+    const last = convo[convo.length - 1];
+    if (latest && !(last?.role === "user" && last.content === latest)) convo.push({ role: "user", content: latest });
     if (convo.filter((m) => m.role === "assistant").length >= AI_MAX_REPLIES) {
       await postV2(channelId, [card([text(`${AI_TAG}\nI've reached my limit for this ticket. Press **Talk to a human** and our team will take over.`), ticketButtons(false)])]);
       return;
@@ -850,7 +853,7 @@ async function handleReplySubmit(i: any): Promise<Response> {
     const linked = await accountFor(who);
     const ent = linked ? await entitlementFor(linked) : null;
     const shared = (await history(channelId))[0]?.content.includes("Account:") ?? false;
-    await aiAnswer(channelId, shared ? accountSummary(ent, !!linked) : null);
+    await aiAnswer(channelId, shared ? accountSummary(ent, !!linked) : null, msg);
   })());
   // The reply itself is posted as the interaction response, so it shows instantly.
   return json({ type: 4, data: { flags: V2, components: [card([text(`${USER_TAG}\n${msg}`)], 0x4e5058)] } });
