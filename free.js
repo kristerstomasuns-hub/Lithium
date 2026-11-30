@@ -11,8 +11,18 @@
   /* Don't leave tokens in the address bar */
   if ((wkToken || llNonce) && history.replaceState) history.replaceState(null, '', '/free');
 
+  /* Back: go where they came from on this site, else the dashboard */
+  var back = $('fkBack');
+  if (back && document.referrer && new URL(document.referrer).origin === location.origin && !/\/free/.test(document.referrer)) back.href = document.referrer;
+
   function show(id) {
     ['viewSignin', 'viewSteps', 'viewDone'].forEach(function (v) { $(v).classList.toggle('is-on', v === id); });
+    step(id === 'viewDone' ? 2 : 1);
+  }
+
+  function step(n) {
+    var li = document.querySelectorAll('#fkSteps li:not(.fk__line)');
+    li[1].classList.toggle('on', n >= 2);
   }
 
   function say(text, kind) {
@@ -79,6 +89,7 @@
     claim.hidden = !st.ready;
     claim.disabled = !st.ready;
     show('viewSteps');
+    step(st.ready ? 2 : 1);
   }
 
   function showDone(key, expires, note) {

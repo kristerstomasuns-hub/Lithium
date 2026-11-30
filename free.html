@@ -140,30 +140,57 @@ html[data-theme="light"] .route:hover:not(:disabled){background:#f6f5f4;border-c
 html[data-theme="light"] .route__tag{background:#1b1716;color:#fff}
 html[data-theme="light"] .route.is-done .route__sub{color:#047857}
 
+.wrap{max-width:520px;text-align:left}
+.fk{padding:22px 22px 18px;border:1px solid var(--line-2);border-radius:14px;background:#0b0b0c}
+.fk__head{display:grid;grid-template-columns:36px 1fr 36px;align-items:center;gap:8px}
+.fk__head h1{margin:0;text-align:center;font-size:22px;line-height:1.2;letter-spacing:-.02em;font-weight:600;background:none;-webkit-text-fill-color:currentColor;color:var(--text)}
+.fk__back{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;color:var(--muted);transition:background .15s,color .15s}
+.fk__back:hover{background:rgba(255,255,255,.06);color:#fff}
+.fk__back svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fk__sub{margin:6px auto 0;max-width:380px;text-align:center;font-size:14px;line-height:1.5;color:var(--dim)}
+.fk__steps{display:flex;align-items:center;gap:10px;list-style:none;margin:20px 0 16px;padding:0;font-size:13px;color:var(--dim)}
+.fk__steps li{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.fk__steps i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.08);font:600 11.5px var(--font);font-style:normal;color:var(--dim)}
+.fk__steps li.on{color:var(--text)}
+.fk__steps li.on i{background:#fff;color:#0b0b0c}
+.fk__steps .fk__line{flex:1;height:1px;background:var(--line-2)}
+.fk__body .auth-message{text-align:left}
+.fk__foot{margin:14px 0 0;text-align:center;font-size:13px}
+.fk__foot a{color:var(--muted);text-decoration:underline;text-decoration-color:rgba(255,255,255,.25);text-underline-offset:3px}
+.fk__foot a:hover{color:#fff;text-decoration-color:currentColor}
+.legal{margin:14px auto 0;text-align:center}
+.done-note{text-align:center}
+html[data-theme="light"] .fk{background:#fff}
+html[data-theme="light"] .fk__back:hover{background:rgba(0,0,0,.05);color:#111}
+html[data-theme="light"] .fk__steps i{background:rgba(0,0,0,.07)}
+html[data-theme="light"] .fk__steps li.on i{background:#1b1716;color:#fff}
+html[data-theme="light"] .fk__foot a{text-decoration-color:rgba(0,0,0,.3)}
+html[data-theme="light"] .fk__foot a:hover{color:#111}
+
 /* type: display face for headings, Plex for reading */
 h1,h2,h3,.title,.hero h1,.plan__price,.compat__big,.stat__value,.docs-title,.brand__word,.brand b{font-family:var(--font-display)}
 h1,h2,.title,.hero h1{letter-spacing:-.035em}
 </style>
-<link rel="stylesheet" href="lithium-motion.css?v=202611301740">
-<link rel="stylesheet" href="lithium-theme.css?v=202611301740">
+<link rel="stylesheet" href="lithium-motion.css?v=202611301745">
+<link rel="stylesheet" href="lithium-theme.css?v=202611301745">
 </head>
 <body>
-<div class="grid-bg" aria-hidden="true"></div>
-<div class="glow" aria-hidden="true"></div>
 
 <header class="top">
   <a class="brand" href="/" aria-label="Lithium home"><img src="images/lithium-bolt.svg" alt="" width="17" height="23"><b>Lithium</b></a>
-  <a class="back" href="/"><svg class="back__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>Back to site</a>
 </header>
 
 <main data-auth-view="free">
   <div class="wrap">
-    <img class="free-ico rise" src="images/plan-free.svg" alt="" width="72" height="72">
-    <p class="eyebrow rise" style="--d:.06s">Free plan</p>
-    <h1 class="rise" style="--d:.12s">Get a free key</h1>
-    <p class="sub rise" id="freeSub" style="--d:.18s">Pick one option below to get 24 hours of Lithium.</p>
-
-    <section class="auth-panel rise" style="--d:.26s" aria-label="Free key">
+    <section class="fk" aria-label="Free key">
+      <div class="fk__head">
+        <a class="fk__back" href="/dashboard" id="fkBack" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg></a>
+        <h1>Get a free key</h1>
+        <span aria-hidden="true"></span>
+      </div>
+      <p class="fk__sub" id="freeSub">Finish one provider’s checkpoints to get 24 hours of Lithium.</p>
+      <ol class="fk__steps" id="fkSteps" aria-label="Progress"><li class="on"><i>1</i>Choose</li><li class="fk__line" aria-hidden="true"></li><li><i>2</i>Get key</li></ol>
+    <div class="fk__body">
       <p class="auth-message" id="authMessage" role="status" aria-live="polite" hidden></p>
 
       <!-- signed out -->
@@ -201,9 +228,10 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
         <p class="done-note" id="doneNote"></p>
         <div class="done-links"><a class="primary" href="/dashboard">Open dashboard</a><a href="/#pricing">Skip checkpoints with a paid plan</a></div>
       </div>
+    </div>
+      <p class="fk__foot"><a href="/#pricing">Skip checkpoints with a paid plan</a></p>
     </section>
-
-    <p class="legal rise" style="--d:.34s">Checkpoints are run by Work.ink and LootLabs. Finish every step on their page and you’ll come back here automatically.</p>
+    <p class="legal">Checkpoints run on Work.ink and LootLabs. Finish every step there and you’ll come back here automatically.</p>
   </div>
 </main>
 
@@ -213,10 +241,9 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js?v=202611301740"></script>
-<script src="lithium-auth.js?v=202611301740" defer></script>
-<script src="free.js?v=202611301740" defer></script>
-<script src="lithium-bg.js?v=202611301740" defer></script>
-<script src="lithium-theme.js?v=202611301740" defer></script>
+<script src="supabase-config.js?v=202611301745"></script>
+<script src="lithium-auth.js?v=202611301745" defer></script>
+<script src="free.js?v=202611301745" defer></script>
+<script src="lithium-theme.js?v=202611301745" defer></script>
 </body>
 </html>
