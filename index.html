@@ -766,6 +766,40 @@ html[data-theme="light"] .nav__actions .nav__me .nav__face{background:#ebe8e7;co
   .preview__foot .live{white-space:nowrap}
   .preview__foot a{min-height:0}
 }
+
+/* sUNC section, cleaner: one summary card + separate category cards */
+#compatPanel.compat{grid-template-columns:240px minmax(0,1fr);align-items:center;gap:48px;padding:36px 40px;border:1px solid var(--line);border-radius:14px;background:#0b0a0a}
+#compatPanel .compat__score{padding:0;border:0!important;gap:14px}
+#compatPanel .gauge{width:200px}
+#compatPanel .gauge__track{stroke-width:9}
+#compatPanel .gauge__fill{stroke-width:9}
+#compatPanel .compat__big{font-size:60px}
+#compatPanel .compat__cap{font-size:13px;color:var(--dim)}
+#compatPanel .compat__result{padding:0}
+#compatPanel .compat__result h3{margin:12px 0 8px;font-size:26px}
+#compatPanel .compat__result>p{max-width:560px;font-size:15px}
+#compatPanel .compat__meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;max-width:none;margin:26px 0 22px;padding-top:20px;border:0!important;border-top:1px solid var(--line)!important}
+#compatPanel .compat__meta div{flex-direction:column;justify-content:flex-start;gap:4px;padding:0!important;border:0!important}
+#compatPanel .compat__meta div:nth-child(2){display:none}
+#compatPanel .compat__meta dt{font-size:12.5px}
+#compatPanel .compat__meta dd{font-size:15px}
+#compatCats.cats{gap:12px;margin-top:12px;border:0;border-radius:0;overflow:visible;max-height:none;transition:none}
+#compatCats .cat{border:1px solid var(--line)!important;border-radius:12px;background:#0b0a0a;padding:20px 22px 22px}
+#compatCats .cat header{margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+#compatCats .cat h3{font-size:15px}
+#compatCats .cat ul{gap:7px}
+#compatCats .cat li{font-size:12.5px}
+#compatCats:not(.is-open) .cat:nth-child(n+4){display:none}
+#compatCats .cats__fade{display:none}
+#compatCats+.cats__more,#compatCats.is-open+.cats__more{margin-top:16px}
+html[data-theme="light"] #compatPanel.compat,html[data-theme="light"] #compatCats .cat{background:#fff}
+@media (max-width:900px){
+  #compatPanel.compat{grid-template-columns:1fr;justify-items:center;gap:28px;padding:28px 24px}
+  #compatPanel .compat__result{width:100%}
+  #compatPanel .compat__meta{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}
+  #compatCats:not(.is-open) .cat:nth-child(n+3){display:none}
+}
+@media (max-width:640px){#compatCats:not(.is-open) .cat:nth-child(n+2){display:none}}
 </style>
 <link rel="stylesheet" href="lithium-theme.css?v=202612010015">
 </head>
