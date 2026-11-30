@@ -346,7 +346,10 @@ body{background:var(--bg)}
 .dsec__small{margin:12px 0 0;font-size:13px;line-height:1.55;color:var(--dim)}
 .dsec__small b{font-weight:600;color:var(--text)}
 .dsec__small a{color:var(--text);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}
-.plan-now{display:flex;align-items:center;gap:10px}
+.plan-now{display:flex;align-items:center;gap:12px}
+.plan-ico{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:rgba(215,38,61,.12);border:1px solid rgba(215,38,61,.28);color:#ef4a5f}
+.plan-ico[hidden]{display:none}
+.plan-ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .plan-now__name{font-family:var(--font-display);font-size:40px;font-weight:600;letter-spacing:-.03em;line-height:1.05;color:var(--text)}
 .plan-now__name .role-tag,.plan-now__name *{color:inherit!important;font-size:inherit!important}
 .plan-now__sub{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px;font-size:14px;color:var(--dim)}
@@ -664,6 +667,7 @@ html[data-theme="light"] .dcard.redeem .redeem__input{background:#fff}
             <div class="dcard__head"><h2 id="planTitle" class="dcard__title">Current plan</h2></div>
             <div class="plan-now">
               <span class="dot dot--off" id="planDot" hidden></span>
+              <span class="plan-ico" id="planIco" hidden aria-hidden="true"></span>
               <span class="plan-now__name" id="planValue">No plan</span>
             </div>
             <div class="plan-now__sub" id="planSub"><a class="mini-btn" href="/#pricing">Choose a plan <span aria-hidden="true">→</span></a></div>
@@ -865,7 +869,7 @@ html[data-theme="light"] .dcard.redeem .redeem__input{background:#fff}
 <script src="lithium-auth.js?v=202611302205" defer></script>
 <script src="status-data.js?v=202611301840" defer></script>
 <script src="changelog-data.js?v=202611301840" defer></script>
-<script src="account.js?v=202611301840" defer></script>
+<script src="account.js?v=202611302250" defer></script>
 
 <script>
 /* Downloads are paused: buttons stay visible but just say "Coming soon". */
