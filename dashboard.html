@@ -419,6 +419,33 @@ html[data-theme="light"] .thanks{background:#fff!important}
 #buyCard .buy__change:hover{color:var(--text)}
 html[data-theme="light"] #buyCard.is-on{background:#fff!important}
 @media (max-width:560px){#buyCard .buy__actions{flex-direction:column;align-items:stretch;gap:12px}#buyCard .buy__change{text-align:center}}
+
+/* Checkout popup */
+.buymodal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
+.buymodal:has(#buyCard.is-on){display:flex}
+.buymodal__backdrop{position:absolute;inset:0;background:rgba(0,0,0,.66);animation:bmFade .2s ease}
+.buymodal #buyCard.is-on{position:relative;display:flex!important;flex-direction:column;align-items:stretch!important;gap:16px;width:100%;max-width:400px;margin:0!important;padding:26px 24px 20px!important;border:1px solid rgba(255,255,255,.09)!important;border-radius:16px!important;background:#0d0c0c!important;box-shadow:0 40px 100px -30px rgba(0,0,0,.9)!important;animation:bmPop .22s cubic-bezier(.22,1,.36,1)}
+.buymodal .buy__head{display:flex;align-items:center;gap:14px}
+.buymodal #buyCard .buy__icon{display:block!important;width:52px;height:52px;flex:none}
+.buymodal #buyCard .buy__top{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.buymodal #buyCard .buy__top strong{font-family:var(--font-display);font-size:21px;font-weight:600;letter-spacing:-.015em;color:var(--text)}
+.buymodal #buyCard #buyPrice{font-size:14px;color:var(--dim)}
+.buymodal #buyCard .buy__email{margin:0;font-size:13.5px;line-height:1.5;color:var(--dim)!important}
+.buymodal #buyCard .buy__actions{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin:0;width:100%!important}
+.buymodal #buyCard .buy__pay{width:100%;min-height:46px;justify-content:center;font-size:15px;font-weight:600;border-radius:10px}
+.buymodal #buyCard .buy__change{text-align:center;font-size:13.5px;color:var(--dim);text-decoration:none}
+.buymodal #buyCard .buy__change:hover{color:var(--text)}
+.buymodal .buy__fine{margin:2px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.07);text-align:center;font-size:12px;color:var(--dim)}
+.buymodal__x{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:8px;background:none;color:var(--dim);cursor:pointer}
+.buymodal__x:hover{background:rgba(255,255,255,.06);color:var(--text)}
+.buymodal__x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+html[data-theme="light"] .buymodal #buyCard.is-on{background:#fff!important;border-color:rgba(0,0,0,.1)!important}
+html[data-theme="light"] .buymodal .buy__fine{border-top-color:rgba(0,0,0,.08)}
+html[data-theme="light"] .buymodal__x:hover{background:rgba(0,0,0,.05)}
+@keyframes bmFade{from{opacity:0}}
+@keyframes bmPop{from{opacity:0;transform:translateY(10px) scale(.98)}}
+@media (prefers-reduced-motion:reduce){.buymodal__backdrop,.buymodal #buyCard.is-on{animation:none}}
+body.buy-open{overflow:hidden}
 </style>
 <script src="komerza-config.js?v=202611301840"></script>
 <link rel="stylesheet" href="lithium-motion.css?v=202611301840">
@@ -606,18 +633,25 @@ html[data-theme="light"] .dcard.redeem .redeem__input{background:#fff}
       </nav>
       <div class="dpanels">
         <p class="notice" id="authMessage" role="status" aria-live="polite">Checking your sign-in…</p>
-        <section class="buy" id="buyCard" aria-label="Checkout">
-          <img class="buy__icon" id="buyImg" src="images/plan-pro.svg" alt="" width="40" height="40" hidden>
-          <div class="buy__top">
-            <strong id="buyTitle">Pro plan</strong>
-            <span id="buyPrice">$10 / 30 days</span>
-          </div>
-          <p class="buy__email" id="buyEmail" hidden></p>
-          <div class="buy__actions">
-            <button class="btn btn--primary buy__pay" id="buyButton" type="button" aria-disabled="true">Checkout coming soon</button>
-            <a class="buy__change" href="/#pricing">Change plan</a>
-          </div>
-        </section>
+        <div class="buymodal" id="buyModal">
+          <div class="buymodal__backdrop" data-buy-close></div>
+          <section class="buy" id="buyCard" role="dialog" aria-modal="true" aria-labelledby="buyTitle">
+            <button class="buymodal__x" type="button" data-buy-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+            <div class="buy__head">
+              <img class="buy__icon" id="buyImg" src="images/plan-pro.svg" alt="" width="52" height="52">
+              <div class="buy__top">
+                <strong id="buyTitle">Pro plan</strong>
+                <span id="buyPrice">$10 / 30 days</span>
+              </div>
+            </div>
+            <p class="buy__email" id="buyEmail" hidden></p>
+            <div class="buy__actions">
+              <button class="btn btn--primary buy__pay" id="buyButton" type="button" aria-disabled="true">Checkout coming soon</button>
+              <a class="buy__change" href="/#pricing">Change plan</a>
+            </div>
+            <p class="buy__fine">Secure checkout by Komerza</p>
+          </section>
+        </div>
         <p class="thanks" id="thanksMsg" role="status" hidden></p>
 
         <!-- Overview -->
@@ -808,7 +842,21 @@ html[data-theme="light"] .dcard.redeem .redeem__input{background:#fff}
     document.getElementById('buyTitle').textContent = plan[0] + ' plan';
     document.getElementById('buyPrice').textContent = plan[1];
     document.getElementById('buyCard').classList.add('is-on');
+    document.body.classList.add('buy-open');
   }
+  /* Checkout popup: close with X, backdrop or Esc (drops ?plan from the address) */
+  function closeBuy() {
+    var card = document.getElementById('buyCard');
+    if (!card.classList.contains('is-on')) return;
+    card.classList.remove('is-on');
+    document.body.classList.remove('buy-open');
+    var u = new URL(location.href);
+    u.searchParams.delete('plan');
+    history.replaceState(null, '', u.pathname + u.search + u.hash);
+  }
+  window.lithiumCloseBuy = closeBuy;
+  document.querySelectorAll('[data-buy-close]').forEach(function (el) { el.addEventListener('click', closeBuy); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeBuy(); });
   /* Copy Discord ID */
   var copy = document.getElementById('copyId');
   copy.addEventListener('click', function () {
@@ -868,7 +916,7 @@ html[data-theme="light"] .dcard.redeem .redeem__input{background:#fff}
 <script src="lithium-auth.js?v=202611302205" defer></script>
 <script src="status-data.js?v=202611301840" defer></script>
 <script src="changelog-data.js?v=202611301840" defer></script>
-<script src="account.js?v=202611302255" defer></script>
+<script src="account.js?v=202612010020" defer></script>
 
 <script>
 /* Downloads are paused: buttons stay visible but just say "Coming soon". */

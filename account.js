@@ -109,7 +109,7 @@
 
     /* Hide the "plan selected" checkout card once they own a plan that covers it */
     var buy = $('buyCard');
-    if (buy && ent.plan === 'lifetime') buy.classList.remove('is-on');
+    if (buy && ent.plan === 'lifetime') { buy.classList.remove('is-on'); document.body.classList.remove('buy-open'); }
   }
 
   /* ---------------- Time left + Extend ---------------- */
@@ -602,7 +602,7 @@
     setText('Payment received. Getting your ' + name + ' key…');
     t.hidden = false;
     var buy = $('buyCard');
-    if (buy) buy.classList.remove('is-on');
+    if (buy) { buy.classList.remove('is-on'); document.body.classList.remove('buy-open'); }
 
     var showKey = function (key) {
       t.replaceChildren();
