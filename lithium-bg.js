@@ -18,8 +18,8 @@
   var running = true, raf = 0, last = 0, scrollY = window.scrollY, drift = 0;
 
   // indigo -> blue -> violet
-  var DARK = [[129, 140, 248], [96, 165, 250], [167, 139, 250], [147, 197, 253]];
-  var LIGHT = [[79, 70, 229], [37, 99, 235], [109, 40, 217], [67, 56, 202]];
+  var DARK = [[244, 62, 80], [247, 59, 78], [247, 59, 78], [247, 59, 78]];
+  var LIGHT = [[229, 70, 86], [235, 37, 57], [220, 37, 56], [220, 38, 56]];
   var COLORS = DARK, light = false, A = 1;
   function theme() {
     light = document.documentElement.getAttribute('data-theme') === 'light';
@@ -82,7 +82,7 @@
         dx = p.x - mouse.x; dy = p.y - mouse.y; d2 = dx * dx + dy * dy;
         if (d2 < 32000) {
           k = 1 - Math.sqrt(d2) / 179;
-          ctx.strokeStyle = (light ? 'rgba(79,70,229,' : 'rgba(165,180,252,') + (k * 0.308 * A).toFixed(3) + ')';
+          ctx.strokeStyle = (light ? 'rgba(229,70,86,' : 'rgba(247,59,78,') + (k * 0.308 * A).toFixed(3) + ')';
           ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
         }
       }
@@ -101,7 +101,13 @@
     document.body.insertBefore(canvas, document.body.firstChild);
     size();
     theme();
-    requestAnimationFrame(function () { canvas.style.opacity = '1'; });
+    var heroOnly = document.body.hasAttribute('data-bg-hero');
+    var level = function () { return heroOnly ? Math.max(0.15, 1 - window.scrollY / (window.innerHeight * 0.9)) : 1; };
+    requestAnimationFrame(function () { canvas.style.opacity = String(level()); });
+    if (heroOnly) {
+      setTimeout(function () { canvas.style.transition = 'opacity .15s linear'; }, 1300);
+      window.addEventListener('scroll', function () { canvas.style.opacity = String(level()); }, { passive: true });
+    }
     start();
     var t;
     window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(size, 150); }, { passive: true });

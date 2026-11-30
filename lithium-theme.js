@@ -16,7 +16,7 @@
     else root.removeAttribute('data-theme');
     try { localStorage.setItem(KEY, theme); } catch (e) {}
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'light' ? '#f5f6fb' : '#05050b');
+    if (meta) meta.setAttribute('content', theme === 'light' ? '#f9f7f7' : '#090707');
     document.querySelectorAll('.theme-switch').forEach(function (b) {
       b.setAttribute('aria-checked', theme === 'light' ? 'true' : 'false');
       b.setAttribute('aria-label', theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
