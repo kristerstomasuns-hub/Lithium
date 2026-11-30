@@ -52,25 +52,32 @@
     show('viewDone');
   }
 
+  function setSub(route, text) {
+    var sub = route.querySelector('.route__sub');
+    sub.textContent = text || sub.getAttribute('data-sub');
+  }
+
   function renderRoutes(st) {
     var routes = st.routes || { workink: true, lootlabs: true };
     var steps = st.lootlabs_steps || 2;
     var wk = !!st.workink, ll = Number(st.lootlabs) || 0;
-    $('routeWk').classList.toggle('is-off', !routes.workink);
-    $('routeLl').classList.toggle('is-off', !routes.lootlabs);
-    document.querySelector('.routes').classList.toggle('one', !(routes.workink && routes.lootlabs));
+    var rWk = $('routeWk'), rLl = $('routeLl');
+    rWk.classList.toggle('is-off', !routes.workink);
+    rLl.classList.toggle('is-off', !routes.lootlabs);
 
-    $('routeWk').classList.toggle('is-done', wk);
-    $('routeWk').querySelector('.route__dots i').classList.toggle('on', wk);
+    rWk.classList.toggle('is-done', wk);
+    rWk.disabled = wk;
+    setSub(rWk, wk ? 'Done. Get your key below.' : '');
 
-    var dots = $('routeLl').querySelectorAll('.route__dots i');
-    for (var i = 0; i < dots.length; i++) dots[i].classList.toggle('on', i < ll);
-    $('routeLl').classList.toggle('is-done', ll >= steps);
-    $('routeLl').classList.toggle('is-active', ll > 0 && ll < steps);
-    var llBtn = document.querySelector('[data-step="lootlabs"]');
-    llBtn.textContent = ll > 0 ? 'Start step ' + (ll + 1) : 'Start step 1';
+    var llDone = ll >= steps;
+    rLl.classList.toggle('is-done', llDone);
+    rLl.disabled = llDone;
+    $('llTag').textContent = ll > 0 && !llDone ? 'Step ' + (ll + 1) + ' of ' + steps : steps + ' checkpoints';
+    setSub(rLl, llDone ? 'Done. Get your key below.' : ll > 0 ? 'Step ' + ll + ' done. Continue with step ' + (ll + 1) + '.' : '');
 
-    $('claimBtn').disabled = !st.ready;
+    var claim = $('claimBtn');
+    claim.hidden = !st.ready;
+    claim.disabled = !st.ready;
     show('viewSteps');
   }
 
@@ -129,10 +136,10 @@
   }
 
   document.addEventListener('click', function (e) {
-    var go = e.target.closest && e.target.closest('.go[data-step]');
+    var go = e.target.closest && e.target.closest('.route[data-step]');
     if (!go || !auth || go.disabled) return;
     go.disabled = true;
-    go.textContent = 'Opening…';
+    setSub(go, 'Opening…');
     call({ action: 'start', step: go.getAttribute('data-step') }).then(function (r) {
       if (r.ok && r.url) { location.href = r.url; return; }
       if (r.offline) { notOn(); return; }
