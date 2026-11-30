@@ -132,7 +132,7 @@
       say('Checking your Work.ink checkpoint…', 'info');
       return call({ action: 'verify', step: 'workink', token: wkToken }).then(function (r) {
         if (r.offline) return;
-        say(r.ok ? 'Work.ink done. Grab your key below.' : r.message, r.ok ? 'success' : 'error');
+        say(r.ok ? 'Checkpoint complete. Your key is ready to claim below.' : r.message, r.ok ? 'success' : 'error');
       });
     }
     if (llNonce) {
@@ -140,7 +140,7 @@
       return call({ action: 'verify', step: 'lootlabs', nonce: llNonce }).then(function (r) {
         if (r.offline) return;
         if (!r.ok) { say(r.message, 'error'); return; }
-        say(r.ready ? 'Both LootLabs steps done. Grab your key below.' : 'LootLabs step ' + r.count + ' done. One more to go.', 'success');
+        say(r.ready ? 'Both checkpoints complete. Your key is ready to claim below.' : 'Checkpoint ' + r.count + ' of 2 complete. One more to go.', 'success');
       });
     }
     return Promise.resolve();
@@ -176,10 +176,10 @@
     var btn = $('claimBtn');
     if (!auth || btn.disabled) return;
     btn.disabled = true;
-    btn.textContent = 'Creating your key…';
+    btn.textContent = 'Claiming…';
     call({ action: 'claim' }).then(function (r) {
       if (!r.ok) {
-        btn.textContent = 'Get my 24-hour key';
+        btn.textContent = 'Claim 24h key';
         if (r.offline) { notOn(); return; }
         say(r.message, 'error');
         refresh();
@@ -191,7 +191,7 @@
   });
 
   $('keyCopy').addEventListener('click', function () {
-    var key = $('keyText').textContent, b = $('keyCopy');
+    var key = $('keyText').textContent, b = $('keyCopy').querySelector('span') || $('keyCopy');
     var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1600); };
     if (navigator.clipboard) navigator.clipboard.writeText(key).then(done, function () { window.prompt('Your key:', key); });
     else window.prompt('Your key:', key);

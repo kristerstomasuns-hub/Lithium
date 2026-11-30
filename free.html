@@ -89,7 +89,7 @@ h1{margin:0;font-size:clamp(34px,6vw,44px);line-height:1.05;letter-spacing:-.045
 .cp__t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .cp__t b{font-size:14.5px;font-weight:600}
 .cp__t span{font-size:12.5px;color:var(--dim,#a09896)}
-.cp .go,.route .go{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border:0;border-radius:8px;background:#fff;color:#0d0b0b;font:600 13px inherit;cursor:pointer;transition:transform .3s,opacity .3s}
+.cp .go,.route .go{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border:0;border-radius:8px;background:#fff;color:#0d0b0b;font-family:var(--font);font-weight:600;font-size:13px;cursor:pointer;transition:transform .3s,opacity .3s}
 .cp .go:hover,.route .go:hover{transform:translateY(-1px)}
 .cp .go:disabled,.route .go:disabled{opacity:.45;cursor:default;transform:none}
 .cp.is-next{border-color:rgba(244,62,80,.55);background:rgba(238,68,85,.07)}
@@ -98,11 +98,15 @@ h1{margin:0;font-size:clamp(34px,6vw,44px);line-height:1.05;letter-spacing:-.045
 .cp.is-done .go{display:none}
 .cp__ok{display:none;font-size:12.5px;color:#6ee7b7}
 .cp.is-done .cp__ok{display:inline}
-.claim{width:100%;min-height:50px;border:0;border-radius:8px;background:#fff;color:#0d0b0b;font:600 15px inherit;cursor:pointer}
+.claim{width:100%;min-height:48px;letter-spacing:-.005em;border:0;border-radius:8px;background:#fff;color:#0d0b0b;font-family:var(--font);font-weight:600;font-size:15px;cursor:pointer}
 .claim:disabled{opacity:.4;cursor:default}
-.keybox{display:flex;align-items:center;gap:10px;margin:4px 0 12px;padding:12px 12px 12px 16px;border:1px solid rgba(52,211,153,.35);border-radius:8px;background:rgba(52,211,153,.06)}
-.keybox code{flex:1;min-width:0;font:500 14px var(--mono,monospace);letter-spacing:.03em;overflow-wrap:anywhere;text-align:left}
-.keybox button{flex:none;min-height:34px;padding:0 12px;border:1px solid var(--line-2);border-radius:7px;background:none;color:inherit;font:500 13px inherit;cursor:pointer}
+.keybox{display:flex;align-items:center;gap:12px;margin:4px 0 12px;padding:14px 14px 14px 18px;border:1px solid var(--line-2);border-radius:10px;background:rgba(255,255,255,.03)}
+.keybox__txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;text-align:left}
+.keybox__label{font-size:12px;color:var(--dim);font-family:var(--font)}
+.keybox code{font-family:var(--mono,monospace);font-weight:500;font-size:15px;letter-spacing:.04em;color:var(--text);overflow-wrap:anywhere;user-select:all}
+.keybox button{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 14px;border:0;border-radius:8px;background:#fff;color:#0d0b0b;font-family:var(--font);font-weight:600;font-size:13px;cursor:pointer;transition:background .15s}
+.keybox button:hover{background:#e7e4e3}
+.keybox button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .done-note{margin:0 0 14px;font-size:13.5px;color:var(--muted)}
 .done-links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .done-links a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--line-2);font-size:14px}
@@ -113,7 +117,9 @@ html[data-theme="light"] .cp{background:#fff}
 html[data-theme="light"] .cp .go,html[data-theme="light"] .route .go,html[data-theme="light"] .claim,html[data-theme="light"] .done-links a.primary{background:#1b1716;color:#fff;border-color:#1b1716}
 html[data-theme="light"] .cp.is-next .cp__n{color:#dc2638}
 html[data-theme="light"] .cp__ok{color:#047857}
-html[data-theme="light"] .keybox{background:rgba(16,185,129,.06)}
+html[data-theme="light"] .keybox{background:#fff;border-color:rgba(40,31,30,.14)}
+html[data-theme="light"] .keybox button{background:#1b1716;color:#fff}
+html[data-theme="light"] .keybox button:hover{background:#3a3331}
 
 .free-ico{display:block;width:72px;height:72px;margin:0 auto 22px}
 .routes{display:grid;gap:8px;margin-bottom:12px}
@@ -172,7 +178,7 @@ h1,h2,h3,.title,.hero h1,.plan__price,.compat__big,.stat__value,.docs-title,.bra
 h1,h2,.title,.hero h1{letter-spacing:-.035em}
 </style>
 <link rel="stylesheet" href="lithium-motion.css?v=202611301840">
-<link rel="stylesheet" href="lithium-theme.css?v=202611302125">
+<link rel="stylesheet" href="lithium-theme.css?v=202611302205">
 </head>
 <body>
 
@@ -219,14 +225,14 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
             <span class="route__end" aria-hidden="true"><svg class="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg><svg class="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
           </button>
         </div>
-        <button class="claim" type="button" id="claimBtn" hidden>Get my 24-hour key</button>
+        <button class="claim" type="button" id="claimBtn" hidden>Claim 24h key</button>
       </div>
 
       <!-- key ready / already active -->
       <div class="free-view" id="viewDone">
-        <div class="keybox" id="keyBox" hidden><code id="keyText"></code><button type="button" id="keyCopy">Copy</button></div>
+        <div class="keybox" id="keyBox" hidden><span class="keybox__txt"><span class="keybox__label">Your 24h key</span><code id="keyText"></code></span><button type="button" id="keyCopy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy</span></button></div>
         <p class="done-note" id="doneNote"></p>
-        <div class="done-links"><a class="primary" href="/dashboard">Open dashboard</a><a href="/#pricing">Skip checkpoints with a paid plan</a></div>
+        <div class="done-links"><a class="primary" href="/dashboard">Open dashboard</a></div>
       </div>
     </div>
       <p class="fk__foot"><a href="/#pricing">Skip checkpoints with a paid plan</a></p>
@@ -242,8 +248,9 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js?v=202611301840"></script>
-<script src="lithium-auth.js?v=202611301840" defer></script>
-<script src="free.js?v=202611302120" defer></script>
+<script src="lithium-auth.js?v=202611302205" defer></script>
+<script src="free.js?v=202611302215" defer></script>
 <script src="lithium-theme.js?v=202611301840" defer></script>
+<script src="lithium-bg.js?v=202611301840" defer></script>
 </body>
 </html>
