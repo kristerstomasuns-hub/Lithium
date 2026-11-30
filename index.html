@@ -7,10 +7,10 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#05050b">
 <meta name="description" content="Lithium is a lightweight script executor for Roblox with a clean, simple interface.">
-<title>Lithium — Luau executor for Windows</title>
+<title>Lithium · Roblox executor for Windows</title>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="logo.png">
-<meta property="og:title" content="Lithium — Luau executor for Windows">
+<meta property="og:title" content="Lithium · Roblox executor for Windows">
 <meta property="og:description" content="A clean Windows executor with script tabs, autoexec and a live editor. Download for Windows 10/11.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lithium-exec.com/">
@@ -605,8 +605,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cta__orb{display:none}
 .progress span,.steps__line span{background:var(--violet-hi)!important;box-shadow:none!important}
 @media (max-width:860px){.section__head{grid-template-columns:1fr;gap:14px}}
+.hero__ver{color:var(--dim);border-bottom:1px solid var(--line-2);transition:color .2s}
+.hero__ver:hover{color:var(--text)}
+.js .title .tw{opacity:1!important;transform:none!important}
+.step__num{width:14px!important;height:14px!important;min-width:0!important;padding:0!important;font-size:0!important;border-radius:50%!important;margin-bottom:30px!important}
+.steps__line{left:7px!important;right:calc((100% - 32px) / 3 - 7px)!important;top:7px!important}
+@media (max-width:860px){.steps__line{left:7px!important;top:7px!important;bottom:7px!important}.step__num{margin-bottom:0!important}}
+.step.is-lit .step__num{background:var(--violet-hi)!important;border-color:var(--violet-hi)!important;box-shadow:none!important}
+.tile::before,.tile::after,.plan::before{display:none!important}
+.badge{text-transform:none!important;letter-spacing:0!important;font-size:12.5px!important}
+.gauge__sub{text-transform:none;letter-spacing:.02em}
 </style>
-<link rel="stylesheet" href="lithium-theme.css?v=202611300700">
+<link rel="stylesheet" href="lithium-theme.css?v=202611300730">
 </head>
 <body>
 
@@ -657,14 +667,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 <section class="hero" id="top">
   <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
   <div class="hero__grid" aria-hidden="true"></div>
-  <div class="hero__spot" id="heroSpot" aria-hidden="true"></div>
 
   <div class="container hero__inner">
-    <a class="badge fade-in" href="#changelog" style="--d:0s">
-      <span class="badge__tag"><span class="badge__dot"></span> v1.0.0</span>
-      First public release for Windows
-      <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
-    </a>
     <h1 id="heroTitle" data-split>Paste a script. <span class="w--accent">Press Run.</span></h1>
     <p class="hero__lead fade-in" style="--d:.55s">Lithium is a Roblox executor for Windows. It passes 81 of 86 sUNC checks, keeps your scripts in tabs, and runs anything in autoexec on its own.</p>
     <div class="hero__actions fade-in" style="--d:.7s">
@@ -674,6 +678,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="hero__meta fade-in" style="--d:.85s">
       <span><svg class="icon icon--win" aria-hidden="true"><use href="#i-windows"/></svg> Windows 10 / 11</span>
       <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Free, or from $5 / 7 days</span>
+      <a class="hero__ver" href="#changelog">v1.0.0 release notes</a>
     </div>
     <p class="hero__risk fade-in" style="--d:.95s">Independent third-party software. Roblox does not permit third-party executors; using one may put your account at risk.</p>
   </div>
@@ -715,13 +720,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 <!-- FEATURES -->
 <section class="section" id="features">
   <div class="container">
-    <div class="section__head" data-reveal>
+    <div class="section__head">
       <h2 class="title">What’s in the app</h2>
       <p class="lead">An editor, a script hub, tabs and autoexec. There’s no setup wizard and nothing to configure first.</p>
     </div>
 
-    <div class="bento" data-stagger>
-      <article class="tile tile--a" data-reveal data-spot>
+    <div class="bento">
+      <article class="tile tile--a">
         <div class="tile__art">
           <div class="code" id="typeDemo">
             <div class="code__bar"><b>hello.lua</b><span>Lithium</span><span class="run" id="typeRun">▶ Run</span></div>
@@ -733,7 +738,7 @@ button{font:inherit;color:inherit;cursor:pointer}
         <p>One editor, one Run button, and a script list on the side. Easy to read at a glance.</p>
       </article>
 
-      <article class="tile tile--b" data-reveal data-spot>
+      <article class="tile tile--b">
         <div class="tile__art">
           <div class="search">
             <div class="search__box"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span id="searchText"></span><span class="caret"></span></div>
@@ -746,7 +751,7 @@ button{font:inherit;color:inherit;cursor:pointer}
         <p>Search ScriptBlox and load a script without leaving the editor.</p>
       </article>
 
-      <article class="tile tile--c" data-reveal data-spot>
+      <article class="tile tile--c">
         <div class="tile__art">
           <div class="tabs" id="tabsDemo">
             <div class="tabs__row"><span class="tabs__tab is-on">main.lua</span><span class="tabs__tab">ui.lua</span><span class="tabs__tab">farm.lua</span></div>
@@ -757,7 +762,7 @@ button{font:inherit;color:inherit;cursor:pointer}
         <p>Keep several scripts open at once and save the ones you use often.</p>
       </article>
 
-      <article class="tile tile--d" data-reveal data-spot>
+      <article class="tile tile--d">
         <div class="tile__art">
           <div class="files">
             <div class="files__row" style="--n:0"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>settings.lua<i></i></div>
@@ -769,7 +774,7 @@ button{font:inherit;color:inherit;cursor:pointer}
         <p>Drop scripts into the autoexec folder and they run automatically.</p>
       </article>
 
-      <article class="tile tile--e" data-reveal data-spot>
+      <article class="tile tile--e">
         <div class="tile__art"><div class="win" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div>
         <h3>Native Windows app</h3>
         <p>A small desktop app for Windows 10 and 11. No browser, no extra setup.</p>
@@ -781,13 +786,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 <!-- COMPATIBILITY -->
 <section class="section" id="compat">
   <div class="container">
-    <div class="section__head" data-reveal>
+    <div class="section__head">
       <h2 class="title">Checked against sUNC</h2>
       <p class="lead">sUNC is an independent test that checks every executor global behaves like the real runtime, not just that it exists. Here is how Lithium does, function by function.</p>
     </div>
 
     <div class="compat" id="compatPanel" data-state="pending">
-      <div class="compat__score" data-reveal>
+      <div class="compat__score">
         <div class="gauge">
           <svg viewBox="0 0 200 200" aria-hidden="true">
             <defs><linearGradient id="gaugeGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ee7b7"/><stop offset="1" stop-color="#10b981"/></linearGradient></defs>
@@ -802,7 +807,7 @@ button{font:inherit;color:inherit;cursor:pointer}
         </div>
         <p class="compat__cap"><span id="compatCap">sUNC run in progress</span></p>
       </div>
-      <div class="compat__result" data-reveal>
+      <div class="compat__result">
         <span class="badge" id="compatBadge"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Results pending</span></span>
         <h3 id="compatHead">Full results are on the way.</h3>
         <p id="compatText">We are running the latest build through sUNC. The full breakdown appears here as soon as it is done.</p>
@@ -817,48 +822,48 @@ button{font:inherit;color:inherit;cursor:pointer}
       </div>
     </div>
 
-    <div class="cats" id="compatCats" data-stagger>
-        <article class="cat" data-reveal>
+    <div class="cats" id="compatCats">
+        <article class="cat">
           <header><h3>Closures</h3><span class="cat__n"><b>–</b>/10</span></header>
           <ul><li data-fn="checkcaller"><i aria-hidden="true"></i>checkcaller</li><li data-fn="clonefunction"><i aria-hidden="true"></i>clonefunction</li><li data-fn="getscriptclosure"><i aria-hidden="true"></i>getscriptclosure</li><li data-fn="hookfunction"><i aria-hidden="true"></i>hookfunction</li><li data-fn="iscclosure"><i aria-hidden="true"></i>iscclosure</li><li data-fn="islclosure"><i aria-hidden="true"></i>islclosure</li><li data-fn="isexecutorclosure"><i aria-hidden="true"></i>isexecutorclosure</li><li data-fn="newcclosure"><i aria-hidden="true"></i>newcclosure</li><li data-fn="getfunctionhash"><i aria-hidden="true"></i>getfunctionhash</li><li data-fn="restorefunction"><i aria-hidden="true"></i>restorefunction</li></ul>
         </article>
-        <article class="cat" data-reveal>
+        <article class="cat">
           <header><h3>Debug</h3><span class="cat__n"><b>–</b>/11</span></header>
           <ul><li data-fn="debug.getconstant"><i aria-hidden="true"></i>debug.getconstant</li><li data-fn="debug.getconstants"><i aria-hidden="true"></i>debug.getconstants</li><li data-fn="debug.getinfo"><i aria-hidden="true"></i>debug.getinfo</li><li data-fn="debug.getproto"><i aria-hidden="true"></i>debug.getproto</li><li data-fn="debug.getprotos"><i aria-hidden="true"></i>debug.getprotos</li><li data-fn="debug.getstack"><i aria-hidden="true"></i>debug.getstack</li><li data-fn="debug.getupvalue"><i aria-hidden="true"></i>debug.getupvalue</li><li data-fn="debug.getupvalues"><i aria-hidden="true"></i>debug.getupvalues</li><li data-fn="debug.setconstant"><i aria-hidden="true"></i>debug.setconstant</li><li data-fn="debug.setstack"><i aria-hidden="true"></i>debug.setstack</li><li data-fn="debug.setupvalue"><i aria-hidden="true"></i>debug.setupvalue</li></ul>
         </article>
-        <article class="cat" data-reveal>
+        <article class="cat">
           <header><h3>Filesystem</h3><span class="cat__n"><b>–</b>/10</span></header>
           <ul><li data-fn="readfile"><i aria-hidden="true"></i>readfile</li><li data-fn="writefile"><i aria-hidden="true"></i>writefile</li><li data-fn="appendfile"><i aria-hidden="true"></i>appendfile</li><li data-fn="loadfile"><i aria-hidden="true"></i>loadfile</li><li data-fn="isfile"><i aria-hidden="true"></i>isfile</li><li data-fn="delfile"><i aria-hidden="true"></i>delfile</li><li data-fn="makefolder"><i aria-hidden="true"></i>makefolder</li><li data-fn="isfolder"><i aria-hidden="true"></i>isfolder</li><li data-fn="delfolder"><i aria-hidden="true"></i>delfolder</li><li data-fn="listfiles"><i aria-hidden="true"></i>listfiles</li></ul>
         </article>
-        <article class="cat" data-reveal>
+        <article class="cat">
           <header><h3>Scripts</h3><span class="cat__n"><b>–</b>/10</span></header>
           <ul><li data-fn="getscriptbytecode"><i aria-hidden="true"></i>getscriptbytecode</li><li data-fn="getscripthash"><i aria-hidden="true"></i>getscripthash</li><li data-fn="getscripts"><i aria-hidden="true"></i>getscripts</li><li data-fn="getrunningscripts"><i aria-hidden="true"></i>getrunningscripts</li><li data-fn="getscriptfromthread"><i aria-hidden="true"></i>getscriptfromthread</li><li data-fn="getcallingscript"><i aria-hidden="true"></i>getcallingscript</li><li data-fn="getsenv"><i aria-hidden="true"></i>getsenv</li><li data-fn="getloadedmodules"><i aria-hidden="true"></i>getloadedmodules</li><li data-fn="loadstring"><i aria-hidden="true"></i>loadstring</li><li data-fn="decompile"><i aria-hidden="true"></i>decompile</li></ul>
         </article>
-        <article class="cat" data-reveal>
+        <article class="cat">
           <header><h3>Instances</h3><span class="cat__n"><b>–</b>/10</span></header>
           <ul><li data-fn="getinstances"><i aria-hidden="true"></i>getinstances</li><li data-fn="getnilinstances"><i aria-hidden="true"></i>getnilinstances</li><li data-fn="gethui"><i aria-hidden="true"></i>gethui</li><li data-fn="getconnections"><i aria-hidden="true"></i>getconnections</li><li data-fn="getcallbackvalue"><i aria-hidden="true"></i>getcallbackvalue</li><li data-fn="fireclickdetector"><i aria-hidden="true"></i>fireclickdetector</li><li data-fn="fireproximityprompt"><i aria-hidden="true"></i>fireproximityprompt</li><li data-fn="firetouchinterest"><i aria-hidden="true"></i>firetouchinterest</li><li data-fn="firesignal"><i aria-hidden="true"></i>firesignal</li><li data-fn="replicatesignal"><i aria-hidden="true"></i>replicatesignal</li></ul>
         </article>
-        <article class="cat" data-reveal>
+        <article class="cat">
           <header><h3>Metatables</h3><span class="cat__n"><b>–</b>/6</span></header>
           <ul><li data-fn="getrawmetatable"><i aria-hidden="true"></i>getrawmetatable</li><li data-fn="setrawmetatable"><i aria-hidden="true"></i>setrawmetatable</li><li data-fn="getnamecallmethod"><i aria-hidden="true"></i>getnamecallmethod</li><li data-fn="hookmetamethod"><i aria-hidden="true"></i>hookmetamethod</li><li data-fn="isreadonly"><i aria-hidden="true"></i>isreadonly</li><li data-fn="setreadonly"><i aria-hidden="true"></i>setreadonly</li></ul>
         </article>
-        <article class="cat" data-reveal>
+        <article class="cat">
           <header><h3>Drawing</h3><span class="cat__n"><b>–</b>/7</span></header>
           <ul><li data-fn="Drawing.new"><i aria-hidden="true"></i>Drawing.new</li><li data-fn="Drawing.Fonts"><i aria-hidden="true"></i>Drawing.Fonts</li><li data-fn="isrenderobj"><i aria-hidden="true"></i>isrenderobj</li><li data-fn="getrenderproperty"><i aria-hidden="true"></i>getrenderproperty</li><li data-fn="setrenderproperty"><i aria-hidden="true"></i>setrenderproperty</li><li data-fn="cleardrawcache"><i aria-hidden="true"></i>cleardrawcache</li><li data-fn="getcustomasset"><i aria-hidden="true"></i>getcustomasset</li></ul>
         </article>
-        <article class="cat" data-reveal>
+        <article class="cat">
           <header><h3>Environment</h3><span class="cat__n"><b>–</b>/7</span></header>
           <ul><li data-fn="getrenv"><i aria-hidden="true"></i>getrenv</li><li data-fn="getgenv"><i aria-hidden="true"></i>getgenv</li><li data-fn="getgc"><i aria-hidden="true"></i>getgc</li><li data-fn="filtergc"><i aria-hidden="true"></i>filtergc</li><li data-fn="getthreadidentity"><i aria-hidden="true"></i>getthreadidentity</li><li data-fn="setthreadidentity"><i aria-hidden="true"></i>setthreadidentity</li><li data-fn="identifyexecutor"><i aria-hidden="true"></i>identifyexecutor</li></ul>
         </article>
-        <article class="cat" data-reveal>
+        <article class="cat">
           <header><h3>Reflection</h3><span class="cat__n"><b>–</b>/4</span></header>
           <ul><li data-fn="gethiddenproperty"><i aria-hidden="true"></i>gethiddenproperty</li><li data-fn="sethiddenproperty"><i aria-hidden="true"></i>sethiddenproperty</li><li data-fn="isscriptable"><i aria-hidden="true"></i>isscriptable</li><li data-fn="setscriptable"><i aria-hidden="true"></i>setscriptable</li></ul>
         </article>
-        <article class="cat" data-reveal>
+        <article class="cat">
           <header><h3>Cache</h3><span class="cat__n"><b>–</b>/5</span></header>
           <ul><li data-fn="cache.iscached"><i aria-hidden="true"></i>cache.iscached</li><li data-fn="cache.invalidate"><i aria-hidden="true"></i>cache.invalidate</li><li data-fn="cache.replace"><i aria-hidden="true"></i>cache.replace</li><li data-fn="cloneref"><i aria-hidden="true"></i>cloneref</li><li data-fn="compareinstances"><i aria-hidden="true"></i>compareinstances</li></ul>
         </article>
-        <article class="cat" data-reveal>
+        <article class="cat">
           <header><h3>Network &amp; data</h3><span class="cat__n"><b>–</b>/6</span></header>
           <ul><li data-fn="request"><i aria-hidden="true"></i>request</li><li data-fn="WebSocket.connect"><i aria-hidden="true"></i>WebSocket.connect</li><li data-fn="lz4compress"><i aria-hidden="true"></i>lz4compress</li><li data-fn="lz4decompress"><i aria-hidden="true"></i>lz4decompress</li><li data-fn="base64_encode"><i aria-hidden="true"></i>base64_encode</li><li data-fn="base64_decode"><i aria-hidden="true"></i>base64_decode</li></ul>
         </article>
@@ -872,24 +877,24 @@ button{font:inherit;color:inherit;cursor:pointer}
 <!-- HOW IT WORKS -->
 <section class="section" id="how">
   <div class="container">
-    <div class="section__head" data-reveal>
+    <div class="section__head">
       <h2 class="title">From checkout to your first script</h2>
       <p class="lead">Buy a plan or grab a free key, redeem it, then open the app.</p>
     </div>
-    <div class="steps" id="steps" data-stagger>
+    <div class="steps" id="steps">
       <div class="steps__line" aria-hidden="true"><span id="stepsLine"></span></div>
-      <div class="step" data-reveal>
-        <span class="step__num">01</span>
+      <div class="step">
+        <span class="step__num" aria-hidden="true"></span>
         <h3>Get a plan</h3>
         <p>Pick a plan, sign in with Discord and pay. Your key arrives in your Discord DMs.</p>
       </div>
-      <div class="step" data-reveal>
-        <span class="step__num">02</span>
+      <div class="step">
+        <span class="step__num" aria-hidden="true"></span>
         <h3>Redeem your key</h3>
         <p>Paste it on your dashboard or in our Discord panel. Your plan and Discord role start right away.</p>
       </div>
-      <div class="step" data-reveal>
-        <span class="step__num">03</span>
+      <div class="step">
+        <span class="step__num" aria-hidden="true"></span>
         <h3>Download and run</h3>
         <p>Open Lithium, paste your script into the editor and press Run.</p>
       </div>
@@ -900,12 +905,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 <!-- PRICING -->
 <section class="section" id="pricing" data-glide-center=".plans">
   <div class="container">
-    <div class="section__head" data-reveal>
+    <div class="section__head">
       <h2 class="title">Plans</h2>
       <p class="lead">Start free with a 24-hour key, or pick a paid plan and skip the checkpoints.</p>
     </div>
-    <div class="plans" data-stagger>
-      <article class="plan plan--free" data-reveal data-spot>
+    <div class="plans">
+      <article class="plan plan--free">
         <div class="plan__head"><span class="plan__id"><img class="plan__badge" src="images/plan-free.svg" alt="" width="44" height="44" loading="lazy"><h3 class="plan__name">Free</h3></span></div>
         <div class="plan__price-row"><span class="plan__price" data-price="0">$0</span><span class="plan__period">/ 24 hours</span></div>
         <p class="plan__tagline">One quick ad checkpoint</p>
@@ -919,7 +924,7 @@ button{font:inherit;color:inherit;cursor:pointer}
         </ul>
       </article>
 
-      <article class="plan" data-reveal data-spot>
+      <article class="plan">
         <div class="plan__head"><span class="plan__id"><img class="plan__badge" src="images/plan-starter.svg" alt="" width="44" height="44" loading="lazy"><h3 class="plan__name">Starter</h3></span></div>
         <div class="plan__price-row"><span class="plan__price" data-price="5">$5</span><span class="plan__period">/ 7 days</span></div>
         <p class="plan__tagline">Perfect for trying it out</p>
@@ -933,7 +938,7 @@ button{font:inherit;color:inherit;cursor:pointer}
         </ul>
       </article>
 
-      <article class="plan plan--featured" data-reveal data-spot>
+      <article class="plan plan--featured">
         <span class="plan__ring" aria-hidden="true"></span>
         <div class="plan__head"><span class="plan__id"><img class="plan__badge" src="images/plan-pro.svg" alt="" width="44" height="44" loading="lazy"><h3 class="plan__name">Pro</h3></span><span class="tag">Most popular</span></div>
         <div class="plan__price-row"><span class="plan__price" data-price="10">$10</span><span class="plan__period">/ 30 days</span></div>
@@ -947,7 +952,7 @@ button{font:inherit;color:inherit;cursor:pointer}
         </ul>
       </article>
 
-      <article class="plan" data-reveal data-spot>
+      <article class="plan">
         <div class="plan__head"><span class="plan__id"><img class="plan__badge" src="images/plan-lifetime.svg" alt="" width="44" height="44" loading="lazy"><h3 class="plan__name">Lifetime</h3></span></div>
         <div class="plan__price-row"><span class="plan__price" data-price="20">$20</span><span class="plan__period">/ one-time</span></div>
         <p class="plan__tagline">Pay once, keep it</p>
@@ -967,7 +972,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <!-- FAQ + CHANGELOG -->
 <section class="section" id="faq">
   <div class="container split">
-    <div class="section__head" data-reveal>
+    <div class="section__head">
       <h2 class="title">Before you buy</h2>
       <p class="lead">Can’t find an answer? Ask in the Discord and the team will help.</p>
       <div class="release" id="changelog">
@@ -975,32 +980,32 @@ button{font:inherit;color:inherit;cursor:pointer}
         <span>First public release for Windows. Supports Roblox 0.748.0.7481526.<time datetime="2026-11-28">November 28, 2026</time></span>
       </div>
     </div>
-    <div class="faq" id="faqList" data-stagger>
-      <div class="faq__item is-open" data-reveal>
+    <div class="faq" id="faqList">
+      <div class="faq__item is-open">
         <button class="faq__q" type="button" aria-expanded="true" aria-controls="faqA1" id="faqQ1"><span>How much does Lithium cost?</span><i aria-hidden="true"></i></button>
         <div class="faq__a" id="faqA1" role="region" aria-labelledby="faqQ1"><div class="faq__a-inner"><p>Free gives you a 24-hour key after a quick ad checkpoint (one on Work.ink, or two on LootLabs). Paid plans skip the checkpoints: Starter is $5 / 7 days, Pro is $10 / 30 days, and Lifetime is $20 one-time.</p></div></div>
       </div>
-      <div class="faq__item" data-reveal>
+      <div class="faq__item">
         <button class="faq__q" type="button" aria-expanded="false" aria-controls="faqA2" id="faqQ2"><span>What do I need to run it?</span><i aria-hidden="true"></i></button>
         <div class="faq__a" id="faqA2" role="region" aria-labelledby="faqQ2"><div class="faq__a-inner"><p>A Windows 10 or 11 PC and the Roblox client (version 0.748.0.7481526).</p></div></div>
       </div>
-      <div class="faq__item" data-reveal>
+      <div class="faq__item">
         <button class="faq__q" type="button" aria-expanded="false" aria-controls="faqA3" id="faqQ3"><span>Where should I download Lithium from?</span><i aria-hidden="true"></i></button>
         <div class="faq__a" id="faqA3" role="region" aria-labelledby="faqQ3"><div class="faq__a-inner"><p>Only from this website and our Discord. Copies on other sites are not ours, and we can’t vouch for them.</p></div></div>
       </div>
-      <div class="faq__item" data-reveal>
+      <div class="faq__item">
         <button class="faq__q" type="button" aria-expanded="false" aria-controls="faqA4" id="faqQ4"><span>Can my Roblox account be banned?</span><i aria-hidden="true"></i></button>
         <div class="faq__a" id="faqA4" role="region" aria-labelledby="faqQ4"><div class="faq__a-inner"><p>Roblox does not allow third-party executors, and accounts that use them can be suspended or banned. Use Lithium at your own risk, and consider using an alternate account.</p></div></div>
       </div>
-      <div class="faq__item" data-reveal>
+      <div class="faq__item">
         <button class="faq__q" type="button" aria-expanded="false" aria-controls="faqA5" id="faqQ5"><span>How do I get my key after paying?</span><i aria-hidden="true"></i></button>
         <div class="faq__a" id="faqA5" role="region" aria-labelledby="faqQ5"><div class="faq__a-inner"><p>Our bot sends it to your Discord DMs, and Komerza emails it too. Paste it on your dashboard or use Redeem in our Discord panel. Your plan and Discord role start the moment you redeem.</p></div></div>
       </div>
-      <div class="faq__item" data-reveal>
+      <div class="faq__item">
         <button class="faq__q" type="button" aria-expanded="false" aria-controls="faqA6" id="faqQ6"><span>Can I use Lithium on another PC?</span><i aria-hidden="true"></i></button>
         <div class="faq__a" id="faqA6" role="region" aria-labelledby="faqQ6"><div class="faq__a-inner"><p>Each licence works on one PC at a time. To move it, reset your HWID from your dashboard or the Discord panel. You can do that once every 3 days.</p></div></div>
       </div>
-      <div class="faq__item" data-reveal>
+      <div class="faq__item">
         <button class="faq__q" type="button" aria-expanded="false" aria-controls="faqA7" id="faqQ7"><span>What happens when my plan ends?</span><i aria-hidden="true"></i></button>
         <div class="faq__a" id="faqA7" role="region" aria-labelledby="faqQ7"><div class="faq__a-inner"><p>You get a Discord DM 3 days before it ends. When it ends, the Discord role is removed. Redeeming another key while your plan is active adds the time on top, so you never lose days.</p></div></div>
       </div>
@@ -1011,7 +1016,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <!-- DOWNLOAD -->
 <section class="section" id="download" style="padding-top:40px">
   <div class="container">
-    <div class="cta" data-reveal>
+    <div class="cta">
       <div class="cta__grid" aria-hidden="true"></div>
       <div class="cta__orb" aria-hidden="true"></div>
       <img class="cta__logo" src="lithium-bolt.png" alt="" width="56" height="66">
@@ -1049,7 +1054,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="footer__big" aria-hidden="true">LITHIUM</div>
 </footer>
 
-<script src="compat-data.js?v=202611300700"></script>
+<script src="compat-data.js?v=202611300730"></script>
 <script>
 (function () {
   'use strict';
@@ -1268,8 +1273,8 @@ button{font:inherit;color:inherit;cursor:pointer}
   alignTitleGradients();
   if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(alignTitleGradients);
 
-  /* 3D tilt toward the cursor on feature tiles and plan cards */
-  if (fine && !reduce) {
+  /* (Hover tilt removed: decorative motion that does nothing on touch.) */
+  if (false) {
     $$('.tile, .plan').forEach(function (card) {
       var lift = card.classList.contains('plan') ? ' translateY(-4px)' : '';
       var raf = null;
@@ -1743,7 +1748,7 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
   });
 });
 </script>
-<script src="lithium-bg.js?v=202611300700" defer></script>
-<script src="lithium-theme.js?v=202611300700" defer></script>
+<script src="lithium-bg.js?v=202611300730" defer></script>
+<script src="lithium-theme.js?v=202611300730" defer></script>
 </body>
 </html>
