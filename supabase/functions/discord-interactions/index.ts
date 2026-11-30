@@ -315,7 +315,7 @@ async function handleButton(id: string, discordId: string, token: string): Promi
         {
           title: "Purchase",
           description:
-            "**Starter** $5 · 7 days\n**Pro** $10 · 30 days\n**Lifetime** $20 · forever\n\n" +
+            "**Starter** $5 · 7 days\n**Pro** $10 · 30 days\n**Lifetime** $30 · forever\n\n" +
             "Checkout opens on the website. Your key is DMed to you after paying.",
         },
         [

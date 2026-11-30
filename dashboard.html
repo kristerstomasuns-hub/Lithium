@@ -834,7 +834,7 @@ html[data-theme="light"] .dcard.redeem .redeem__input{background:#fff}
 <script>
 (function () {
   /* Selected plan from the pricing page (?plan=...) */
-  var PLANS = { starter: ['Starter', '$5 / 7 days'], pro: ['Pro', '$10 / 30 days'], lifetime: ['Lifetime', '$20 one-time'] };
+  var PLANS = { starter: ['Starter', '$5 / 7 days'], pro: ['Pro', '$10 / 30 days'], lifetime: ['Lifetime', '$30 one-time'] };
   var key = (new URLSearchParams(location.search).get('plan') || '').toLowerCase();
   var plan = PLANS[key];
   if (plan) {
