@@ -16,7 +16,7 @@
   /* Keep the plan someone picked on the pricing page through sign-in. */
   function planQuery() {
     var plan = (new URLSearchParams(window.location.search).get('plan') || '').toLowerCase();
-    return /^(starter|pro|lifetime)$/.test(plan) ? '?plan=' + plan : '';
+    return /^(free|starter|pro|lifetime)$/.test(plan) ? '?plan=' + plan : '';
   }
 
   /* "Get free key" on the pricing page sends people to /login?plan=free. */
@@ -24,7 +24,7 @@
     return (new URLSearchParams(window.location.search).get('plan') || '').toLowerCase() === 'free';
   }
   function afterLogin() {
-    return wantsFree() ? '/free' : '/dashboard' + planQuery();
+    return wantsFree() ? '/dashboard?plan=free' : '/dashboard' + planQuery();
   }
 
   /* Pulls the Discord display name, @username, ID and avatar out of a Supabase user. */
@@ -119,7 +119,7 @@
           provider: 'discord',
           options: {
             // Supabase only returns to allow-listed URLs; /account.html is allowed and redirects to /dashboard.
-            redirectTo: new URL('/account.html' + (button.getAttribute('data-return') === 'free' || wantsFree() ? '?next=free' : planQuery()), window.location.href).href,
+            redirectTo: new URL('/account.html' + (button.getAttribute('data-return') === 'free' ? '?next=free' : planQuery()), window.location.href).href,
             scopes: 'identify email guilds.join'
           }
         });
