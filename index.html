@@ -138,9 +138,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .nav__links a:hover,.nav__links a.is-active{color:#fff}
 .nav__pill{position:absolute;z-index:0;top:0;left:0;height:38px;border-radius:8px;background:rgba(255,255,255,.07);opacity:0;transition:transform .45s var(--ease),width .45s var(--ease),opacity .3s}
 .nav__links .nav__mobile-only{display:none}
-.nav__me{position:relative;margin:0 10px 0 4px;display:inline-grid;place-items:center;width:40px;height:40px;padding:0;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#ed3a4c,#991926);color:#fff;font-size:15px;font-weight:600;box-shadow:0 0 0 2px rgba(6,5,5,.9),0 0 0 3.5px rgba(247,59,78,.55);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
-.nav__me:hover{transform:scale(1.06);box-shadow:0 0 0 2px rgba(6,5,5,.9),0 0 0 3.5px rgba(247,59,78,.9),0 6px 16px -8px rgba(244,62,80,.4)}
-.nav__me img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .nav__actions{display:flex;align-items:center;gap:6px;flex:none}
 .nav__toggle{display:none;width:42px;height:42px;padding:0;border:1px solid var(--line-2);border-radius:50%;background:rgba(255,255,255,.04);align-items:center;justify-content:center;flex-direction:column;gap:4px}
 .nav__toggle span{display:block;width:15px;height:1.5px;border-radius:2px;background:var(--text);transition:transform .35s var(--ease),opacity .2s}
@@ -726,12 +723,12 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
 .faq__item.is-open .faq__q i{background:transparent!important;border-color:var(--line-2)!important}
 .faq__q i::before,.faq__q i::after{background:var(--text)!important}
 /* signed-in nav button: avatar + "Dashboard", same shape as Sign in, no ring */
-.nav__me,.nav__me:hover{position:static;display:inline-flex;align-items:center;gap:8px;width:auto;height:auto;margin:0;padding-left:8px!important;border-radius:8px;overflow:visible;transform:none!important;box-shadow:none!important;background:rgba(23,20,19,.88);color:#efeded;font-size:13px}
-.nav__face{position:relative;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;overflow:hidden;background:#2a2828;color:#d9d6d5;font-size:11px;font-weight:600;flex:none}
+.nav__me,.nav__me:hover{display:inline-flex;align-items:center;gap:9px;padding:10px 16px 10px 10px!important;font-size:13.5px;font-weight:500;line-height:1;transform:none!important;box-shadow:none!important}
+.nav__face{position:relative;display:inline-grid;place-items:center;width:20px;height:20px;margin:-2px 0;border-radius:50%;overflow:hidden;background:#2a2828;color:#d9d6d5;font-size:11px;font-weight:600;flex:none}
 .nav__face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media (max-width:860px){.nav__actions .nav__me{display:inline-flex}}
 </style>
-<link rel="stylesheet" href="lithium-theme.css?v=202611301230">
+<link rel="stylesheet" href="lithium-theme.css?v=202611301245">
 </head>
 <body data-bg-hero>
 
@@ -1093,7 +1090,7 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
   </div>
 </footer>
 
-<script src="compat-data.js?v=202611301230"></script>
+<script src="compat-data.js?v=202611301245"></script>
 <script>
 (function () {
   'use strict';
@@ -1753,7 +1750,7 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
   });
 });
 </script>
-<script src="lithium-bg.js?v=202611301230" defer></script>
-<script src="lithium-theme.js?v=202611301230" defer></script>
+<script src="lithium-bg.js?v=202611301245" defer></script>
+<script src="lithium-theme.js?v=202611301245" defer></script>
 </body>
 </html>
