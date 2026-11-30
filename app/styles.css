@@ -2069,3 +2069,8 @@ button.sb-item:hover {
     transform: none;
   }
 }
+
+/* Li element-tile logo: flat, no glow */
+.brand-mark,.home__brand img,.boot__mark{filter:none!important}
+.home__brand img{border-radius:0}
+.boot__mark{height:auto;aspect-ratio:1}
