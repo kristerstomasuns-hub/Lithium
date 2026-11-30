@@ -247,3 +247,9 @@ html[data-theme="light"] .nav__me,html[data-theme="light"] .nav__me:hover{backgr
 html[data-theme="light"] .nav__face{background:#4a4342;color:#fff}
 .avatar--xs,.avatar--xl,.avatar{box-shadow:none!important;outline:0!important;border:0!important}
 html,body{scroll-behavior:auto!important}
+/* "Back to site": a plain text link with an arrow, no box */
+.back,html[data-theme="light"] .back,.back:hover,html[data-theme="light"] .back:hover{display:inline-flex!important;align-items:center;gap:7px;min-height:36px;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;font-size:13.5px;font-weight:500;color:var(--muted,#b9b4b3)!important;text-decoration:none}
+.back:hover,html[data-theme="light"] .back:hover{color:var(--text,#f4f2f2)!important}
+.back__ico{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:none}
+.back span{display:none}
+.back .back__ico,html[data-theme="light"] .back svg,html[data-theme="light"] .back .back__ico{color:inherit!important}
