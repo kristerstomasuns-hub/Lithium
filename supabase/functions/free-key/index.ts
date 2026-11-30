@@ -17,6 +17,8 @@
 //                       (its destination must be https://lithium-exec.com/free?wk={TOKEN}, Key System on)
 //   WORKINK_LINK_ID     REQUIRED with WORKINK_LINK: the numeric link ID. Without it the Work.ink route stays off,
 //                       because a token from any other Work.ink link would otherwise pass.
+//                       Don't know it? Set it to  find , finish your Work.ink link once, and the
+//                       function logs the number (no key is given in this mode).
 //   LOOTLABS_LINK       your LootLabs link, e.g. https://loot-link.com/s?xxxx
 //   LOOTLABS_LINK_2     optional: a second LootLabs link for step 2 (otherwise the first is reused)
 //   LOOTLABS_API_TOKEN  your LootLabs API token (64 hex characters)
@@ -111,6 +113,11 @@ async function workinkValid(token: string): Promise<"ok" | "invalid" | "provider
     if (!res.ok) return res.status >= 500 ? "provider" : "invalid";
     const data = await res.json() as { valid?: boolean; info?: { linkId?: number | string; expiresAfter?: number } };
     if (!data.valid) return "invalid";
+    if (WORKINK_LINK_ID.toLowerCase() === "find") {
+      // Setup helper: log the real link ID, never accept the token.
+      console.log(`Work.ink link ID for this token: ${data.info?.linkId}  -> set WORKINK_LINK_ID to this number`);
+      return "invalid";
+    }
     if (!WORKINK_LINK_ID || String(data.info?.linkId ?? "") !== WORKINK_LINK_ID) return "invalid";
     if (data.info?.expiresAfter && data.info.expiresAfter < Date.now()) return "invalid";
     return "ok";
