@@ -148,7 +148,7 @@
   var params = new URLSearchParams(window.location.search);
   var oauthError = params.get('error_description') || params.get('error');
   if (oauthError) setMessage('Discord sign-in did not finish. ' + oauthError, 'error');
-  if (params.get('signedout') === '1') setMessage('You have signed out.', 'success');
+  if (params.get('signedout') === '1') setMessage('You’ve been signed out.', 'success');
 
   var loginView = doc.querySelector('[data-auth-view="login"]');
   var accountView = doc.querySelector('[data-auth-view="account"]');
