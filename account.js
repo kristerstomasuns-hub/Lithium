@@ -17,18 +17,12 @@
     return new Date(value).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
   }
 
-  var PLAN_ICONS = {
-    free: '<path d="M4 10h16v10H4z"/><path d="M3 7h18v3H3zM12 7v13"/><path d="M12 7c-1.5-3-5-3.5-5-1.2C7 7 9 7 12 7c3 0 5 0 5-1.2C17 3.5 13.5 4 12 7Z"/>',
-    starter: '<path d="M13.5 2.8 5 13.2h6.2l-1.4 8 8.7-10.6h-6.3l1.3-7.8Z"/>',
-    pro: '<path d="M6 3.5h12l3.5 5L12 20.5 2.5 8.5 6 3.5Z"/><path d="M2.5 8.5h19M9 3.5 12 20.5 15 3.5"/>',
-    lifetime: '<path d="M3.5 7.5 7.5 11 12 4.5l4.5 6.5 4-3.5-1.8 11H5.3L3.5 7.5Z"/><path d="M5.5 20h13"/>'
-  };
   function setPlanIco(plan) {
     var el = document.getElementById('planIco');
     if (!el) return;
-    var d = plan && PLAN_ICONS[plan];
-    el.hidden = !d;
-    el.innerHTML = d ? '<svg viewBox="0 0 24 24">' + d + '</svg>' : '';
+    var ok = ['free', 'starter', 'pro', 'lifetime'].indexOf(plan) >= 0;
+    el.hidden = !ok;
+    if (ok) el.src = 'images/plan-' + plan + '.svg';
   }
   function daysLeft(value) {
     return Math.max(0, Math.ceil((new Date(value) - Date.now()) / 86400000));
