@@ -727,8 +727,9 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
 .nav__face{position:relative;display:inline-grid;place-items:center;width:20px;height:20px;margin:-2px 0;border-radius:50%;overflow:hidden;background:#2a2828;color:#d9d6d5;font-size:11px;font-weight:600;flex:none}
 .nav__face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media (max-width:860px){.nav__actions .nav__me{display:inline-flex}}
+.btn .icon--signin{width:15px;height:15px;margin-left:-2px}
 </style>
-<link rel="stylesheet" href="lithium-theme.css?v=202611301445">
+<link rel="stylesheet" href="lithium-theme.css?v=202611301630">
 </head>
 <body data-bg-hero>
 
@@ -747,6 +748,7 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
   <symbol id="i-file" viewBox="0 0 24 24"><path d="M13.8 3.5H7.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8.2z"/><path d="M13.8 3.5v4.7h4.7"/></symbol>
   <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M20.5 4v5h-5"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+  <symbol id="i-signin" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="m10 8 4 4-4 4"/><path d="M14 12H4"/></symbol>
 </svg>
 
 <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
@@ -766,7 +768,7 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
       <a class="nav__mobile-only" href="/login" id="mobileAccountLink">Sign in</a>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--ghost btn--sm" href="/login" id="dashboardBtn">Sign in</a>
+      <a class="btn btn--ghost btn--sm" href="/login" id="dashboardBtn"><svg class="icon icon--signin" aria-hidden="true"><use href="#i-signin"/></svg>Sign in</a>
       <a class="btn btn--primary btn--sm" href="#download"><svg class="icon icon--win" aria-hidden="true"><use href="#i-windows"/></svg> Download</a>
       <button class="nav__toggle" type="button" id="navToggle" aria-label="Open menu" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
@@ -1098,7 +1100,7 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
   </div>
 </footer>
 
-<script src="compat-data.js?v=202611301445"></script>
+<script src="compat-data.js?v=202611301630"></script>
 <script>
 (function () {
   'use strict';
@@ -1708,7 +1710,7 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
   });
 });
 </script>
-<script src="lithium-bg.js?v=202611301445" defer></script>
-<script src="lithium-theme.js?v=202611301445" defer></script>
+<script src="lithium-bg.js?v=202611301630" defer></script>
+<script src="lithium-theme.js?v=202611301630" defer></script>
 </body>
 </html>
