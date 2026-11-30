@@ -283,9 +283,9 @@ html[data-theme="light"] body .auth-message[data-kind="error"]::before,html[data
 /* Chosen-plan box on sign-in pages: neutral, no red */
 .plan{border:1px solid rgba(255,255,255,.08)!important;border-radius:12px!important;background:#0d0c0c!important;padding:12px 14px!important}
 .plan__text strong{color:#fff}
-.plan a{font-size:12.5px;font-weight:500;color:#e9e4e3!important;padding:6px 12px;border:1px solid rgba(255,255,255,.12);border-radius:8px;background:rgba(255,255,255,.04);text-decoration:none;transition:background .15s,border-color .15s}
-.plan a:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.2);color:#fff!important}
+.plan a{font-size:13px;font-weight:500;color:#bdb6b4!important;padding:4px 2px;border:0;background:none;text-decoration:none;transition:color .15s}
+.plan a:hover{color:#fff!important}
 html[data-theme="light"] .plan{border-color:rgba(0,0,0,.1)!important;background:#fff!important}
 html[data-theme="light"] .plan__text strong{color:#1b1716}
-html[data-theme="light"] .plan a{color:#1b1716!important;border-color:rgba(0,0,0,.12);background:rgba(0,0,0,.03)}
-html[data-theme="light"] .plan a:hover{background:rgba(0,0,0,.07);color:#1b1716!important}
+html[data-theme="light"] .plan a{color:#5c5452!important}
+html[data-theme="light"] .plan a:hover{color:#1b1716!important}
