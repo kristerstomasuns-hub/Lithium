@@ -6,16 +6,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#090707">
-<meta name="description" content="Lithium is a lightweight script executor for Roblox with a clean, simple interface.">
+<meta name="description" content="Lithium is a Roblox executor for Windows. It passes 81 of 86 sUNC checks, keeps scripts in tabs and runs your autoexec folder. Free 24-hour keys, or plans from $5.">
 <title>Lithium · Roblox executor for Windows</title>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="images/lithium-bolt.svg"><link rel="icon" type="image/png" href="logo.png">
 <meta property="og:title" content="Lithium · Roblox executor for Windows">
-<meta property="og:description" content="A clean Windows executor with script tabs, autoexec and a live editor. Download for Windows 10/11.">
+<meta property="og:description" content="Roblox executor for Windows. 81 of 86 sUNC checks pass. Free 24-hour keys, or plans from $5.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lithium-exec.com/">
 <link rel="canonical" href="https://lithium-exec.com/">
-<meta property="og:image" content="https://lithium-exec.com/logo-server.png">
+<meta property="og:image" content="https://lithium-exec.com/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://lithium-exec.com/images/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -696,8 +699,34 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
 .plan .btn,.plan .btn:hover,.plan .btn .icon,.plan .btn:hover .icon{transition:none!important;transform:none!important;box-shadow:none!important}
 .plan .btn--ghost:hover{background:rgba(23,20,19,.88)!important;border-color:var(--line-2)!important;color:#efeded!important}
 .plan:hover .plan__badge{transform:none!important}
+/* deep-research pass: left-aligned hero, no entrance motion, no shine, no glass */
+.hero__inner{align-items:flex-start!important;text-align:left!important}
+.hero h1{max-width:980px}
+.hero__lead{max-width:560px;margin-left:0!important}
+.hero__actions,.hero__meta{justify-content:flex-start!important}
+.hero__risk{text-align:left!important;margin-left:0!important;max-width:520px}
+.js .hero h1 .w,.hero h1 .w,.fade-in,.js .fade-in{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
+.preview__tilt,.js .preview__tilt{transform:none!important;opacity:1!important;transition:none!important}
+.btn::after,.btn--primary::after{display:none!important}
+.nav.is-scrolled .nav__inner{background:#000!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.preview__foot .live i{animation:none!important;box-shadow:none!important}
+#compatBadge,.badge{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* FAQ: rows divided by hairlines instead of boxes */
+.faq{display:flex;flex-direction:column;gap:0!important}
+.faq__item{border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:none!important}
+.faq__item:first-child{border-top:1px solid var(--line)!important}
+.faq__q{padding-left:0!important;padding-right:0!important}
+.faq__a-inner{padding-left:0!important;padding-right:0!important}
+/* sUNC facts table: dividers, not a box inside a box */
+.compat__meta{border:0!important;border-radius:0!important;border-top:1px solid var(--line)!important}
+.compat__meta div{padding-left:0!important;padding-right:0!important;border-bottom:1px solid var(--line)}
+/* sections don't all share one rhythm */
+#compat{padding-top:72px}
+#faq{padding-bottom:80px}
+.faq__item.is-open .faq__q i{background:transparent!important;border-color:var(--line-2)!important}
+.faq__q i::before,.faq__q i::after{background:var(--text)!important}
 </style>
-<link rel="stylesheet" href="lithium-theme.css?v=202611301130">
+<link rel="stylesheet" href="lithium-theme.css?v=202611301200">
 </head>
 <body data-bg-hero>
 
@@ -728,8 +757,8 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
     </a>
     <nav class="nav__links" id="navLinks" aria-label="Primary">
       <span class="nav__pill" id="navPill" aria-hidden="true"></span>
+      <a href="#compat">sUNC results</a>
       <a href="#features">Features</a>
-      <a href="#how">How it works</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
       <a class="nav__mobile-only" href="/login" id="mobileAccountLink">Sign in</a>
@@ -782,42 +811,6 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
   </div>
 
 
-  <div class="container facts">
-    <div><b>81 / 86</b><span>sUNC checks passed</span></div>
-    <div><b>$0</b><span>to start, with a 24-hour key</span></div>
-    <div><b>1 PC</b><span>per licence, movable from your dashboard</span></div>
-    <div><b>v1.0.0</b><span>built for Roblox 0.748</span></div>
-  </div>
-</section>
-
-<!-- FEATURES -->
-<section class="section" id="features">
-  <div class="container frows">
-    <div class="frow">
-      <figure class="frow__img"><img src="images/shots/editor.webp" alt="The Lithium editor with a Lua script open and the terminal below it" width="1200" height="820" loading="lazy" decoding="async"></figure>
-      <div class="frow__text">
-        <h2 class="frow__title">Write it, run it, see what happened.</h2>
-        <p>Every script gets its own tab. Your saved scripts sit on the left, and the terminal underneath tells you what ran and what broke, so you are not guessing.</p>
-        <ul class="chips"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Script tabs</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Terminal output</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Saved scripts</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Autoexec folder</li></ul>
-      </div>
-    </div>
-    <div class="frow frow--flip">
-      <figure class="frow__img"><img src="images/shots/script-hub.webp" alt="Script Hub showing ScriptBlox search results with Execute and Open buttons" width="1200" height="820" loading="lazy" decoding="async"></figure>
-      <div class="frow__text">
-        <h2 class="frow__title">Search ScriptBlox without leaving the app.</h2>
-        <p>Type a game or a script name. Each result shows whether it needs a key, so you can skip the ones that do. Run it straight away, or open it in a tab and read it first.</p>
-        <ul class="chips"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>ScriptBlox search</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Keyless tags</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>One-click run</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Open in a tab</li></ul>
-      </div>
-    </div>
-    <div class="frow">
-      <figure class="frow__img"><img src="images/shots/launch.webp" alt="The Lithium home screen checking the Roblox install, Lithium files and injection" width="1200" height="820" loading="lazy" decoding="async"></figure>
-      <div class="frow__text">
-        <h2 class="frow__title">Open Roblox, press Launch.</h2>
-        <p>The home screen finds your Roblox install, checks that Lithium’s files are current, and shows when it has attached. If something is missing, it tells you which step.</p>
-        <ul class="chips"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Finds Roblox</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>File check</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Update check</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Injection status</li></ul>
-      </div>
-    </div>
-  </div>
 </section>
 
 <!-- COMPATIBILITY -->
@@ -909,29 +902,31 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
   </div>
 </section>
 
-<!-- HOW IT WORKS -->
-<section class="section" id="how">
-  <div class="container">
-    <div class="section__head">
-      <h2 class="title">From checkout to your first script</h2>
-      <p class="lead">Buy a plan or grab a free key, redeem it, then open the app.</p>
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="container frows">
+    <div class="frow">
+      <figure class="frow__img"><img src="images/shots/editor.webp" alt="The Lithium editor with a Lua script open and the terminal below it" width="1200" height="820" loading="lazy" decoding="async"></figure>
+      <div class="frow__text">
+        <h2 class="frow__title">Write it, run it, see what happened.</h2>
+        <p>Every script gets its own tab. Your saved scripts sit on the left, and the terminal underneath tells you what ran and what broke, so you are not guessing.</p>
+        <ul class="chips"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Script tabs</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Terminal output</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Saved scripts</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Autoexec folder</li></ul>
+      </div>
     </div>
-    <div class="steps" id="steps">
-      <div class="steps__line" aria-hidden="true"><span id="stepsLine"></span></div>
-      <div class="step">
-        <span class="step__num" aria-hidden="true"></span>
-        <h3>Get a plan</h3>
-        <p>Pick a plan, sign in with Discord and pay. Your key arrives in your Discord DMs.</p>
+    <div class="frow frow--flip">
+      <figure class="frow__img"><img src="images/shots/script-hub.webp" alt="Script Hub showing ScriptBlox search results with Execute and Open buttons" width="1200" height="820" loading="lazy" decoding="async"></figure>
+      <div class="frow__text">
+        <h2 class="frow__title">Search ScriptBlox without leaving the app.</h2>
+        <p>Type a game or a script name. Each result shows whether it needs a key, so you can skip the ones that do. Run it straight away, or open it in a tab and read it first.</p>
+        <ul class="chips"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>ScriptBlox search</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Keyless tags</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>One-click run</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Open in a tab</li></ul>
       </div>
-      <div class="step">
-        <span class="step__num" aria-hidden="true"></span>
-        <h3>Redeem your key</h3>
-        <p>Paste it on your dashboard or in our Discord panel. Your plan and Discord role start right away.</p>
-      </div>
-      <div class="step">
-        <span class="step__num" aria-hidden="true"></span>
-        <h3>Download and run</h3>
-        <p>Open Lithium, paste your script into the editor and press Run.</p>
+    </div>
+    <div class="frow">
+      <figure class="frow__img"><img src="images/shots/launch.webp" alt="The Lithium home screen checking the Roblox install, Lithium files and injection" width="1200" height="820" loading="lazy" decoding="async"></figure>
+      <div class="frow__text">
+        <h2 class="frow__title">Open Roblox, press Launch.</h2>
+        <p>The home screen finds your Roblox install, checks that Lithium’s files are current, and shows when it has attached. If something is missing, it tells you which step.</p>
+        <ul class="chips"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Finds Roblox</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>File check</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Update check</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Injection status</li></ul>
       </div>
     </div>
   </div>
@@ -962,7 +957,7 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
       <article class="plan">
         <div class="plan__head"><span class="plan__id"><img class="plan__badge" src="images/plan-starter.svg" alt="" width="44" height="44" loading="lazy"><h3 class="plan__name">Starter</h3></span></div>
         <div class="plan__price-row"><span class="plan__price">$5</span><span class="plan__period">/ 7 days</span></div>
-        <p class="plan__tagline">Perfect for trying it out</p>
+        <p class="plan__tagline">One week to try it on your games</p>
         <a class="btn btn--ghost btn--block" href="/login?plan=starter">Buy Starter <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <ul class="plan__features">
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Full script execution</span></li>
@@ -1023,6 +1018,10 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
       <div class="faq__item">
         <button class="faq__q" type="button" aria-expanded="false" aria-controls="faqA2" id="faqQ2"><span>What do I need to run it?</span><i aria-hidden="true"></i></button>
         <div class="faq__a" id="faqA2" role="region" aria-labelledby="faqQ2"><div class="faq__a-inner"><p>A Windows 10 or 11 PC and the Roblox client (version 0.748.0.7481526).</p></div></div>
+      </div>
+      <div class="faq__item">
+        <button class="faq__q" type="button" aria-expanded="false" aria-controls="faqA0" id="faqQ0"><span>How do I get started?</span><i aria-hidden="true"></i></button>
+        <div class="faq__a" id="faqA0" role="region" aria-labelledby="faqQ0"><div class="faq__a-inner"><p>Pick a plan (or get a free key), sign in with Discord and pay. Your key arrives in your Discord DMs. Paste it on your dashboard or in our Discord panel, then open Lithium, paste a script into the editor and press Run.</p></div></div>
       </div>
       <div class="faq__item">
         <button class="faq__q" type="button" aria-expanded="false" aria-controls="faqA3" id="faqQ3"><span>Where should I download Lithium from?</span><i aria-hidden="true"></i></button>
@@ -1089,7 +1088,7 @@ h1,h2,.title,.hero h1{letter-spacing:-.035em}
   </div>
 </footer>
 
-<script src="compat-data.js?v=202611301130"></script>
+<script src="compat-data.js?v=202611301200"></script>
 <script>
 (function () {
   'use strict';
@@ -1745,7 +1744,7 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
   });
 });
 </script>
-<script src="lithium-bg.js?v=202611301130" defer></script>
-<script src="lithium-theme.js?v=202611301130" defer></script>
+<script src="lithium-bg.js?v=202611301200" defer></script>
+<script src="lithium-theme.js?v=202611301200" defer></script>
 </body>
 </html>

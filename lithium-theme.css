@@ -218,3 +218,28 @@ main[data-auth-view] h1,.auth h1{background:none!important;-webkit-text-fill-col
 .auth-panel{background:var(--surface-solid,#0e0c0b)!important;box-shadow:none!important}
 .discord::after{display:none!important}
 html:not([data-theme="light"]){--bg:#000}
+
+/* ===== deep-research pass, all pages ===== */
+/* no frosted glass: solid surfaces */
+*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.top,.account-topbar,.docs-nav,header.top{background:var(--bg)!important}
+html[data-theme="light"] .nav.is-scrolled .nav__inner,html[data-theme="light"] .nav__inner{background:var(--bg)!important}
+html[data-theme="light"] .nav:not(.is-scrolled) .nav__inner{background:transparent!important}
+/* no entrance animations on any page */
+.rise,.js .rise,.fade-in,.js .mark{animation:none!important;opacity:1!important;transform:none!important}
+/* flat cards, no gradients or coloured shadows */
+.card,.card--primary,.docs-links,.auth-panel,.dash-card,.dash-profile{background:var(--surface-solid,#0a0a0a)!important;box-shadow:none!important}
+html[data-theme="light"] .card,html[data-theme="light"] .card--primary,html[data-theme="light"] .docs-links,html[data-theme="light"] .auth-panel{background:#fff!important}
+.avatar{background:#262424!important;box-shadow:none!important;color:#d9d6d5!important}
+html[data-theme="light"] .avatar{background:#e7e4e3!important;color:#3a3433!important}
+#planBarFill{background:var(--violet-hi)!important;box-shadow:none!important}
+.dot,.dot--ok,.dot--warn,.dot--bad{box-shadow:none!important}
+.mini-btn,.discord,.btn,.copy,.redeem__btn,.pill-btn{box-shadow:none!important}
+img,.free-ico,.keys__ico{filter:none!important}
+.lm-spot,.lm-aurora{display:none!important}
+/* small coloured labels above headings */
+.eyebrow,#authEyebrow,.free-eyebrow{display:none!important}
+.docs-status{display:none!important}
+/* visible keyboard focus everywhere */
+:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.docs-shell .container{margin-inline:auto}
