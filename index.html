@@ -742,22 +742,22 @@ html[data-theme="light"] .nav__actions .nav__me .nav__face{background:#ebe8e7;co
 .chips li{padding:11px 0!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:none!important;font-size:14.5px!important;font-weight:400!important;color:var(--muted)!important}
 .chips .icon{display:none!important}
 
-/* Hero: text left, live preview right (desktop) */
+/* Hero: text left, live preview right (desktop). The preview may grow past the
+   content column into the right margin; the rest of the page keeps the normal width. */
 .hero__split{display:block}
-@media (min-width:1100px){
-  .hero{padding:150px 0 40px!important}
-  .hero__split{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:56px}
-  .hero h1{font-size:clamp(44px,4.3vw,64px)!important;max-width:none!important}
+@media (min-width:1180px){
+  .hero{padding:140px 0 40px!important}
+  .hero__split{display:grid;grid-template-columns:470px minmax(0,1fr);align-items:center;gap:44px}
+  .hero h1{font-size:clamp(44px,3.9vw,58px)!important;max-width:none!important}
   .hero__lead{max-width:470px!important}
-  .preview{margin-top:0!important;perspective:none}
+  .hero__meta{gap:6px 16px}
+  .preview{margin-top:0!important;perspective:none;
+    /* reach into the page margin, but keep 28px from the window edge */
+    margin-right:calc(-1 * max(0px, (100vw - 1160px) / 2 - 28px));max-width:900px;justify-self:start;width:calc(100% + max(0px, (100vw - 1160px) / 2 - 28px))}
   .preview__frame{padding:6px;border-radius:12px}
-  .preview__foot{justify-content:space-between;flex-wrap:nowrap;gap:16px;padding:14px 4px 0;font-size:12px;line-height:1.45}
+  .preview__foot{justify-content:space-between;flex-wrap:nowrap;gap:16px;padding:14px 4px 0;font-size:12.5px;line-height:1.45}
   .preview__foot .live{white-space:nowrap}
   .preview__foot a{min-height:0}
-}
-@media (min-width:1100px) and (max-width:1279px){
-  .hero__split{gap:44px}
-  .hero__meta{gap:6px 16px}
 }
 </style>
 <link rel="stylesheet" href="lithium-theme.css?v=202612010015">
@@ -1693,10 +1693,15 @@ html[data-theme="light"] .nav__actions .nav__me .nav__face{background:#ebe8e7;co
   /* Interface preview: 1120x640 design size scaled to width */
   var wrap = $('#demo-viewport'), stage = $('#demo-stage');
   var DESIGN_W = 1120, DESIGN_H = 640;
+  var sideBySide = window.matchMedia('(min-width:1180px)');
   function fit() {
     if (!wrap || !stage) return;
     var width = wrap.clientWidth;
     if (!width) return;
+    // Beside the hero text the box is narrower, so lay the app out at a smaller size
+    // and scale it up less: the UI stays readable.
+    DESIGN_W = sideBySide.matches ? 940 : 1120; DESIGN_H = sideBySide.matches ? 600 : 640;
+    stage.style.width = DESIGN_W + 'px'; stage.style.height = DESIGN_H + 'px';
     var scale = Math.min(1, width / DESIGN_W);
     stage.style.transform = 'scale(' + scale + ')';
     wrap.style.height = Math.round(DESIGN_H * scale) + 'px';
