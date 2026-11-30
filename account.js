@@ -544,7 +544,9 @@
     if (!btn || !product || !product.productId) return;
 
     btn.removeAttribute('aria-disabled');
-    btn.textContent = 'Checkout →';
+    var price = (($('buyPrice') && $('buyPrice').textContent) || '').split(' ')[0];
+    var payLabel = price ? 'Pay ' + price + ' →' : 'Checkout →';
+    btn.textContent = payLabel;
     btn.addEventListener('mouseenter', function () { loadKomerza().catch(function () {}); }, { once: true });
     btn.addEventListener('click', function () {
       btn.textContent = 'Opening checkout…';
@@ -563,9 +565,9 @@
         };
         if (auth && auth.profile && auth.profile.email) opts.email = auth.profile.email;
         K.open(opts);
-        btn.textContent = 'Checkout →';
+        btn.textContent = payLabel;
       }).catch(function () {
-        btn.textContent = 'Checkout →';
+        btn.textContent = payLabel;
         say('Checkout couldn’t load. Check your connection or ad blocker and try again.', 'err');
       });
     });

@@ -391,10 +391,24 @@ body{background:var(--bg)}
 .thanks__key{font-family:var(--mono);font-size:15px;letter-spacing:.03em;padding:7px 10px;border-radius:6px;background:rgba(0,0,0,.35);color:#fff;user-select:all;overflow-wrap:anywhere}
 html[data-theme="light"] .thanks__key{background:#fff;color:#1b1716}
 .mini-btn--solid{background:var(--text)!important;color:var(--bg)!important;border-color:var(--text)!important}
+/* checkout: the one highlighted block on the page */
+#buyCard.is-on{display:flex!important;align-items:center;justify-content:space-between;gap:24px;margin:0 0 30px!important;padding:22px 24px!important;border:1.5px solid var(--violet-hi)!important;border-radius:12px!important;background:var(--surface-solid,#0a0a0a)!important}
+#buyCard .buy__main{display:flex;align-items:center;gap:16px;min-width:0}
+#buyCard .buy__icon{width:48px;height:48px}
+#buyCard .buy__label{display:block;margin-bottom:2px;font-size:12.5px;font-weight:600;color:var(--violet-hi)}
+#buyCard .buy__text strong{display:block;font-family:var(--font-display);font-size:24px;font-weight:600;letter-spacing:-.02em;color:var(--text)}
+#buyCard #buyPrice{font-size:14.5px;color:var(--muted)}
+#buyCard .buy__actions{display:flex;flex-direction:column;align-items:center;gap:10px;flex:none}
+#buyCard .buy__pay{min-height:50px;min-width:190px;padding:0 28px;font-size:15.5px;font-weight:600;border-radius:10px}
+#buyCard .buy__pay[aria-disabled="true"]{opacity:.6;cursor:default}
+#buyCard .buy__change{font-size:13.5px;color:var(--dim);text-decoration:underline;text-underline-offset:3px}
+#buyCard .buy__change:hover{color:var(--text)}
+html[data-theme="light"] #buyCard.is-on{background:#fff!important}
+@media (max-width:640px){#buyCard.is-on{flex-direction:column;align-items:stretch}#buyCard .buy__actions{align-items:stretch}#buyCard .buy__pay{width:100%}}
 </style>
-<script src="komerza-config.js?v=202611301330"></script>
-<link rel="stylesheet" href="lithium-motion.css?v=202611301330">
-<link rel="stylesheet" href="lithium-theme.css?v=202611301330">
+<script src="komerza-config.js?v=202611301400"></script>
+<link rel="stylesheet" href="lithium-motion.css?v=202611301400">
+<link rel="stylesheet" href="lithium-theme.css?v=202611301400">
 </head>
 <body>
 
@@ -422,12 +436,19 @@ html[data-theme="light"] .thanks__key{background:#fff;color:#1b1716}
 
     <p class="notice" id="authMessage" role="status" aria-live="polite">Checking your sign-in…</p>
 
-    <section class="buy" id="buyCard" aria-label="Selected plan">
-      <img class="buy__icon" id="buyImg" src="images/plan-pro.svg" alt="" width="40" height="40">
-      <span class="buy__text"><strong id="buyTitle">Pro plan selected</strong><span id="buyPrice">$10 / 30 days</span><span class="buy__email" id="buyEmail" hidden></span></span>
+    <section class="buy" id="buyCard" aria-label="Checkout">
+      <div class="buy__main">
+        <img class="buy__icon" id="buyImg" src="images/plan-pro.svg" alt="" width="48" height="48">
+        <span class="buy__text">
+          <span class="buy__label">Ready to check out</span>
+          <strong id="buyTitle">Pro plan</strong>
+          <span id="buyPrice">$10 / 30 days</span>
+          <span class="buy__email" id="buyEmail" hidden></span>
+        </span>
+      </div>
       <span class="buy__actions">
-        <button class="btn btn--primary" id="buyButton" type="button" aria-disabled="true">Checkout coming soon</button>
-        <a class="btn btn--ghost" href="/#pricing">Change plan</a>
+        <button class="btn btn--primary buy__pay" id="buyButton" type="button" aria-disabled="true">Checkout coming soon</button>
+        <a class="buy__change" href="/#pricing">Change plan</a>
       </span>
     </section>
 
@@ -555,7 +576,7 @@ html[data-theme="light"] .thanks__key{background:#fff;color:#1b1716}
   var plan = PLANS[key];
   if (plan) {
     document.getElementById('buyImg').src = 'images/plan-' + key + '.svg';
-    document.getElementById('buyTitle').textContent = plan[0] + ' plan selected';
+    document.getElementById('buyTitle').textContent = plan[0] + ' plan';
     document.getElementById('buyPrice').textContent = plan[1];
     document.getElementById('buyCard').classList.add('is-on');
   }
@@ -572,11 +593,11 @@ html[data-theme="light"] .thanks__key{background:#fff;color:#1b1716}
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js?v=202611301330"></script>
-<script src="lithium-auth.js?v=202611301330" defer></script>
-<script src="status-data.js?v=202611301330" defer></script>
-<script src="changelog-data.js?v=202611301330" defer></script>
-<script src="account.js?v=202611301330" defer></script>
+<script src="supabase-config.js?v=202611301400"></script>
+<script src="lithium-auth.js?v=202611301400" defer></script>
+<script src="status-data.js?v=202611301400" defer></script>
+<script src="changelog-data.js?v=202611301400" defer></script>
+<script src="account.js?v=202611301400" defer></script>
 
 <script>
 /* Downloads are paused: buttons stay visible but just say "Coming soon". */
@@ -590,6 +611,6 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
   });
 });
 </script>
-<script src="lithium-theme.js?v=202611301330" defer></script>
+<script src="lithium-theme.js?v=202611301400" defer></script>
 </body>
 </html>
