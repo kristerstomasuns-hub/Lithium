@@ -52,6 +52,14 @@
     $('planDot').className = 'dot ' + (active ? 'dot--ok' : 'dot--off');
     $('roleDot').className = 'dot ' + (active && ent.role_synced ? 'dot--ok' : 'dot--off');
 
+    var tp = $('tilePlan'), tl = $('tileLeft');
+    if (tp) tp.textContent = active ? (PLAN_NAMES[ent.plan] || ent.plan) : 'None';
+    if (tl) {
+      if (!active) tl.textContent = '—';
+      else if (!ent.expires_at) tl.textContent = 'Forever';
+      else if (ent.plan === 'free') tl.textContent = Math.max(1, Math.round((new Date(ent.expires_at) - new Date()) / 3600000)) + ' h';
+      else { var dl = daysLeft(ent.expires_at); tl.textContent = dl + (dl === 1 ? ' day' : ' days'); }
+    }
     if (!active) {
       renderDevice(null);
       $('planValue').textContent = 'No plan';
@@ -187,8 +195,8 @@
     var steps = [
       { done: true, title: 'Sign in with Discord', text: 'You’re signed in.' },
       { done: hasKey, title: 'Get a plan', text: 'Pick a plan and check out. Your key arrives in your Discord DMs.', href: '/#pricing', cta: 'See plans' },
-      { done: !!active, title: 'Redeem your key', text: 'Paste it in “Redeem a key” below.', href: '#redeem', cta: 'Redeem', redeem: true },
-      { done: !!(ent && ent.hwid_bound_at), title: 'Download Lithium', text: 'Get the Windows app. It’s in the Download section on this page.', href: '#downloads', cta: 'Download', scroll: 'downloads' },
+      { done: !!active, title: 'Redeem your key', text: 'Paste it under Subscription → Redeem a key.', href: '#redeem', cta: 'Redeem', redeem: true },
+      { done: !!(ent && ent.hwid_bound_at), title: 'Download Lithium', text: 'Get the Windows app from the Download tab.', href: '#downloads', cta: 'Download', scroll: 'downloads' },
       { done: !!(ent && ent.hwid_bound_at), title: 'Link your PC', text: 'Open Lithium and enter your key. It locks to that PC.' }
     ];
     var done = steps.filter(function (s) { return s.done; }).length;
@@ -254,6 +262,8 @@
     if (!card) return;
     var unused = keyInfo.unused, hist = keyInfo.history;
     card.hidden = !unused.length && !hist.length;
+    if ($('keysEmpty')) $('keysEmpty').hidden = !card.hidden;
+    if ($('tileKeys')) $('tileKeys').textContent = String(hist.length);
     $('unusedWrap').hidden = !unused.length;
     $('historyWrap').hidden = !hist.length;
 
@@ -330,6 +340,7 @@
     var btn = $('hwidReset'), status = $('deviceStatus'), hint = $('hwidHint'), info = $('deviceInfo');
     if (!btn) return;
     if (info) info.hidden = !(ent && ent.hwid_bound_at);
+    if ($('tileDevice')) $('tileDevice').textContent = ent && ent.hwid_bound_at ? 'Linked' : 'Not linked';
     clearInterval(hwidTimer);
     btn.classList.remove('is-confirm');
     btn.textContent = 'Reset HWID';

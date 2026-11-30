@@ -419,9 +419,57 @@ html[data-theme="light"] .thanks{background:#fff!important}
 html[data-theme="light"] #buyCard.is-on{background:#fff!important}
 @media (max-width:560px){#buyCard .buy__actions{flex-direction:column;align-items:stretch;gap:12px}#buyCard .buy__change{text-align:center}}
 </style>
-<script src="komerza-config.js?v=202611301815"></script>
-<link rel="stylesheet" href="lithium-motion.css?v=202611301815">
-<link rel="stylesheet" href="lithium-theme.css?v=202611301815">
+<script src="komerza-config.js?v=202611301830"></script>
+<link rel="stylesheet" href="lithium-motion.css?v=202611301830">
+<link rel="stylesheet" href="lithium-theme.css?v=202611301830">
+<style>
+/* ---------- sidebar tabs ---------- */
+.dash{max-width:1180px;padding-bottom:72px}
+.dlayout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:64px;align-items:start;padding-top:36px}
+.dnav{position:sticky;top:84px}
+.dnav__me{display:flex;align-items:center;gap:12px;padding:0 6px 22px}
+.avatar--sm{width:40px;height:40px;font-size:15px}
+.avatar--lg{width:84px;height:84px;font-size:30px}
+.dnav__who{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+.dnav__who b{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dnav__who span{font-size:12.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dnav__list{display:flex;flex-direction:column;gap:4px}
+.dnav__item{display:flex;align-items:center;gap:12px;width:100%;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--muted);font:500 14px var(--font);text-align:left;cursor:pointer;transition:background .15s,color .15s}
+.dnav__item:hover{background:rgba(255,255,255,.06);color:var(--text)}
+.dnav__item[aria-selected="true"]{background:#fff;color:#0b0b0c}
+.dnav__ico{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dpanels{min-width:0}
+.dpanel[hidden]{display:none}
+.dpanel__h{margin:0 0 6px;font-family:var(--font-display);font-size:26px;font-weight:600;letter-spacing:-.02em}
+.dpanel .dsec:first-of-type{border-top:0}
+.ov__head{display:flex;align-items:center;gap:20px;margin-bottom:28px}
+.ov__name{margin:0;font-family:var(--font-display);font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.ov__sub{margin:4px 0 0;font-size:14px;color:var(--dim)}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.tiles>div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:76px;padding:12px 10px;border-radius:10px;background:#0e0e0f;text-align:center}
+.tiles dd{margin:0;font-size:15.5px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tiles dt{font-size:12.5px;color:var(--dim)}
+.dpanels>.notice,.dpanels>.buy,.dpanels>.thanks{margin-top:0}
+#keysTitle,#detailsTitle,#dlTitle,#roleTitle{display:none}
+.top__signout{min-height:36px;padding:0 16px;border:1px solid var(--line-2)!important;border-radius:999px!important;background:none;color:var(--text)!important;font:500 13.5px var(--font);cursor:pointer;transition:background .15s}
+.top__signout:hover:not(:disabled){background:rgba(255,255,255,.07)}
+.top__signout:disabled{opacity:.5;cursor:default}
+html[data-theme="light"] .dnav__item:hover{background:rgba(0,0,0,.05)}
+html[data-theme="light"] .dnav__item[aria-selected="true"]{background:#1b1716;color:#fff}
+html[data-theme="light"] .tiles>div{background:#f3f2f1}
+@media (max-width:980px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){
+  .dlayout{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:20px}
+  .dnav{min-width:0}
+  .dnav{position:static}
+  .dnav__me{display:none}
+  .dnav__list{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:4px;scrollbar-width:none}
+  .dnav__list::-webkit-scrollbar{display:none}
+  .dnav__item{width:auto;flex:none;padding:0 14px}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ov__head .avatar--lg{width:64px;height:64px}
+}
+</style>
 </head>
 <body>
 
@@ -433,23 +481,24 @@ html[data-theme="light"] #buyCard.is-on{background:#fff!important}
       <span class="top__page">Dashboard</span>
     </div>
     <div class="top__right">
-      <span class="top__user"><span class="avatar avatar--xs" data-user-avatar><span data-user-initial>?</span><img alt="" referrerpolicy="no-referrer"></span><span data-user="name" class="skel">Loading</span></span>
       <button class="top__signout" type="button" id="signOutButton" disabled>Sign out</button>
     </div>
   </div>
 </header>
 
-<main data-auth-view="account" id="overview">
+<main data-auth-view="account">
   <div class="container dash">
-
-    <div class="dtitle">
-      <h1>Hi, <span data-user="name" class="skel">Loading</span></h1>
-      <p><span data-user="handle" class="skel">@loading</span> · <span id="heroPlan">Checking your plan…</span></p>
-    </div>
-
-    <p class="notice" id="authMessage" role="status" aria-live="polite">Checking your sign-in…</p>
-
-    <section class="buy" id="buyCard" aria-label="Checkout">
+    <div class="dlayout">
+      <nav class="dnav" aria-label="Dashboard">
+        <div class="dnav__me">
+          <span class="avatar avatar--sm" data-user-avatar><span data-user-initial>?</span><img alt="" referrerpolicy="no-referrer"></span>
+          <span class="dnav__who"><b data-user="name" class="skel">Loading</b><span data-user="handle" class="skel">@loading</span></span>
+        </div>
+        <div class="dnav__list" role="tablist"><button class="dnav__item" type="button" data-tab="overview" role="tab" aria-controls="tab-overview"><svg class="dnav__ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Overview</span></button><button class="dnav__item" type="button" data-tab="plan" role="tab" aria-controls="tab-plan"><svg class="dnav__ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 10h19"/></svg><span>Subscription</span></button><button class="dnav__item" type="button" data-tab="keys" role="tab" aria-controls="tab-keys"><svg class="dnav__ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8.5-8.5M16 7l2.5 2.5M14 9l2 2"/></svg><span>Keys</span></button><button class="dnav__item" type="button" data-tab="download" role="tab" aria-controls="tab-download"><svg class="dnav__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M4.5 19.5h15"/></svg><span>Download</span></button><button class="dnav__item" type="button" data-tab="devices" role="tab" aria-controls="tab-devices"><svg class="dnav__ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16.5V20"/></svg><span>Devices</span></button><button class="dnav__item" type="button" data-tab="discord" role="tab" aria-controls="tab-discord"><svg class="dnav__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7.5c2.3-.7 4.7-.7 7 0M8 17c2.6.8 5.4.8 8 0"/><path d="M7.5 6.5 6 6C4.2 8.6 3.3 11.6 3.5 15c1.2 1.1 2.6 1.9 4 2.5l1-1.8M16.5 6.5 18 6c1.8 2.6 2.7 5.6 2.5 9-1.2 1.1-2.6 1.9-4 2.5l-1-1.8"/><circle cx="9.3" cy="12.3" r="1.1"/><circle cx="14.7" cy="12.3" r="1.1"/></svg><span>Discord</span></button><button class="dnav__item" type="button" data-tab="account" role="tab" aria-controls="tab-account"><svg class="dnav__ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg><span>Account</span></button></div>
+      </nav>
+      <div class="dpanels">
+        <p class="notice" id="authMessage" role="status" aria-live="polite">Checking your sign-in…</p>
+        <section class="buy" id="buyCard" aria-label="Checkout">
       <img class="buy__icon" id="buyImg" src="images/plan-pro.svg" alt="" width="40" height="40" hidden>
       <div class="buy__top">
         <strong id="buyTitle">Pro plan</strong>
@@ -461,13 +510,40 @@ html[data-theme="light"] #buyCard.is-on{background:#fff!important}
         <a class="buy__change" href="/#pricing">Change plan</a>
       </div>
     </section>
+        <p class="thanks" id="thanksMsg" role="status" hidden></p>
 
-    <p class="thanks" id="thanksMsg" role="status" hidden></p>
+        <div class="dpanel" id="tab-overview" data-panel="overview" role="tabpanel">
+          <div class="ov__head">
+            <span class="avatar avatar--lg" data-user-avatar><span data-user-initial>?</span><img alt="" referrerpolicy="no-referrer"></span>
+            <div>
+              <h1 class="ov__name">Hi, <span data-user="name" class="skel">Loading</span></h1>
+              <p class="ov__sub"><span id="heroPlan">Checking your plan…</span></p>
+            </div>
+          </div>
+          <dl class="tiles">
+            <div><dd data-user="created">—</dd><dt>Member since</dt></div>
+            <div><dd id="tilePlan">—</dd><dt>Current plan</dt></div>
+            <div><dd id="tileLeft">—</dd><dt>Time left</dt></div>
+            <div><dd id="tileKeys">0</dd><dt>Keys redeemed</dt></div>
+            <div><dd id="tileDevice">—</dd><dt>PC</dt></div>
+          </dl>
+          <section class="setup dsec" id="setup" aria-labelledby="setupTitle" hidden>
+          <div class="setup__head">
+            <h2 id="setupTitle" class="dsec__h">Getting started</h2>
+            <span class="setup__count" id="setupCount">0 of 5 done</span>
+          </div>
+          <div class="setup__bar"><span id="setupBar"></span></div>
+          <ol class="setup__list" id="setupList"></ol>
+        </section>
+          <section class="dsec news" id="news" aria-labelledby="newsTitle" hidden>
+          <h2 id="newsTitle" class="dsec__h">Latest update <a href="/#changelog">All</a></h2>
+          <ol class="news__list" id="newsList"></ol>
+        </section>
+        </div>
 
-    <div class="dgrid">
-      <div class="dmain">
-
-        <section class="dsec dsec--plan" aria-labelledby="planTitle">
+        <div class="dpanel" id="tab-plan" data-panel="plan" role="tabpanel" hidden>
+          <h1 class="dpanel__h">Subscription</h1>
+          <section class="dsec dsec--plan" aria-labelledby="planTitle">
           <h2 id="planTitle" class="dsec__h">Plan</h2>
           <div class="plan-now">
             <span class="dot dot--off" id="planDot" hidden></span>
@@ -477,17 +553,7 @@ html[data-theme="light"] #buyCard.is-on{background:#fff!important}
           <div class="tbar" id="planBar" hidden><span id="planBarFill"></span></div>
           <div class="plan__extend" id="planExtend" hidden></div>
         </section>
-
-        <section class="setup dsec" id="setup" aria-labelledby="setupTitle" hidden>
-          <div class="setup__head">
-            <h2 id="setupTitle" class="dsec__h">Getting started</h2>
-            <span class="setup__count" id="setupCount">0 of 5 done</span>
-          </div>
-          <div class="setup__bar"><span id="setupBar"></span></div>
-          <ol class="setup__list" id="setupList"></ol>
-        </section>
-
-        <section class="dsec redeem" id="redeem" aria-labelledby="redeemTitle">
+          <section class="dsec redeem" id="redeem" aria-labelledby="redeemTitle">
           <h2 id="redeemTitle" class="dsec__h">Redeem a key</h2>
           <form class="redeem__form" id="redeemForm" autocomplete="off" novalidate>
             <label class="sr-only" for="redeemInput">License key</label>
@@ -496,8 +562,12 @@ html[data-theme="light"] #buyCard.is-on{background:#fff!important}
           </form>
           <p class="redeem__msg" id="redeemMsg" role="status" aria-live="polite" hidden></p>
         </section>
+        </div>
 
-        <section class="dsec keys" id="keysCard" aria-labelledby="keysTitle" hidden>
+        <div class="dpanel" id="tab-keys" data-panel="keys" role="tabpanel" hidden>
+          <h1 class="dpanel__h">Keys</h1>
+          <p class="dsec__p" id="keysEmpty">No keys yet. Keys you buy show up here, and so do the ones you redeem.</p>
+          <section class="dsec keys" id="keysCard" aria-labelledby="keysTitle" hidden>
           <h2 id="keysTitle" class="dsec__h">Keys</h2>
           <div class="keys__unused" id="unusedWrap" hidden>
             <p class="keys__label">Not redeemed yet. Redeem one, or copy it to gift a friend.</p>
@@ -508,8 +578,21 @@ html[data-theme="light"] #buyCard.is-on{background:#fff!important}
             <ul class="keys__list" id="historyList"></ul>
           </div>
         </section>
+        </div>
 
-        <section class="dsec" id="device" aria-labelledby="deviceTitle">
+        <div class="dpanel" id="tab-download" data-panel="download" role="tabpanel" hidden>
+          <h1 class="dpanel__h">Download</h1>
+          <section class="dsec" id="downloads" aria-labelledby="dlTitle">
+          <h2 id="dlTitle" class="dsec__h">Download</h2>
+          <button class="btn btn--primary btn--block" type="button" data-soon title="Downloads open soon">Download Lithium 1.0.0</button>
+          <p class="dsec__small">Windows 10 and 11 · 9.1 MB. Only download it here or from our Discord. The build isn’t signed yet, so SmartScreen may warn you once.</p>
+          <p class="dsec__small" id="statusCard"><span class="dot dot--off" id="statusDot" hidden></span><b id="statusValue">Checking…</b> <span id="statusSub"></span></p>
+        </section>
+        </div>
+
+        <div class="dpanel" id="tab-devices" data-panel="devices" role="tabpanel" hidden>
+          <h1 class="dpanel__h">Devices</h1>
+          <section class="dsec" id="device" aria-labelledby="deviceTitle">
           <h2 id="deviceTitle" class="dsec__h">This PC</h2>
           <p class="dsec__p" id="deviceStatus">Your plan works on one PC at a time.</p>
           <dl class="facts3" id="deviceInfo" hidden>
@@ -523,19 +606,11 @@ html[data-theme="light"] #buyCard.is-on{background:#fff!important}
           </div>
           <p class="redeem__msg" id="deviceMsg" role="status" aria-live="polite" hidden></p>
         </section>
+        </div>
 
-      </div>
-
-      <aside class="dside">
-
-        <section class="dsec" id="downloads" aria-labelledby="dlTitle">
-          <h2 id="dlTitle" class="dsec__h">Download</h2>
-          <button class="btn btn--primary btn--block" type="button" data-soon title="Downloads open soon">Download Lithium 1.0.0</button>
-          <p class="dsec__small">Windows 10 and 11 · 9.1 MB. Only download it here or from our Discord. The build isn’t signed yet, so SmartScreen may warn you once.</p>
-          <p class="dsec__small" id="statusCard"><span class="dot dot--off" id="statusDot" hidden></span><b id="statusValue">Checking…</b> <span id="statusSub"></span></p>
-        </section>
-
-        <section class="dsec" aria-labelledby="roleTitle">
+        <div class="dpanel" id="tab-discord" data-panel="discord" role="tabpanel" hidden>
+          <h1 class="dpanel__h">Discord</h1>
+          <section class="dsec" aria-labelledby="roleTitle">
           <h2 id="roleTitle" class="dsec__h">Discord</h2>
           <dl class="dl2">
             <div><dt>Role</dt><dd><span class="dot dot--off" id="roleDot" hidden></span><span id="roleValue">None</span></dd></div>
@@ -546,8 +621,11 @@ html[data-theme="light"] #buyCard.is-on{background:#fff!important}
             <button class="cur-key__copy" type="button" id="curKeyCopy" aria-label="Copy your current key" title="Copy key"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button>
           </div>
         </section>
+        </div>
 
-        <section class="dsec" id="details" aria-labelledby="detailsTitle">
+        <div class="dpanel" id="tab-account" data-panel="account" role="tabpanel" hidden>
+          <h1 class="dpanel__h">Account</h1>
+          <section class="dsec" id="details" aria-labelledby="detailsTitle">
           <h2 id="detailsTitle" class="dsec__h">Account</h2>
           <dl class="dl2 details">
             <div><dt>Username</dt><dd data-user="handle" class="skel">@loading</dd></div>
@@ -557,17 +635,10 @@ html[data-theme="light"] #buyCard.is-on{background:#fff!important}
             <div><dt>Last sign-in</dt><dd data-user="lastSignIn">—</dd></div>
           </dl>
         </section>
-
-        <section class="dsec news" id="news" aria-labelledby="newsTitle" hidden>
-          <h2 id="newsTitle" class="dsec__h">Latest update <a href="/#changelog">All</a></h2>
-          <ol class="news__list" id="newsList"></ol>
-        </section>
-
-        <p class="dsec__small" id="support">Need help? <a href="https://discord.gg/projectlithium" target="_blank" rel="noopener noreferrer">Ask in Discord</a> or read the <a href="/docs">setup notes</a>.</p>
-
-      </aside>
+          <p class="dsec__small" id="support">Need help? <a href="https://discord.gg/projectlithium" target="_blank" rel="noopener noreferrer">Ask in Discord</a> or read the <a href="/docs">setup notes</a>.</p>
+        </div>
+      </div>
     </div>
-
   </div>
 </main>
 
@@ -602,12 +673,51 @@ html[data-theme="light"] #buyCard.is-on{background:#fff!important}
   });
 })();
 </script>
+<script>
+/* Sidebar tabs. The address shows ?tab=… (no hashes) so a reload keeps the tab. */
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('.dnav__item'));
+  var panels = [].slice.call(document.querySelectorAll('.dpanel'));
+  function show(name, push) {
+    if (!document.querySelector('.dpanel[data-panel="' + name + '"]')) name = 'overview';
+    tabs.forEach(function (t) { t.setAttribute('aria-selected', t.dataset.tab === name ? 'true' : 'false'); });
+    panels.forEach(function (p) { p.hidden = p.dataset.panel !== name; });
+    if (push !== false) {
+      var u = new URL(location.href);
+      if (name === 'overview') u.searchParams.delete('tab'); else u.searchParams.set('tab', name);
+      history.replaceState(null, '', u.pathname + u.search);
+    }
+  }
+  window.lithiumTab = show;
+  tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.dataset.tab); window.scrollTo(0, 0); }); });
+  /* Anything that scrolls to a section in another tab opens that tab first. */
+  var orig = Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView = function () {
+    var p = this.closest && this.closest('.dpanel');
+    if (p && p.hidden) show(p.dataset.panel);
+    return orig.apply(this, arguments);
+  };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    var p = el && el.closest('.dpanel');
+    if (!p) return;
+    e.preventDefault();
+    show(p.dataset.panel);
+    el.scrollIntoView({ block: 'center' });
+  });
+  var rf = document.getElementById('redeemForm');
+  if (rf) rf.addEventListener('submit', function () { if (document.getElementById('tab-plan').hidden) show('plan'); }, true);
+  show(new URLSearchParams(location.search).get('tab') || 'overview', false);
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js?v=202611301815"></script>
-<script src="lithium-auth.js?v=202611301815" defer></script>
-<script src="status-data.js?v=202611301815" defer></script>
-<script src="changelog-data.js?v=202611301815" defer></script>
-<script src="account.js?v=202611301815" defer></script>
+<script src="supabase-config.js?v=202611301830"></script>
+<script src="lithium-auth.js?v=202611301830" defer></script>
+<script src="status-data.js?v=202611301830" defer></script>
+<script src="changelog-data.js?v=202611301830" defer></script>
+<script src="account.js?v=202611301830" defer></script>
 
 <script>
 /* Downloads are paused: buttons stay visible but just say "Coming soon". */
@@ -621,6 +731,6 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
   });
 });
 </script>
-<script src="lithium-theme.js?v=202611301815" defer></script>
+<script src="lithium-theme.js?v=202611301830" defer></script>
 </body>
 </html>
