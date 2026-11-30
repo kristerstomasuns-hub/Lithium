@@ -86,9 +86,9 @@ h1{margin:0;font-size:clamp(34px,6vw,44px);line-height:1.05;letter-spacing:-.045
 .cp__t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .cp__t b{font-size:14.5px;font-weight:600}
 .cp__t span{font-size:12.5px;color:var(--dim,#8e8fa8)}
-.cp .go{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border:0;border-radius:8px;background:#fff;color:#0a0810;font:600 13px inherit;cursor:pointer;transition:transform .3s,opacity .3s}
-.cp .go:hover{transform:translateY(-1px)}
-.cp .go:disabled{opacity:.45;cursor:default;transform:none}
+.cp .go,.route .go{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border:0;border-radius:8px;background:#fff;color:#0a0810;font:600 13px inherit;cursor:pointer;transition:transform .3s,opacity .3s}
+.cp .go:hover,.route .go:hover{transform:translateY(-1px)}
+.cp .go:disabled,.route .go:disabled{opacity:.45;cursor:default;transform:none}
 .cp.is-next{border-color:rgba(129,140,248,.55);background:rgba(99,102,241,.07)}
 .cp.is-next .cp__n{border-color:#818cf8;color:#c7d2fe}
 .cp.is-done .cp__n{border-color:transparent;background:#34d399;color:#05050b}
@@ -107,14 +107,37 @@ h1{margin:0;font-size:clamp(34px,6vw,44px);line-height:1.05;letter-spacing:-.045
 .free-view{display:none}.free-view.is-on{display:block}
 .keybox[hidden]{display:none}
 html[data-theme="light"] .cp{background:#fff}
-html[data-theme="light"] .cp .go,html[data-theme="light"] .claim,html[data-theme="light"] .done-links a.primary{background:#12131f;color:#fff;border-color:#12131f}
+html[data-theme="light"] .cp .go,html[data-theme="light"] .route .go,html[data-theme="light"] .claim,html[data-theme="light"] .done-links a.primary{background:#12131f;color:#fff;border-color:#12131f}
 html[data-theme="light"] .cp.is-next .cp__n{color:#4338ca}
 html[data-theme="light"] .cp__ok{color:#047857}
 html[data-theme="light"] .keybox{background:rgba(16,185,129,.06)}
+
+.free-ico{display:block;width:72px;height:72px;margin:0 auto 22px;filter:drop-shadow(0 12px 22px rgba(37,99,235,.28))}
+.routes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.route{position:relative;display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid var(--line-2);border-radius:8px;background:rgba(255,255,255,.02);text-align:left;transition:border-color .3s,background .3s,opacity .3s}
+.route__head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.route__head b{font-size:15px;font-weight:600}
+.route__tag{padding:2px 8px;border-radius:6px;background:rgba(99,102,241,.14);color:#a5b4fc;font-size:11px;font-weight:600}
+.route__sub{margin:0;font-size:12.5px;color:var(--dim,#8e8fa8)}
+.route__dots{display:flex;gap:6px;margin:2px 0 4px}
+.route__dots i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.08);transition:background .4s}
+.route__dots i.on{background:#34d399}
+.route .go{width:100%;justify-content:center;min-height:40px;margin-top:auto}
+.route.is-active{border-color:rgba(129,140,248,.55);background:rgba(99,102,241,.07)}
+.route.is-done{border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.05)}
+.route.is-done .go{display:none}
+.route.is-done::after{content:"Done";position:absolute;right:16px;bottom:16px;font-size:12.5px;color:#6ee7b7}
+.route.is-off{display:none}
+.routes.one{grid-template-columns:1fr}
+@media (max-width:480px){.routes{grid-template-columns:1fr}}
+html[data-theme="light"] .route{background:#fff}
+html[data-theme="light"] .route__tag{color:#4338ca;background:rgba(99,102,241,.1)}
+html[data-theme="light"] .route__dots i{background:rgba(20,22,50,.1)}
+html[data-theme="light"] .route.is-done::after{color:#047857}
 </style>
-<link rel="stylesheet" href="lithium-motion.css?v=202611300600">
-<script src="lithium-motion.js?v=202611300600"></script>
-<link rel="stylesheet" href="lithium-theme.css?v=202611300600">
+<link rel="stylesheet" href="lithium-motion.css?v=202611300620">
+<script src="lithium-motion.js?v=202611300620"></script>
+<link rel="stylesheet" href="lithium-theme.css?v=202611300625">
 </head>
 <body>
 <div class="grid-bg" aria-hidden="true"></div>
@@ -127,10 +150,10 @@ html[data-theme="light"] .keybox{background:rgba(16,185,129,.06)}
 
 <main data-auth-view="free">
   <div class="wrap">
-    <div class="mark rise"><img src="images/plan-free.svg" alt="" width="44" height="44" style="width:44px;height:44px"></div>
+    <img class="free-ico rise" src="images/plan-free.svg" alt="" width="72" height="72">
     <p class="eyebrow rise" style="--d:.06s">Free plan</p>
     <h1 class="rise" style="--d:.12s">Get a free key</h1>
-    <p class="sub rise" id="freeSub" style="--d:.18s">Two quick checkpoints get you 24 hours of Lithium.</p>
+    <p class="sub rise" id="freeSub" style="--d:.18s">Pick one option below to get 24 hours of Lithium.</p>
 
     <section class="auth-panel rise" style="--d:.26s" aria-label="Free key">
       <p class="auth-message" id="authMessage" role="status" aria-live="polite" hidden></p>
@@ -141,22 +164,22 @@ html[data-theme="light"] .keybox{background:rgba(16,185,129,.06)}
         <p class="done-note" style="margin:14px 0 0">Your free key is linked to your Discord account, so you can find it on your dashboard.</p>
       </div>
 
-      <!-- checkpoints -->
+      <!-- choose a route -->
       <div class="free-view" id="viewSteps">
-        <ol class="steps">
-          <li class="cp" id="cpWk">
-            <span class="cp__n">1</span>
-            <span class="cp__t"><b>Checkpoint 1</b><span>Work.ink · about 30 seconds</span></span>
-            <span class="cp__ok">Done</span>
+        <div class="routes">
+          <article class="route" id="routeWk" data-route="workink">
+            <div class="route__head"><b>Work.ink</b><span class="route__tag">Fastest</span></div>
+            <p class="route__sub">1 checkpoint · about 30 seconds</p>
+            <div class="route__dots"><i></i></div>
             <button class="go" type="button" data-step="workink">Start</button>
-          </li>
-          <li class="cp" id="cpLl">
-            <span class="cp__n">2</span>
-            <span class="cp__t"><b>Checkpoint 2</b><span>LootLabs · about 30 seconds</span></span>
-            <span class="cp__ok">Done</span>
-            <button class="go" type="button" data-step="lootlabs" disabled>Start</button>
-          </li>
-        </ol>
+          </article>
+          <article class="route" id="routeLl" data-route="lootlabs">
+            <div class="route__head"><b>LootLabs</b></div>
+            <p class="route__sub">2 checkpoints · about 30 seconds each</p>
+            <div class="route__dots"><i></i><i></i></div>
+            <button class="go" type="button" data-step="lootlabs">Start step 1</button>
+          </article>
+        </div>
         <button class="claim" type="button" id="claimBtn" disabled>Get my 24-hour key</button>
       </div>
 
@@ -168,7 +191,7 @@ html[data-theme="light"] .keybox{background:rgba(16,185,129,.06)}
       </div>
     </section>
 
-    <p class="legal rise" style="--d:.34s">Checkpoints are run by Work.ink and LootLabs. Finish every step on their page and you’ll be sent back here automatically.</p>
+    <p class="legal rise" style="--d:.34s">Checkpoints are run by Work.ink and LootLabs. Finish every step on their page and you’ll come back here automatically.</p>
   </div>
 </main>
 
@@ -178,10 +201,10 @@ html[data-theme="light"] .keybox{background:rgba(16,185,129,.06)}
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js?v=202611300600"></script>
-<script src="lithium-auth.js?v=202611300600" defer></script>
-<script src="free.js?v=202611300600" defer></script>
-<script src="lithium-bg.js?v=202611300600" defer></script>
-<script src="lithium-theme.js?v=202611300600" defer></script>
+<script src="supabase-config.js?v=202611300620"></script>
+<script src="lithium-auth.js?v=202611300620" defer></script>
+<script src="free.js?v=202611300620" defer></script>
+<script src="lithium-bg.js?v=202611300620" defer></script>
+<script src="lithium-theme.js?v=202611300620" defer></script>
 </body>
 </html>

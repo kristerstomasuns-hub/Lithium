@@ -429,6 +429,7 @@ create table if not exists public.free_checkpoints (
   ll_done_at     timestamptz,
   updated_at     timestamptz not null default now()
 );
+alter table public.free_checkpoints add column if not exists ll_count int not null default 0;
 alter table public.free_checkpoints enable row level security;
 revoke all on public.free_checkpoints from anon, authenticated;
 grant all on public.free_checkpoints to service_role;

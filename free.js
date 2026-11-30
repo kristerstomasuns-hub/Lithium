@@ -28,19 +28,42 @@
 
   function call(body) {
     return auth.client.functions.invoke('free-key', { body: body }).then(function (res) {
-      if (res.error) return { ok: false, message: 'We couldn’t reach the server. Check your connection and try again.' };
+      if (res.error) {
+        var status = res.error.context && res.error.context.status;
+        // Function not deployed yet (or blocked): treat as "not switched on".
+        if (status === 404 || /Failed to send|not found/i.test(res.error.message || '')) return { ok: false, offline: true };
+        return { ok: false, message: 'We couldn’t reach the server. Check your connection and try again.' };
+      }
       return res.data || { ok: false, message: 'Unexpected response. Try again.' };
     });
   }
 
-  function renderSteps(st) {
-    var wk = !!st.workink, ll = !!st.lootlabs;
-    $('cpWk').classList.toggle('is-done', wk);
-    $('cpLl').classList.toggle('is-done', ll);
-    $('cpWk').classList.toggle('is-next', !wk);
-    $('cpLl').classList.toggle('is-next', wk && !ll);
-    document.querySelector('[data-step="lootlabs"]').disabled = !wk;
-    $('claimBtn').disabled = !(wk && ll);
+  function notOn() {
+    say('', '');
+    $('doneNote').textContent = 'Free keys aren’t switched on yet. Check back soon, or grab a paid plan to start right away.';
+    $('keyBox').hidden = true;
+    show('viewDone');
+  }
+
+  function renderRoutes(st) {
+    var routes = st.routes || { workink: true, lootlabs: true };
+    var steps = st.lootlabs_steps || 2;
+    var wk = !!st.workink, ll = Number(st.lootlabs) || 0;
+    $('routeWk').classList.toggle('is-off', !routes.workink);
+    $('routeLl').classList.toggle('is-off', !routes.lootlabs);
+    document.querySelector('.routes').classList.toggle('one', !(routes.workink && routes.lootlabs));
+
+    $('routeWk').classList.toggle('is-done', wk);
+    $('routeWk').querySelector('.route__dots i').classList.toggle('on', wk);
+
+    var dots = $('routeLl').querySelectorAll('.route__dots i');
+    for (var i = 0; i < dots.length; i++) dots[i].classList.toggle('on', i < ll);
+    $('routeLl').classList.toggle('is-done', ll >= steps);
+    $('routeLl').classList.toggle('is-active', ll > 0 && ll < steps);
+    var llBtn = document.querySelector('[data-step="lootlabs"]');
+    llBtn.textContent = ll > 0 ? 'Start step ' + (ll + 1) : 'Start step 1';
+
+    $('claimBtn').disabled = !st.ready;
     show('viewSteps');
   }
 
@@ -55,13 +78,9 @@
 
   function refresh() {
     return call({ action: 'status' }).then(function (st) {
+      if (st.offline) { notOn(); return; }
       if (!st.ok) { say(st.message, 'error'); return; }
-      if (!st.configured) {
-        say('Free keys aren’t switched on yet. Check back soon, or grab a paid plan to start right away.', 'info');
-        show('viewDone');
-        $('doneNote').textContent = '';
-        return;
-      }
+      if (!st.configured) { notOn(); return; }
       if (st.blocked === 'PAID_ACTIVE') {
         showDone(null, null, 'You already have the ' + (st.plan ? st.plan.charAt(0).toUpperCase() + st.plan.slice(1) : 'paid') + ' plan, so you don’t need a free key.');
         return;
@@ -70,22 +89,25 @@
         showDone(null, null, 'Your free key is active until ' + formatWhen(st.expires_at) + '. You can get a new one when there’s under an hour left. Copy your key from the dashboard.');
         return;
       }
-      renderSteps(st);
+      renderRoutes(st);
       if (st.plan === 'free' && st.expires_at) $('freeSub').textContent = 'Your free key ends ' + formatWhen(st.expires_at) + '. Do the checkpoints to get a fresh 24 hours.';
     });
   }
 
   function verifyReturn() {
     if (wkToken) {
-      say('Checking checkpoint 1…', 'info');
+      say('Checking your Work.ink checkpoint…', 'info');
       return call({ action: 'verify', step: 'workink', token: wkToken }).then(function (r) {
-        say(r.ok ? 'Checkpoint 1 done. One more to go.' : r.message, r.ok ? 'success' : 'error');
+        if (r.offline) return;
+        say(r.ok ? 'Work.ink done. Grab your key below.' : r.message, r.ok ? 'success' : 'error');
       });
     }
     if (llNonce) {
-      say('Checking checkpoint 2…', 'info');
+      say('Checking your LootLabs checkpoint…', 'info');
       return call({ action: 'verify', step: 'lootlabs', nonce: llNonce }).then(function (r) {
-        say(r.ok ? 'Both checkpoints done. Grab your key.' : r.message, r.ok ? 'success' : 'error');
+        if (r.offline) return;
+        if (!r.ok) { say(r.message, 'error'); return; }
+        say(r.ready ? 'Both LootLabs steps done. Grab your key below.' : 'LootLabs step ' + r.count + ' done. One more to go.', 'success');
       });
     }
     return Promise.resolve();
@@ -98,8 +120,9 @@
     go.textContent = 'Opening…';
     call({ action: 'start', step: go.getAttribute('data-step') }).then(function (r) {
       if (r.ok && r.url) { location.href = r.url; return; }
+      if (r.offline) { notOn(); return; }
       go.disabled = false;
-      go.textContent = 'Start';
+      refresh();
       say(r.message, 'error');
     });
   });
@@ -112,6 +135,7 @@
     call({ action: 'claim' }).then(function (r) {
       if (!r.ok) {
         btn.textContent = 'Get my 24-hour key';
+        if (r.offline) { notOn(); return; }
         say(r.message, 'error');
         refresh();
         return;
