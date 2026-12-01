@@ -16,3 +16,14 @@ html[data-embed="1"] .titlebar__title {
 html[data-embed="1"] .boot {
   transition: opacity 0.25s ease, visibility 0.25s ease;
 }
+
+/* Monaco editor (monaco.js) replaces the basic gutter + highlight editor. */
+.editor.has-monaco > .gutter,
+.editor.has-monaco > .editor__code {
+  display: none;
+}
+.monaco-host {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}

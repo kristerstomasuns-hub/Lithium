@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark" />
     <title>Lithium — 1.0.0</title>
-    <link rel="stylesheet" href="styles.css?v=6" />
-  <link rel="stylesheet" href="embed.css?v=4" />
+    <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="embed.css?v=5" />
   </head>
   <body>
     <!-- Boot / loading screen -->
@@ -255,10 +255,6 @@
               <svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-plus" /></svg>
             </button>
             <div class="tabbar__right">
-              <div class="instance-pill" id="instance-status" title="Instance connection">
-                <span class="dot" id="instance-dot"></span>
-                <span id="instance-label">No instances</span>
-              </div>
               <button class="btn btn--sm btn--ghost" type="button" id="save-script" title="Save script (Ctrl+S)">
                 <svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-check" /></svg>
                 Save
@@ -584,6 +580,10 @@
             <svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-code" /></svg>
             Home
           </span>
+          <div class="sb-item instance-pill" id="instance-status" title="Instance connection">
+            <span class="dot" id="instance-dot"></span>
+            <span id="instance-label">No instances</span>
+          </div>
         </div>
         <div class="statusbar__right">
           <button class="sb-item" type="button" id="pos">Ln 1, Col 1</button>
@@ -600,5 +600,6 @@
     <script src="tauri-shim.js?v=2"></script>
   <script src="app.js?v=2"></script>
   <script src="embed.js?v=3"></script>
+  <script src="monaco.js?v=1"></script>
   </body>
 </html>
