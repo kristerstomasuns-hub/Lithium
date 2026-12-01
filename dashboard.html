@@ -649,6 +649,8 @@ html[data-theme="light"] .activity__mode.is-on{background:rgba(0,0,0,.05)}
 html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
 @media (max-width:640px){.devsteps{grid-template-columns:1fr}}
 .device__actions[hidden]{display:none!important}
+.help__docs{display:inline-flex;align-items:center;gap:7px}
+.help__docs svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -892,7 +894,7 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
             <p class="dcard__p">Stuck on setup or something not working? We usually answer fast in Discord.</p>
             <div class="help__btns">
               <a class="btn btn--ghost btn--sm" href="https://discord.gg/projectlithium" target="_blank" rel="noopener noreferrer">Ask in Discord</a>
-              <a class="btn btn--ghost btn--sm" href="/docs">Setup notes</a>
+              <a class="btn btn--primary btn--sm help__docs" href="/docs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 7.5h6M9 11h4"/></svg>Docs</a>
             </div>
           </section>
         </div>
