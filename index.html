@@ -1434,7 +1434,7 @@ html[data-theme="light"] #compatPanel.compat,html[data-theme="light"] #compatCat
     document.querySelector('#compatBadge span').textContent = 'Verified result';
     set('compatHead', passed === total ? 'All ' + total + ' globals passed.' : passed + ' of ' + total + ' globals passed.');
     set('compatText', passed === total
-      ? 'No checks failed. Filesystem, debug, drawing, signals and the rest behave the way your scripts expect.'
+      ? 'Everything behaves the way your scripts expect.'
       : (total - passed) + ' of the stricter checks did not pass yet. Everything else behaves the way your scripts expect.');
     var link = document.getElementById('compatLink');
     if (data.link && /^https:\/\//.test(data.link)) { link.href = data.link; link.hidden = false; }
