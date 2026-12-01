@@ -302,9 +302,9 @@
       a.href = '/free';
       a.textContent = 'New free key';
       var up = document.createElement('a');
-      up.className = 'mini-btn mini-btn--ghost';
+      up.className = 'plan-upgrade';
       up.href = '/#pricing';
-      up.textContent = 'Upgrade';
+      up.innerHTML = 'Upgrade <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>';
       ext.append(a, up);
       return;
     }
