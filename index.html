@@ -1855,6 +1855,23 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
   });
 });
 </script>
+<script>
+/* Live status pill — reads the status the admin sets in the dashboard panel. */
+(function () {
+  var dot = document.getElementById('hsDot'), lab = document.getElementById('hsLabel'), note = document.getElementById('hsNote');
+  if (!dot) return;
+  var LB = { working: 'Working · Undetected', updating: 'Updating', down: 'Temporarily down' };
+  fetch('https://osavauxqnqfecpxahwgp.supabase.co/functions/v1/site-status')
+    .then(function (r) { return r.json(); })
+    .then(function (s) {
+      var st = (s && s.state) || 'working';
+      dot.setAttribute('data-s', st);
+      if (lab) lab.textContent = LB[st] || 'Working';
+      if (note) note.textContent = (s && s.note) ? (' · ' + s.note) : '';
+    })
+    .catch(function () {});
+})();
+</script>
 <script src="lithium-bg.js?v=202612010105" defer></script>
 <script src="lithium-theme.js?v=202611301840" defer></script>
 </body>

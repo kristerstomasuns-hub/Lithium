@@ -683,6 +683,7 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
           <button class="dnav__item" type="button" data-tab="plan" role="tab" aria-controls="tab-plan"><svg class="dnav__ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 10h19"/></svg><span>Subscription</span></button>
           <button class="dnav__item" type="button" data-tab="executor" role="tab" aria-controls="tab-executor"><svg class="dnav__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2.8 5 13.2h6.2l-1.4 8 8.7-10.6h-6.3l1.3-7.8Z"/></svg><span>Executor</span></button>
           <button class="dnav__item" type="button" data-tab="account" role="tab" aria-controls="tab-account"><svg class="dnav__ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg><span>Account</span></button>
+          <button class="dnav__item" type="button" data-tab="panel" role="tab" aria-controls="tab-panel" id="panelTab" hidden><svg class="dnav__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4M12 7h8M4 12h10M18 12h2M4 17h6M14 17h6"/><circle cx="10" cy="7" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="12" cy="17" r="2"/></svg><span>Panel</span></button>
         </div>
       </nav>
       <div class="dpanels">
@@ -900,6 +901,38 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
             </div>
           </section>
         </div>
+
+        <div class="dpanel" id="tab-panel" data-panel="panel" role="tabpanel" hidden>
+          <style>
+            .stnow{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:0 0 22px;font-size:14px;color:var(--muted)}
+            .stnow b{color:var(--text);font-weight:600}
+            .stnow #stNote{color:var(--muted)}
+            .stdot{width:9px;height:9px;border-radius:50%;background:#555;flex:none}
+            .stdot[data-s="working"]{background:var(--green)}
+            .stdot[data-s="updating"]{background:var(--amber)}
+            .stdot[data-s="down"]{background:#f87171}
+            .stbtns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+            .stbtn{display:inline-flex;align-items:center;gap:9px;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#0e0e0e;color:var(--text);font:500 13.5px var(--font);cursor:pointer;transition:border-color .15s,background .15s}
+            .stbtn:hover{border-color:rgba(255,255,255,.22)}
+            .stbtn[aria-pressed="true"]{border-color:var(--text);background:rgba(255,255,255,.07)}
+            .stnote-field{display:block;margin-bottom:14px}
+            .stnote-field span{display:block;font-size:12.5px;color:var(--muted);margin-bottom:7px}
+            .stnote-field input{width:100%;max-width:380px;padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:#0b0b0b;color:var(--text);font:400 14px var(--font)}
+            .stmsg{margin:2px 0 0;font-size:13px;color:var(--green)}
+          </style>
+          <section class="dcard">
+            <div class="dcard__head"><h2 class="dcard__title">Status panel</h2></div>
+            <p class="dcard__p">Set the status shown publicly on the site. Only your account sees this tab.</p>
+            <p class="stnow">Live now: <span class="stdot" id="stDot" data-s=""></span> <b id="stLabel">—</b> <span id="stNote"></span></p>
+            <div class="stbtns" id="stBtns">
+              <button class="stbtn" type="button" data-status="working"><span class="stdot" data-s="working"></span> Working · Undetected</button>
+              <button class="stbtn" type="button" data-status="updating"><span class="stdot" data-s="updating"></span> Updating</button>
+              <button class="stbtn" type="button" data-status="down"><span class="stdot" data-s="down"></span> Down</button>
+            </div>
+            <label class="stnote-field"><span>Optional note (shown next to the status)</span><input type="text" id="stNoteInput" maxlength="140" placeholder="e.g. back in ~30 min"></label>
+            <p class="stmsg" id="stMsg" hidden></p>
+          </section>
+        </div>
       </div>
     </div>
   </div>
@@ -1028,6 +1061,59 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
     timer = setTimeout(function () { btn.innerHTML = original; }, 1600);
   });
 });
+</script>
+<script>
+/* Admin status panel — the Panel tab + controls exist for one Discord account only.
+   The real guard is server-side (site-status rejects anyone else); this just reveals the UI. */
+(function () {
+  var ADMIN = '805839629315604550';
+  var FN = 'https://osavauxqnqfecpxahwgp.supabase.co/functions/v1/site-status';
+  var LABELS = { working: 'Working · Undetected', updating: 'Updating', down: 'Down' };
+  var tabBtn = document.getElementById('panelTab');
+
+  function render(st) {
+    var dot = document.getElementById('stDot'), lab = document.getElementById('stLabel'), note = document.getElementById('stNote');
+    if (dot) dot.setAttribute('data-s', st.state || '');
+    if (lab) lab.textContent = LABELS[st.state] || '—';
+    if (note) note.textContent = st.note ? ('· ' + st.note) : '';
+    [].forEach.call(document.querySelectorAll('#stBtns .stbtn'), function (b) {
+      b.setAttribute('aria-pressed', b.dataset.status === st.state ? 'true' : 'false');
+    });
+    var ni = document.getElementById('stNoteInput');
+    if (ni && document.activeElement !== ni) ni.value = st.note || '';
+  }
+
+  function loadStatus() {
+    fetch(FN).then(function (r) { return r.json(); }).then(render).catch(function () {});
+  }
+
+  function enable(auth) {
+    if (!auth || !auth.profile || auth.profile.id !== ADMIN) return;
+    if (tabBtn) tabBtn.hidden = false;
+    loadStatus();
+    [].forEach.call(document.querySelectorAll('#stBtns .stbtn'), function (b) {
+      b.addEventListener('click', function () {
+        var state = b.dataset.status;
+        var note = (document.getElementById('stNoteInput').value || '').slice(0, 140);
+        var msg = document.getElementById('stMsg');
+        b.disabled = true;
+        auth.client.functions.invoke('site-status', { body: { state: state, note: note } }).then(function (res) {
+          b.disabled = false;
+          var err = res.error || (res.data && res.data.error);
+          if (err) { if (msg) { msg.hidden = false; msg.style.color = '#f87171'; msg.textContent = 'Could not update — try again.'; } return; }
+          render({ state: state, note: note });
+          if (msg) { msg.hidden = false; msg.style.color = 'var(--green)'; msg.textContent = 'Status updated.'; setTimeout(function () { msg.hidden = true; }, 2500); }
+        }).catch(function () {
+          b.disabled = false;
+          if (msg) { msg.hidden = false; msg.style.color = '#f87171'; msg.textContent = 'Could not update — try again.'; }
+        });
+      });
+    });
+  }
+
+  if (window.lithiumAuth) enable(window.lithiumAuth);
+  window.addEventListener('lithium:signed-in', function (e) { enable(e.detail); });
+})();
 </script>
 <script src="lithium-theme.js?v=202611301840" defer></script>
 </body>
