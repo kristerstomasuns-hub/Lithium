@@ -51,6 +51,12 @@
         return;
       }
 
+      /* Inside the code editor the wheel only ever scrolls the code: at the
+         top or bottom of the script it stops instead of moving the page. */
+      if (event.target.closest && event.target.closest("#view-editor")) {
+        return;
+      }
+
       const scroller = scrollableAncestor(event.target);
       if (scroller) {
         const down = event.deltaY > 0;

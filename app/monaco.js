@@ -132,7 +132,7 @@
       guides: { indentation: true },
       overviewRulerLanes: 0,
       hideCursorInOverviewRuler: true,
-      scrollbar: { verticalScrollbarSize: 8, horizontalScrollbarSize: 8, useShadows: false, alwaysConsumeMouseWheel: false },
+      scrollbar: { verticalScrollbarSize: 8, horizontalScrollbarSize: 8, useShadows: false, alwaysConsumeMouseWheel: true },
       fixedOverflowWidgets: true,
       contextmenu: false,
       renderValidationDecorations: "on",
