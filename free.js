@@ -111,6 +111,10 @@
         console.warn('[Lithium] free-key is deployed but has no route set up. Add WORKINK_LINK + WORKINK_LINK_ID, or LOOTLABS_LINK + LOOTLABS_API_TOKEN, in Edge Functions → Secrets.');
         notOn(); return;
       }
+      if (st.blocked === 'PAID_ACTIVE' || st.blocked === 'FREE_ACTIVE') {
+        location.replace('/dashboard?plan=free');
+        return;
+      }
       if (st.blocked === 'PAID_ACTIVE') {
         showDone(null, null, 'You already have the ' + (st.plan ? st.plan.charAt(0).toUpperCase() + st.plan.slice(1) : 'paid') + ' plan, so you don’t need a free key.');
         return;
@@ -185,8 +189,9 @@
         refresh();
         return;
       }
-      say('', '');
-      showDone(r.key, r.expires_at, 'Active until ' + formatWhen(r.expires_at) + '. Paste this key into Lithium. It’s also on your dashboard.');
+      // Claimed (the server already activates it): go straight to the dashboard.
+      btn.textContent = 'Opening dashboard…';
+      location.replace('/dashboard?claimed=free&tab=plan');
     });
   });
 
