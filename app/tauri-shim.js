@@ -187,7 +187,7 @@ end)
       await sleep(260);
       return [
         {
-          version: "0.748.0.7481526",
+          version: "0.749.0.7491426",
           path: "C:\\Users\\you\\AppData\\Local\\Client\\Versions\\version-6f8f0d450e2a4b3d",
         },
       ];
