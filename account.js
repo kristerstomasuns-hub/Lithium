@@ -772,73 +772,79 @@
     history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
   })();
 
-  /* Back from checkout */
+  /* Back from checkout: find the new key, redeem it automatically, and show
+     the result in the same popup used for choosing a plan. */
   (function () {
     var bought = (new URLSearchParams(location.search).get('purchased') || '').toLowerCase();
     if (!PLANS_BUYABLE[bought]) return;
-    var t = $('thanksMsg');
     var name = PLAN_NAMES[bought];
-    var setText = function (text) { t.replaceChildren(); t.textContent = text; };
-    setText('Payment received. Getting your ' + name + ' key…');
-    t.hidden = false;
-    var buy = $('buyCard');
-    if (buy) { buy.classList.remove('is-on'); document.body.classList.remove('buy-open'); }
+    var card = $('buyCard'), note = $('buyNote');
+    if (!card || !note) return;
 
-    var showKey = function (key) {
-      t.replaceChildren();
-      t.classList.add('thanks--key');
-      var head = document.createElement('p'); head.className = 'thanks__head';
-      head.textContent = 'Your ' + name + ' key is ready.';
-      var row = document.createElement('div'); row.className = 'thanks__row';
-      var code = document.createElement('code'); code.className = 'thanks__key'; code.textContent = key;
-      var COPY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
-      var DONE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
-      var copy = document.createElement('button'); copy.type = 'button'; copy.className = 'thanks__copy';
-      copy.setAttribute('aria-label', 'Copy key'); copy.title = 'Copy key'; copy.innerHTML = COPY_SVG;
-      copy.addEventListener('click', function () {
-        var done = function () {
-          copy.innerHTML = DONE_SVG; copy.title = 'Copied'; copy.classList.add('is-done');
-          setTimeout(function () { copy.innerHTML = COPY_SVG; copy.title = 'Copy key'; copy.classList.remove('is-done'); }, 1500);
-        };
-        if (navigator.clipboard) navigator.clipboard.writeText(key).then(done, function () { window.prompt('Your key:', key); });
-        else window.prompt('Your key:', key);
+    // Popup in "result" mode: no email hint, no Change plan, no checkout line
+    var email = $('buyEmail'); if (email) email.hidden = true;
+    var change = card.querySelector('.buy__change'); if (change) change.hidden = true;
+    var fine = card.querySelector('.buy__fine'); if (fine) fine.hidden = true;
+    $('buyImg').src = 'images/plan-' + bought + '.svg';
+    var oldBtn = $('buyButton'), btn = oldBtn.cloneNode(false);
+    oldBtn.replaceWith(btn);
+    btn.addEventListener('click', function () {
+      if (btn.disabled) return;
+      card.classList.remove('is-on'); document.body.classList.remove('buy-open');
+      var u = new URL(location.href); u.searchParams.delete('purchased');
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    });
+
+    function view(title, sub, html, label, busy) {
+      $('buyTitle').textContent = title;
+      $('buyPrice').textContent = sub;
+      note.innerHTML = html;
+      note.hidden = !html;
+      btn.textContent = label;
+      btn.disabled = !!busy;
+      btn.setAttribute('aria-disabled', busy ? 'true' : 'false');
+    }
+    function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+    view('Activating ' + name + '…', 'Payment received', 'Setting up your plan. This takes a few seconds.', 'Please wait', true);
+    card.classList.add('is-on'); document.body.classList.add('buy-open');
+
+    function redeem(key) {
+      callServer({ key: key }).then(function (data) {
+        if (data && data.ok) {
+          var until = data.expires_at ? 'Active until <b>' + formatDate(data.expires_at) + '</b>.' : 'It never expires.';
+          view((data.plan_name || name) + ' activated', 'Thanks for your purchase', until + esc(roleNote(data.role)), 'Done', false);
+          loadStatus(); loadKeys();
+          return;
+        }
+        // Couldn't use it on this account (e.g. already Lifetime): keep the key safe to gift
+        view('Your ' + name + ' key', 'Payment received',
+          esc((data && data.message) || 'We couldn’t activate it automatically.') +
+          '<br>Key: <code class="buy__key">' + esc(key) + '</code> (also in your Discord DMs and email).', 'Got it', false);
+        loadKeys();
       });
-      row.append(code, copy);
-      var foot = document.createElement('div'); foot.className = 'thanks__foot';
-      var go = document.createElement('button'); go.type = 'button'; go.className = 'btn btn--primary thanks__go'; go.textContent = 'Redeem now';
-      go.addEventListener('click', function () {
-        input.value = key;
-        input.dispatchEvent(new Event('input', { bubbles: true }));
-        $('redeem').scrollIntoView({ block: 'center' });
-        if (!button.disabled) { if (form.requestSubmit) form.requestSubmit(); else button.click(); }
-      });
-      var note = document.createElement('span'); note.className = 'thanks__note';
-      note.textContent = 'Also sent to your Discord DMs and email.';
-      foot.append(go, note);
-      t.append(head, row, foot);
-    };
+    }
 
     // Komerza's delivery call can land a few seconds after the redirect, so
     // look for the new key for up to ~45 seconds.
     var tries = 0, since = Date.now() - 30 * 60000;
+    var waiting = function () {
+      view('Payment received', name + ' plan',
+        'Your key is on its way to your Discord DMs and email. Redeem it under Subscription when it arrives.', 'Got it', false);
+    };
     (function look() {
       tries++;
-      if (!auth) { if (tries < 30) return setTimeout(look, 1500); }
-      else {
-        auth.client.rpc('my_unused_keys').then(function (r) {
-          var rows = (r && r.data) || [];
-          var match = rows.filter(function (k) {
-            return k.plan === bought && (!k.created_at || new Date(k.created_at).getTime() >= since);
-          })[0];
-          if (match) { showKey(match.key); loadKeys(); return; }
-          if (tries < 30) setTimeout(look, 1500);
-          else setText('Payment received. Your ' + name + ' key is on its way to your Discord DMs and email. Paste it under Redeem a key when it arrives.');
-        }, function () {
-          if (tries < 30) setTimeout(look, 1500);
-        });
-        return;
-      }
-      setText('Payment received. Your ' + name + ' key is on its way to your Discord DMs and email. Paste it under Redeem a key when it arrives.');
+      if (!auth) { if (tries < 30) return setTimeout(look, 1500); return waiting(); }
+      auth.client.rpc('my_unused_keys').then(function (r) {
+        var rows = (r && r.data) || [];
+        var match = rows.filter(function (k) {
+          return k.plan === bought && (!k.created_at || new Date(k.created_at).getTime() >= since);
+        })[0];
+        if (match) return redeem(match.key);
+        if (tries < 30) setTimeout(look, 1500); else waiting();
+      }, function () {
+        if (tries < 30) setTimeout(look, 1500); else waiting();
+      });
     })();
   })();
 
@@ -898,7 +904,7 @@
     /* Tell buyers which email makes the purchase activate automatically */
     var email = detail.profile && detail.profile.email;
     var hint = $('buyEmail');
-    if (hint && email) {
+    if (hint && email && !new URLSearchParams(location.search).get('purchased')) {
       hint.innerHTML = 'Use <b>' + maskEmail(email) + '</b> at checkout and the key also lands in your Discord DMs.';
       hint.hidden = false;
     }
