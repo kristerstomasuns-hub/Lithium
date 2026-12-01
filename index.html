@@ -768,14 +768,6 @@ html[data-theme="light"] .nav__actions .nav__me .nav__face{background:#ebe8e7;co
 /* sUNC section, cleaner: one summary card + separate category cards */
 #compatPanel.compat{grid-template-columns:240px minmax(0,1fr);align-items:center;gap:48px;padding:36px 40px;border:1px solid var(--line);border-radius:14px;background:#0b0a0a}
 #compatPanel .compat__score{padding:0;border:0!important;gap:14px}
-#compatPanel .gauge{width:208px}
-#compatPanel .gauge__track{stroke-width:7}
-#compatPanel .gauge__fill{stroke-width:7}
-#compatPanel .compat__big{font-size:52px;letter-spacing:-.04em;align-items:flex-start}
-#compatPanel .compat__big{position:relative}
-#compatPanel .compat__big small{position:absolute;left:100%;top:.2em;margin:0 0 0 3px;font-size:.34em}
-#compatPanel .gauge__in{padding-top:4px}
-#compatPanel .gauge__sub{margin-top:8px;font-size:11px;letter-spacing:.14em}
 #compatPanel .compat__cap{font-size:13px;color:var(--dim)}
 #compatPanel .compat__result{padding:0}
 #compatPanel .compat__result h3{margin:12px 0 8px;font-size:26px}
@@ -807,6 +799,13 @@ html[data-theme="light"] #compatPanel.compat,html[data-theme="light"] #compatCat
 #compatPanel #compatLink[hidden]{display:none}
 #compatMore{min-height:0;padding:0 0 3px;border:0!important;border-radius:0;background:none!important;box-shadow:none!important;font-size:14px;font-weight:500;color:var(--text);border-bottom:1px solid var(--line-2)!important;transition:border-color .2s}
 #compatMore:hover{border-bottom-color:var(--text)!important}
+#compatPanel .gauge{width:196px}
+#compatPanel .gauge__track{stroke:rgba(255,255,255,.07);stroke-width:3}
+#compatPanel .gauge__fill{stroke-width:5;stroke-linecap:butt}
+#compatPanel .gauge__in{gap:0}
+#compatPanel .compat__big{position:relative;align-items:baseline;font-size:46px;font-weight:600;letter-spacing:-.04em}
+#compatPanel .compat__big small{position:static;margin:0 0 0 2px;font-size:.42em;font-weight:500;letter-spacing:0;color:var(--dim)!important}
+#compatPanel .gauge__sub{margin-top:6px;font-size:11px;letter-spacing:.12em;color:var(--dim)}
 </style>
 <link rel="stylesheet" href="lithium-theme.css?v=202612010015">
 </head>
@@ -1443,7 +1442,7 @@ html[data-theme="light"] #compatPanel.compat,html[data-theme="light"] #compatCat
     var ring = document.getElementById('compatRing');
     ring.style.transition = 'none';
     numEl.textContent = pct;
-    ring.style.strokeDasharray = pct + ' 100';
+    ring.style.strokeDasharray = pct >= 100 ? 'none' : pct + ' 100';
   })();
 
   /* Stagger */
