@@ -768,10 +768,14 @@ html[data-theme="light"] .nav__actions .nav__me .nav__face{background:#ebe8e7;co
 /* sUNC section, cleaner: one summary card + separate category cards */
 #compatPanel.compat{grid-template-columns:240px minmax(0,1fr);align-items:center;gap:48px;padding:36px 40px;border:1px solid var(--line);border-radius:14px;background:#0b0a0a}
 #compatPanel .compat__score{padding:0;border:0!important;gap:14px}
-#compatPanel .gauge{width:200px}
-#compatPanel .gauge__track{stroke-width:9}
-#compatPanel .gauge__fill{stroke-width:9}
-#compatPanel .compat__big{font-size:60px}
+#compatPanel .gauge{width:208px}
+#compatPanel .gauge__track{stroke-width:7}
+#compatPanel .gauge__fill{stroke-width:7}
+#compatPanel .compat__big{font-size:52px;letter-spacing:-.04em;align-items:flex-start}
+#compatPanel .compat__big{position:relative}
+#compatPanel .compat__big small{position:absolute;left:100%;top:.2em;margin:0 0 0 3px;font-size:.34em}
+#compatPanel .gauge__in{padding-top:4px}
+#compatPanel .gauge__sub{margin-top:8px;font-size:11px;letter-spacing:.14em}
 #compatPanel .compat__cap{font-size:13px;color:var(--dim)}
 #compatPanel .compat__result{padding:0}
 #compatPanel .compat__result h3{margin:12px 0 8px;font-size:26px}
