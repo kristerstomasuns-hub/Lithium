@@ -186,7 +186,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .js .hero h1 .w{opacity:0;filter:blur(6px);transform:translateY(30%);animation:wordIn 1s var(--ease) forwards;animation-delay:calc(.15s + var(--i) * .07s)}
 .js .hero h1 .w--accent{animation:wordIn 1s var(--ease) forwards,shimmer 6s linear 1.4s infinite;animation-delay:calc(.15s + var(--i) * .07s),1.4s}
 .hero__lead{margin:26px 0 0;max-width:560px;font-size:clamp(16.5px,1.5vw,19px);color:var(--muted);text-wrap:balance}
-.hero__actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:36px}
+.hero__actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 20px;margin-top:36px}
 .hero__meta{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin-top:22px;font-size:13px;color:var(--dim)}
 .hero__meta span{display:inline-flex;align-items:center;gap:7px}
 .hero__meta .icon{width:14px;height:14px;color:var(--violet-hi)}
@@ -607,6 +607,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media (max-width:860px){.section__head{grid-template-columns:1fr;gap:14px}}
 .hero__ver{color:var(--dim);border-bottom:1px solid var(--line-2);transition:color .2s}
 .hero__ver:hover{color:var(--text)}
+.hero__discord{display:inline-flex;align-items:center;gap:8px;font-weight:500;color:var(--dim);border-bottom:1px solid var(--line-2);padding-bottom:2px;transition:color .2s,border-color .2s}
+.hero__discord:hover{color:var(--text);border-color:var(--text)}
+.hero__discord .icon{width:18px;height:18px}
 .js .title .tw{opacity:1!important;transform:none!important}
 .step__num{width:14px!important;height:14px!important;min-width:0!important;padding:0!important;font-size:0!important;border-radius:50%!important;margin-bottom:30px!important}
 .steps__line{left:7px!important;right:calc((100% - 32px) / 3 - 7px)!important;top:7px!important}
@@ -868,7 +871,7 @@ html[data-theme="light"] .preview__frame{box-shadow:0 0 0 1px rgba(0,0,0,.08)!im
     </div>
     <div class="hero__actions fade-in" style="--d:.7s">
       <a class="btn btn--primary" href="#pricing">See plans <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <a class="btn btn--ghost" href="https://discord.gg/projectlithium" target="_blank" rel="noopener"><svg class="icon icon--discord" aria-hidden="true"><use href="#i-discord"/></svg> Join the Discord</a>
+      <a class="hero__discord" href="https://discord.gg/projectlithium" target="_blank" rel="noopener"><svg class="icon icon--discord" aria-hidden="true"><use href="#i-discord"/></svg> Join the Discord</a>
     </div>
     <div class="hero__bottom">
     <div class="hero__meta fade-in" style="--d:.85s">
