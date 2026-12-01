@@ -259,7 +259,8 @@
     if (!card || !entLoaded) return;
     var ent = lastEnt;
     var active = ent && (!ent.expires_at || new Date(ent.expires_at) > new Date());
-    var hasKey = active || keyInfo.unused.length > 0 || keyInfo.history.length > 0;
+    // Only a current plan or an unused key counts; old, expired redemptions don't.
+    var hasKey = active || keyInfo.unused.length > 0;
     var steps = [
       { done: hasKey, title: 'Get a plan', text: 'Pick a plan and check out. Your key arrives in your Discord DMs.', href: '/#pricing', cta: 'See plans' },
       { done: !!active, title: 'Redeem your key', text: 'Paste it under Subscription → Redeem a key.', href: '#redeem', cta: 'Redeem', redeem: true },
