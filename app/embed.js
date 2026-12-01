@@ -9,15 +9,6 @@
   const root = document.documentElement;
   root.dataset.embed = "1";
 
-  /* Mark the title bar so it is obvious this is the web preview. */
-  const brand = document.querySelector(".titlebar__brand");
-  if (brand && !brand.querySelector(".embed-badge")) {
-    const badge = document.createElement("span");
-    badge.className = "embed-badge";
-    badge.textContent = "demo";
-    brand.append(badge);
-  }
-
   /* Open the starter script instead of the "Getting started" tab, so the
      preview shows the executor straight away. The click is done with focus
      disabled — otherwise the editor would steal focus and scroll the page
