@@ -127,8 +127,6 @@
         : 'until ' + formatDate(cur.expires_at))
       : 'forever';
 
-    /* Free with no plan yet: straight to the checkpoints */
-    if (sel === 'free' && !have) { location.replace('/free'); return; }
 
     var note = $('buyNote'), email = $('buyEmail');
     var open = function () { card.classList.add('is-on'); document.body.classList.add('buy-open'); };
@@ -150,6 +148,17 @@
     };
 
     if (sel === 'free') {
+      if (!have) {
+        /* No plan yet: explain the free key, then Continue to the checkpoints */
+        say('Free plan', 'Finish one short checkpoint and get <b>24 hours</b> of Lithium. No payment, no card.');
+        gotIt('Continue', '/free');
+        $('buyPrice').textContent = '$0 · 24 hours';
+        var fine = card.querySelector('.buy__fine');
+        if (fine) { fine.hidden = false; fine.textContent = 'You can renew it the same way when it runs out'; }
+        var change = card.querySelector('.buy__change'); if (change) change.hidden = false;
+        open();
+        return;
+      }
       if (have === 'free') {
         say('You already have a free key', 'Your free key is active <b>' + until + '</b>. You can get a new one when it runs out. Upgrade to skip the checkpoints.');
         gotIt('See paid plans', '/#pricing');
