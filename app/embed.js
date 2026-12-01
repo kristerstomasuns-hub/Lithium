@@ -9,27 +9,25 @@
   const root = document.documentElement;
   root.dataset.embed = "1";
 
-  /* Open the starter script instead of the "Getting started" tab, so the
-     preview shows the executor straight away. The click is done with focus
-     disabled — otherwise the editor would steal focus and scroll the page
-     down to the iframe on load. */
-  function openEditor() {
-    const tab = document.querySelector('.tab[data-tab="untitled-1"]');
-    if (!tab) {
+  /* Open auto-farm.lua so the preview shows a real script straight away.
+     Focus is switched off while it opens, otherwise the editor would steal
+     focus and scroll the page down to the iframe on load. */
+  function openEditor(tries) {
+    const file = document.querySelector('.file-item[data-script="auto-farm.lua"]');
+    const fallback = document.querySelector('.tab[data-tab="untitled-1"]');
+    const target = file || (tries > 20 ? fallback : null);
+    if (!target) {
+      setTimeout(() => openEditor((tries || 0) + 1), 100);
       return;
     }
-
     const proto = HTMLElement.prototype;
     const originalFocus = proto.focus;
     proto.focus = function noopFocus() {};
-    try {
-      tab.click();
-    } finally {
-      proto.focus = originalFocus;
-    }
+    target.click();
+    setTimeout(() => { proto.focus = originalFocus; }, 800);
   }
 
-  requestAnimationFrame(() => requestAnimationFrame(openEditor));
+  requestAnimationFrame(() => requestAnimationFrame(() => openEditor(0)));
 
   /* An embedded app normally traps the wheel: the page behind it never
      scrolls. Hand the wheel back to the page whenever nothing inside the app
