@@ -607,9 +607,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media (max-width:860px){.section__head{grid-template-columns:1fr;gap:14px}}
 .hero__ver{color:var(--dim);border-bottom:1px solid var(--line-2);transition:color .2s}
 .hero__ver:hover{color:var(--text)}
-.hero__discord{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:14px 22px;border:0;border-radius:8px;font-weight:600;font-size:15px;color:#efeded;background:rgba(23,20,19,.88);transition:background .25s}
+.hero__discord{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:14px 24px;border:1px solid transparent;border-radius:8px;font-family:inherit;font-size:15px;font-weight:500;line-height:1;color:#efeded;background:rgba(23,20,19,.88);transition:background .25s}
 .hero__discord:hover{background:rgba(42,37,35,.95)}
 .hero__discord .icon{width:18px;height:18px;fill:#fff}
+.hero__status{display:inline-flex;align-items:center;gap:8px;margin:0 0 20px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:13px;font-weight:500;color:var(--muted);width:fit-content}
+.hero__status .hsdot{width:8px;height:8px;border-radius:50%;background:#666;flex:none}
+.hero__status .hsdot[data-s="working"]{background:#34d399}
+.hero__status .hsdot[data-s="updating"]{background:#fbbf24}
+.hero__status .hsdot[data-s="down"]{background:#f87171}
+.hero__status #hsLabel{color:var(--text);font-weight:600}
+.hero__status #hsNote{color:var(--muted);font-weight:500}
 .js .title .tw{opacity:1!important;transform:none!important}
 .step__num{width:14px!important;height:14px!important;min-width:0!important;padding:0!important;font-size:0!important;border-radius:50%!important;margin-bottom:30px!important}
 .steps__line{left:7px!important;right:calc((100% - 32px) / 3 - 7px)!important;top:7px!important}
@@ -866,6 +873,7 @@ html[data-theme="light"] .preview__frame{box-shadow:0 0 0 1px rgba(0,0,0,.08)!im
   <div class="container hero__split">
   <div class="hero__inner">
     <div class="hero__top">
+    <div class="hero__status fade-in" id="heroStatus" style="--d:.45s"><span class="hsdot" data-s="working" id="hsDot"></span><span id="hsLabel">Working · Undetected</span><span id="hsNote"></span></div>
     <h1 id="heroTitle" data-split>Lua executor for Windows</h1>
     <p class="hero__lead fade-in" style="--d:.55s">All 86 sUNC checks pass. Scripts you drop in the autoexec folder run as soon as Lithium attaches.</p>
     </div>
