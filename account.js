@@ -171,6 +171,107 @@
     }
   }
 
+  /* ---------------- Activity heatmap ----------------
+     Shown on Overview once Getting started is finished.
+     Data: one row per day the app was used. Wire the app to fill it, then
+     either a table/RPC "my_activity" returning [{ day: 'YYYY-MM-DD', count }]
+     or set window.LITHIUM_ACTIVITY to the same array before this loads.
+     "count" can be launches, scripts run or minutes, whatever the app sends. */
+  var activityData = null, activityMode = 'daily', activityLoaded = false;
+
+  function showActivity(on) {
+    var card = $('activity');
+    if (!card) return;
+    card.hidden = !on;
+    if (on && !activityLoaded) { activityLoaded = true; loadActivity(); }
+  }
+
+  function loadActivity() {
+    var done = function (rows) {
+      activityData = {};
+      (rows || []).forEach(function (r) {
+        var d = String(r.day || r.date || '').slice(0, 10);
+        if (d) activityData[d] = (activityData[d] || 0) + (Number(r.count) || 0);
+      });
+      renderActivity();
+    };
+    if (Array.isArray(window.LITHIUM_ACTIVITY)) { done(window.LITHIUM_ACTIVITY); return; }
+    if (!auth) { done([]); return; }
+    auth.client.rpc('my_activity').then(function (r) {
+      done(r.error ? [] : r.data);
+    }, function () { done([]); });
+  }
+
+  function isoDay(d) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  function renderActivity() {
+    var grid = $('activityGrid'), months = $('activityMonths');
+    if (!grid || !activityData) return;
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    // 53 weeks, columns start on Sunday
+    var start = new Date(today); start.setDate(start.getDate() - 364 - start.getDay());
+    var days = [];
+    for (var d = new Date(start); d <= today || d.getDay() !== 0; d.setDate(d.getDate() + 1)) {
+      days.push({ date: new Date(d), key: isoDay(d), future: d > today, v: activityData[isoDay(d)] || 0 });
+    }
+    // values per mode
+    var vals;
+    if (activityMode === 'weekly') {
+      vals = days.map(function (x, i) {
+        var w = Math.floor(i / 7) * 7, sum = 0;
+        for (var j = w; j < w + 7 && j < days.length; j++) sum += days[j].future ? 0 : days[j].v;
+        return sum;
+      });
+    } else if (activityMode === 'cumulative') {
+      var run = 0;
+      vals = days.map(function (x) { if (!x.future) run += x.v; return x.future ? 0 : run; });
+    } else {
+      vals = days.map(function (x) { return x.v; });
+    }
+    var max = Math.max.apply(null, vals.concat([0]));
+    var level = function (v) {
+      if (!v || !max) return 0;
+      var r = v / max;
+      return r > .75 ? 4 : r > .5 ? 3 : r > .25 ? 2 : 1;
+    };
+    grid.replaceChildren();
+    months.replaceChildren();
+    var lastMonth = -1;
+    days.forEach(function (x, i) {
+      var cell = document.createElement('i');
+      if (x.future) cell.className = 'is-future';
+      else cell.setAttribute('data-l', level(vals[i]));
+      cell.title = x.date.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) + ': ' + (x.v || 0);
+      grid.append(cell);
+      if (x.date.getDay() === 0 && x.date.getMonth() !== lastMonth && x.date.getDate() <= 7) {
+        lastMonth = x.date.getMonth();
+        var m = document.createElement('span');
+        m.textContent = x.date.toLocaleDateString(undefined, { month: 'short' });
+        m.style.left = (Math.floor(i / 7) * 14) + 'px';
+        months.append(m);
+      }
+    });
+    months.style.width = (Math.ceil(days.length / 7) * 14) + 'px';
+    var total = 0, active = 0;
+    Object.keys(activityData).forEach(function (k) { total += activityData[k]; if (activityData[k] > 0) active++; });
+    $('activityTotal').textContent = active
+      ? 'Used Lithium on ' + active + (active === 1 ? ' day' : ' days') + ' this year'
+      : 'No activity yet. Open Lithium and it shows up here.';
+    var sc = grid.parentElement; sc.scrollLeft = sc.scrollWidth;
+  }
+
+  document.querySelectorAll('.activity__mode').forEach(function (b) {
+    b.addEventListener('click', function () {
+      activityMode = b.getAttribute('data-mode');
+      document.querySelectorAll('.activity__mode').forEach(function (o) {
+        var on = o === b; o.classList.toggle('is-on', on); o.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      renderActivity();
+    });
+  });
+
   /* ---------------- Time left + Extend ---------------- */
   function renderPlanBar(ent) {
     var bar = $('planBar'), fill = $('planBarFill'), ext = $('planExtend');
@@ -268,6 +369,7 @@
       { done: !!(ent && ent.hwid_bound_at), title: 'Link your PC', text: 'Open Lithium and enter your key. It locks to that PC.' }
     ];
     var done = steps.filter(function (s) { return s.done; }).length;
+    showActivity(done === steps.length);
     if (done === steps.length) { card.hidden = true; return; }
     card.hidden = false;
     $('setupCount').textContent = done + ' of ' + steps.length + ' done';
@@ -408,6 +510,10 @@
     var btn = $('hwidReset'), status = $('deviceStatus'), hint = $('hwidHint'), info = $('deviceInfo');
     if (!btn) return;
     if (info) info.hidden = !(ent && ent.hwid_bound_at);
+    var linked = !!(ent && ent.hwid_bound_at);
+    if ($('deviceEmpty')) $('deviceEmpty').hidden = !ent || linked;
+    var acts = btn.closest('.device__actions');
+    if (acts) acts.hidden = !linked;
     if ($('tileDevice')) $('tileDevice').textContent = ent && ent.hwid_bound_at ? 'Linked' : 'Not linked';
     clearInterval(hwidTimer);
     btn.classList.remove('is-confirm');
@@ -420,7 +526,7 @@
     }
     status.innerHTML = ent.hwid_bound_at
       ? 'Locked to <b>one PC</b> since ' + formatDate(ent.hwid_bound_at) + '.'
-      : 'No PC linked yet. The first PC you open Lithium on gets linked.';
+      : 'No PC linked yet. It takes three steps:';
     function tick() {
       var next = ent.hwid_reset_at ? new Date(ent.hwid_reset_at).getTime() + HWID_COOLDOWN_MS : 0;
       var wait = next - Date.now();
