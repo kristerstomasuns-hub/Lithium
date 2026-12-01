@@ -18,11 +18,21 @@
     return;
   }
 
-  const script = document.createElement("script");
-  script.src = BASE + "/vs/loader.js";
-  script.onload = boot;
-  script.onerror = () => console.warn("[Lithium] Monaco didn't load; using the basic editor.");
-  document.head.append(script);
+  const LUAPARSE = "https://cdn.jsdelivr.net/npm/luaparse@0.3.1/luaparse.js";
+
+  function load(src, ok, bad) {
+    const el = document.createElement("script");
+    el.src = src;
+    el.onload = ok;
+    el.onerror = bad;
+    document.head.append(el);
+  }
+
+  // luaparse first: loaded after Monaco's AMD loader it would register as a module instead of window.luaparse
+  load(LUAPARSE, startMonaco, startMonaco);
+  function startMonaco() {
+    load(BASE + "/vs/loader.js", boot, () => console.warn("[Lithium] Monaco didn't load; using the basic editor."));
+  }
 
   function boot() {
     /* Workers come from the CDN: start them through a same-origin blob. */
@@ -42,44 +52,52 @@
   }
 
   function mount(monaco) {
+    registerLuau(monaco);
+
     monaco.editor.defineTheme("lithium", {
       base: "vs-dark",
       inherit: true,
       rules: [
-        { token: "comment", foreground: "5a5a5a", fontStyle: "italic" },
-        { token: "string", foreground: "a8a8a8" },
-        { token: "number", foreground: "d0d0d0" },
-        { token: "keyword", foreground: "ffffff" },
-        { token: "identifier", foreground: "dcdcdc" },
-        { token: "delimiter", foreground: "8a8a8a" },
+        { token: "comment", foreground: "6A9955", fontStyle: "italic" },
+        { token: "string", foreground: "CE9178" },
+        { token: "string.escape", foreground: "D7BA7D" },
+        { token: "number", foreground: "B5CEA8" },
+        { token: "keyword", foreground: "569CD6" },
+        { token: "keyword.control", foreground: "C586C0" },
+        { token: "constant", foreground: "569CD6" },
+        { token: "global", foreground: "4EC9B0" },
+        { token: "function", foreground: "DCDCAA" },
+        { token: "property", foreground: "9CDCFE" },
+        { token: "identifier", foreground: "9CDCFE" },
+        { token: "operator", foreground: "D4D4D4" },
+        { token: "delimiter", foreground: "D4D4D4" },
       ],
       colors: {
         "editor.background": "#000000",
-        "editor.foreground": "#e9e9e9",
+        "editor.foreground": "#D4D4D4",
         "editorLineNumber.foreground": "#4a4a4a",
-        "editorLineNumber.activeForeground": "#a0a0a0",
+        "editorLineNumber.activeForeground": "#c6c6c6",
         "editorGutter.background": "#050505",
-        "editor.lineHighlightBackground": "#0a0a0a",
+        "editor.lineHighlightBackground": "#0d0d0d",
         "editor.lineHighlightBorder": "#00000000",
-        "editor.selectionBackground": "#ffffff2e",
-        "editor.inactiveSelectionBackground": "#ffffff1a",
-        "editorCursor.foreground": "#ffffff",
-        "editorIndentGuide.background1": "#151515",
-        "editorIndentGuide.activeBackground1": "#2a2a2a",
-        "editorWidget.background": "#0a0a0a",
-        "editorWidget.border": "#1a1a1a",
-        "editorSuggestWidget.background": "#0a0a0a",
-        "editorSuggestWidget.border": "#1a1a1a",
-        "editorSuggestWidget.selectedBackground": "#1a1a1a",
+        "editor.selectionBackground": "#264F78",
+        "editor.inactiveSelectionBackground": "#3A3D41",
+        "editorCursor.foreground": "#AEAFAD",
+        "editorIndentGuide.background1": "#1a1a1a",
+        "editorIndentGuide.activeBackground1": "#333333",
+        "editorWidget.background": "#0f0f0f",
+        "editorWidget.border": "#222222",
+        "editorHoverWidget.background": "#0f0f0f",
+        "editorHoverWidget.border": "#2a2a2a",
+        "editorSuggestWidget.background": "#0f0f0f",
+        "editorSuggestWidget.border": "#222222",
+        "editorSuggestWidget.selectedBackground": "#04395E",
+        "editorError.foreground": "#F14C4C",
+        "editorWarning.foreground": "#CCA700",
         "scrollbarSlider.background": "#ffffff14",
         "scrollbarSlider.hoverBackground": "#ffffff24",
         "scrollbarSlider.activeBackground": "#ffffff30",
         "minimap.background": "#000000",
-        "editorBracketHighlight.foreground1": "#9a9a9a",
-        "editorBracketHighlight.foreground2": "#9a9a9a",
-        "editorBracketHighlight.foreground3": "#9a9a9a",
-        "editorBracketMatch.background": "#ffffff14",
-        "editorBracketMatch.border": "#ffffff30",
       },
     });
 
@@ -92,7 +110,7 @@
     const fontSize = parseFloat(cssVar("--editor-font-size", "12.5px")) || 12.5;
     const editor = monaco.editor.create(host, {
       value: codeEl.value,
-      language: "lua",
+      language: "luau",
       theme: "lithium",
       automaticLayout: true,
       fontFamily: cssVar("--editor-font-family", '"JetBrains Mono", Consolas, monospace'),
@@ -110,13 +128,15 @@
       lineNumbersMinChars: 3,
       glyphMargin: false,
       folding: true,
-      bracketPairColorization: { enabled: false },
+      bracketPairColorization: { enabled: true },
       guides: { indentation: true },
       overviewRulerLanes: 0,
       hideCursorInOverviewRuler: true,
       scrollbar: { verticalScrollbarSize: 8, horizontalScrollbarSize: 8, useShadows: false, alwaysConsumeMouseWheel: false },
       fixedOverflowWidgets: true,
       contextmenu: false,
+      renderValidationDecorations: "on",
+      quickSuggestions: { other: true, comments: false, strings: false },
     });
 
     /* textarea.value  ->  Monaco (tab switches, opening files, clearing) */
@@ -168,6 +188,111 @@
       });
     }).observe(document.documentElement, { attributes: true, attributeFilter: ["style"] });
 
+    /* Syntax errors: red squiggles + hover message, like in VS Code */
+    let lintTimer = 0;
+    function lint() {
+      const model = editor.getModel();
+      if (!model) return;
+      const markers = [];
+      if (window.luaparse) {
+        try {
+          window.luaparse.parse(toLua53(model.getValue()), { luaVersion: "5.3", comments: false, locations: false, scope: false });
+        } catch (e) {
+          if (typeof e.index === "number") {
+            const start = model.getPositionAt(e.index);
+            const word = model.getWordAtPosition(start);
+            markers.push({
+              severity: monaco.MarkerSeverity.Error,
+              message: String(e.message || "Syntax error").replace(/^\[\d+:\d+\]\s*/, ""),
+              startLineNumber: start.lineNumber,
+              startColumn: start.column,
+              endLineNumber: start.lineNumber,
+              endColumn: word ? word.endColumn : start.column + 1,
+              source: "Lua",
+            });
+          }
+        }
+      }
+      monaco.editor.setModelMarkers(model, "lua", markers);
+    }
+    editor.onDidChangeModelContent(() => { clearTimeout(lintTimer); lintTimer = setTimeout(lint, 250); });
+    lint();
+
     window.lithiumMonaco = editor;
+  }
+
+  /* Luau extras (continue, +=, ...) rewritten in place to Lua 5.3 the parser
+     understands. Same length, so error positions still line up. */
+  function toLua53(src) {
+    return src
+      .replace(/\bcontinue\b/g, "goto con")
+      .replace(/\.\.=/g, "  =")
+      .replace(/([+\-*/%^])=/g, " =");
+  }
+
+  /* Lua / Luau colouring: keywords, control flow, Roblox globals, calls, properties */
+  function registerLuau(monaco) {
+    monaco.languages.register({ id: "luau" });
+    monaco.languages.setLanguageConfiguration("luau", {
+      comments: { lineComment: "--", blockComment: ["--[[", "]]"] },
+      brackets: [["{", "}"], ["[", "]"], ["(", ")"]],
+      autoClosingPairs: [
+        { open: "{", close: "}" }, { open: "[", close: "]" }, { open: "(", close: ")" },
+        { open: '"', close: '"', notIn: ["string"] }, { open: "'", close: "'", notIn: ["string"] },
+      ],
+      surroundingPairs: [{ open: "{", close: "}" }, { open: "[", close: "]" }, { open: "(", close: ")" }, { open: '"', close: '"' }, { open: "'", close: "'" }],
+      indentationRules: {
+        increaseIndentPattern: /^\s*((\b(else|function|then|do|repeat)\b((?!\b(end|until)\b).)*)|(\{\s*))$/,
+        decreaseIndentPattern: /^\s*((\b(elseif|else|end|until)\b)|(\})|(\)))/,
+      },
+    });
+    monaco.languages.setMonarchTokensProvider("luau", {
+      defaultToken: "",
+      keywords: ["and", "break", "do", "else", "elseif", "end", "for", "function", "goto", "if", "in", "local", "not", "or", "repeat", "return", "then", "until", "while", "continue", "export", "type"],
+      control: ["if", "then", "else", "elseif", "end", "for", "while", "do", "repeat", "until", "return", "break", "continue", "in"],
+      constants: ["true", "false", "nil", "self"],
+      globals: ["game", "workspace", "script", "shared", "_G", "Instance", "Enum", "Vector2", "Vector3", "CFrame", "Color3", "UDim", "UDim2", "BrickColor", "Ray", "TweenInfo", "task", "math", "table", "string", "coroutine", "os", "debug", "utf8", "bit32", "buffer", "Drawing", "getgenv", "getrenv", "getgc", "hookfunction", "hookmetamethod", "loadstring", "request", "syn", "fluxus", "identifyexecutor"],
+      builtins: ["print", "warn", "error", "assert", "pcall", "xpcall", "require", "select", "type", "typeof", "tostring", "tonumber", "pairs", "ipairs", "next", "rawget", "rawset", "rawequal", "setmetatable", "getmetatable", "unpack", "wait", "spawn", "delay", "tick"],
+      symbols: /[=><!~?:&|+\-*\/\^%#.]+/,
+      tokenizer: {
+        root: [
+          [/--\[(=*)\[/, { token: "comment", next: "@blockComment.$1" }],
+          [/--.*$/, "comment"],
+          [/\[(=*)\[/, { token: "string", next: "@longString.$1" }],
+          [/"/, { token: "string", next: "@dstring" }],
+          [/'/, { token: "string", next: "@sstring" }],
+          [/`/, { token: "string", next: "@bstring" }],
+          [/0[xX][0-9a-fA-F_]+/, "number"],
+          [/0[bB][01_]+/, "number"],
+          [/\d[\d_]*(\.\d+)?([eE][+-]?\d+)?/, "number"],
+          [/(\.|:)([a-zA-Z_]\w*)(?=\s*[\(\{"'])/, ["delimiter", "function"]],
+          [/(\.|:)([a-zA-Z_]\w*)/, ["delimiter", "property"]],
+          [/[a-zA-Z_]\w*(?=\s*[\(\{"'])/, {
+            cases: { "@control": "keyword.control", "@keywords": "keyword", "@globals": "global", "@default": "function" },
+          }],
+          [/[a-zA-Z_]\w*/, {
+            cases: {
+              "@constants": "constant", "@control": "keyword.control", "@keywords": "keyword",
+              "@globals": "global", "@builtins": "function", "@default": "identifier",
+            },
+          }],
+          [/[{}()\[\]]/, "@brackets"],
+          [/@symbols/, "operator"],
+          [/[;,]/, "delimiter"],
+          [/\s+/, ""],
+        ],
+        blockComment: [
+          [/\](=*)\]/, { cases: { "$1==$S2": { token: "comment", next: "@pop" }, "@default": "comment" } }],
+          [/./, "comment"],
+        ],
+        longString: [
+          [/\](=*)\]/, { cases: { "$1==$S2": { token: "string", next: "@pop" }, "@default": "string" } }],
+          [/./, "string"],
+        ],
+        dstring: [[/\\./, "string.escape"], [/"/, { token: "string", next: "@pop" }], [/[^\\"]+/, "string"]],
+        sstring: [[/\\./, "string.escape"], [/'/, { token: "string", next: "@pop" }], [/[^\\']+/, "string"]],
+        bstring: [[/\\./, "string.escape"], [/`/, { token: "string", next: "@pop" }], [/\{[^}]*\}/, "identifier"], [/[^\\`{]+/, "string"]],
+      },
+    });
   }
 })();
