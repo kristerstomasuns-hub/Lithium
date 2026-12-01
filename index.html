@@ -798,6 +798,9 @@ html[data-theme="light"] #compatPanel.compat,html[data-theme="light"] #compatCat
   #compatCats:not(.is-open) .cat:nth-child(n+3){display:none}
 }
 @media (max-width:640px){#compatCats:not(.is-open) .cat:nth-child(n+2){display:none}}
+#compatPanel #compatLink{display:inline-flex;align-items:center;gap:6px;min-height:0;padding:0 0 3px;border:0!important;border-radius:0;background:none!important;box-shadow:none!important;font-size:14px;font-weight:500;color:var(--text);text-decoration:none;border-bottom:1px solid var(--line-2)!important;transition:border-color .2s,color .2s}
+#compatPanel #compatLink:hover{border-bottom-color:var(--text)!important}
+#compatPanel #compatLink[hidden]{display:none}
 </style>
 <link rel="stylesheet" href="lithium-theme.css?v=202612010015">
 </head>
