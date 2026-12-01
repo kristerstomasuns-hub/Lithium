@@ -375,7 +375,7 @@
       { done: hasKey, title: 'Get a plan', text: 'Pick a plan and check out. Your key arrives in your Discord DMs.', href: '/#pricing', cta: 'See plans' },
       { done: !!active, title: 'Redeem your key', text: 'Paste it under Subscription → Redeem a key.', href: '#redeem', cta: 'Redeem', redeem: true },
       { done: !!(ent && ent.hwid_bound_at), title: 'Download Lithium', text: 'Get the Windows app from the Executor tab.', href: '#downloads', cta: 'Download', scroll: 'downloads' },
-      { done: !!(ent && ent.hwid_bound_at), title: 'Link your PC', text: 'Open Lithium and enter your key. It locks to that PC.' }
+      { done: !!(ent && ent.hwid_bound_at), title: 'Link your PC', text: 'Open Lithium and sign in with Discord. It locks to that PC.' }
     ];
     var done = steps.filter(function (s) { return s.done; }).length;
     showActivity(done === steps.length);
@@ -775,7 +775,7 @@
     if (!t) return;
     t.replaceChildren();
     var b = document.createElement('strong'); b.textContent = 'Free key activated. ';
-    t.append(b, 'You have 24 hours of Lithium. Your key is under Your keys below, ready to paste into the app.');
+    t.append(b, 'You have 24 hours of Lithium. Open the app and sign in with Discord to start.');
     t.hidden = false;
     q.delete('claimed');
     history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
