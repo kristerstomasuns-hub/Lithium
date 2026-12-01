@@ -1,7 +1,10 @@
 <!doctype html>
 <html lang="en">
 <head>
-<style id="antiClickjack">html{display:none!important}</style><script>/* Refuse to run inside another site's frame (clickjacking). */if(self===top){var ac=document.getElementById("antiClickjack");ac.parentNode.removeChild(ac);}else{top.location=self.location;}</script>
+<style id="antiClickjack">html{display:none!important}.app__logo--icon{background:none!important;border:0!important;overflow:hidden;border-radius:12px}
+.app__logo--icon img{display:block;width:52px;height:52px}
+#hwidReset[disabled]{opacity:.5;cursor:default}
+</style><script>/* Refuse to run inside another site's frame (clickjacking). */if(self===top){var ac=document.getElementById("antiClickjack");ac.parentNode.removeChild(ac);}else{top.location=self.location;}</script>
 
 <script>try{if(localStorage.getItem("lithium-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <meta charset="utf-8">
@@ -751,7 +754,7 @@ html[data-theme="light"] .dcard.redeem .redeem__input{background:#fff}
           <p class="dpanel__sub">Download Lithium and manage the PC your plan is linked to.</p>
           <section class="dcard app" id="downloads" aria-labelledby="appTitle">
             <div class="app__top">
-              <span class="app__logo"><img src="images/lithium-bolt.svg" alt="" width="22" height="30"></span>
+              <span class="app__logo app__logo--icon"><img src="images/lithium-app-icon.png" alt="" width="52" height="52"></span>
               <div class="app__name">
                 <h2 id="appTitle" class="dcard__title">Lithium for Windows</h2>
                 <p class="app__status" id="statusCard"><span class="dot dot--off" id="statusDot" hidden></span><b id="statusValue">Checking…</b> <span id="statusSub"></span></p>
@@ -777,7 +780,7 @@ html[data-theme="light"] .dcard.redeem .redeem__input{background:#fff}
               <div><dt>Next reset</dt><dd id="devNext">—</dd></div>
             </dl>
             <div class="device__actions">
-              <button class="btn btn--ghost btn--sm" id="hwidReset" type="button" disabled>Reset HWID</button>
+              <button class="btn btn--primary btn--sm" id="hwidReset" type="button" disabled>Reset HWID</button>
               <span class="device__hint" id="hwidHint">You can reset once every 3 days.</span>
             </div>
             <p class="redeem__msg" id="deviceMsg" role="status" aria-live="polite" hidden></p>
