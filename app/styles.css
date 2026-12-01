@@ -2077,3 +2077,11 @@ button.sb-item:hover {
 .boot{background:#000!important}
 .boot__bar span{background:#fff!important;box-shadow:none!important}
 @media (max-width:760px){html,body{overflow-x:hidden}}
+
+/* Instance state lives in the status bar, next to Home. */
+.statusbar .instance-pill {
+  height: 19px;
+  padding: 0 7px;
+  font-size: inherit;
+  color: var(--text-mute);
+}
