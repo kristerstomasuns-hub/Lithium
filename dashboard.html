@@ -918,6 +918,9 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
             .stnote-field{display:block;margin-bottom:14px}
             .stnote-field span{display:block;font-size:12.5px;color:var(--muted);margin-bottom:7px}
             .stnote-field input{width:100%;max-width:380px;padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:#0b0b0b;color:var(--text);font:400 14px var(--font)}
+            .stsave{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:11px 28px;margin:4px 0 8px;border:0;border-radius:9px;background:#fff;color:#0b0b0c;font:600 14px var(--font);cursor:pointer;transition:opacity .15s}
+            .stsave:hover{opacity:.9}
+            .stsave:disabled{opacity:.45;cursor:default}
             .stmsg{margin:2px 0 0;font-size:13px;color:var(--green)}
           </style>
           <section class="dcard">
@@ -930,6 +933,7 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
               <button class="stbtn" type="button" data-status="down"><span class="stdot" data-s="down"></span> Down</button>
             </div>
             <label class="stnote-field"><span>Optional note (shown next to the status)</span><input type="text" id="stNoteInput" maxlength="140" placeholder="e.g. back in ~30 min"></label>
+            <button class="stsave" type="button" id="stSave">Save</button>
             <p class="stmsg" id="stMsg" hidden></p>
           </section>
         </div>
@@ -1071,42 +1075,52 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
   var LABELS = { working: 'Working · Undetected', updating: 'Updating', down: 'Down' };
   var tabBtn = document.getElementById('panelTab');
 
-  function render(st) {
+  var selected = 'working';
+
+  function highlight(state) {
+    [].forEach.call(document.querySelectorAll('#stBtns .stbtn'), function (b) {
+      b.setAttribute('aria-pressed', b.dataset.status === state ? 'true' : 'false');
+    });
+  }
+
+  function renderLive(st) {
     var dot = document.getElementById('stDot'), lab = document.getElementById('stLabel'), note = document.getElementById('stNote');
     if (dot) dot.setAttribute('data-s', st.state || '');
     if (lab) lab.textContent = LABELS[st.state] || '—';
     if (note) note.textContent = st.note ? ('· ' + st.note) : '';
-    [].forEach.call(document.querySelectorAll('#stBtns .stbtn'), function (b) {
-      b.setAttribute('aria-pressed', b.dataset.status === st.state ? 'true' : 'false');
-    });
+    selected = st.state || 'working';
+    highlight(selected);
     var ni = document.getElementById('stNoteInput');
     if (ni && document.activeElement !== ni) ni.value = st.note || '';
   }
 
   function loadStatus() {
-    fetch(FN).then(function (r) { return r.json(); }).then(render).catch(function () {});
+    fetch(FN).then(function (r) { return r.json(); }).then(renderLive).catch(function () {});
   }
 
   function enable(auth) {
     if (!auth || !auth.profile || auth.profile.id !== ADMIN) return;
     if (tabBtn) tabBtn.hidden = false;
     loadStatus();
+    /* Pick a state (no save yet) */
     [].forEach.call(document.querySelectorAll('#stBtns .stbtn'), function (b) {
-      b.addEventListener('click', function () {
-        var state = b.dataset.status;
-        var note = (document.getElementById('stNoteInput').value || '').slice(0, 140);
-        var msg = document.getElementById('stMsg');
-        b.disabled = true;
-        auth.client.functions.invoke('site-status', { body: { state: state, note: note } }).then(function (res) {
-          b.disabled = false;
-          var err = res.error || (res.data && res.data.error);
-          if (err) { if (msg) { msg.hidden = false; msg.style.color = '#f87171'; msg.textContent = 'Could not update — try again.'; } return; }
-          render({ state: state, note: note });
-          if (msg) { msg.hidden = false; msg.style.color = 'var(--green)'; msg.textContent = 'Status updated.'; setTimeout(function () { msg.hidden = true; }, 2500); }
-        }).catch(function () {
-          b.disabled = false;
-          if (msg) { msg.hidden = false; msg.style.color = '#f87171'; msg.textContent = 'Could not update — try again.'; }
-        });
+      b.addEventListener('click', function () { selected = b.dataset.status; highlight(selected); });
+    });
+    /* Save commits the picked state + note */
+    var saveBtn = document.getElementById('stSave');
+    if (saveBtn) saveBtn.addEventListener('click', function () {
+      var note = (document.getElementById('stNoteInput').value || '').slice(0, 140);
+      var msg = document.getElementById('stMsg');
+      saveBtn.disabled = true;
+      auth.client.functions.invoke('site-status', { body: { state: selected, note: note } }).then(function (res) {
+        saveBtn.disabled = false;
+        var err = res.error || (res.data && res.data.error);
+        if (err) { if (msg) { msg.hidden = false; msg.style.color = '#f87171'; msg.textContent = 'Could not save — try again.'; } return; }
+        renderLive({ state: selected, note: note });
+        if (msg) { msg.hidden = false; msg.style.color = 'var(--green)'; msg.textContent = 'Saved.'; setTimeout(function () { msg.hidden = true; }, 2500); }
+      }).catch(function () {
+        saveBtn.disabled = false;
+        if (msg) { msg.hidden = false; msg.style.color = '#f87171'; msg.textContent = 'Could not save — try again.'; }
       });
     });
   }
