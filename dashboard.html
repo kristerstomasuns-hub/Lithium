@@ -651,6 +651,8 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
 .device__actions[hidden]{display:none!important}
 .help__docs{display:inline-flex;align-items:center;gap:7px}
 .help__docs svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.buy__key{font-family:var(--mono);font-size:12.5px;color:var(--text);overflow-wrap:anywhere}
+#buyCard .buy__change[hidden],#buyCard .buy__fine[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -934,6 +936,7 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
     document.body.classList.remove('buy-open');
     var u = new URL(location.href);
     u.searchParams.delete('plan');
+    u.searchParams.delete('purchased');
     history.replaceState(null, '', u.pathname + u.search + u.hash);
   }
   window.lithiumCloseBuy = closeBuy;
@@ -1012,7 +1015,7 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
 <script src="lithium-bg.js?v=202612010105" defer></script>
 <script src="status-data.js?v=202612010400" defer></script>
 <script src="changelog-data.js?v=202611301840" defer></script>
-<script src="account.js?v=202612010350" defer></script>
+<script src="account.js?v=202612010418" defer></script>
 
 <script>
 /* Downloads are paused: buttons stay visible but just say "Coming soon". */
