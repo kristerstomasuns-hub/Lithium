@@ -652,6 +652,20 @@
     });
   }
 
+  /* Back from the free-key page: key is already active */
+  (function () {
+    var q = new URLSearchParams(location.search);
+    if (q.get('claimed') !== 'free') return;
+    var t = $('thanksMsg');
+    if (!t) return;
+    t.replaceChildren();
+    var b = document.createElement('strong'); b.textContent = 'Free key activated. ';
+    t.append(b, 'You have 24 hours of Lithium. Your key is under Your keys below, ready to paste into the app.');
+    t.hidden = false;
+    q.delete('claimed');
+    history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
+  })();
+
   /* Back from checkout */
   (function () {
     var bought = (new URLSearchParams(location.search).get('purchased') || '').toLowerCase();
