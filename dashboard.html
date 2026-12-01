@@ -870,7 +870,7 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
             </div>
             <dl class="rows">
               <div><dt>Discord ID</dt><dd><code data-user="id" class="skel">000000000000000000</code><button class="copy copy--icon" type="button" id="copyId" aria-label="Copy Discord ID" title="Copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button></dd></div>
-              <div><dt>Email</dt><dd data-user="email">—</dd></div>
+              <div><dt>Email</dt><dd><span data-user="email">—</span><button class="copy copy--icon" type="button" id="copyEmail" aria-label="Copy email" title="Copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button></dd></div>
               <div><dt>Joined</dt><dd data-user="created">—</dd></div>
               <div><dt>Last sign-in</dt><dd data-user="lastSignIn">—</dd></div>
             </dl>
@@ -938,16 +938,27 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
   document.querySelectorAll('[data-buy-close]').forEach(function (el) { el.addEventListener('click', closeBuy); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeBuy(); });
   /* Copy Discord ID */
-  var copy = document.getElementById('copyId');
-  copy.addEventListener('click', function () {
-    var el = document.querySelector('code[data-user="id"]');
-    if (!el || el.classList.contains('skel') || !navigator.clipboard) return;
-    navigator.clipboard.writeText(el.textContent).then(function () {
-      var COPY_ICON = copy.innerHTML;
-      copy.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
-      copy.classList.add('is-done'); copy.title = 'Copied';
-      setTimeout(function () { copy.innerHTML = COPY_ICON; copy.classList.remove('is-done'); copy.title = 'Copy'; }, 1500);
+  /* Copy buttons: Discord ID and the full (unmasked) email */
+  function copyButton(btn, getText) {
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var text = getText();
+      if (!text || !navigator.clipboard) return;
+      navigator.clipboard.writeText(text).then(function () {
+        var icon = btn.innerHTML;
+        btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+        btn.classList.add('is-done'); btn.title = 'Copied';
+        setTimeout(function () { btn.innerHTML = icon; btn.classList.remove('is-done'); btn.title = 'Copy'; }, 1500);
+      });
     });
+  }
+  copyButton(document.getElementById('copyId'), function () {
+    var el = document.querySelector('code[data-user="id"]');
+    return el && !el.classList.contains('skel') ? el.textContent : '';
+  });
+  copyButton(document.getElementById('copyEmail'), function () {
+    var a = window.lithiumAuth;
+    return a && a.profile && a.profile.email ? a.profile.email : '';
   });
 })();
 </script>
