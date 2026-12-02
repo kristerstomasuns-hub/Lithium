@@ -1,10 +1,10 @@
-﻿# Discord verification integration
+# Discord verification integration
 
 Deployed 2026-12-02 to the existing Lithium Supabase project `osavauxqnqfecpxahwgp` and website `lithium-exec.com`. Discord bot source is `Skarmy225/Ghost.lua`, branch `support-bot`.
 
 ## Remaining activation step
 
-Add `PROXYCHECK_API_KEY` in Supabase > Edge Functions > Secrets. Obtain a free key from https://proxycheck.io/ (1,000 daily checks). Never commit it or put it in Discord messages. Current readiness returns only `proxycheck_key` missing. Verification remains disabled; the existing selected verified role is preserved. After adding the key, check readiness in Discord `/admin` > Functions > Verification, then test deliberately before enabling it for users or posting a panel.
+ProxyCheck key is configured and live readiness passes. Verification is now enabled with the selected verified role. A missing EXECUTE grant initially prevented every link from starting; migration 202612020003 grants only service_role access to start, claim and cleanup RPCs. Live bot-to-Edge challenge creation now returns HTTP 200; its isolated fixture was deleted. Database approval/replay tests now run as service_role and pass with rollback. A real member browser-to-role test is still required; no public panel was posted by the agent.
 
 ## Flow
 
