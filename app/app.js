@@ -235,10 +235,6 @@ end)
     termOutput.scrollTop = termOutput.scrollHeight;
   }
 
-  /* ------------------------------------------------------------------ *
-   * Notifications + live injection state
-   * ------------------------------------------------------------------ */
-
   const toastHost = $("#toasts");
   let injected = false;
   let robloxOpen = false;
@@ -989,7 +985,6 @@ end)
     railButtons.forEach((button) => button.classList.toggle("is-active", button === activeButton));
   }
 
-  /* Settings and the Script Hub take over the window — no sidebar, tabs or terminal. */
   function setImmersive(on) {
     $(".app").classList.toggle("is-immersive", on);
   }
@@ -1017,7 +1012,6 @@ end)
 
   $("#settings-back").addEventListener("click", () => activateTab(activeTabId));
 
-  /* Settings page: section nav + search */
   const settingsNavItems = $$(".settings-nav__item");
   const settingsPanels = $$(".settings-panel");
   const settingsCards = $$(".settings-card");
@@ -1200,10 +1194,6 @@ end)
     codeEl.dispatchEvent(new Event("input", { bubbles: true }));
   });
 
-  /* ------------------------------------------------------------------ *
-   * Execute — ships the active script to the injected module
-   * ------------------------------------------------------------------ */
-
   let executing = false;
 
   async function executeActiveScript() {
@@ -1211,7 +1201,6 @@ end)
       return;
     }
 
-    // Nothing executes until the module's TCP server is answering.
     const status = await refreshStatus(false);
     if (inTauri() && (!status || !status.injected)) {
       notify("Not injected", "err");
@@ -1369,7 +1358,6 @@ end)
   let hubRequest = 0;
   let hubQuery = "";
 
-  /* ScriptBlox is its own tab, next to Home and the open scripts. */
   function openHubTab() {
     const existing = tabs.find((tab) => tab.kind === "hub");
 

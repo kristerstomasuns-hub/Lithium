@@ -32,7 +32,6 @@
     msg.hidden = !html;
   }
 
-  /* ---------------- Plan + role status ---------------- */
   var lastEnt = null, entLoaded = false;
   var keyInfo = { unused: [], history: [], loaded: false };
 
@@ -395,7 +394,6 @@
     });
   }
 
-  /* ---------------- Your keys: unused + history ---------------- */
   function maskKey(key) {
     var parts = String(key).split('-');
     return parts.length === 5 ? 'LITH-•••••-•••••-•••••-' + parts[4] : key;
@@ -590,7 +588,7 @@
     }
     return q(true)
       .then(function (res) {
-        // Database not updated yet (no hwid_last_seen_at column): fall back quietly.
+
         if (res.error && /hwid_last_seen_at/.test(res.error.message || '')) return q(false);
         return res;
       })
@@ -643,8 +641,6 @@
 
   function keyComplete(key) { return /^LITH(-[A-Z0-9]{5}){4}$/.test(key); }
 
-  /* While typing: just uppercase. On paste / leaving the field: tidy into
-     LITH-XXXXX-XXXXX-XXXXX-XXXXX. The button enables as soon as it's valid. */
   function refresh() {
     button.disabled = !auth || !keyComplete(cleanKey(input.value));
   }
@@ -757,8 +753,6 @@
     history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
   })();
 
-  /* Back from checkout: find the new key, redeem it automatically, and show
-     the result in the same popup used for choosing a plan. */
   (function () {
     var bought = (new URLSearchParams(location.search).get('purchased') || '').toLowerCase();
     if (!PLANS_BUYABLE[bought]) return;

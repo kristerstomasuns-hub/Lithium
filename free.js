@@ -156,7 +156,7 @@
 
         var dest = String(r.url).trim();
         if (!/^https?:\/\//i.test(dest)) dest = 'https://' + dest.replace(/^\/+/, '');
-        // Work.ink's editor shows a numeric ID (work.ink/764534/name), but public links use it in base 62 (work.ink/3cTc/name).
+
         dest = dest.replace(/^(https?:\/\/(?:www\.)?work\.ink\/)(\d+)(\/)/i, function (_, a, num, c) {
           var abc = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ', n = Number(num), s = '';
           do { s = abc[n % 62] + s; n = Math.floor(n / 62); } while (n > 0);

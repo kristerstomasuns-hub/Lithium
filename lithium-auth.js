@@ -18,7 +18,6 @@
     return /^(free|starter|pro|lifetime)$/.test(plan) ? '?plan=' + plan : '';
   }
 
-  /* "Get free key" on the pricing page sends people to /login?plan=free. */
   function wantsFree() {
     return (new URLSearchParams(window.location.search).get('plan') || '').toLowerCase() === 'free';
   }
@@ -93,8 +92,7 @@
     client = window.supabase.createClient(config.url, config.publishableKey, {
       auth: {
         autoRefreshToken: true, persistSession: true, detectSessionInUrl: true,
-        /* No cross-tab lock: a frozen background tab (Opera/Chrome tab sleeping)
-           can hold the browser lock forever and leave every new page stuck. */
+
         lock: function (name, timeout, fn) { return fn(); }
       }
     });

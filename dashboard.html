@@ -1076,7 +1076,7 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
     if (!auth || !auth.profile || auth.profile.id !== ADMIN) return;
     if (tabBtn) tabBtn.hidden = false;
     loadStatus();
-    /* Pick a state (no save yet) */
+
     [].forEach.call(document.querySelectorAll('#stBtns .stbtn'), function (b) {
       b.addEventListener('click', function () { selected = b.dataset.status; highlight(selected); });
     });

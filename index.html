@@ -1305,7 +1305,6 @@ html[data-theme="light"] #compatPanel.compat,html[data-theme="light"] #compatCat
     title.appendChild(frag);
   }
 
-  /* Seamless marquee */
   var track = $('.marquee__track');
   if (track) Array.prototype.slice.call(track.children).forEach(function (n) { track.appendChild(n.cloneNode(true)); });
 
@@ -1357,7 +1356,6 @@ html[data-theme="light"] #compatPanel.compat,html[data-theme="light"] #compatCat
     });
   }
 
-  /* sUNC results */
   (function () {
     var panel = document.getElementById('compatPanel');
     if (!panel) return;
@@ -1472,7 +1470,6 @@ html[data-theme="light"] #compatPanel.compat,html[data-theme="light"] #compatCat
     });
   }
 
-  /* Nav: scrolled state, progress, scroll spy, sliding pill, preview tilt, steps line */
   var nav = $('#nav'), navLinks = $('#navLinks'), pill = $('#navPill'), progress = $('#progressBar');
   var heroInner = $('.hero__inner'), aurora = $('.aurora');
   var tilt = $('#previewTilt'), stepsEl = $('#steps'), stepsLine = $('#stepsLine');
