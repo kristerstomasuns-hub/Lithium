@@ -59,6 +59,11 @@ p.sub{margin:0 0 20px;color:var(--muted);text-align:center;font-size:14px}
     <button class="btn btn--discord" id="linkBtn" type="button">Link Discord</button>
   </div>
 
+  <div id="confirm" class="hide state">
+    <p class="msg">Verification checks your linked Discord account. When network protection is enabled, your connection IP is sent to proxycheck.io for VPN/proxy checks. A secure device cookie and pseudonymous associations help detect repeated accounts; associations are retained for 30 days. No purchase is required.</p>
+    <button class="btn btn--discord" id="confirmBtn" type="button">Verify and unlock server</button>
+  </div>
+
   <div id="result" class="hide state"></div>
 
   <p class="foot">Secured by your Lithium account · <a href="/privacy">Privacy</a> · <a href="https://discord.gg/projectlithium" rel="noopener">Need help?</a></p>
@@ -71,7 +76,7 @@ p.sub{margin:0 0 20px;color:var(--muted);text-align:center;font-size:14px}
   'use strict';
   var cfg = window.LITHIUM_SUPABASE_CONFIG || {};
   var FN = (cfg.url || '') + '/functions/v1/verify-complete';
-  var client = null;
+  var client = null, accepted = false, pollTimer = null, inFlight = false, waitUntil = 0;
   var $ = function (id) { return document.getElementById(id); };
   var KEY = 'lithium_verify_challenge';
 
@@ -83,7 +88,7 @@ p.sub{margin:0 0 20px;color:var(--muted);text-align:center;font-size:14px}
     }
   })();
 
-  function show(id) { ['loading', 'signin', 'linkbox', 'result'].forEach(function (s) { $(s).classList.toggle('hide', s !== id); }); }
+  function show(id) { ['loading', 'signin', 'linkbox', 'confirm', 'result'].forEach(function (s) { $(s).classList.toggle('hide', s !== id); }); }
 
   function result(kind, title, msg) {
     var icon = kind === 'ok' ? '✓' : kind === 'warn' ? '!' : '✕';
@@ -95,36 +100,54 @@ p.sub{margin:0 0 20px;color:var(--muted);text-align:center;font-size:14px}
   function clearChallenge() { try { sessionStorage.removeItem(KEY); } catch (e) {} }
 
   function handleOutcome(data) {
+    clearTimeout(pollTimer);
     switch (data && data.status) {
       case 'needs_link': show('linkbox'); break;
-      case 'wrong_account': result('bad', 'Wrong Discord account', 'This link was issued to a different Discord account. Sign in with the Lithium account linked to the Discord you are verifying.'); clearChallenge(); break;
-      case 'expired': result('bad', 'Link expired', 'This verification link has expired or was already used. Go back to Discord and press Verify again.'); clearChallenge(); break;
-      case 'review': result('warn', 'Needs a quick review', 'Your account was received but needs a short manual review. Please reach out in our Discord if the role does not arrive.'); clearChallenge(); break;
-      case 'blocked': result('bad', 'Could not verify', 'We could not confirm your network (VPN / proxy / Tor is not allowed). Turn it off and try again, or contact support.'); clearChallenge(); break;
-      case 'approved': result('ok', 'Verified!', 'Your role will be added in Discord within about 15 seconds. You can close this page.'); clearChallenge(); break;
-      default: result('bad', 'Something went wrong', 'Please try again from Discord, or contact support if it keeps happening.');
+      case 'wrong_account': result('bad', 'Wrong Discord account', 'Sign in with the Lithium account linked to the Discord account this link was issued to.'); clearChallenge(); break;
+      case 'expired': result('bad', 'Link expired', 'Start again using Verify with Lithium in Discord.'); clearChallenge(); break;
+      case 'review': result('warn', 'Review needed', 'Your account needs a staff review. Contact server staff for help; access has not been granted.'); clearChallenge(); break;
+      case 'blocked': result('bad', 'Verification stopped', 'A security check did not pass. Turn off any VPN or proxy and try a new link, or contact server staff.'); clearChallenge(); break;
+      case 'verified': result('ok', 'Verified!', 'Your verified role has been added in Discord. You can close this page.'); clearChallenge(); break;
+      case 'approved':
+      case 'pending_role':
+        result('warn', 'Checks passed', 'Waiting for Lithium to add your Discord role. Keep this page open.');
+        if (Date.now() < waitUntil) pollTimer = setTimeout(function () { complete('status'); }, 3000);
+        else result('warn', 'Still waiting', 'Role assignment has not been confirmed. Check Discord or contact staff; do not assume verification succeeded.');
+        break;
+      case 'cookie_check': pollTimer = setTimeout(function () { complete('complete', true); }, 250); break;
+      case 'cookies_required': result('warn', 'Browser check unavailable', 'Your browser could not retain the secure verification cookie. Try another browser or contact staff. No access was granted.'); break;
+      case 'disabled': result('warn', 'Not available yet', 'Server verification is currently disabled. Please try again later.'); break;
+      case 'awaiting_confirmation': accepted = false; show('confirm'); break;
+      case 'rate_limited': result('warn', 'Please wait', 'Too many verification attempts. Wait a little, then reload this page to retry.'); break;
+      default: result('warn', 'Check unavailable', 'A required check could not be completed. Reload to retry, or contact staff. No access was granted.');
     }
   }
 
-  async function complete() {
+  async function complete(action, cookieProbe) {
+    action = action || 'complete';
+    if (inFlight) return;
     var challenge;
     try { challenge = sessionStorage.getItem(KEY); } catch (e) {}
-    if (!challenge) { result('bad', 'No verification in progress', 'Open the Verify button in the Discord server to start.'); return; }
-    var sess = (await client.auth.getSession()).data.session;
+    if (!challenge) { result('bad', 'No verification in progress', 'Use Verify with Lithium in the Discord server to start.'); return; }
+    var sessionResult = await client.auth.getSession();
+    var sess = sessionResult.data.session;
     if (!sess) { show('signin'); return; }
     var hasDiscord = (sess.user.identities || []).some(function (i) { return i.provider === 'discord'; });
     if (!hasDiscord) { show('linkbox'); return; }
-    show('loading');
+    if (!accepted && action === 'complete') { show('confirm'); return; }
+    if (action !== 'status') show('loading');
+    inFlight = true;
     try {
       var res = await fetch(FN, {
-        method: 'POST', credentials: 'include',
+        method: 'POST', credentials: 'include', signal: AbortSignal.timeout(10000),
         headers: { 'Content-Type': 'application/json', apikey: cfg.publishableKey, Authorization: 'Bearer ' + sess.access_token },
-        body: JSON.stringify({ challenge: challenge })
+        body: JSON.stringify({ challenge: challenge, action: action, cookie_probe: cookieProbe === true })
       });
-      handleOutcome(await res.json());
-    } catch (e) {
-      result('bad', 'Connection problem', 'We could not reach the verification service. Please try again in a moment.');
-    }
+      var data = await res.json();
+      if (!res.ok && !['unavailable', 'rate_limited'].includes(data.status)) throw new Error('Verification unavailable');
+      handleOutcome(data);
+    } catch (e) { result('warn', 'Connection problem', 'We could not confirm verification. Reload to retry or contact staff.'); }
+    finally { inFlight = false; }
   }
 
   function boot() {
@@ -133,10 +156,12 @@ p.sub{margin:0 0 20px;color:var(--muted);text-align:center;font-size:14px}
       return;
     }
     client = window.supabase.createClient(cfg.url, cfg.publishableKey, {
-      auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true, lock: function (n, t, fn) { return fn(); } }
+      auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true,  }
     });
 
     var redirect = new URL('/verify.html', location.href).href;
+    $('confirmBtn').addEventListener('click', function () { accepted = true; waitUntil = Date.now() + 600000; complete(); });
+    window.addEventListener('pagehide', function () { clearTimeout(pollTimer); });
     $('discordBtn').addEventListener('click', function () {
       client.auth.signInWithOAuth({ provider: 'discord', options: { redirectTo: redirect } });
     });

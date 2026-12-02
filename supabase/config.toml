@@ -20,3 +20,12 @@ verify_jwt = false
 
 [functions.free-key]
 verify_jwt = true
+
+[functions.verification-bot]
+verify_jwt = false
+
+[functions.verify-complete]
+verify_jwt = false
+
+[functions.support-commerce]
+verify_jwt = false

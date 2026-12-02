@@ -1,25 +1,14 @@
-// support-commerce — public, always-fresh feed of the store's enabled
-// customer payment methods for the Discord support bot.
-//
-// Sources, in order:
-//   1. Komerza API  — used automatically when KOMERZA_API_KEY is set.
-//   2. MANUAL list  — owner-maintained fallback (edit + redeploy).
-// Any Komerza error falls back to MANUAL, so the feed is never blank or
-// fabricated. updated_at is current on every read, so it is never stale.
-//
-// To go live on the API: set the KOMERZA_API_KEY secret (and, if the
-// endpoint needs them, KOMERZA_STORE_ID / KOMERZA_METHODS_PATH). No code
-// change needed unless Komerza's response shape differs from the common
-// shapes handled below.
+// Public payment-method feed. Manual fallback is owner-confirmed, not a live processor check.
+// Automatic lookup requires a documented Komerza endpoint, store ID and private API key.
+// updated_at records feed generation; manual_confirmed_at records owner confirmation.
 
 const MANUAL: string[] = ["Credit/debit card", "PayPal"];
 
 const KEY = Deno.env.get("KOMERZA_API_KEY") ?? "";
 const BASE = (Deno.env.get("KOMERZA_API_BASE") ?? "https://api.komerza.com").replace(/\/+$/, "");
 const STORE = Deno.env.get("KOMERZA_STORE_ID") ?? "";
-// Path template; {storeId} is substituted. Default is a best guess — if it is
-// wrong the request simply fails and MANUAL is used, so nothing breaks.
-const PATH = Deno.env.get("KOMERZA_METHODS_PATH") ?? "/stores/{storeId}/payment-methods";
+// Explicit documented path template; {storeId} is substituted.
+const PATH = Deno.env.get("KOMERZA_METHODS_PATH") ?? "";
 
 const ALLOWED = /^[A-Za-z0-9 ()+.,/-]{1,60}$/;
 function clean(list: unknown[]): string[] {
@@ -35,7 +24,7 @@ function isEnabled(m: any): boolean {
   if (m == null || typeof m !== "object") return false;
   if (m.enabled === false || m.active === false) return false;
   if (typeof m.status === "string" && !/^(active|enabled|on|live)$/i.test(m.status)) return false;
-  return true;
+  return m.enabled === true || m.active === true || typeof m.status === "string" && /^(active|enabled|on|live)$/i.test(m.status);
 }
 function nameOf(m: any): string {
   if (typeof m === "string") return m;
@@ -43,10 +32,11 @@ function nameOf(m: any): string {
 }
 
 async function fromKomerza(): Promise<string[] | null> {
-  if (!KEY) return null;
+  if (!KEY || !PATH || !STORE || BASE !== "https://api.komerza.com" || !PATH.startsWith("/") || PATH.startsWith("//") || PATH.includes("..")) return null;
   try {
     const url = BASE + PATH.replace("{storeId}", encodeURIComponent(STORE));
     const r = await fetch(url, {
+      redirect: "error",
       headers: { Authorization: `Bearer ${KEY}`, Accept: "application/json" },
       signal: AbortSignal.timeout(5000),
     });
@@ -72,8 +62,8 @@ Deno.serve(async (req) => {
   }
   const live = await fromKomerza();
   const methods = live ?? clean(MANUAL);
-  const body = JSON.stringify({ schema: 1, updated_at: new Date().toISOString(), payment_methods: methods, source: live ? "komerza" : "manual" });
-  return new Response(body, {
+  const body = JSON.stringify({ schema: 1, updated_at: new Date().toISOString(), payment_methods: methods, source: live ? "komerza" : "manual", manual_confirmed_at: "2026-12-02", automation: live ? "connected" : KEY && PATH && STORE ? "unavailable" : "not_configured" });
+  return new Response(req.method === "HEAD" ? null : body, {
     headers: { "content-type": "application/json", "cache-control": "no-store", "access-control-allow-origin": "*" },
   });
 });
