@@ -1,4 +1,3 @@
-/* Lithium — executor UI logic (frontend only) */
 (() => {
   "use strict";
 
@@ -13,10 +12,6 @@
     }
     return window.__TAURI__.core.invoke(command, args);
   };
-
-  /* ------------------------------------------------------------------ *
-   * Settings (persisted on this machine)
-   * ------------------------------------------------------------------ */
 
   const SETTINGS_KEY = "lithium.settings";
 
@@ -46,8 +41,7 @@
         }
       });
     } catch (error) {
-      /* Unreadable or unavailable storage — keep the defaults. */
-    }
+          }
 
     return merged;
   }
@@ -56,8 +50,7 @@
     try {
       localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
     } catch (error) {
-      /* Storage can be unavailable — settings stay in memory. */
-    }
+          }
   }
 
   const EDITOR_FONTS = {
@@ -128,10 +121,6 @@
     applySettings();
     flashSaved("Defaults restored");
   });
-
-  /* ------------------------------------------------------------------ *
-   * Scripts
-   * ------------------------------------------------------------------ */
 
   const DEFAULT_SCRIPT = `-- Untitled 1 · Lithium executor
 print("Lithium")
@@ -234,10 +223,6 @@ end)
 `,
   };
 
-  /* ------------------------------------------------------------------ *
-   * Terminal
-   * ------------------------------------------------------------------ */
-
   const terminal = $("#terminal");
   const termOutput = $("#term-output");
   const termInput = $("#term-input");
@@ -298,8 +283,7 @@ end)
     timer = setTimeout(dismiss, 4200);
   }
 
-  /* The module's TCP port answers only while it is loaded in the client. */
-  async function refreshStatus(announce = false) {
+    async function refreshStatus(announce = false) {
     if (!inTauri()) {
       return null;
     }
@@ -427,10 +411,6 @@ end)
   log("Lithium v1.0.0", "term-line--ok");
   log('Type "help" for available commands.', "term-line--muted");
 
-  /* ------------------------------------------------------------------ *
-   * Instance + checklist
-   * ------------------------------------------------------------------ */
-
   const steps = $$(".step");
   const instanceDot = $("#instance-dot");
   const instanceLabel = $("#instance-label");
@@ -451,8 +431,7 @@ end)
     refreshStepCount();
   }
 
-  /* Finds the newest installed client version folder and fills in the path. */
-  async function detectRoblox(options = {}) {
+    async function detectRoblox(options = {}) {
     const manual = Boolean(options.manual);
     const pathInput = $("#game-path");
     const step = $("#step-game");
@@ -510,8 +489,7 @@ end)
 
   let launching = false;
 
-  /* Runs the injector that lives in %LOCALAPPDATA%\Lithium. */
-  async function launch() {
+    async function launch() {
     if (launching) {
       return;
     }
@@ -529,7 +507,7 @@ end)
     }
 
     try {
-      // The injector stays silent; its exit code tells us why it stopped.
+
       const result = await tauriInvoke("launch_injector");
       setInstance("Injecting…", "idle");
       setStepDone($("#step-instance"), false);
@@ -548,8 +526,6 @@ end)
         }
       }
 
-      // Code 0 (or a still-running injector) needs the module's TCP port to
-      // confirm the injection actually took effect.
       launchPolling = true;
       let ready = false;
       try {
@@ -644,11 +620,6 @@ end)
       log("Client path updated: " + event.currentTarget.value, "term-line--muted");
     }
   });
-
-  /* ------------------------------------------------------------------ *
-   * Disk-backed script folders
-   * `scripts\` feeds the Scripts list; `autoexec\` runs on inject.
-   * ------------------------------------------------------------------ */
 
   const scriptFiles = [];
 
@@ -817,10 +788,6 @@ end)
     }
   }
 
-  /* ------------------------------------------------------------------ *
-   * Tabs + editor
-   * ------------------------------------------------------------------ */
-
   const tabs = [
     { id: "home", title: "Home", kind: "home" },
     { id: "untitled-1", title: "Untitled 1", kind: "script", dirty: true, content: DEFAULT_SCRIPT },
@@ -900,8 +867,7 @@ end)
     return tabs.find((tab) => tab.id === activeTabId) || null;
   }
 
-  /* The Run button in the tab bar only applies to script tabs. */
-  function syncRunButton(tab) {
+    function syncRunButton(tab) {
     executeBtn.style.display = tab && tab.kind === "script" ? "" : "none";
   }
 
@@ -1294,10 +1260,6 @@ end)
 
   executeBtn.addEventListener("click", executeActiveScript);
 
-  /* ------------------------------------------------------------------ *
-   * Inject — opens the downloaded injector.exe
-   * ------------------------------------------------------------------ */
-
   const injectBtn = $("#inject-btn");
 
   injectBtn.addEventListener("click", async () => {
@@ -1308,10 +1270,6 @@ end)
       injectBtn.classList.remove("is-active");
     }
   });
-
-  /* ------------------------------------------------------------------ *
-   * Lithium files — created and kept current in %LOCALAPPDATA%\Lithium
-   * ------------------------------------------------------------------ */
 
   let appVersion = "1.0.0";
 
@@ -1339,7 +1297,6 @@ end)
     return icon;
   }
 
-  // The game client is swapped behind the scenes — never surface it in the UI.
   const HIDDEN_FILES = new Set(["robloxplayerbeta.dll"]);
 
   function isHiddenFile(name) {
@@ -1374,8 +1331,7 @@ end)
     });
   }
 
-  /* Creates the Lithium folder, downloads what is missing and applies updates. */
-  async function runBootstrap(startup) {
+    async function runBootstrap(startup) {
     if (!inTauri()) {
       log("  Browser preview — Lithium files are managed by the desktop build.", "term-line--muted");
       return null;
@@ -1405,10 +1361,6 @@ end)
     }
   }
 
-  /* ------------------------------------------------------------------ *
-   * Script Hub — ScriptBlox search
-   * ------------------------------------------------------------------ */
-
   const hubBtn = $("#hub-btn");
   const hubStatus = $("#hub-status");
   const hubResults = $("#hub-results");
@@ -1428,7 +1380,6 @@ end)
       activateTab("hub");
     }
 
-    // Give the tab something to show the first time it opens.
     if (!hubResults.childElementCount && !hubQuery) {
       hubQueryInput.value = "hub";
       hubSearch("hub");
@@ -1530,9 +1481,8 @@ end)
     return card;
   }
 
-  /* Runs a hub script in the game without opening a tab. */
-  async function executeHubScript(script, button) {
-    // Script Hub executes go through the same injected-module gate.
+    async function executeHubScript(script, button) {
+
     const status = await refreshStatus(false);
     if (inTauri() && (!status || !status.injected)) {
       notify("Not injected", "err");
@@ -1651,8 +1601,7 @@ end)
   $("#hub-search-btn").addEventListener("click", submitHubSearch);
   $("#hub-refresh").addEventListener("click", submitHubSearch);
 
-  /* Sidebar search */
-  $("#script-search").addEventListener("input", (event) => {
+    $("#script-search").addEventListener("input", (event) => {
     renderScriptLists(event.target.value);
   });
 
@@ -1663,20 +1612,13 @@ end)
     log("Explorer refreshed from scripts and autoexec folders.", "term-line--muted");
   });
 
-  /* Section collapse */
-  $$(".section-toggle").forEach((toggle) => {
+    $$(".section-toggle").forEach((toggle) => {
     toggle.addEventListener("click", () => {
       const section = toggle.closest(".section");
       const collapsed = section.classList.toggle("is-collapsed");
       toggle.setAttribute("aria-expanded", String(!collapsed));
     });
   });
-
-  /* Empty-state buttons are wired to the disk-backed folders above. */
-
-  /* ------------------------------------------------------------------ *
-   * Window controls (Tauri; no-op in a plain browser)
-   * ------------------------------------------------------------------ */
 
   const WINDOW_COMMANDS = {
     min: "minimize_window",
@@ -1698,8 +1640,7 @@ end)
     });
   });
 
-  /* Dragging is handled by the Rust side so it works with a frameless window. */
-  const titlebar = $(".titlebar");
+    const titlebar = $(".titlebar");
 
   let lastTitlePress = 0;
 
@@ -1729,17 +1670,9 @@ end)
     tauriInvoke("toggle_maximize").catch(() => {});
   });
 
-  /* ------------------------------------------------------------------ *
-   * Desktop app: suppress the WebView right-click menu
-   * ------------------------------------------------------------------ */
-
   document.addEventListener("contextmenu", (event) => {
     event.preventDefault();
   });
-
-  /* ------------------------------------------------------------------ *
-   * Keyboard shortcuts
-   * ------------------------------------------------------------------ */
 
   document.addEventListener("keydown", (event) => {
     const key = event.key.toLowerCase();
@@ -1765,17 +1698,13 @@ end)
     }
   });
 
-  /* ------------------------------------------------------------------ *
-   * Boot
-   * ------------------------------------------------------------------ */
-
   async function boot() {
     const screen = $("#boot-screen");
     const status = $("#boot-status");
     const started = Date.now();
 
     status.textContent = "Setting up Lithium…";
-    // A download should never keep the loading screen up — it carries on in background.
+
     await Promise.race([runBootstrap(true), sleep(15000)]);
 
     status.textContent = "Loading scripts…";
@@ -1783,7 +1712,7 @@ end)
 
     if (settings.detectRoblox) {
       status.textContent = "Scanning client installations…";
-      // Never let a stalled IPC call keep the loading screen up forever.
+
       await Promise.race([detectRoblox(), sleep(4000)]);
     } else {
       log("Client scan skipped (disabled in Settings).", "term-line--muted");
@@ -1811,8 +1740,6 @@ end)
   setInstance("No instances", "off");
   boot();
 
-  // Keep watching the update manifest and the game/injection state while
-  // Lithium stays open.
   if (inTauri()) {
     setInterval(() => runBootstrap(false), 10 * 60 * 1000);
     setInterval(() => refreshStatus(true), 3000);

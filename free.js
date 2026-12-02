@@ -1,5 +1,3 @@
-/* /free: two checkpoints (Work.ink, then LootLabs) → a 24-hour key.
-   The free-key edge function checks every step; this page just shows progress. */
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
@@ -8,11 +6,9 @@
   var wkToken = params.get('wk');
   var llNonce = params.get('ll');
 
-  /* Don't leave tokens in the address bar */
-  if ((wkToken || llNonce) && history.replaceState) history.replaceState(null, '', '/free');
+    if ((wkToken || llNonce) && history.replaceState) history.replaceState(null, '', '/free');
 
-  /* Back: go where they came from on this site, else the dashboard */
-  var back = $('fkBack');
+    var back = $('fkBack');
   if (back && document.referrer && new URL(document.referrer).origin === location.origin && !/\/free/.test(document.referrer)) back.href = document.referrer;
 
   function show(id) {
@@ -40,7 +36,7 @@
     return auth.client.functions.invoke('free-key', { body: body }).then(function (res) {
       if (res.error) {
         var status = res.error.context && res.error.context.status;
-        // Function not deployed yet (or blocked): treat as "not switched on".
+
         if (status === 404 || /Failed to send|not found/i.test(res.error.message || '')) {
           console.warn('[Lithium] free-key: the function isn’t deployed (or can’t be reached). Deploy it with Verify JWT on.', status || res.error.message);
           return { ok: false, offline: true };
@@ -157,7 +153,7 @@
     setSub(go, 'Opening…');
     call({ action: 'start', step: go.getAttribute('data-step') }).then(function (r) {
       if (r.ok && r.url) {
-        // Only ever leave for a full https link (a link saved without https:// would 404 on our own site).
+
         var dest = String(r.url).trim();
         if (!/^https?:\/\//i.test(dest)) dest = 'https://' + dest.replace(/^\/+/, '');
         // Work.ink's editor shows a numeric ID (work.ink/764534/name), but public links use it in base 62 (work.ink/3cTc/name).
@@ -189,7 +185,7 @@
         refresh();
         return;
       }
-      // Claimed (the server already activates it): go straight to the dashboard.
+
       btn.textContent = 'Opening dashboard…';
       location.replace('/dashboard?claimed=free&tab=plan');
     });
@@ -209,8 +205,7 @@
     verifyReturn().then(refresh, refresh);
   }
 
-  /* Never leave an empty box: if nothing has shown after 10 seconds, say so. */
-  setTimeout(function () {
+    setTimeout(function () {
     if (document.querySelector('.free-view.is-on') || !$('authMessage').hidden) return;
     say('This page didn’t finish loading. Reload it, and if that doesn’t help, sign out and back in.', 'error');
   }, 10000);
@@ -218,7 +213,7 @@
 
   function signedOut() {
     if (!wkToken && !llNonce) {
-      // Not signed in: use the normal sign-in page, which comes back here afterwards.
+
       window.location.replace('/login?plan=free');
       return;
     }

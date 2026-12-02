@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<style id="antiClickjack">html{display:none!important}</style><script>/* Refuse to run inside another site's frame (clickjacking). */if(self===top){var ac=document.getElementById("antiClickjack");ac.parentNode.removeChild(ac);}else{top.location=self.location;}</script>
+<style id="antiClickjack">html{display:none!important}</style><script>if(self===top){var ac=document.getElementById("antiClickjack");ac.parentNode.removeChild(ac);}else{top.location=self.location;}</script>
 
 <script>try{if(localStorage.getItem("lithium-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <meta charset="utf-8">
@@ -29,7 +29,6 @@ button{font:inherit;color:inherit}
 .glow{position:fixed;left:50%;top:-180px;z-index:-1;width:1100px;height:620px;translate:-50% 0;pointer-events:none;border-radius:50%;background:radial-gradient(ellipse,rgba(220,38,56,.06),rgba(235,37,57,.012) 45%,transparent 70%)}
 .container{width:min(1080px,calc(100% - 40px));margin:0 auto}
 
-/* top bar */
 .top{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);background:rgba(6,5,5,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .top__inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
 .brand{display:inline-flex;align-items:center;gap:10px}
@@ -46,7 +45,6 @@ button{font:inherit;color:inherit}
 .pill-btn:hover:not(:disabled){background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22)}
 .pill-btn:disabled{opacity:.5;cursor:default}
 
-/* avatar */
 .avatar{position:relative;flex:none;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:linear-gradient(135deg,#ed3a4c,#991926);color:#fff;font-weight:600}
 .avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
 .avatar.has-img img{opacity:1}
@@ -55,7 +53,6 @@ button{font:inherit;color:inherit}
 
 main{flex:1;padding:56px 0 72px}
 
-/* profile hero */
 .hero{display:flex;align-items:center;gap:26px;margin-bottom:30px}
 .hero__text{min-width:0}
 .hero__eyebrow{margin:0 0 6px;font-size:13px;color:var(--indigo);font-weight:500}
@@ -70,7 +67,6 @@ main{flex:1;padding:56px 0 72px}
 .notice[data-kind="error"]{border-color:rgba(251,191,36,.28);background:rgba(251,191,36,.06);color:#fde7b0}
 .notice[data-kind="success"]{display:none}
 
-/* cards */
 .grid{display:grid;gap:14px}
 .grid--3{grid-template-columns:repeat(3,1fr);margin-bottom:14px}
 .grid--2{grid-template-columns:1.25fr 1fr;margin-bottom:14px}
@@ -94,13 +90,13 @@ html[data-theme="light"] .role-tag--lifetime{--rc:#c2410c;--rc-bg:rgba(249,115,2
 [hidden]{display:none!important}
 .dot--warn{background:#fbbf24;box-shadow:0 0 5px rgba(251,191,36,.25)}
 .dot--bad{background:#f87171;box-shadow:0 0 5px rgba(248,113,113,.25)}
-/* time left */
+
 .tbar{margin-top:12px;height:6px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden}
 .tbar span{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#e54656,var(--violet-hi));transition:width 1.2s var(--ease)}
 .tbar.is-low span{background:linear-gradient(90deg,#d97706,#fbbf24)}
 .plan__extend{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:12.5px;color:var(--dim)}
 .plan__extend .mini-btn{margin-top:0}
-/* setup checklist */
+
 .setup{margin-bottom:14px}
 .setup__head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .setup__head h2{margin:0}
@@ -118,12 +114,12 @@ html[data-theme="light"] .role-tag--lifetime{--rc:#c2410c;--rc-bg:rgba(249,115,2
 .setup__step.is-done .setup__body b{color:var(--dim);text-decoration:line-through;text-decoration-color:rgba(160,152,150,.5)}
 .setup__body span{font-size:13px;color:var(--muted)}
 .setup__step .mini-btn{margin-top:0;flex:none}
-/* device details */
+
 .device__info{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line)}
 .device__info div{display:flex;flex-direction:column;gap:2px}
 .device__info dt{font-size:12px;color:var(--dim)}
 .device__info dd{margin:0;font-size:14px;font-weight:500}
-/* keys */
+
 .keys{margin-bottom:14px}
 .keys__label{margin:4px 0 10px;font-size:12.5px;color:var(--dim)}
 .keys__label span{margin-left:6px;color:var(--muted)}
@@ -139,7 +135,7 @@ html[data-theme="light"] .role-tag--lifetime{--rc:#c2410c;--rc-bg:rgba(249,115,2
 .keys__text small{grid-column:1/-1;font-size:12px;color:var(--dim)}
 .keys__acts{display:flex;align-items:center;gap:8px;flex:none}
 .keys__acts .mini-btn{margin-top:0}
-/* what's new */
+
 .news{margin-bottom:14px}
 .news__list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .news__item{display:flex;gap:14px;align-items:flex-start}
@@ -178,7 +174,6 @@ html[data-theme="light"] .mini-btn--ghost{background:#1b1716!important;color:#ff
 .redeem.is-flash{animation:redeemFlash 1.2s ease}
 @keyframes redeemFlash{0%,100%{border-color:var(--line)}30%{border-color:rgba(244,62,80,.7);box-shadow:0 0 0 4px rgba(244,62,80,.12)}}
 
-/* hierarchy: the plan matters most; icons without decorative tiles */
 .grid--stats{grid-template-columns:1.5fr 1fr 1fr}
 main[data-auth-view="account"] .notice:not([data-kind]),main[data-auth-view="account"] .notice[data-kind="success"],main[data-auth-view="account"] .notice[data-kind="info"]{display:none}
 .card--primary .stat__value{font-size:30px}
@@ -194,7 +189,6 @@ main[data-auth-view="account"] .notice:not([data-kind]),main[data-auth-view="acc
 .dot--ok{background:var(--green);box-shadow:0 0 5px rgba(52,211,153,.2)}
 .dot--off{background:#645e5d}
 
-/* plan purchase card */
 .buy{display:none;align-items:center;gap:20px;margin-bottom:14px;padding:22px 24px;border:1px solid rgba(247,59,78,.35);border-radius:8px;background:linear-gradient(120deg,rgba(244,62,80,.18),rgba(244,62,80,.04)),rgba(16,14,14,.92);box-shadow:0 30px 80px -40px rgba(237,58,76,.176)}
 .buy.is-on{display:flex}
 .buy__icon{flex:none;width:56px;height:56px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
@@ -214,13 +208,11 @@ main[data-auth-view="account"] .notice:not([data-kind]),main[data-auth-view="acc
 .btn--ghost:hover{background:rgba(255,255,255,.08)}
 .btn[aria-disabled="true"]{opacity:.55;pointer-events:none;box-shadow:none}
 
-/* small pill button inside stat cards */
 .mini-btn{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:7px 14px;border-radius:8px;background:#fff;color:#0d0b0b;font-size:13px;font-weight:500;box-shadow:0 8px 22px -10px rgba(247,59,78,.156);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
 .mini-btn:hover{transform:translateY(-1px);box-shadow:0 12px 28px -10px rgba(244,62,80,.2)}
 .mini-btn span{transition:transform .35s var(--ease)}
 .mini-btn:hover span{transform:translateX(3px)}
 
-/* device / HWID */
 .device{margin-bottom:14px}
 .device__row{display:flex;align-items:center;gap:18px}
 .device__icon{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:9px;border:1px solid var(--line-2);background:rgba(255,255,255,.03);color:var(--indigo)}
@@ -235,12 +227,10 @@ main[data-auth-view="account"] .notice:not([data-kind]),main[data-auth-view="acc
 .device .btn.is-confirm{background:#fbbf24;border-color:#fbbf24;color:#1a1306}
 @media (max-width:560px){.device__row{flex-wrap:wrap}.device__actions{width:100%;align-items:stretch}.device__hint{text-align:left}}
 
-/* thank-you after checkout */
 .thanks{margin:0 0 14px;padding:14px 18px;border:1px solid rgba(52,211,153,.3);border-radius:7px;background:rgba(52,211,153,.08);color:#c6f6e2;font-size:14.5px}
 .thanks[hidden]{display:none}
 .thanks strong{color:#fff}
 
-/* redeem */
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .redeem{margin-bottom:14px;border-color:rgba(244,62,80,.22)}
 .redeem h2{margin:0 0 16px}
@@ -265,7 +255,6 @@ main[data-auth-view="account"] .notice:not([data-kind]),main[data-auth-view="acc
 html[data-theme="light"] .sub-link{text-decoration-color:rgba(0,0,0,.3)}
 @media (max-width:560px){.redeem__form{flex-direction:column}.redeem__btn{width:100%}}
 
-/* download */
 .dl{display:flex;align-items:center;gap:16px}
 .dl__icon{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:7px;background:linear-gradient(135deg,rgba(247,59,78,.25),rgba(237,58,76,.25));border:1px solid rgba(247,59,78,.3)}
 .dl__icon img{width:24px;height:28px;object-fit:contain;filter:drop-shadow(0 0 10px rgba(247,59,78,.132))}
@@ -274,7 +263,6 @@ html[data-theme="light"] .sub-link{text-decoration-color:rgba(0,0,0,.3)}
 .dl__text span{font-size:13px;color:var(--muted)}
 .hint{margin:16px 0 0;font-size:12.5px;line-height:1.6;color:var(--dim)}
 
-/* links */
 .links{display:grid;gap:4px}
 .links a{display:flex;align-items:center;gap:12px;padding:10px 12px;margin:0 -12px;border-radius:6px;font-size:14px;color:#e9e6e5;transition:background .2s}
 .links a:hover{background:rgba(255,255,255,.05)}
@@ -284,7 +272,6 @@ html[data-theme="light"] .sub-link{text-decoration-color:rgba(0,0,0,.3)}
 .links a em{font-style:normal;color:var(--dim);transition:transform .3s var(--ease)}
 .links a:hover em{transform:translateX(3px)}
 
-/* details */
 .details{margin:0;display:grid;gap:0}
 .details div{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
 .details div:last-child{border-bottom:0}
@@ -299,11 +286,9 @@ html[data-theme="light"] .sub-link{text-decoration-color:rgba(0,0,0,.3)}
 .foot nav{display:flex;gap:18px}
 .foot a:hover{color:#fff}
 
-/* loading shimmer for unfilled text */
 .skel{color:transparent!important;border-radius:6px;background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.12),rgba(255,255,255,.05));background-size:200% 100%;animation:skel 1.4s linear infinite}
 @keyframes skel{to{background-position:-200% 0}}
 
-/* entrance */
 .js .rise{opacity:0;transform:translateY(16px);animation:rise .8s var(--ease) forwards;animation-delay:var(--d,0s)}
 @keyframes rise{to{opacity:1;transform:none}}
 
@@ -320,11 +305,9 @@ html[data-theme="light"] .sub-link{text-decoration-color:rgba(0,0,0,.3)}
 }
 @media (prefers-reduced-motion:reduce){.js .rise{opacity:1;transform:none;animation:none}.skel{animation:none}}
 
-/* type: display face for headings, Plex for reading */
 h1,h2,h3,.title,.hero h1,.plan__price,.compat__big,.stat__value,.docs-title,.brand__word,.brand b{font-family:var(--font-display)}
 h1,h2,.title,.hero h1{letter-spacing:-.035em}
 
-/* ===== dashboard v3: dense, two uneven columns, no filler ===== */
 body{background:var(--bg)}
 .top{background:var(--bg)!important;border-bottom:1px solid var(--line)}
 .top__inner{min-height:60px}
@@ -383,7 +366,7 @@ body{background:var(--bg)}
 .news__v{background:none!important;padding:0!important;color:var(--dim)!important;font-size:12.5px!important}
 .setup__step.is-next .setup__mark{border-color:var(--text)!important;box-shadow:none!important}
 .btn--block{width:100%;justify-content:center}
-/* nothing here is a card */
+
 .dsec,.buy{background:none!important;border-left:0!important;border-right:0!important;border-top:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important}
 .buy{padding:18px 0!important;border-bottom:1px solid var(--line)!important}
 .dot{display:none!important}
@@ -394,7 +377,7 @@ body{background:var(--bg)}
 .keys__ico{width:26px!important;height:26px!important}
 .redeem__input{min-height:44px}
 .redeem.is-flash{animation:none!important}
-/* thank-you after checkout: same plain style as the order summary */
+
 .thanks{margin:0 0 30px!important;padding:18px 22px!important;border:1px solid var(--line-2)!important;border-radius:10px!important;background:var(--surface-solid,#0a0a0a)!important;color:var(--muted)!important;font-size:14.5px}
 html[data-theme="light"] .thanks{background:#fff!important}
 .thanks--key{display:flex;flex-direction:column;gap:12px}
@@ -411,7 +394,7 @@ html[data-theme="light"] .thanks{background:#fff!important}
 .thanks__note{font-size:13.5px;color:var(--dim)}
 @media (max-width:480px){.thanks__key{font-size:14.5px;letter-spacing:.02em;white-space:nowrap}}
 .mini-btn--solid{background:var(--text)!important;color:var(--bg)!important;border-color:var(--text)!important}
-/* checkout: a plain order summary */
+
 #buyCard.is-on{display:flex!important;flex-direction:column;align-items:stretch!important;text-align:left!important;gap:12px;margin:0 0 30px!important;padding:20px 22px!important;border:1px solid var(--line-2)!important;border-radius:10px!important;background:var(--surface-solid,#0a0a0a)!important}
 #buyCard .buy__icon{display:none}
 #buyCard .buy__top{display:flex;align-items:baseline;justify-content:space-between!important;gap:16px;width:100%}
@@ -427,7 +410,6 @@ html[data-theme="light"] .thanks{background:#fff!important}
 html[data-theme="light"] #buyCard.is-on{background:#fff!important}
 @media (max-width:560px){#buyCard .buy__actions{flex-direction:column;align-items:stretch;gap:12px}#buyCard .buy__change{text-align:center}}
 
-/* Checkout popup */
 .buymodal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
 .buymodal:has(#buyCard.is-on){display:flex}
 .buymodal__backdrop{position:absolute;inset:0;background:rgba(0,0,0,.66);animation:bmFade .2s ease}
@@ -460,7 +442,7 @@ body.buy-open{overflow:hidden}
 <link rel="stylesheet" href="lithium-motion.css?v=202611301840">
 <link rel="stylesheet" href="lithium-theme.css?v=202612010015">
 <style>
-/* ---------- sidebar tabs ---------- */
+
 .dash{max-width:1180px;padding-bottom:72px}
 .dlayout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:64px;align-items:start;padding-top:36px}
 .dnav{position:sticky;top:84px}
@@ -513,7 +495,6 @@ html[data-theme="light"] .tiles>div{background:#f3f2f1}
   .ov__head .avatar--lg{width:64px;height:64px}
 }
 
-/* ---------- cards (dashboard rebuild) ---------- */
 .dpanel__sub{margin:0 0 22px;font-size:14px;color:var(--dim)}
 .dpanel__h{margin-bottom:4px}
 .dcard{display:block;margin:0 0 14px!important;padding:22px 24px!important;border:1px solid var(--line)!important;border-radius:12px!important;background:#0d0c0c!important;box-shadow:none!important}
@@ -530,7 +511,7 @@ html[data-theme="light"] .tiles>div{background:#f3f2f1}
 .dcard .setup__bar{margin:0 0 6px}
 .dcard .setup__step:last-child{padding-bottom:0}
 .dcard .tbar{margin-top:18px}
-/* overview */
+
 .ov__head{margin-bottom:22px}
 .tiles{margin:0 0 14px}
 .tiles>div{border:1px solid var(--line);background:#0d0c0c}
@@ -539,7 +520,7 @@ html[data-theme="light"] .tiles>div{background:#f3f2f1}
 .qact:hover{background:rgba(255,255,255,.06);color:var(--text);border-color:rgba(255,255,255,.22)}
 .qact svg,.dempty__ico svg,.app__btn svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .dempty__ico svg,.app__btn svg{width:18px;height:18px}
-/* subscription */
+
 .dcard--plan .plan-now__name{font-size:34px}
 .dcard.redeem .redeem__input{height:46px;min-height:46px;background:rgba(0,0,0,.3)}
 .dcard.redeem .redeem__btn{height:46px}
@@ -550,7 +531,7 @@ html[data-theme="light"] .tiles>div{background:#f3f2f1}
 .dempty b{font-size:14.5px;font-weight:600}
 .dempty span{font-size:13.5px;color:var(--dim);max-width:340px}
 .dempty .mini-btn{margin-top:12px}
-/* download */
+
 .app__top{display:flex;align-items:center;gap:16px}
 .app__logo{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
 .app__name{flex:1;min-width:0}
@@ -563,7 +544,7 @@ html[data-theme="light"] .tiles>div{background:#f3f2f1}
 .facts dt{font-size:12px;color:var(--dim)}
 .facts dd{margin:2px 0 0;font-size:14px;font-weight:500;color:var(--text)}
 #device .facts{margin:0 0 16px}
-/* account */
+
 .prof{display:flex;align-items:center;gap:16px;margin:0 0 16px}
 .avatar--md{width:56px;height:56px;font-size:21px}
 .prof__who{display:flex;flex-direction:column;min-width:0}
@@ -580,7 +561,7 @@ html[data-theme="light"] .tiles>div{background:#f3f2f1}
 .cur-key code{flex:1;text-align:right}
 .help__btns{display:flex;flex-wrap:wrap;gap:10px}
 .help__btns .btn{min-height:38px}
-/* light theme */
+
 html[data-theme="light"] .dcard,html[data-theme="light"] .facts>div{background:#fff!important}
 html[data-theme="light"] .dcard,html[data-theme="light"] .tiles>div,html[data-theme="light"] .facts{border-color:rgba(40,31,30,.1)!important}
 html[data-theme="light"] .facts{background:rgba(40,31,30,.1)}
@@ -589,7 +570,7 @@ html[data-theme="light"] .qact{border-color:rgba(40,31,30,.16);color:#4a4341}
 html[data-theme="light"] .qact:hover{background:rgba(40,31,30,.05);border-color:rgba(40,31,30,.26);color:#1b1716}
 html[data-theme="light"] .dempty__ico,html[data-theme="light"] .app__logo{background:#f3f2f1}
 html[data-theme="light"] .dcard.redeem .redeem__input{background:#fff}
-/* small screens */
+
 @media (max-width:860px){.ov__head{flex-wrap:wrap}.qacts{margin-left:0;width:100%}}
 @media (max-width:560px){.qacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.qact{justify-content:center;padding:0 6px;font-size:13px}.qact svg{display:none}}
 @media (max-width:860px){
@@ -617,7 +598,6 @@ html[data-theme="light"] .copy--icon:hover{background:rgba(0,0,0,.05)}
 .app__logo--icon img{display:block;width:52px;height:52px}
 #hwidReset[disabled]{opacity:.5;cursor:default}
 
-/* Activity heatmap (Overview, after Getting started is done) */
 .activity__head{align-items:flex-start!important}
 .activity__sub{margin:4px 0 0;font-size:12.5px;color:var(--dim)}
 .activity__modes{display:flex;gap:2px}
@@ -644,7 +624,6 @@ html[data-theme="light"] .activity__grid i[data-l="3"],html[data-theme="light"] 
 html[data-theme="light"] .activity__grid i[data-l="4"],html[data-theme="light"] .activity__legend i[data-l="4"]{background:#1b1716}
 html[data-theme="light"] .activity__mode.is-on{background:rgba(0,0,0,.05)}
 
-/* This PC: empty state */
 .devsteps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 0;padding:0;counter-reset:devstep}
 .devsteps[hidden]{display:none}
 .devsteps li{display:flex;flex-direction:column;gap:4px;padding:14px;border:1px solid var(--line);border-radius:10px;font-size:12.5px;color:var(--dim)}
@@ -715,7 +694,6 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
         </div>
         <p class="thanks" id="thanksMsg" role="status" hidden></p>
 
-        <!-- Overview -->
         <div class="dpanel" id="tab-overview" data-panel="overview" role="tabpanel">
           <div class="ov__head">
             <span class="avatar avatar--lg" data-user-avatar><span data-user-initial>?</span><img alt="" referrerpolicy="no-referrer"></span>
@@ -774,7 +752,6 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
           </section>
         </div>
 
-        <!-- Subscription: plan, redeem, keys -->
         <div class="dpanel" id="tab-plan" data-panel="plan" role="tabpanel" hidden>
           <h1 class="dpanel__h">Subscription</h1>
           <p class="dpanel__sub">Your plan, redeeming keys, and every key on your account.</p>
@@ -822,7 +799,6 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
           </section>
         </div>
 
-        <!-- Executor: app download + this PC -->
         <div class="dpanel" id="tab-executor" data-panel="executor" role="tabpanel" hidden>
           <h1 class="dpanel__h">Executor</h1>
           <p class="dpanel__sub">Download Lithium and manage the PC your plan is linked to.</p>
@@ -866,7 +842,6 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
           </section>
         </div>
 
-        <!-- Account: profile, Discord, help -->
         <div class="dpanel" id="tab-account" data-panel="account" role="tabpanel" hidden>
           <h1 class="dpanel__h">Account</h1>
           <p class="dpanel__sub">Your Lithium account is your Discord account.</p>
@@ -961,22 +936,19 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
 
 <script>
 (function () {
-  /* Selected plan from the pricing page (?plan=...) */
-  var PLANS = { free: ['Free', '$0 / 24 hours'], starter: ['Starter', '$5 / 7 days'], pro: ['Pro', '$10 / 30 days'], lifetime: ['Lifetime', '$30 one-time'] };
+    var PLANS = { free: ['Free', '$0 / 24 hours'], starter: ['Starter', '$5 / 7 days'], pro: ['Pro', '$10 / 30 days'], lifetime: ['Lifetime', '$30 one-time'] };
   var key = (new URLSearchParams(location.search).get('plan') || '').toLowerCase();
   var plan = PLANS[key];
   if (plan) {
     document.getElementById('buyImg').src = 'images/plan-' + key + '.svg';
     document.getElementById('buyTitle').textContent = plan[0] + ' plan';
     document.getElementById('buyPrice').textContent = plan[1];
-    /* Free: account.js opens it once it knows whether they already have a plan */
-    if (key !== 'free') {
+        if (key !== 'free') {
       document.getElementById('buyCard').classList.add('is-on');
       document.body.classList.add('buy-open');
     }
   }
-  /* Checkout popup: close with X, backdrop or Esc (drops ?plan from the address) */
-  function closeBuy() {
+    function closeBuy() {
     var card = document.getElementById('buyCard');
     if (!card.classList.contains('is-on')) return;
     card.classList.remove('is-on');
@@ -989,9 +961,7 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
   window.lithiumCloseBuy = closeBuy;
   document.querySelectorAll('[data-buy-close]').forEach(function (el) { el.addEventListener('click', closeBuy); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeBuy(); });
-  /* Copy Discord ID */
-  /* Copy buttons: Discord ID and the full (unmasked) email */
-  function copyButton(btn, getText) {
+      function copyButton(btn, getText) {
     if (!btn) return;
     btn.addEventListener('click', function () {
       var text = getText();
@@ -1015,12 +985,10 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
 })();
 </script>
 <script>
-/* Sidebar tabs. The address shows ?tab=… (no hashes) so a reload keeps the tab. */
 (function () {
   var tabs = [].slice.call(document.querySelectorAll('.dnav__item'));
   var panels = [].slice.call(document.querySelectorAll('.dpanel'));
-  /* Old tab names still work: Keys moved into Subscription, Download and Devices into Executor, Discord into Account. */
-  var ALIAS = { keys: 'plan', download: 'executor', devices: 'executor', discord: 'account' };
+    var ALIAS = { keys: 'plan', download: 'executor', devices: 'executor', discord: 'account' };
   function show(name, push) {
     if (ALIAS[name]) name = ALIAS[name];
     if (!document.querySelector('.dpanel[data-panel="' + name + '"]')) name = 'overview';
@@ -1034,8 +1002,7 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
   }
   window.lithiumTab = show;
   tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.dataset.tab); window.scrollTo(0, 0); }); });
-  /* Anything that scrolls to a section in another tab opens that tab first. */
-  var orig = Element.prototype.scrollIntoView;
+    var orig = Element.prototype.scrollIntoView;
   Element.prototype.scrollIntoView = function () {
     var p = this.closest && this.closest('.dpanel');
     if (p && p.hidden) show(p.dataset.panel);
@@ -1065,7 +1032,6 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
 <script src="account.js?v=202612010430" defer></script>
 
 <script>
-/* Downloads are paused: buttons stay visible but just say "Coming soon". */
 document.querySelectorAll('[data-soon]').forEach(function (btn) {
   var original = btn.innerHTML, timer = null;
   btn.addEventListener('click', function (e) {
@@ -1077,8 +1043,6 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
 });
 </script>
 <script>
-/* Admin status panel — the Panel tab + controls exist for one Discord account only.
-   The real guard is server-side (site-status rejects anyone else); this just reveals the UI. */
 (function () {
   var ADMIN = '805839629315604550';
   var FN = 'https://osavauxqnqfecpxahwgp.supabase.co/functions/v1/site-status';
@@ -1116,8 +1080,7 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
     [].forEach.call(document.querySelectorAll('#stBtns .stbtn'), function (b) {
       b.addEventListener('click', function () { selected = b.dataset.status; highlight(selected); });
     });
-    /* Save commits the picked state + note */
-    var saveBtn = document.getElementById('stSave');
+        var saveBtn = document.getElementById('stSave');
     if (saveBtn) saveBtn.addEventListener('click', function () {
       var note = (document.getElementById('stNoteInput').value || '').slice(0, 140);
       var msg = document.getElementById('stMsg');

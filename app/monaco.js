@@ -1,9 +1,3 @@
-/* ==========================================================================
-   Monaco editor for the website preview.
-   Loaded after app.js. app.js keeps using the hidden <textarea id="code">
-   as its source of truth; this file mirrors it into Monaco both ways.
-   If Monaco can't load (offline, blocked CDN), the original editor stays.
-   ========================================================================== */
 
 (() => {
   "use strict";
@@ -28,15 +22,13 @@
     document.head.append(el);
   }
 
-  // luaparse first: loaded after Monaco's AMD loader it would register as a module instead of window.luaparse
   load(LUAPARSE, startMonaco, startMonaco);
   function startMonaco() {
     load(BASE + "/vs/loader.js", boot, () => console.warn("[Lithium] Monaco didn't load; using the basic editor."));
   }
 
   function boot() {
-    /* Workers come from the CDN: start them through a same-origin blob. */
-    window.MonacoEnvironment = {
+        window.MonacoEnvironment = {
       getWorkerUrl() {
         const src = "self.MonacoEnvironment={baseUrl:'" + BASE + "/'};importScripts('" + BASE + "/vs/base/worker/workerMain.js');";
         return URL.createObjectURL(new Blob([src], { type: "text/javascript" }));
@@ -101,8 +93,7 @@
       },
     });
 
-    /* Host: replaces the gutter + highlight layers inside .editor */
-    const host = document.createElement("div");
+        const host = document.createElement("div");
     host.className = "monaco-host";
     editorEl.append(host);
     editorEl.classList.add("has-monaco");
@@ -139,8 +130,7 @@
       quickSuggestions: { other: true, comments: false, strings: false },
     });
 
-    /* textarea.value  ->  Monaco (tab switches, opening files, clearing) */
-    const proto = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value");
+        const proto = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value");
     let fromMonaco = false;
     Object.defineProperty(codeEl, "value", {
       configurable: true,
@@ -155,8 +145,7 @@
       },
     });
 
-    /* Monaco  ->  textarea (+ the same "input" event app.js listens for) */
-    editor.onDidChangeModelContent(() => {
+        editor.onDidChangeModelContent(() => {
       fromMonaco = true;
       proto.set.call(codeEl, editor.getValue());
       codeEl.dispatchEvent(new Event("input", { bubbles: true }));
@@ -172,14 +161,12 @@
     editor.onDidFocusEditorText(showPos);
     showPos();
 
-    /* Ctrl+Enter / Ctrl+S use the app's own buttons */
-    editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter, () => {
+        editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter, () => {
       const run = document.getElementById("execute-btn");
       if (run) run.click();
     });
 
-    /* Follow the app's font settings when they change */
-    new MutationObserver(() => {
+        new MutationObserver(() => {
       const size = parseFloat(cssVar("--editor-font-size", "12.5px")) || 12.5;
       editor.updateOptions({
         fontSize: size,
@@ -188,8 +175,7 @@
       });
     }).observe(document.documentElement, { attributes: true, attributeFilter: ["style"] });
 
-    /* Syntax errors: red squiggles + hover message, like in VS Code */
-    let lintTimer = 0;
+        let lintTimer = 0;
     function lint() {
       const model = editor.getModel();
       if (!model) return;
@@ -221,17 +207,14 @@
     window.lithiumMonaco = editor;
   }
 
-  /* Luau extras (continue, +=, ...) rewritten in place to Lua 5.3 the parser
-     understands. Same length, so error positions still line up. */
-  function toLua53(src) {
+    function toLua53(src) {
     return src
       .replace(/\bcontinue\b/g, "goto con")
       .replace(/\.\.=/g, "  =")
       .replace(/([+\-*/%^])=/g, " =");
   }
 
-  /* Lua / Luau colouring: keywords, control flow, Roblox globals, calls, properties */
-  function registerLuau(monaco) {
+    function registerLuau(monaco) {
     monaco.languages.register({ id: "luau" });
     monaco.languages.setLanguageConfiguration("luau", {
       comments: { lineComment: "--", blockComment: ["--[[", "]]"] },

@@ -1,4 +1,3 @@
-/* Lithium light / dark switch. The saved choice is applied in each page's <head> before paint. */
 (function () {
   var root = document.documentElement;
   var KEY = 'lithium-theme';
@@ -7,8 +6,7 @@
 
   function apply(theme, animate) {
     if (animate) {
-      /* Switch instantly: fading every colour at once looks muddy. */
-      root.classList.add('theme-instant');
+            root.classList.add('theme-instant');
       clearTimeout(apply.t);
       apply.t = setTimeout(function () { root.classList.remove('theme-instant'); }, 50);
     }
@@ -45,9 +43,7 @@
     apply(current(), false);
   }
 
-  /* No "#" in the address bar on any page. Sign-in data in the hash
-     (#access_token, #error) is left alone until the sign-in code has read it. */
-  function cleanHash() {
+    function cleanHash() {
     if (!location.hash && !/#$/.test(location.href)) return;
     if (/access_token|refresh_token|error/.test(location.hash)) return;
     if (history.replaceState) history.replaceState(history.state, '', location.pathname + location.search);

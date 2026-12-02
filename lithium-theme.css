@@ -1,4 +1,4 @@
-/* ===== Light / dark switch ===== */
+
 .theme-switch{position:fixed;right:20px;bottom:20px;z-index:150;display:inline-flex;align-items:center;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .3s cubic-bezier(.22,1,.36,1)}
 .theme-switch:hover{transform:translateY(-2px)}
 @media (max-width:560px){.theme-switch{right:14px;bottom:14px}}
@@ -15,10 +15,8 @@ html[data-theme="light"] .theme-switch__i--moon{opacity:0}
 html[data-theme="light"] .theme-switch__i--sun{opacity:1;transform:none}
 html[data-theme="light"] .theme-switch__track{background:#fff;border-color:rgba(40,31,30,.15);box-shadow:0 8px 20px -12px rgba(40,31,30,.35)}
 
-/* smooth colour change when switching */
 html.theme-instant,html.theme-instant *,html.theme-instant *::before,html.theme-instant *::after{transition:none!important}
 
-/* ===== Light theme: shared tokens ===== */
 html[data-theme="light"]{
   color-scheme:light;
   --bg:#f9f7f7;
@@ -36,7 +34,6 @@ html[data-theme="light"]{
 html[data-theme="light"] ::selection{background:rgba(238,68,85,.25);color:#1b1716}
 html[data-theme="light"] body{background:var(--bg);color:var(--text)}
 
-/* ===== Landing page ===== */
 html[data-theme="light"] .title{background:linear-gradient(180deg,#1b1716 30%,rgba(27,23,22,.72));-webkit-background-clip:text;background-clip:text}
 html[data-theme="light"] .title .tw{background-image:linear-gradient(180deg,#1b1716 30%,rgba(27,23,22,.72))}
 html[data-theme="light"] .hero h1 .w{background:linear-gradient(180deg,#1b1716 35%,rgba(27,23,22,.72));-webkit-background-clip:text;background-clip:text}
@@ -69,11 +66,11 @@ html[data-theme="light"] .footer__links a:hover{background:rgba(40,31,30,.05)}
 html[data-theme="light"] .cta{background:#fff}
 html[data-theme="light"] .cta__orb{opacity:.45}
 html[data-theme="light"] .cta__grid{background-image:linear-gradient(rgba(40,31,30,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(40,31,30,.05) 1px,transparent 1px)}
-/* app mock-ups inside feature tiles stay dark, like the real app */
+
 html[data-theme="light"] .tile__art{--line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.13);--text:#f8f6f6;--muted:#c1bab8;--dim:#a09896;--violet-hi:#f73b4e;color:#f8f6f6}
 html[data-theme="light"] .tile__art .code{background:#141110}
 html[data-theme="light"] .tile__art .search,html[data-theme="light"] .tile__art .tabs,html[data-theme="light"] .tile__art .files{padding:12px;border-radius:10px;background:#141110;box-shadow:0 20px 40px -24px rgba(40,31,30,.5)}
-/* sUNC section */
+
 html[data-theme="light"] .compat__score::before{opacity:.5}
 html[data-theme="light"] .gauge__track{stroke:rgba(40,31,30,.07)}
 html[data-theme="light"] .gauge__ticks{stroke:rgba(40,31,30,.14)}
@@ -83,7 +80,6 @@ html[data-theme="light"] .compat[data-state="done"] .compat__big small{color:#05
 html[data-theme="light"] .cat.is-full .cat__n b{color:#059669}
 html[data-theme="light"] .cat li.fail{color:#b91c1c}
 
-/* ===== Dashboard + sign-in pages ===== */
 html[data-theme="light"] header.top:has(+ main[data-auth-view="account"]),html[data-theme="light"] body:has(main[data-auth-view="account"]) .top{background:rgba(249,247,247,.82)}
 html[data-theme="light"] .card{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.9))}
 html[data-theme="light"] .pill-btn{background:rgba(255,255,255,.9);color:#1b1716}
@@ -95,11 +91,9 @@ html[data-theme="light"] .redeem__input{background:#fff;color:#1b1716}
 html[data-theme="light"] .mini-btn,html[data-theme="light"] .btn--primary{background:#1b1716;color:#fff}
 html[data-theme="light"] .auth-panel{background:linear-gradient(180deg,#fff,rgba(255,255,255,.94))}
 
-/* sign-in page */
 html[data-theme="light"] main[data-auth-view="login"] h1,html[data-theme="light"] main[data-auth-view="free"] h1{background:linear-gradient(180deg,#1b1716 35%,rgba(27,23,22,.72));-webkit-background-clip:text;background-clip:text}
 html[data-theme="light"] .back{background:rgba(255,255,255,.9)}
 
-/* generated: fixed light text colours on dashboard + sign-in */
 html[data-theme="light"] .pill-btn{color:#1b1716}
 html[data-theme="light"] .badge{color:#047857}
 html[data-theme="light"] .notice{color:#d81d30}
@@ -130,7 +124,6 @@ html[data-theme="light"] .auth-message[data-kind="success"]{color:#047857}
 html[data-theme="light"] .switch a{color:#1b1716}
 html[data-theme="light"] .switch a:hover{color:#1b1716}
 
-/* docs page */
 html[data-theme="light"] .docs-links{background:#fff;box-shadow:0 24px 60px -30px rgba(40,31,30,.3)}
 html[data-theme="light"] .docs-link{color:#1b1716;background:rgba(40,31,30,.02)}
 html[data-theme="light"] .docs-link:hover{background:rgba(40,31,30,.05)}
@@ -144,7 +137,6 @@ html[data-theme="light"] .docs-shell{--border:rgba(40,31,30,.1);--border-strong:
 html[data-theme="light"] .buy__icon,html[data-theme="light"] .plan__img,html[data-theme="light"] .plan__badge{filter:drop-shadow(0 8px 12px rgba(229,70,86,.25))}
 html[data-theme="light"] .buy .btn--ghost{border:1px solid rgba(40,31,30,.15)}
 
-/* light mode: every button is dark */
 html[data-theme="light"] .btn,html[data-theme="light"] .btn--primary,html[data-theme="light"] .btn--ghost,
 html[data-theme="light"] .pill-btn,html[data-theme="light"] .mini-btn,html[data-theme="light"] .back,
 html[data-theme="light"] .copy,html[data-theme="light"] .redeem__btn,html[data-theme="light"] .buy .btn--ghost{
@@ -156,7 +148,6 @@ html[data-theme="light"] .btn .icon,html[data-theme="light"] .pill-btn svg,html[
 html[data-theme="light"] .btn:disabled,html[data-theme="light"] .btn[aria-disabled="true"],html[data-theme="light"] .pill-btn:disabled,
 html[data-theme="light"] .redeem__btn:disabled{background:#595251;border-color:#595251;color:rgba(255,255,255,.75);box-shadow:none}
 
-/* home: readable lists and mobile menu */
 html[data-theme="light"] .plan__features{color:#393231}
 html[data-theme="light"] .nav__me{color:#1b1716}
 @media (max-width:860px){
@@ -166,7 +157,6 @@ html[data-theme="light"] .nav__me{color:#1b1716}
 }
 html[data-theme="light"] .skel{background:linear-gradient(90deg,rgba(40,31,30,.05),rgba(40,31,30,.11),rgba(40,31,30,.05));background-size:200% 100%}
 
-/* restraint pass: light versions */
 html[data-theme="light"]{--bg:#fafafa;--surface:#fff;--surface-solid:#fff}
 html[data-theme="light"] .nav.is-scrolled .nav__inner{background:rgba(250,250,250,.86)!important;border-bottom-color:var(--line)}
 @media (max-width:860px){html[data-theme="light"] .nav__inner{background:rgba(250,250,250,.92)!important}}
@@ -184,7 +174,6 @@ html[data-theme="light"] .cta{background:#fff!important}
 html[data-theme="light"] .footer__discord:hover{border-color:#1b1716}
 html[data-theme="light"] .plan--featured .btn .icon{color:#121010}
 
-/* brand: element tile + plain wordmark */
 .brand__word,.brand b,.brand > span{font-family:"Schibsted Grotesk","IBM Plex Sans",system-ui,sans-serif!important;font-size:17px!important;font-weight:700!important;letter-spacing:-.02em!important;text-transform:none!important}
 .brand__word span,.brand b span,.brand > span i{color:inherit!important;font-style:normal}
 .brand img,.brand__mark{width:18px!important;height:24px!important;filter:none!important;object-fit:contain}
@@ -198,36 +187,34 @@ html[data-theme="light"] .plan--featured .btn .icon{color:#121010}
 .docs-mark{width:41px!important;height:54px!important}
 .plan__badge,.buy__icon,.plan__img,.keys__ico{filter:none!important}
 html[data-theme="light"] .plan__badge,html[data-theme="light"] .buy__icon,html[data-theme="light"] .plan__img{filter:none!important}
-/* auth pages: no glow, no grid, no eyebrow */
+
 .grid-bg,.glow,body > .glow{display:none!important}
 main[data-auth-view="login"] .eyebrow,main[data-auth-view="signup"] .eyebrow,#authEyebrow{display:none!important}
-/* no ambient glows anywhere */
+
 body::before,.hero__bg,.hero__grid{background:none!important}
 .docs-copy .eyebrow{display:none!important}
 .docs-title{letter-spacing:-.03em!important}
 html[data-theme="light"] .compat .badge,html[data-theme="light"] .compat[data-state="done"] .badge{border:0!important;background:none!important}
 .btn--primary,.btn--primary:hover,html[data-theme="light"] .btn--primary,html[data-theme="light"] .btn--primary:hover{box-shadow:none!important}
-/* plan cards stay static in light mode too */
+
 html[data-theme="light"] .plan .btn:hover,html[data-theme="light"] .plan .btn--ghost:hover{background:#1b1716!important;border-color:#1b1716!important;color:#fff!important}
 html[data-theme="light"] .plan--featured .btn:hover{background:#fff!important;border-color:#fff!important;color:#121010!important}
 html[data-theme="light"] .plan:hover{border-color:var(--line)!important}
 html[data-theme="light"] .plan--featured:hover{border-color:#121010!important}
 html[data-theme="light"] .plan a:hover{color:inherit}
-/* auth pages: flat surfaces, solid heading, no shine sweep */
+
 main[data-auth-view] h1,.auth h1{background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--text)!important}
 .auth-panel{background:var(--surface-solid,#0e0c0b)!important;box-shadow:none!important}
 .discord::after{display:none!important}
 html:not([data-theme="light"]){--bg:#000}
 
-/* ===== deep-research pass, all pages ===== */
-/* no frosted glass: solid surfaces */
 *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .top,.account-topbar,.docs-nav,header.top{background:var(--bg)!important}
 html[data-theme="light"] .nav.is-scrolled .nav__inner,html[data-theme="light"] .nav__inner{background:var(--bg)!important}
 html[data-theme="light"] .nav:not(.is-scrolled) .nav__inner{background:transparent!important}
-/* no entrance animations on any page */
+
 .rise,.js .rise,.fade-in,.js .mark{animation:none!important;opacity:1!important;transform:none!important}
-/* flat cards, no gradients or coloured shadows */
+
 .card,.card--primary,.docs-links,.auth-panel,.dash-card,.dash-profile{background:var(--surface-solid,#0a0a0a)!important;box-shadow:none!important}
 html[data-theme="light"] .card,html[data-theme="light"] .card--primary,html[data-theme="light"] .docs-links,html[data-theme="light"] .auth-panel{background:#fff!important}
 .avatar{background:#262424!important;box-shadow:none!important;color:#d9d6d5!important}
@@ -237,17 +224,17 @@ html[data-theme="light"] .avatar{background:#e7e4e3!important;color:#3a3433!impo
 .mini-btn,.discord,.btn,.copy,.redeem__btn,.pill-btn{box-shadow:none!important}
 img,.free-ico,.keys__ico{filter:none!important}
 .lm-spot,.lm-aurora{display:none!important}
-/* small coloured labels above headings */
+
 .eyebrow,#authEyebrow,.free-eyebrow{display:none!important}
 .docs-status{display:none!important}
-/* visible keyboard focus everywhere */
+
 :focus-visible{outline:2px solid var(--text);outline-offset:2px}
 .docs-shell .container{margin-inline:auto}
 html[data-theme="light"] .nav__me,html[data-theme="light"] .nav__me:hover{background:#1b1716!important;color:#fff!important}
 html[data-theme="light"] .nav__face{background:#4a4342;color:#fff}
 .avatar--xs,.avatar--xl,.avatar{box-shadow:none!important;outline:0!important;border:0!important}
 html,body{scroll-behavior:auto!important}
-/* "Back to site": a plain text link with an arrow, no box */
+
 .back,html[data-theme="light"] .back,.back:hover,html[data-theme="light"] .back:hover{display:inline-flex!important;align-items:center;gap:7px;min-height:36px;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;font-size:13.5px;font-weight:500;color:var(--muted,#b9b4b3)!important;text-decoration:none}
 .back:hover,html[data-theme="light"] .back:hover{color:var(--text,#f4f2f2)!important}
 .back__ico{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:none}
@@ -256,10 +243,6 @@ html,body{scroll-behavior:auto!important}
 html[data-theme="light"] .chips li{background:none!important;color:var(--muted)!important}
 html[data-theme="light"] .hero h1 .w--accent{color:var(--text)!important;-webkit-text-fill-color:currentColor!important;background:none!important}
 
-/* ---------- status messages: calm and neutral (no red) ----------
-   loading/info  → small grey line with a spinner, no box
-   error         → neutral box with a small "!"
-   success       → neutral box with a green check */
 html body .auth-message,html body .notice{display:flex!important;align-items:center;justify-content:center;gap:10px;margin:0 0 16px;padding:2px 0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--dim,#a09896)!important;font-size:13.5px;line-height:1.5;text-align:center!important}
 html body .auth-message[hidden],html body .notice[hidden]{display:none!important}
 html body .auth-message:not([data-kind="error"]):not([data-kind="success"])::before,
@@ -280,7 +263,6 @@ html[data-theme="light"] body .auth-message[data-kind="error"],html[data-theme="
 html[data-theme="light"] body .auth-message[data-kind="success"],html[data-theme="light"] body .notice[data-kind="success"]{border-color:rgba(40,31,30,.14)!important;background:#fff!important;color:#3d3735!important}
 html[data-theme="light"] body .auth-message[data-kind="error"]::before,html[data-theme="light"] body .notice[data-kind="error"]::before{background:rgba(40,31,30,.08);color:#1b1716}
 
-/* Chosen-plan box on sign-in pages: neutral, no red */
 #planSummary.plan{border:1px solid rgba(255,255,255,.08)!important;border-radius:12px!important;background:#0d0c0c!important;padding:12px 14px!important}
 #planSummary .plan__text strong{color:#fff}
 #planSummary a{display:inline-flex;align-items:center;align-self:center;line-height:1;font-size:13px;font-weight:500;color:#bdb6b4!important;padding:7px 2px 5px;border:0;background:none;text-decoration:none;transition:color .15s}

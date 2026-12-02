@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<style id="antiClickjack">html{display:none!important}</style><script>/* Refuse to run inside another site's frame (clickjacking). */if(self===top){var ac=document.getElementById("antiClickjack");ac.parentNode.removeChild(ac);}else{top.location=self.location;}</script>
+<style id="antiClickjack">html{display:none!important}</style><script>if(self===top){var ac=document.getElementById("antiClickjack");ac.parentNode.removeChild(ac);}else{top.location=self.location;}</script>
 
 <script>try{if(localStorage.getItem("lithium-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <meta charset="utf-8">
@@ -85,7 +85,6 @@ html[data-theme="light"] main .auth-message[data-kind="error"]::before{backgroun
 .foot nav{display:flex;gap:18px}
 .foot a:hover{color:#fff}
 
-/* entrance */
 .js .rise{opacity:0;transform:translateY(18px);animation:rise .9s var(--ease) forwards;animation-delay:var(--d,0s)}
 .js .mark{animation:rise .9s var(--ease) forwards,float 6s ease-in-out 1.2s infinite}
 @keyframes rise{to{opacity:1;transform:none}}
@@ -95,7 +94,6 @@ main .auth-panel,html[data-theme] main .auth-panel{padding:0!important;border:0!
 main .auth-panel .lm-spot{display:none!important}
 @media (prefers-reduced-motion:reduce){.js .rise,.js .mark{opacity:1;transform:none;animation:none}}
 
-/* type: display face for headings, Plex for reading */
 h1,h2,h3,.title,.hero h1,.plan__price,.compat__big,.stat__value,.docs-title,.brand__word,.brand b{font-family:var(--font-display)}
 h1,h2,.title,.hero h1{letter-spacing:-.035em}
 </style>

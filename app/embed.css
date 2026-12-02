@@ -1,9 +1,5 @@
-/* ==========================================================================
-   Website-only adjustments for the embedded demo.
-   The desktop app itself never loads this file.
-   ========================================================================== */
 
-/* Min / max / close are shown for looks only: they don't do anything here. */
+
 html[data-embed="1"] .window-controls {
   pointer-events: none;
 }
@@ -12,12 +8,10 @@ html[data-embed="1"] .titlebar__title {
   color: #5f5f5f;
 }
 
-/* Keep the boot screen brief inside a hero preview. */
 html[data-embed="1"] .boot {
   transition: opacity 0.25s ease, visibility 0.25s ease;
 }
 
-/* Monaco editor (monaco.js) replaces the basic gutter + highlight editor. */
 .editor.has-monaco > .gutter,
 .editor.has-monaco > .editor__code {
   display: none;
