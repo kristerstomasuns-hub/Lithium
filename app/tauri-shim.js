@@ -116,18 +116,11 @@ end)
       .sort((a, b) => (a.folder === b.folder ? a.name.localeCompare(b.name) : a.folder.localeCompare(b.folder)));
   }
 
-  /* ------------------------------------------------------------------ *
-   * Simulated executor state
-   * ------------------------------------------------------------------ */
-
-  /* The demo behaves like a healthy setup: the client is open and Lithium is
-     already attached, so every button succeeds. */
   const state = {
     injected: true,
     robloxOpen: true,
   };
 
-  /* Prints a console line like the desktop module would after a run. */
   function queueConsoleLine() {
     setTimeout(() => {
       if (document.querySelector("#view-hub.is-active")) {
@@ -193,7 +186,7 @@ end)
     },
 
     async open_script_folder() {
-      /* Browsers cannot open Explorer — treat it as a no-op. */
+
     },
 
     async injection_status() {
@@ -201,7 +194,7 @@ end)
     },
 
     async launch_injector() {
-      /* Simulated: the demo "attaches" after a short delay. */
+
       await sleep(420);
       state.robloxOpen = true;
       state.injected = true;
