@@ -39,14 +39,14 @@ Deno.serve(async (req) => {
       const {error:policyError}=await sb.from("verification_policy").upsert({
         guild_id: GUILD_ID, policy: body.policy, policy_hash: h, updated_at: new Date().toISOString(),
       });
-      const needsProvider = body.policy.antiVpn || body.policy.antiProxy || body.policy.antiTor || body.policy.antiHosting;
+      const needsProvider = body.policy.antiVpn || body.policy.antiProxy || body.policy.antiTor || body.policy.antiHosting || body.policy.antiAlt;
       const missing:string[]=[];
       if(policyError)missing.push('policy_storage');
       if(!/^\d{17,20}$/.test(body.policy.role))missing.push('verified_role');
-      for(const table of ['verification_challenges','verification_jobs','verification_assoc','verification_audit']){
+      for(const table of ['verification_challenges','verification_jobs','verification_assoc','verification_audit','verification_bindings']){
         const {error}=await sb.from(table).select('*',{head:true}).limit(0);if(error)missing.push(table);
       }
-      if(body.policy.antiAlt&&ASSOC_SECRET.length<32)missing.push('device_signing');
+      if(body.policy.antiAlt&&ASSOC_SECRET.length<32)missing.push('association_signing');
       if(needsProvider){
         if(!PROVIDER_KEY)missing.push('proxycheck_key');
         if(!IP_READY)missing.push('trusted_ingress');
@@ -78,6 +78,18 @@ Deno.serve(async (req) => {
       return J({ protocol: 1 });
     }
 
+    if(action==='logs'){
+      const {data,error}=await sb.from('verification_audit').select('id,event,discord_id,outcome,detail,created_at').eq('guild_id',GUILD_ID).is('notified_at',null).order('id',{ascending:true}).limit(25);
+      if(error)return FAIL(503);return J({protocol:1,events:data??[]});
+    }
+    if(action==='logs-ack'){
+      if(typeof body.event_id!=='string'||!/^\d{1,20}$/.test(body.event_id))return FAIL(400);
+      const {error}=await sb.from('verification_audit').update({notified_at:new Date().toISOString()}).eq('id',body.event_id).eq('guild_id',GUILD_ID);if(error)return FAIL(503);return J({protocol:1});
+    }
+    if(action==='audit'){
+      if(typeof body.discord_id!=='string'||!/^\d{17,20}$/.test(body.discord_id)||!['start_failed','role_failed','already_verified','cooldown','disabled'].includes(body.reason))return FAIL(400);
+      const {error}=await sb.from('verification_audit').insert({event:'attempt',guild_id:GUILD_ID,discord_id:body.discord_id,outcome:'failed',detail:{reasons:[body.reason]}});if(error)return FAIL(503);return J({protocol:1});
+    }
     if(action==='ingress-check'){
       const ip=trustedIp(req);return J({protocol:1,valid:!!ip,fingerprint:ip?await sha256(ip):null});
     }
@@ -102,7 +114,7 @@ Deno.serve(async (req) => {
       if (typeof body.policy_hash !== "string") return FAIL(400);
       const {error}=await sb.from("verification_jobs").update({ acknowledged_at: new Date().toISOString() })
         .eq("id", body.job_id).eq("guild_id", GUILD_ID).eq("policy_hash", body.policy_hash)
-        .eq("status", "approved").is("acknowledged_at", null);
+        .eq("status", "approved").is("acknowledged_at", null).select("id,discord_id");
       if(error)return FAIL(503);
       const {data:job,error:lookupError}=await sb.from('verification_jobs').select('acknowledged_at').eq('id',body.job_id).eq('guild_id',GUILD_ID).eq('policy_hash',body.policy_hash).eq('status','approved').maybeSingle();
       if(lookupError)return FAIL(503);if(!job?.acknowledged_at)return FAIL(404);
