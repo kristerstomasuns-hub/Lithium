@@ -105,8 +105,8 @@ p.sub{margin:0 0 20px;color:var(--muted);text-align:center;font-size:14px}
       case 'needs_link': show('linkbox'); break;
       case 'wrong_account': result('bad', 'Wrong Discord account', 'Sign in with the Lithium account linked to the Discord account this link was issued to.'); clearChallenge(); break;
       case 'expired': result('bad', 'Link expired', 'Start again using Verify with Lithium in Discord.'); clearChallenge(); break;
-      case 'review': result('error', 'Verification failed', 'Security checks did not pass. No access was granted. Contact support if you believe this is a mistake.'); clearChallenge(); break;
-      case 'blocked': result('bad', 'Verification stopped', 'A security check did not pass. Turn off any VPN or proxy and try a new link, or contact server staff.'); clearChallenge(); break;
+      case 'review': result('bad', 'Verification failed', 'Security checks did not pass. No access was granted. Contact support if you believe this is a mistake.'); clearChallenge(); break;
+      case 'blocked': result('bad', 'Verification failed', 'Security checks did not pass. No access was granted. Contact support if you believe this is a mistake.'); clearChallenge(); break;
       case 'verified': result('ok', 'Verified!', 'Your verified role has been added in Discord. You can close this page.'); clearChallenge(); break;
       case 'approved':
       case 'pending_role':
