@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https://osavauxqnqfecpxahwgp.supabase.co https://*.supabase.co; img-src 'self' data:; font-src 'self' data:; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<title>Verify · Lithium</title>
+<link rel="icon" href="favicon.ico">
+<style>
+:root{--bg:#000;--card:#0b0a0a;--line:rgba(255,255,255,.1);--text:#f6f4f4;--muted:#b4adac;--accent:#f73b4e}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--text);font:15px/1.55 "Inter",system-ui,-apple-system,Segoe UI,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{width:100%;max-width:440px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 28px;box-shadow:0 40px 90px -40px rgba(0,0,0,.9)}
+.logo{width:40px;height:40px;border-radius:9px;background:linear-gradient(145deg,#f1f2f4,#ec4a62 70%);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-weight:700;color:#1a0f12}
+h1{font-size:20px;letter-spacing:-.02em;margin:0 0 6px;text-align:center}
+p.sub{margin:0 0 20px;color:var(--muted);text-align:center;font-size:14px}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:46px;border:0;border-radius:9px;font:600 14px inherit;cursor:pointer;margin-top:10px;text-decoration:none}
+.btn--discord{background:#5865f2;color:#fff}
+.btn--ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn[disabled]{opacity:.5;cursor:default}
+.state{text-align:center;padding:8px 0}
+.state .ico{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:26px}
+.ok .ico{background:rgba(52,211,153,.14);color:#34d399}
+.warn .ico{background:rgba(251,191,36,.14);color:#fbbf24}
+.bad .ico{background:rgba(247,59,78,.14);color:var(--accent)}
+.msg{color:var(--muted);font-size:14px;margin:0}
+.foot{margin-top:18px;text-align:center;font-size:12px;color:#8a8585}
+.foot a{color:var(--muted)}
+.hide{display:none}
+.spin{width:30px;height:30px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;margin:10px auto;animation:s 1s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+.form{margin-top:14px;text-align:left}
+.form input{width:100%;margin-top:8px;padding:11px 12px;border-radius:8px;border:1px solid var(--line);background:#111;color:var(--text);font:14px inherit}
+.link{background:none;border:0;color:var(--muted);font:13px inherit;cursor:pointer;text-decoration:underline;margin-top:14px;display:block;width:100%;text-align:center}
+</style>
+</head>
+<body>
+<main class="card" role="main">
+  <div class="logo">L</div>
+  <h1>Verify your account</h1>
+  <p class="sub">Confirm your Discord through your Lithium account to unlock the server.</p>
+
+  <div id="loading" class="state"><div class="spin"></div><p class="msg">Checking your session…</p></div>
+
+  <div id="signin" class="hide">
+    <button class="btn btn--discord" id="discordBtn" type="button">Continue with Discord</button>
+    <button class="link" id="showEmail" type="button">Use an existing email &amp; password instead</button>
+    <form class="form hide" id="emailForm">
+      <input type="email" id="email" placeholder="Email" autocomplete="email" required>
+      <input type="password" id="password" placeholder="Password" autocomplete="current-password" required>
+      <button class="btn btn--ghost" type="submit">Sign in</button>
+    </form>
+  </div>
+
+  <div id="linkbox" class="hide state">
+    <p class="msg">Your Lithium account has no Discord linked yet. Link it to finish verifying.</p>
+    <button class="btn btn--discord" id="linkBtn" type="button">Link Discord</button>
+  </div>
+
+  <div id="result" class="hide state"></div>
+
+  <p class="foot">Secured by your Lithium account · <a href="/privacy">Privacy</a> · <a href="https://discord.gg/projectlithium" rel="noopener">Need help?</a></p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js?v=202611301840"></script>
+<script>
+(function () {
+  'use strict';
+  var cfg = window.LITHIUM_SUPABASE_CONFIG || {};
+  var FN = (cfg.url || '') + '/functions/v1/verify-complete';
+  var client = null;
+  var $ = function (id) { return document.getElementById(id); };
+  var KEY = 'lithium_verify_challenge';
+
+  (function captureChallenge() {
+    var m = (location.hash || '').match(/challenge=([A-Za-z0-9_-]{43})/);
+    if (m) {
+      try { sessionStorage.setItem(KEY, m[1]); } catch (e) {}
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+  })();
+
+  function show(id) { ['loading', 'signin', 'linkbox', 'result'].forEach(function (s) { $(s).classList.toggle('hide', s !== id); }); }
+
+  function result(kind, title, msg) {
+    var icon = kind === 'ok' ? '✓' : kind === 'warn' ? '!' : '✕';
+    $('result').className = 'state ' + kind;
+    $('result').innerHTML = '<div class="ico">' + icon + '</div><h1>' + title + '</h1><p class="msg">' + msg + '</p>';
+    show('result');
+  }
+
+  function clearChallenge() { try { sessionStorage.removeItem(KEY); } catch (e) {} }
+
+  function handleOutcome(data) {
+    switch (data && data.status) {
+      case 'needs_link': show('linkbox'); break;
+      case 'wrong_account': result('bad', 'Wrong Discord account', 'This link was issued to a different Discord account. Sign in with the Lithium account linked to the Discord you are verifying.'); clearChallenge(); break;
+      case 'expired': result('bad', 'Link expired', 'This verification link has expired or was already used. Go back to Discord and press Verify again.'); clearChallenge(); break;
+      case 'review': result('warn', 'Needs a quick review', 'Your account was received but needs a short manual review. Please reach out in our Discord if the role does not arrive.'); clearChallenge(); break;
+      case 'blocked': result('bad', 'Could not verify', 'We could not confirm your network (VPN / proxy / Tor is not allowed). Turn it off and try again, or contact support.'); clearChallenge(); break;
+      case 'approved': result('ok', 'Verified!', 'Your role will be added in Discord within about 15 seconds. You can close this page.'); clearChallenge(); break;
+      default: result('bad', 'Something went wrong', 'Please try again from Discord, or contact support if it keeps happening.');
+    }
+  }
+
+  async function complete() {
+    var challenge;
+    try { challenge = sessionStorage.getItem(KEY); } catch (e) {}
+    if (!challenge) { result('bad', 'No verification in progress', 'Open the Verify button in the Discord server to start.'); return; }
+    var sess = (await client.auth.getSession()).data.session;
+    if (!sess) { show('signin'); return; }
+    var hasDiscord = (sess.user.identities || []).some(function (i) { return i.provider === 'discord'; });
+    if (!hasDiscord) { show('linkbox'); return; }
+    show('loading');
+    try {
+      var res = await fetch(FN, {
+        method: 'POST', credentials: 'include',
+        headers: { 'Content-Type': 'application/json', apikey: cfg.publishableKey, Authorization: 'Bearer ' + sess.access_token },
+        body: JSON.stringify({ challenge: challenge })
+      });
+      handleOutcome(await res.json());
+    } catch (e) {
+      result('bad', 'Connection problem', 'We could not reach the verification service. Please try again in a moment.');
+    }
+  }
+
+  function boot() {
+    if (!window.supabase || !/^https:\/\//.test(cfg.url || '') || !cfg.publishableKey) {
+      result('bad', 'Temporarily unavailable', 'Verification is being set up. Please try again soon.');
+      return;
+    }
+    client = window.supabase.createClient(cfg.url, cfg.publishableKey, {
+      auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true, lock: function (n, t, fn) { return fn(); } }
+    });
+
+    var redirect = new URL('/verify.html', location.href).href;
+    $('discordBtn').addEventListener('click', function () {
+      client.auth.signInWithOAuth({ provider: 'discord', options: { redirectTo: redirect } });
+    });
+    $('linkBtn').addEventListener('click', function () {
+      client.auth.linkIdentity({ provider: 'discord', options: { redirectTo: redirect } });
+    });
+    $('showEmail').addEventListener('click', function () { $('emailForm').classList.toggle('hide'); });
+    $('emailForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var r = await client.auth.signInWithPassword({ email: $('email').value.trim(), password: $('password').value });
+      if (r.error) { result('bad', 'Sign-in failed', 'Check your email and password, or use Discord instead.'); return; }
+      complete();
+    });
+
+    complete();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
+</body>
+</html>
