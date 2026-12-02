@@ -30,7 +30,7 @@ begin
  ch:=public.start_verification_challenge('1522242278624727041',d,'1524158831540572441',nonce,repeat('d',64),now()+interval '9 minutes');
  ev:=ev||jsonb_build_object('_ip_hmac',nonce);
  job:=public.claim_verification_challenge(nonce,d,'approved',ev,gen_random_uuid()::text);
- if job.status<>'review' or job.evidence->'network_conflict'<>'true'::jsonb or not(job.evidence->'reasons'?'network_reused') then raise exception 'Cleared-cookie network bypass';end if;
+ if job.status<>'blocked' or job.evidence->'network_conflict'<>'true'::jsonb or not(job.evidence->'reasons'?'network_reused') then raise exception 'Cleared-cookie network bypass';end if;
  -- A provider hosting detection must block even if vpn/proxy are false.
  update verification_challenges set created_at=now()-interval '30 seconds' where id=ch;
  update verification_policy set policy=jsonb_set(policy,'{antiHosting}','true') where guild_id='1522242278624727041';
@@ -46,7 +46,7 @@ begin
  ch:=public.start_verification_challenge('1522242278624727041',d,'1524158831540572441',nonce,repeat('d',64),now()+interval '9 minutes');
  ev:=ev||jsonb_build_object('_ip_hmac',nonce,'hosting',false);
  job:=public.claim_verification_challenge(nonce,d,'approved',ev,gen_random_uuid()::text);
- if job.status<>'review' or job.evidence->'account_conflict'<>'true'::jsonb then raise exception 'Account relink bypass';end if;
+ if job.status<>'blocked' or job.evidence->'account_conflict'<>'true'::jsonb then raise exception 'Account relink bypass';end if;
  if exists(select 1 from verification_jobs where evidence?'_ip_hmac') then raise exception 'Private network hash leaked';end if;
  if (select count(*) from verification_audit where discord_id=d and event='decision' and created_at>=transaction_timestamp())<4 then raise exception 'Decision audit missing';end if;
 end;$$;
