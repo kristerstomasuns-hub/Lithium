@@ -1,5 +1,3 @@
-/* Account page: live plan status, key redemption and Discord role retry.
-   Waits for lithium-auth.js to finish signing in, then uses its client. */
 (function () {
   'use strict';
 
@@ -110,8 +108,7 @@
 
   }
 
-  /* ---------------- "You already have it" in the checkout popup ---------------- */
-  var buyNoticeDone = false;
+    var buyNoticeDone = false;
   function buyNotice(cur) {
     if (buyNoticeDone) return;
     var sel = (new URLSearchParams(location.search).get('plan') || '').toLowerCase();
@@ -126,7 +123,6 @@
         ? 'until ' + new Date(cur.expires_at).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })
         : 'until ' + formatDate(cur.expires_at))
       : 'forever';
-
 
     var note = $('buyNote'), email = $('buyEmail');
     var open = function () { card.classList.add('is-on'); document.body.classList.add('buy-open'); };
@@ -149,8 +145,7 @@
 
     if (sel === 'free') {
       if (!have) {
-        /* No plan yet: explain the free key, then Continue to the checkpoints */
-        say('Free plan', 'Finish one short checkpoint and get <b>24 hours</b> of Lithium. No payment, no card.');
+                say('Free plan', 'Finish one short checkpoint and get <b>24 hours</b> of Lithium. No payment, no card.');
         gotIt('Continue', '/free');
         $('buyPrice').textContent = '$0 · 24 hours';
         var fine = card.querySelector('.buy__fine');
@@ -180,13 +175,7 @@
     }
   }
 
-  /* ---------------- Activity heatmap ----------------
-     Shown on Overview once Getting started is finished.
-     Data: one row per day the app was used. Wire the app to fill it, then
-     either a table/RPC "my_activity" returning [{ day: 'YYYY-MM-DD', count }]
-     or set window.LITHIUM_ACTIVITY to the same array before this loads.
-     "count" can be launches, scripts run or minutes, whatever the app sends. */
-  var activityData = null, activityMode = 'daily', activityLoaded = false;
+    var activityData = null, activityMode = 'daily', activityLoaded = false;
 
   function showActivity(on) {
     var card = $('activity');
@@ -219,13 +208,13 @@
     var grid = $('activityGrid'), months = $('activityMonths');
     if (!grid || !activityData) return;
     var today = new Date(); today.setHours(0, 0, 0, 0);
-    // 53 weeks, columns start on Sunday
+
     var start = new Date(today); start.setDate(start.getDate() - 364 - start.getDay());
     var days = [];
     for (var d = new Date(start); d <= today || d.getDay() !== 0; d.setDate(d.getDate() + 1)) {
       days.push({ date: new Date(d), key: isoDay(d), future: d > today, v: activityData[isoDay(d)] || 0 });
     }
-    // values per mode
+
     var vals;
     if (activityMode === 'weekly') {
       vals = days.map(function (x, i) {
@@ -281,8 +270,7 @@
     });
   });
 
-  /* ---------------- Time left + Extend ---------------- */
-  function renderPlanBar(ent) {
+    function renderPlanBar(ent) {
     var bar = $('planBar'), fill = $('planBarFill'), ext = $('planExtend');
     if (!bar) return;
     if (!ent || !ent.expires_at) { bar.hidden = true; ext.hidden = true; return; }
@@ -314,8 +302,7 @@
     ext.append(a, note);
   }
 
-  /* ---------------- Current key (under Discord role) ---------------- */
-  function renderCurKey() {
+    function renderCurKey() {
     var box = $('curKey');
     if (!box) return;
     var ent = lastEnt;
@@ -339,8 +326,7 @@
     else window.prompt('Your key:', key);
   });
 
-  /* Links that jump to a section on this page (no #hash in the address bar) */
-  document.addEventListener('click', function (e) {
+    document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-scroll-to]');
     if (!a) return;
     var target = $(a.getAttribute('data-scroll-to'));
@@ -349,8 +335,7 @@
     target.scrollIntoView({ block: 'center' });
   });
 
-  /* "Redeem a key" buttons: glide down to the redeem box and focus it */
-  document.addEventListener('click', function (e) {
+    document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-to-redeem]');
     if (!a) return;
     e.preventDefault();
@@ -363,13 +348,12 @@
     }, 30);
   });
 
-  /* ---------------- Setup checklist ---------------- */
-  function renderSetup() {
+    function renderSetup() {
     var card = $('setup');
     if (!card || !entLoaded) return;
     var ent = lastEnt;
     var active = ent && (!ent.expires_at || new Date(ent.expires_at) > new Date());
-    // Only a current plan or an unused key counts; old, expired redemptions don't.
+
     var hasKey = active || keyInfo.unused.length > 0;
     var steps = [
       { done: hasKey, title: 'Get a plan', text: 'Pick a plan and check out. Your key arrives in your Discord DMs.', href: '/#pricing', cta: 'See plans' },
@@ -495,8 +479,7 @@
     });
   }
 
-  /* ---------------- Device lock (HWID) ---------------- */
-  var HWID_COOLDOWN_MS = 3 * 86400000;
+    var HWID_COOLDOWN_MS = 3 * 86400000;
   var hwidTimer = null, confirmTimer = null;
 
   function ago(value) {
@@ -569,8 +552,7 @@
   var hwidBtn = $('hwidReset');
   if (hwidBtn) hwidBtn.addEventListener('click', function () {
     if (!auth || hwidBtn.disabled) return;
-    /* First click asks to confirm, second click resets */
-    if (!hwidBtn.classList.contains('is-confirm')) {
+        if (!hwidBtn.classList.contains('is-confirm')) {
       hwidBtn.classList.add('is-confirm');
       hwidBtn.textContent = 'Click again to reset';
       clearTimeout(confirmTimer);
@@ -622,8 +604,7 @@
       });
   }
 
-  /* ---------------- Calling the redeem-key function ---------------- */
-  function callServer(body) {
+    function callServer(body) {
     body.provider_token = auth.session && auth.session.provider_token ? auth.session.provider_token : undefined;
     return auth.client.functions.invoke('redeem-key', { body: body }).then(function (res) {
       if (res.error) {
@@ -652,8 +633,7 @@
     });
   }
 
-  /* ---------------- Redeem form ---------------- */
-  function cleanKey(value) {
+    function cleanKey(value) {
     var raw = String(value).toUpperCase().replace(/[^A-Z0-9]/g, '');
     if (raw.indexOf('LITH') === 0) raw = raw.slice(4);
     raw = raw.slice(0, 20);
@@ -707,10 +687,7 @@
     });
   });
 
-  /* ---------------- Komerza checkout (popup on this page) ----------------
-     Passes the buyer's email and their Lithium account so the order is
-     linked to them and the bot can DM their key. */
-  var PLANS_BUYABLE = { starter: 1, pro: 1, lifetime: 1 };
+    var PLANS_BUYABLE = { starter: 1, pro: 1, lifetime: 1 };
   var selectedPlan = (new URLSearchParams(location.search).get('plan') || '').toLowerCase();
   var komerzaReady = null;
 
@@ -767,8 +744,7 @@
     });
   }
 
-  /* Back from the free-key page: key is already active */
-  (function () {
+    (function () {
     var q = new URLSearchParams(location.search);
     if (q.get('claimed') !== 'free') return;
     var t = $('thanksMsg');
@@ -790,7 +766,6 @@
     var card = $('buyCard'), note = $('buyNote');
     if (!card || !note) return;
 
-    // Popup in "result" mode: no email hint, no Change plan, no checkout line
     var email = $('buyEmail'); if (email) email.hidden = true;
     var change = card.querySelector('.buy__change'); if (change) change.hidden = true;
     var fine = card.querySelector('.buy__fine'); if (fine) fine.hidden = true;
@@ -826,7 +801,7 @@
           loadStatus(); loadKeys();
           return;
         }
-        // Couldn't use it on this account (e.g. already Lifetime): keep the key safe to gift
+
         view('Your ' + name + ' key', 'Payment received',
           esc((data && data.message) || 'We couldn’t activate it automatically.') +
           '<br>Key: <code class="buy__key">' + esc(key) + '</code> (also in your Discord DMs and email).', 'Got it', false);
@@ -834,8 +809,6 @@
       });
     }
 
-    // Komerza's delivery call can land a few seconds after the redirect, so
-    // look for the new key for up to ~45 seconds.
     var tries = 0, since = Date.now() - 30 * 60000;
     var waiting = function () {
       view('Payment received', name + ' plan',
@@ -857,8 +830,7 @@
     })();
   })();
 
-  /* ---------------- Lithium status (status-data.js) ---------------- */
-  (function () {
+    (function () {
     var s = window.LITHIUM_STATUS;
     if (!s || !$('statusValue')) return;
     var map = {
@@ -876,8 +848,7 @@
     $('statusSub').textContent = bits.join(' · ');
   })();
 
-  /* ---------------- What's new (changelog-data.js) ---------------- */
-  (function () {
+    (function () {
     var log = window.LITHIUM_CHANGELOG;
     var card = $('news'), list = $('newsList');
     if (!card || !Array.isArray(log) || !log.length) return;
@@ -901,8 +872,7 @@
     card.hidden = false;
   })();
 
-  /* ---------------- Start once signed in ---------------- */
-  function maskEmail(email) {
+    function maskEmail(email) {
     var at = email.indexOf('@');
     return at > 1 ? email.charAt(0) + '•••' + email.slice(at) : email;
   }
@@ -910,8 +880,7 @@
   function start(detail) {
     if (auth) return;
     auth = detail;
-    /* Tell buyers which email makes the purchase activate automatically */
-    var email = detail.profile && detail.profile.email;
+        var email = detail.profile && detail.profile.email;
     var hint = $('buyEmail');
     if (hint && email && !new URLSearchParams(location.search).get('purchased')) {
       hint.innerHTML = 'Use <b>' + maskEmail(email) + '</b> at checkout and the key also lands in your Discord DMs.';

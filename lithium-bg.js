@@ -1,4 +1,3 @@
-/* Lithium background: slow indigo/blue particle network behind the page. */
 (function () {
   if (window.__lithiumBg) return;
   window.__lithiumBg = true;
@@ -17,7 +16,6 @@
   var speed = calm ? 0.35 : 1;
   var running = true, raf = 0, last = 0, scrollY = window.scrollY, drift = 0;
 
-  // indigo -> blue -> violet
   var DARK = [[244, 62, 80], [247, 59, 78], [247, 59, 78], [247, 59, 78]];
   var LIGHT = [[229, 70, 86], [235, 37, 57], [220, 37, 56], [220, 38, 56]];
   var COLORS = DARK, light = false, A = 1;
@@ -29,8 +27,7 @@
   window.addEventListener('lithium:theme', theme);
 
   function size() {
-    // Measure the canvas itself: innerWidth includes the scrollbar, the canvas doesn't,
-    // which stretched the drawing and put the mouse effect a little off the pointer.
+
     var r = canvas.getBoundingClientRect();
     W = Math.max(1, r.width || document.documentElement.clientWidth); H = Math.max(1, r.height || document.documentElement.clientHeight);
     canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
@@ -51,7 +48,6 @@
     if (!running) return;
     var dt = Math.min(48, now - (last || now)) / 16.67; last = now;
 
-    // scroll gives a gentle parallax drift
     var sy = window.scrollY, ds = sy - scrollY; scrollY = sy;
     drift = drift * 0.9 + ds * 0.012;
 

@@ -1,20 +1,8 @@
-/* ==========================================================================
-   Lithium — website demo bridge
-   --------------------------------------------------------------------------
-   The desktop UI talks to a small Tauri backend. The website has no backend,
-   so this file answers the same commands with in-memory demo data. It is only
-   loaded by the copy inside lithium-website/app/ — ui/dist/app.js itself is
-   untouched.
-   ========================================================================== */
 
 (() => {
   "use strict";
 
   const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-  /* ------------------------------------------------------------------ *
-   * Demo script folder
-   * ------------------------------------------------------------------ */
 
   const FILES = new Map();
 
@@ -161,13 +149,8 @@ end)
     }, 240);
   }
 
-  /* ------------------------------------------------------------------ *
-   * Command handlers (same names and result shapes as src-tauri/src/main.rs)
-   * ------------------------------------------------------------------ */
-
   const commands = {
-    /* Lithium folder + managed files are already "installed". */
-    async bootstrap() {
+        async bootstrap() {
       return {
         dir: "C:\\Users\\you\\AppData\\Local\\Lithium",
         version: "1.0.0",
@@ -261,10 +244,6 @@ end)
     async toggle_maximize() {},
     async close_window() {},
   };
-
-  /* ------------------------------------------------------------------ *
-   * Tauri-compatible global
-   * ------------------------------------------------------------------ */
 
   window.__TAURI__ = {
     core: {

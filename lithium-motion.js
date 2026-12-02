@@ -1,11 +1,7 @@
-/* Lithium motion layer for the secondary pages. Load in <head> without defer
-   so the entrance animations are armed before the first paint. */
 (function () {
   'use strict';
   var root = document.documentElement;
-  /* Motion stays on for everyone; the ambient drift is calmer when the
-     visitor prefers reduced motion (see lithium-motion.css). */
-  root.classList.add('lm');
+    root.classList.add('lm');
 
   function ready(fn) {
     if (document.readyState !== 'loading') fn();
@@ -15,8 +11,7 @@
   ready(function () {
     var doc = document;
 
-    /* Ambient background */
-    var aurora = doc.createElement('div');
+        var aurora = doc.createElement('div');
     aurora.className = 'lm-aurora';
     aurora.setAttribute('aria-hidden', 'true');
     aurora.innerHTML = '<span></span><span></span>';
@@ -26,8 +21,7 @@
       root.classList.toggle('lm-paused', doc.hidden);
     });
 
-    /* Cursor spotlight on the main panels (fine pointers only) */
-    if (window.matchMedia && window.matchMedia('(pointer:fine)').matches) {
+        if (window.matchMedia && window.matchMedia('(pointer:fine)').matches) {
       Array.prototype.forEach.call(doc.querySelectorAll('.auth-panel, .docs-links, .dash-profile, .dash-card'), function (host) {
         var spot = doc.createElement('span');
         spot.className = 'lm-spot';
@@ -49,8 +43,7 @@
       });
     }
 
-    /* Scroll reveal for content below the fold */
-    var candidates = doc.querySelectorAll('.dash-grid > *, .dash-card, .wrap > h2, .wrap > p, .wrap > ul');
+        var candidates = doc.querySelectorAll('.dash-grid > *, .dash-card, .wrap > h2, .wrap > p, .wrap > ul');
     if ('IntersectionObserver' in window && candidates.length) {
       var vh = window.innerHeight;
       var io = new IntersectionObserver(function (entries) {
@@ -67,7 +60,7 @@
       Array.prototype.forEach.call(candidates, function (el) {
         if (seen.indexOf(el) !== -1) return;
         seen.push(el);
-        if (el.getBoundingClientRect().top < vh * 0.95) return; // already on screen: leave it alone
+        if (el.getBoundingClientRect().top < vh * 0.95) return;
         el.classList.add('lm-hide');
         var siblings = el.parentNode ? Array.prototype.indexOf.call(el.parentNode.children, el) : 0;
         el.style.setProperty('--lm-d', (Math.min(siblings, 3) * 0.06).toFixed(2) + 's');
@@ -75,8 +68,7 @@
       });
     }
 
-    /* Soft fade when leaving to another page on this site */
-    doc.addEventListener('click', function (e) {
+        doc.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href]');
       if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       if (a.target && a.target !== '_self') return;

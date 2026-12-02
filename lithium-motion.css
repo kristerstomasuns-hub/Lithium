@@ -1,11 +1,7 @@
-/* Lithium motion layer for the secondary pages (sign-in, account, docs, legal).
-   Only animates opacity and transform so it stays smooth on low-end machines.
-   Everything is scoped to html.lm, which lithium-motion.js adds unless the
-   visitor prefers reduced motion. */
+
 
 :root { --lm-ease: cubic-bezier(.22, 1, .36, 1); }
 
-/* ---------- Base fixes (these pages used to rely on the old homepage styles) ---------- */
 a { color: inherit; text-decoration: none; }
 img { max-width: 100%; }
 .brand { display: inline-flex; align-items: center; gap: 10px; }
@@ -18,7 +14,6 @@ img { max-width: 100%; }
 .btn--sm { padding: 9px 14px; font-size: 12.5px; min-height: 40px; }
 .auth-switch a, .auth-support span, .dash-card__link, .dash-hint a { text-decoration: underline; text-decoration-color: rgba(247,59,78,.45); text-underline-offset: 3px; }
 
-/* ---------- Ambient background ---------- */
 .lm-aurora { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; contain: strict; opacity: 0; transition: opacity 1.2s ease; }
 .lm-aurora.is-on { opacity: 1; }
 .lm-aurora span { position: absolute; border-radius: 50%; will-change: transform; }
@@ -26,12 +21,10 @@ img { max-width: 100%; }
 .lm-aurora span:nth-child(2) { width: 50vmax; height: 50vmax; right: -16vmax; bottom: -26vmax; background: radial-gradient(circle, rgba(244,62,80,.12), rgba(244,62,80,.03) 42%, transparent 68%); animation: lmDrift2 26s ease-in-out infinite alternate; }
 html.lm-paused .lm-aurora span { animation-play-state: paused; }
 
-/* ---------- Entrance helpers ---------- */
 html.lm .account-topbar,
 html.lm .docs-nav,
 html.lm body > .header { animation: lmDown .8s var(--lm-ease) both; }
 
-/* Sign-in / create-account / reseller */
 html.lm .auth-story__content > * { animation: lmUp .9s var(--lm-ease) both; }
 html.lm .auth-story__content > :nth-child(1) { animation-delay: .08s; }
 html.lm .auth-story__content > :nth-child(2) { animation-delay: .16s; }
@@ -53,7 +46,6 @@ html.lm .auth-panel__mark { position: relative; animation: lmFloat 6s ease-in-ou
 html.lm .auth-panel__mark::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; box-shadow: 0 0 0 0 rgba(247,59,78,.25); animation: lmPing 2.8s var(--lm-ease) 1.4s infinite; }
 html.lm .account-footer { animation: lmFade 1s ease .8s both; }
 
-/* Account dashboard */
 html.lm .dash__side { animation: lmLeft .9s var(--lm-ease) .1s both; }
 html.lm .dash__head { animation: lmUp .9s var(--lm-ease) .18s both; }
 html.lm .dash__main > .auth-message { animation: lmUp .9s var(--lm-ease) .24s both; }
@@ -70,7 +62,6 @@ html.lm .dash-card { transition: transform .45s var(--lm-ease), border-color .3s
 html.lm .dash-stat:hover,
 html.lm .dash-card:hover { transform: translateY(-2px); border-color: rgba(247,59,78,.28); background: rgba(255,255,255,.03); }
 
-/* Docs */
 html.lm .docs-copy > * { animation: lmUp .9s var(--lm-ease) both; }
 html.lm .docs-copy > :nth-child(1) { animation-delay: .08s; }
 html.lm .docs-copy > :nth-child(2) { animation-delay: .16s; }
@@ -86,17 +77,14 @@ html.lm .docs-link:nth-of-type(3) { animation-delay: .59s; }
 html.lm .docs-link:nth-of-type(4) { animation-delay: .66s; }
 html.lm .docs-status::before { animation: lmBlink 2.4s ease-in-out infinite; }
 
-/* Terms / privacy */
 html.lm body > .wrap > :nth-child(-n+4) { animation: lmUp .9s var(--lm-ease) both; }
 html.lm body > .wrap > :nth-child(2) { animation-delay: .08s; }
 html.lm body > .wrap > :nth-child(3) { animation-delay: .16s; }
 html.lm body > .wrap > :nth-child(4) { animation-delay: .24s; }
 
-/* Scroll reveal for content further down the page (tagged by lithium-motion.js) */
 html.lm .lm-hide { opacity: 0; transform: translateY(22px); }
 html.lm .lm-show { opacity: 1; transform: none; transition: opacity .8s var(--lm-ease), transform .8s var(--lm-ease); transition-delay: var(--lm-d, 0s); }
 
-/* ---------- Interactive bits ---------- */
 .lm-spot { position: absolute; inset: 0; z-index: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .4s ease;
   background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(247,59,78,.06), transparent 55%); }
 .lm-spot-host:hover > .lm-spot { opacity: 1; }
@@ -107,11 +95,9 @@ html.lm .auth-submit::after { content: ""; position: absolute; inset: 0; pointer
   background: linear-gradient(100deg, transparent 30%, rgba(244,62,80,.26) 50%, transparent 70%); transition: transform .8s var(--lm-ease); }
 html.lm .auth-submit:hover:not(:disabled)::after { transform: translateX(120%); }
 
-/* Page leave fade for internal links */
 html.lm body { transition: opacity .22s ease; }
 html.lm body.lm-leaving { opacity: 0; }
 
-/* ---------- Keyframes ---------- */
 @keyframes lmUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @keyframes lmDown { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
 @keyframes lmLeft { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: none; } }

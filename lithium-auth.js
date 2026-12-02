@@ -13,8 +13,7 @@
     message.hidden = !text;
   }
 
-  /* Keep the plan someone picked on the pricing page through sign-in. */
-  function planQuery() {
+    function planQuery() {
     var plan = (new URLSearchParams(window.location.search).get('plan') || '').toLowerCase();
     return /^(free|starter|pro|lifetime)$/.test(plan) ? '?plan=' + plan : '';
   }
@@ -27,8 +26,7 @@
     return wantsFree() ? '/dashboard?plan=free' : '/dashboard' + planQuery();
   }
 
-  /* Pulls the Discord display name, @username, ID and avatar out of a Supabase user. */
-  function discordProfile(user) {
+    function discordProfile(user) {
     var identity = (user.identities || []).find(function (item) { return item.provider === 'discord'; });
     var idata = (identity && identity.identity_data) || {};
     var meta = user.user_metadata || {};
@@ -118,7 +116,7 @@
         var result = await client.auth.signInWithOAuth({
           provider: 'discord',
           options: {
-            // Supabase only returns to allow-listed URLs; /account.html is allowed and redirects to /dashboard.
+
             redirectTo: new URL('/account.html' + (button.getAttribute('data-return') === 'free' ? '?next=free' : planQuery()), window.location.href).href,
             scopes: 'identify email guilds.join'
           }
@@ -175,8 +173,7 @@
     if (event === 'SIGNED_OUT' && accountView) window.location.replace('/login?signedout=1');
   });
 
-  /* Never hang on the session check: give up after 8 seconds with a clear message. */
-  var sessionCheck = Promise.race([
+    var sessionCheck = Promise.race([
     client.auth.getSession(),
     new Promise(function (resolve) { setTimeout(function () { resolve({ error: { message: 'timeout' } }); }, 8000); })
   ]).catch(function (e) { return { error: e || { message: 'error' } }; });
@@ -188,8 +185,7 @@
       return;
     }
     var session = response.data && response.data.session;
-    /* Came back from Discord sign-in started on /free: go back there. */
-    if (accountView && session && params.get('next') === 'free') {
+        if (accountView && session && params.get('next') === 'free') {
       window.location.replace('/free');
       return;
     }
@@ -216,8 +212,7 @@
     if (idEl) idEl.textContent = profile.id;
     if (signOut) signOut.disabled = false;
     setMessage('You are signed in with Discord.', 'success');
-    /* Let page scripts (account.js) use the signed-in client. */
-    window.lithiumAuth = { client: client, session: session, profile: profile };
+        window.lithiumAuth = { client: client, session: session, profile: profile };
     window.dispatchEvent(new CustomEvent('lithium:signed-in', { detail: window.lithiumAuth }));
   });
 })();

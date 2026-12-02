@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="embed.css?v=5" />
   </head>
   <body>
-    <!-- Boot / loading screen -->
+
     <div class="boot" id="boot-screen" role="status" aria-live="polite">
       <div class="boot__inner">
         <div class="boot__lockup">
@@ -21,7 +21,6 @@
       </div>
     </div>
 
-    <!-- Icon sprite -->
     <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
       <symbol id="i-files" viewBox="0 0 24 24">
         <path d="M15 3.5H8.5A2.5 2.5 0 0 0 6 6v11" />
@@ -136,7 +135,7 @@
     </svg>
 
     <div class="app">
-      <!-- Title bar -->
+
       <header class="titlebar">
         <div class="titlebar__brand">
           <img class="brand-mark" src="bolt.svg" alt="" width="14" height="18" />
@@ -157,7 +156,7 @@
       </header>
 
       <div class="workspace">
-        <!-- Sidebar -->
+
         <aside class="sidebar" id="sidebar">
           <div class="rail">
             <button class="rail-btn is-active" type="button" id="explorer-btn" title="Explorer" aria-label="Explorer">
@@ -247,7 +246,6 @@
           </div>
         </aside>
 
-        <!-- Main -->
         <main class="main">
           <div class="tabbar">
             <div class="tabs" id="tabs" role="tablist" aria-label="Open editors"></div>
@@ -275,7 +273,7 @@
           </div>
 
           <div class="views">
-            <!-- Getting started -->
+
             <section class="view view--home is-active" id="view-home" role="tabpanel" aria-label="Getting started">
               <div class="home">
                 <div class="home__head">
@@ -372,7 +370,6 @@
               </div>
             </section>
 
-            <!-- Editor -->
             <section class="view view--editor" id="view-editor" role="tabpanel" aria-label="Script editor">
               <div class="editor">
                 <div class="gutter" aria-hidden="true">
@@ -385,7 +382,6 @@
               </div>
             </section>
 
-            <!-- Script Hub -->
             <section class="view view--hub" id="view-hub" role="tabpanel" aria-label="Script Hub">
               <div class="hub">
                 <header class="hub__head">
@@ -417,7 +413,6 @@
               </div>
             </section>
 
-            <!-- Settings -->
             <section class="view view--settings" id="view-settings" role="tabpanel" aria-label="Settings">
               <div class="settings">
                 <header class="settings__bar">
@@ -539,7 +534,6 @@
             </section>
           </div>
 
-          <!-- Terminal -->
           <section class="terminal" id="terminal" aria-label="Terminal">
             <div class="terminal__head">
               <div class="terminal__title">
@@ -573,7 +567,6 @@
         </main>
       </div>
 
-      <!-- Status bar -->
       <footer class="statusbar">
         <div class="statusbar__left">
           <span class="sb-item sb-item--brand">
@@ -594,7 +587,6 @@
       </footer>
     </div>
 
-    <!-- Toast notifications (injection / execution state) -->
     <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 
     <script src="tauri-shim.js?v=3"></script>
