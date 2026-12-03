@@ -999,6 +999,27 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
           </section>
 
           <section class="dcard">
+            <div class="dcard__head"><h2 class="dcard__title">API &amp; MCP</h2></div>
+            <p class="dcard__p">Hand a key to your own site or to your AI agent instead of signing in here. Only a hash is stored — the key is shown once.</p>
+            <p class="stnow" id="rsApiState">No key yet</p>
+            <button class="stsave" type="button" id="rsRotate">Generate key</button>
+
+            <div class="rssecret" id="rsApiBox" hidden>
+              <p class="rssecret__h">New key — copy it now, it is never shown again</p>
+              <code id="rsApiKey"></code>
+              <div class="rslist" style="grid-template-columns:auto;justify-content:start">
+                <button class="stbtn" type="button" id="rsApiCopy">Copy key</button>
+              </div>
+            </div>
+
+            <p class="rssecret__h" style="margin:18px 0 6px">curl</p>
+            <pre class="rssnip" id="rsCurl"></pre>
+            <p class="rssecret__h" style="margin:14px 0 6px">MCP (agent config)</p>
+            <pre class="rssnip" id="rsMcp"></pre>
+            <p class="stmsg" id="rsApiMsg" hidden></p>
+          </section>
+
+          <section class="dcard">
             <div class="dcard__head"><h2 class="dcard__title">Your keys</h2></div>
             <div class="rslist" id="rsMineKeys"></div>
           </section>
@@ -1291,6 +1312,55 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
         sel.appendChild(o);
       });
     }
+
+    renderApiState();
+  }
+
+  /* --------------------------------------------------- API / MCP helpers */
+
+  var API_URL = 'https://osavauxqnqfecpxahwgp.supabase.co/functions/v1/reseller-api';
+
+  function buildCurl(key) {
+    return [
+      'curl -X POST "' + API_URL + '" \\',
+      '  -H "x-reseller-key: ' + key + '" \\',
+      '  -H "content-type: application/json" \\',
+      '  -d \'{"action":"keys.create","plan":"pro","count":1}\'',
+      '',
+      'curl -X POST "' + API_URL + '" \\',
+      '  -H "x-reseller-key: ' + key + '" \\',
+      '  -H "content-type: application/json" \\',
+      '  -d \'{"action":"me"}\'',
+    ].join('\n');
+  }
+
+  function buildMcp(key) {
+    return JSON.stringify({
+      mcpServers: {
+        'lithium-keys': {
+          type: 'http',
+          url: API_URL,
+          headers: { 'x-reseller-key': key },
+        },
+      },
+    }, null, 2);
+  }
+
+  function showSnippets(key) {
+    document.getElementById('rsCurl').textContent = buildCurl(key);
+    document.getElementById('rsMcp').textContent = buildMcp(key);
+  }
+
+  function renderApiState() {
+    var el = document.getElementById('rsApiState');
+    if (!el || !mine) return;
+    if (mine.key_set) {
+      el.textContent = 'Key active · ' + (mine.key_hint || 'hidden') +
+        (mine.last_used_at ? ' · last used ' + new Date(mine.last_used_at).toLocaleString() : ' · never used');
+    } else {
+      el.textContent = 'No key yet';
+    }
+    if (!mine.key_set) showSnippets('<your key>');
   }
 
   /* One row per key, each with its own copy icon. */
@@ -1428,6 +1498,38 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
         if (!lastKeys.length) return;
         navigator.clipboard.writeText(lastKeys.join('\n'))
           .then(function () { say(document.getElementById('rsGenMsg'), 'All ' + lastKeys.length + ' keys copied.'); });
+      });
+    }
+
+    var rotate = document.getElementById('rsRotate');
+    if (rotate && !rotate._bound) {
+      rotate._bound = true;
+      rotate.addEventListener('click', function () {
+        if (mine && mine.key_set && !confirm('Replace the existing key? Anything using the old key stops working.')) return;
+        rotate.disabled = true;
+        call('key.rotate')
+          .then(function (d) {
+            document.getElementById('rsApiBox').hidden = false;
+            document.getElementById('rsApiKey').textContent = d.api_key;
+            showSnippets(d.api_key);
+            if (mine) { mine.key_set = true; }
+            renderApiState();
+            say(document.getElementById('rsApiMsg'), 'Key created — copy it now.');
+          })
+          .catch(function (e) { say(document.getElementById('rsApiMsg'), e.message, true); })
+          .then(function () { rotate.disabled = false; });
+      });
+    }
+
+    var apiCopy = document.getElementById('rsApiCopy');
+    if (apiCopy && !apiCopy._bound) {
+      apiCopy._bound = true;
+      apiCopy.addEventListener('click', function () {
+        var key = document.getElementById('rsApiKey').textContent;
+        if (!key) return;
+        navigator.clipboard.writeText(key).then(function () {
+          say(document.getElementById('rsApiMsg'), 'Key copied.');
+        });
       });
     }
   }
