@@ -63,16 +63,16 @@
   <h1>Reseller guide</h1>
   <p class="updated">Everything you need to mint keys from your own shop, in one page.</p>
 
-  <p>You get a key from the owner. Your server calls our API after a customer pays, we return a fresh Lithium key, you deliver it. No dashboard needed after setup.</p>
+  <p>You get an API key from us. Your server calls our API after a customer pays, we return a fresh Lithium key, you deliver it. No dashboard needed after setup.</p>
 
   <h2>1. Your API key</h2>
   <ul>
     <li>Format: <code>lith_rs_</code> followed by 48 hex characters.</li>
-    <li>Issued by the owner only — you cannot create one yourself.</li>
+    <li>We issue it to you. It cannot be created from the dashboard.</li>
     <li>Treat it like a password. Never put it in front-end code, a public repo, or a screenshot.</li>
-    <li>Lost or leaked? Ask the owner for a new one. The old key stops working immediately.</li>
+    <li>Lost or leaked? Message us for a new one. The old key stops working immediately.</li>
   </ul>
-  <p class="note">We store only a hash of your key. Nobody, including us, can read it back from the database — the owner can re-issue, not recover.</p>
+  <p class="note">Keep the key secret. We cannot show it back to you, only issue a new one.</p>
 
   <h2>2. The endpoint</h2>
   <pre><code>POST https://osavauxqnqfecpxahwgp.supabase.co/functions/v1/reseller-api
@@ -133,8 +133,8 @@ deliverToCustomer(data.keys[0]);</code></pre>
 
   <h2>4. Plans and quota</h2>
   <ul>
-    <li><code>starter</code>, <code>pro</code>, <code>lifetime</code> — only the plans the owner allowed for you are accepted.</li>
-    <li>Quota is monthly. When it is used up you get <code>429 LIMIT</code> until the next month or until the owner raises it.</li>
+    <li><code>starter</code>, <code>pro</code>, <code>lifetime</code> — only the plans enabled on your account are accepted.</li>
+    <li>Quota is monthly. When it is used up you get <code>429 LIMIT</code> until the next month or until it is raised for you.</li>
     <li><code>quota: 0</code> means unlimited keys, subject to the rate limit below.</li>
   </ul>
 
@@ -142,7 +142,7 @@ deliverToCustomer(data.keys[0]);</code></pre>
   <table>
     <thead><tr><th>What</th><th>Value</th></tr></thead>
     <tbody>
-      <tr><td>Requests per hour</td><td>60 by default (the owner can raise it)</td></tr>
+      <tr><td>Requests per hour</td><td>60 by default (can be raised on request)</td></tr>
       <tr><td>Keys per single call</td><td>100</td></tr>
       <tr><td>Keys per month</td><td>your quota</td></tr>
     </tbody>
@@ -154,11 +154,11 @@ deliverToCustomer(data.keys[0]);</code></pre>
     <thead><tr><th>Status</th><th><code>error</code></th><th>Meaning</th></tr></thead>
     <tbody>
       <tr><td>401</td><td><code>BAD_KEY</code></td><td>key wrong, revoked, or not issued</td></tr>
-      <tr><td>403</td><td><code>DISABLED</code></td><td>the owner disabled your account</td></tr>
+      <tr><td>403</td><td><code>DISABLED</code></td><td>your account is disabled</td></tr>
       <tr><td>400</td><td><code>BAD_PLAN</code> / <code>BAD_COUNT</code></td><td>plan not allowed, or count outside 1–100</td></tr>
       <tr><td>429</td><td><code>RATE_LIMITED</code></td><td>hour budget spent — read <code>Retry-After</code></td></tr>
       <tr><td>429</td><td><code>LIMIT</code></td><td>monthly quota reached</td></tr>
-      <tr><td>500</td><td><code>DB</code></td><td>our side — retry once, then contact the owner</td></tr>
+      <tr><td>500</td><td><code>DB</code></td><td>our side — retry once, then contact us</td></tr>
     </tbody>
   </table>
 
@@ -166,7 +166,7 @@ deliverToCustomer(data.keys[0]);</code></pre>
   <ol>
     <li>You deliver the key to your customer.</li>
     <li>They redeem it on <a href="dashboard.html">the dashboard</a> — that is when the plan is attached to their account.</li>
-    <li>A redeemed key keeps working; an unredeemed key can still be revoked by the owner.</li>
+    <li>A redeemed key keeps working; an unredeemed key can still be revoked.</li>
     <li>Keys are locked to one PC (HWID) after first use.</li>
   </ol>
 
