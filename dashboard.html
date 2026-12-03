@@ -929,6 +929,11 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
             .rsrow button.danger{background:#dc2626;border-color:#dc2626;color:#fff}
             .rsrow button.danger:hover{background:#b91c1c;border-color:#b91c1c}
             .rsrow button.danger:disabled{opacity:.5}
+            .rscopy{display:inline-flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;padding:0;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:color .15s,border-color .15s}
+            .rscopy:hover{color:var(--text);border-color:rgba(255,255,255,.25)}
+            .rscopy svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+            .rscopy.ok{color:var(--green);border-color:var(--green)}
+            html[data-theme="light"] .rscopy:hover{border-color:rgba(0,0,0,.3);color:#1b1716}
             .rsout{margin-top:12px}
             html[data-theme="light"] .rsform input,html[data-theme="light"] .rsrow select,html[data-theme="light"] .rsrow input{background:#fff;border-color:rgba(0,0,0,.12);color:#1b1716}
             html[data-theme="light"] .rssecret{background:#fff;border-color:rgba(0,0,0,.12)}
@@ -992,8 +997,8 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
               <label><span>How many (1–100)</span><input type="number" id="rsGenCount" min="1" max="100" value="1"></label>
               <button class="stsave" type="button" id="rsGen">Generate</button>
             </div>
-            <button class="stbtn" type="button" id="rsGenCopy" hidden>Copy keys</button>
-            <pre class="rssnip" id="rsGenOut" hidden></pre>
+            <button class="stbtn" type="button" id="rsGenCopy" hidden>Copy all</button>
+            <div class="rslist" id="rsGenList"></div>
             <p class="stmsg" id="rsGenMsg" hidden></p>
           </section>
 
@@ -1190,6 +1195,7 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
   var ADMIN = '805839629315604550';
   var client = null;
   var mine = null;
+  var lastKeys = [];
 
   function say(el, text, bad) {
     if (!el) return;
@@ -1291,6 +1297,47 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
     }
   }
 
+  /* One row per key, each with its own copy icon. */
+  function keyRow(keyText, metaText) {
+    var row = document.createElement('div');
+    row.className = 'rsrow';
+
+    var n = document.createElement('div');
+    n.className = 'rsrow__name';
+    n.textContent = keyText;
+
+    var m = document.createElement('div');
+    m.className = 'rsrow__meta';
+    m.textContent = metaText || '';
+
+    var copy = document.createElement('button');
+    copy.type = 'button';
+    copy.className = 'rscopy';
+    copy.title = 'Copy key';
+    copy.setAttribute('aria-label', 'Copy key');
+    copy.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15.5V5a2 2 0 0 1 2-2h8.5"/></svg>';
+
+    copy.addEventListener('click', function () {
+      var done = function () {
+        copy.classList.add('ok');
+        setTimeout(function () { copy.classList.remove('ok'); }, 1200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(keyText).then(done).catch(function () {});
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = keyText;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        ta.remove();
+      }
+    });
+
+    row.append(n, m, copy);
+    return row;
+  }
+
   function loadMine() {
     call('me').then(function (d) {
       mine = d.reseller;
@@ -1310,16 +1357,7 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
         return;
       }
       keys.forEach(function (k) {
-        var row = document.createElement('div');
-        row.className = 'rsrow';
-        var n = document.createElement('div');
-        n.className = 'rsrow__name';
-        n.textContent = k.key;
-        var m = document.createElement('div');
-        m.className = 'rsrow__meta';
-        m.textContent = k.plan + ' · ' + (k.redeemed_at ? 'redeemed' : 'unused');
-        row.append(n, m);
-        box.appendChild(row);
+        box.appendChild(keyRow(k.key, k.plan + ' · ' + (k.redeemed_at ? 'redeemed' : 'unused')));
       });
     }).catch(function () { /* not a reseller; tab stays hidden */ });
   }
@@ -1374,9 +1412,10 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
         genBtn.disabled = true;
         call('keys.create', { plan: plan, count: count })
           .then(function (d) {
-            var out = document.getElementById('rsGenOut');
-            out.hidden = false;
-            out.textContent = d.keys.join('\n');
+            var list = document.getElementById('rsGenList');
+            list.textContent = '';
+            d.keys.forEach(function (k) { list.appendChild(keyRow(k, d.plan + ' · new')); });
+            lastKeys = d.keys;
             document.getElementById('rsGenCopy').hidden = false;
             say(document.getElementById('rsGenMsg'), 'Created ' + d.keys.length + ' ' + d.plan + ' key(s).');
             loadMine();
@@ -1390,8 +1429,9 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
     if (copyBtn && !copyBtn._bound) {
       copyBtn._bound = true;
       copyBtn.addEventListener('click', function () {
-        navigator.clipboard.writeText(document.getElementById('rsGenOut').textContent)
-          .then(function () { say(document.getElementById('rsGenMsg'), 'Keys copied.'); });
+        if (!lastKeys.length) return;
+        navigator.clipboard.writeText(lastKeys.join('\n'))
+          .then(function () { say(document.getElementById('rsGenMsg'), 'All ' + lastKeys.length + ' keys copied.'); });
       });
     }
   }
