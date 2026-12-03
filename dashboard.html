@@ -929,6 +929,9 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
             .rsrow button.danger{background:#dc2626;border-color:#dc2626;color:#fff}
             .rsrow button.danger:hover{background:#b91c1c;border-color:#b91c1c}
             .rsrow button.danger:disabled{opacity:.5}
+            .rsrow button.danger-ghost{background:transparent;border-color:#dc2626;color:#f87171}
+            .rsrow button.danger-ghost:hover{background:#dc2626;border-color:#dc2626;color:#fff}
+            .rsrow button.danger-ghost:disabled{opacity:.5}
             .rsrow button.rscopy{display:inline-flex;align-items:center;justify-content:center;flex:none;width:32px;height:32px;min-height:0;padding:0;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:color .15s,border-color .15s,background .15s}
             .rsrow button.rscopy:hover{color:var(--text);border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.05)}
             .rsrow button.rscopy svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -1262,6 +1265,31 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
       + ' · issued ' + s.issued + ' · redeemed ' + s.redeemed
       + ' · ' + (r.key_set ? ('key ' + (r.key_hint || 'set')) : 'no key');
 
+    var copyKey = document.createElement('button');
+    copyKey.type = 'button';
+    copyKey.className = 'ghost';
+    copyKey.textContent = 'Copy key';
+    copyKey.addEventListener('click', function () {
+      copyKey.disabled = true;
+      call('key.reveal', { id: r.id })
+        .then(function (d) {
+          document.getElementById('rsNewKeyBox').hidden = false;
+          document.getElementById('rsNewKeyName').textContent = r.name;
+          document.getElementById('rsNewKeyText').textContent = d.api_key;
+          var done = function () { say(document.getElementById('rsMsg'), 'Key for ' + r.name + ' copied.'); };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(d.api_key).then(done).catch(function () {
+              say(document.getElementById('rsMsg'), 'Key shown below — copy it manually.', true);
+            });
+          }
+        })
+        .catch(function (e) {
+          var msg = /NO_KEY/.test(e.message) ? 'No key yet — press New key.' : e.message;
+          say(document.getElementById('rsMsg'), msg, true);
+        })
+        .then(function () { copyKey.disabled = false; });
+    });
+
     var issue = document.createElement('button');
     issue.type = 'button';
     issue.textContent = r.key_set ? 'New key' : 'Issue key';
@@ -1303,7 +1331,24 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
         .then(function () { remove.disabled = false; });
     });
 
-    row.append(name, meta, issue, toggle, remove);
+    var panic = document.createElement('button');
+    panic.type = 'button';
+    panic.className = 'danger-ghost';
+    panic.textContent = 'Panic';
+    panic.title = 'Wipe every unsold key this partner minted, revoke their API key and disable them';
+    panic.addEventListener('click', function () {
+      if (!confirm('Panic on ' + r.name + '?\n\n• every UNREDEEMED key they minted is deleted\n• their API key is revoked\n• they are disabled\n\nKeys already redeemed stay valid. This cannot be undone.')) return;
+      panic.disabled = true;
+      call('reseller.panic', { id: r.id })
+        .then(function (d) {
+          say(document.getElementById('rsMsg'), 'Panic done — ' + d.deleted + ' unsold key(s) wiped, partner disabled.');
+          loadAdmin();
+        })
+        .catch(function (e) { say(document.getElementById('rsMsg'), e.message, true); })
+        .then(function () { panic.disabled = false; });
+    });
+
+    row.append(name, meta, copyKey, issue, toggle, panic, remove);
     return row;
   }
 
