@@ -1013,6 +1013,9 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
             </div>
 
             <p class="rssecret__h" style="margin:18px 0 6px">curl</p>
+            <label class="rsrow__meta" style="display:flex;gap:8px;align-items:center;margin:0 0 8px">
+              <input type="checkbox" id="rsIncludeKey" style="width:auto"> Fill my key into the snippets
+            </label>
             <pre class="rssnip" id="rsCurl"></pre>
             <p class="rssecret__h" style="margin:14px 0 6px">MCP (agent config)</p>
             <pre class="rssnip" id="rsMcp"></pre>
@@ -1319,6 +1322,8 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
   /* --------------------------------------------------- API / MCP helpers */
 
   var API_URL = 'https://osavauxqnqfecpxahwgp.supabase.co/functions/v1/reseller-api';
+  var KEY_PLACEHOLDER = '<YOUR-RESELLER-KEY>';
+  var lastShownKey = '';
 
   function buildCurl(key) {
     return [
@@ -1346,7 +1351,11 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
     }, null, 2);
   }
 
-  function showSnippets(key) {
+  /* Snippets keep a placeholder unless the partner ticks "fill my key", so a
+     screenshot or a copy-paste into a public repo cannot leak a live key. */
+  function showSnippets() {
+    var include = document.getElementById('rsIncludeKey');
+    var key = (include && include.checked && lastShownKey) ? lastShownKey : KEY_PLACEHOLDER;
     document.getElementById('rsCurl').textContent = buildCurl(key);
     document.getElementById('rsMcp').textContent = buildMcp(key);
   }
@@ -1354,13 +1363,14 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
   function renderApiState() {
     var el = document.getElementById('rsApiState');
     if (!el || !mine) return;
+    var rate = 'rate ' + (mine.rate_used || 0) + '/' + (mine.rate_limit || 60) + ' per hour';
     if (mine.key_set) {
-      el.textContent = 'Key active · ' + (mine.key_hint || 'hidden') +
+      el.textContent = 'Key active · ' + (mine.key_hint || 'hidden') + ' · ' + rate +
         (mine.last_used_at ? ' · last used ' + new Date(mine.last_used_at).toLocaleString() : ' · never used');
     } else {
-      el.textContent = 'No key yet';
+      el.textContent = 'No key yet · ' + rate;
     }
-    if (!mine.key_set) showSnippets('<your key>');
+    showSnippets();
   }
 
   /* One row per key, each with its own copy icon. */
@@ -1511,7 +1521,7 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
           .then(function (d) {
             document.getElementById('rsApiBox').hidden = false;
             document.getElementById('rsApiKey').textContent = d.api_key;
-            showSnippets(d.api_key);
+            lastShownKey = d.api_key;
             if (mine) { mine.key_set = true; }
             renderApiState();
             say(document.getElementById('rsApiMsg'), 'Key created — copy it now.');
@@ -1530,6 +1540,19 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
         navigator.clipboard.writeText(key).then(function () {
           say(document.getElementById('rsApiMsg'), 'Key copied.');
         });
+      });
+    }
+
+    var includeKey = document.getElementById('rsIncludeKey');
+    if (includeKey && !includeKey._bound) {
+      includeKey._bound = true;
+      includeKey.addEventListener('change', function () {
+        if (includeKey.checked && !lastShownKey) {
+          includeKey.checked = false;
+          say(document.getElementById('rsApiMsg'), 'Generate a key first, then tick this.', true);
+          return;
+        }
+        showSnippets();
       });
     }
   }
