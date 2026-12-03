@@ -10,10 +10,10 @@
 <meta name="theme-color" content="#000000">
 <meta name="robots" content="noindex">
 <meta name="description" content="Your Lithium account: Discord profile, access plan and downloads.">
-<meta property="og:title" content="Dashboard · Lithium">
+<meta property="og:title" content="Dashboard Â· Lithium">
 <meta property="og:image" content="https://lithium-exec.com/images/og-v2.png">
 <meta name="twitter:card" content="summary_large_image">
-<title>Dashboard · Lithium</title>
+<title>Dashboard Â· Lithium</title>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -668,10 +668,11 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
           <button class="dnav__item" type="button" data-tab="executor" role="tab" aria-controls="tab-executor"><svg class="dnav__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2.8 5 13.2h6.2l-1.4 8 8.7-10.6h-6.3l1.3-7.8Z"/></svg><span>Executor</span></button>
           <button class="dnav__item" type="button" data-tab="account" role="tab" aria-controls="tab-account"><svg class="dnav__ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg><span>Account</span></button>
           <button class="dnav__item" type="button" data-tab="panel" role="tab" aria-controls="tab-panel" id="panelTab" hidden><svg class="dnav__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4M12 7h8M4 12h10M18 12h2M4 17h6M14 17h6"/><circle cx="10" cy="7" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="12" cy="17" r="2"/></svg><span>Panel</span></button>
+          <button class="dnav__item" type="button" data-tab="resellers" role="tab" aria-controls="tab-resellers" id="resellerTab" hidden><svg class="dnav__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5h17"/><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M7 14.5h4"/><circle cx="17" cy="14.5" r="1.6"/></svg><span>Resellers</span></button>
         </div>
       </nav>
       <div class="dpanels">
-        <p class="notice" id="authMessage" role="status" aria-live="polite">Checking your sign-in…</p>
+        <p class="notice" id="authMessage" role="status" aria-live="polite">Checking your sign-inâ€¦</p>
         <div class="buymodal" id="buyModal">
           <div class="buymodal__backdrop" data-buy-close></div>
           <section class="buy" id="buyCard" role="dialog" aria-modal="true" aria-labelledby="buyTitle">
@@ -699,7 +700,7 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
             <span class="avatar avatar--lg" data-user-avatar><span data-user-initial>?</span><img alt="" referrerpolicy="no-referrer"></span>
             <div>
               <h1 class="ov__name">Hi, <span data-user="name" class="skel">Loading</span></h1>
-              <p class="ov__sub"><span id="heroPlan">Checking your plan…</span></p>
+              <p class="ov__sub"><span id="heroPlan">Checking your planâ€¦</span></p>
             </div>
             <div class="qacts">
               <a class="qact" href="#downloads"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M4.5 19.5h15"/></svg>Download</a>
@@ -708,11 +709,11 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
             </div>
           </div>
           <dl class="tiles">
-            <div><dd id="tilePlan">—</dd><dt>Current plan</dt></div>
-            <div><dd id="tileLeft">—</dd><dt>Time left</dt></div>
+            <div><dd id="tilePlan">â€”</dd><dt>Current plan</dt></div>
+            <div><dd id="tileLeft">â€”</dd><dt>Time left</dt></div>
             <div><dd id="tileKeys">0</dd><dt>Keys redeemed</dt></div>
-            <div><dd id="tileDevice">—</dd><dt>PC</dt></div>
-            <div><dd data-user="created">—</dd><dt>Member since</dt></div>
+            <div><dd id="tileDevice">â€”</dd><dt>PC</dt></div>
+            <div><dd data-user="created">â€”</dd><dt>Member since</dt></div>
           </dl>
           <section class="dcard setup" id="setup" aria-labelledby="setupTitle" hidden>
             <div class="dcard__head">
@@ -762,7 +763,7 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
               <img class="plan-ico" id="planIco" src="images/plan-pro.svg" alt="" width="44" height="44" hidden>
               <span class="plan-now__name" id="planValue">No plan</span>
             </div>
-            <div class="plan-now__sub" id="planSub"><a class="mini-btn" href="/#pricing">Choose a plan <span aria-hidden="true">→</span></a></div>
+            <div class="plan-now__sub" id="planSub"><a class="mini-btn" href="/#pricing">Choose a plan <span aria-hidden="true">â†’</span></a></div>
             <div class="tbar" id="planBar" hidden><span id="planBarFill"></span></div>
             <div class="plan__extend" id="planExtend" hidden></div>
           </section>
@@ -784,7 +785,7 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
               <span class="dempty__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8.5-8.5M16 7l2.5 2.5M14 9l2 2"/></svg></span>
               <b>No keys yet</b>
               <span>Keys you buy show up here, and so do the ones you redeem.</span>
-              <a class="mini-btn" href="/#pricing">See plans <span aria-hidden="true">→</span></a>
+              <a class="mini-btn" href="/#pricing">See plans <span aria-hidden="true">â†’</span></a>
             </div>
             <div class="keys" id="keysCard" hidden>
               <div class="keys__unused" id="unusedWrap" hidden>
@@ -807,7 +808,7 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
               <span class="app__logo app__logo--icon"><img src="images/lithium-app-icon.png" alt="" width="52" height="52"></span>
               <div class="app__name">
                 <h2 id="appTitle" class="dcard__title">Lithium for Windows</h2>
-                <p class="app__status" id="statusCard"><span class="dot dot--off" id="statusDot" hidden></span><b id="statusValue">Checking…</b> <span id="statusSub"></span></p>
+                <p class="app__status" id="statusCard"><span class="dot dot--off" id="statusDot" hidden></span><b id="statusValue">Checkingâ€¦</b> <span id="statusSub"></span></p>
               </div>
               <button class="btn btn--primary app__btn" type="button" data-soon title="Downloads open soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M4.5 19.5h15"/></svg>Download</button>
             </div>
@@ -825,9 +826,9 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
             </div>
             <p class="dcard__p" id="deviceStatus">Your plan works on one PC at a time.</p>
             <dl class="facts" id="deviceInfo" hidden>
-              <div><dt>Linked since</dt><dd id="devLinked">—</dd></div>
-              <div><dt>Last used</dt><dd id="devSeen">—</dd></div>
-              <div><dt>Next reset</dt><dd id="devNext">—</dd></div>
+              <div><dt>Linked since</dt><dd id="devLinked">â€”</dd></div>
+              <div><dt>Last used</dt><dd id="devSeen">â€”</dd></div>
+              <div><dt>Next reset</dt><dd id="devNext">â€”</dd></div>
             </dl>
             <ol class="devsteps" id="deviceEmpty" hidden>
               <li><span class="devsteps__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M4.5 19.5h15"/></svg></span><b>Download Lithium</b><span>Get the Windows app above.</span></li>
@@ -855,9 +856,9 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
             </div>
             <dl class="rows">
               <div><dt>Discord ID</dt><dd><code data-user="id" class="skel">000000000000000000</code><button class="copy copy--icon" type="button" id="copyId" aria-label="Copy Discord ID" title="Copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button></dd></div>
-              <div><dt>Email</dt><dd><span data-user="email">—</span><button class="copy copy--icon" type="button" id="copyEmail" aria-label="Copy email" title="Copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button></dd></div>
-              <div><dt>Joined</dt><dd data-user="created">—</dd></div>
-              <div><dt>Last sign-in</dt><dd data-user="lastSignIn">—</dd></div>
+              <div><dt>Email</dt><dd><span data-user="email">â€”</span><button class="copy copy--icon" type="button" id="copyEmail" aria-label="Copy email" title="Copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button></dd></div>
+              <div><dt>Joined</dt><dd data-user="created">â€”</dd></div>
+              <div><dt>Last sign-in</dt><dd data-user="lastSignIn">â€”</dd></div>
             </dl>
           </section>
           <section class="dcard" aria-labelledby="discordTitle">
@@ -868,7 +869,7 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
             <p class="dcard__fine" id="roleSub">Comes with your plan</p>
             <div class="cur-key" id="curKey" hidden>
               <span class="cur-key__label">Current key</span>
-              <code id="curKeyText">LITH-•••••-•••••-•••••-•••••</code>
+              <code id="curKeyText">LITH-â€¢â€¢â€¢â€¢â€¢-â€¢â€¢â€¢â€¢â€¢-â€¢â€¢â€¢â€¢â€¢-â€¢â€¢â€¢â€¢â€¢</code>
               <button class="cur-key__copy" type="button" id="curKeyCopy" aria-label="Copy your current key" title="Copy key"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button>
             </div>
           </section>
@@ -907,19 +908,95 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
             html[data-theme="light"] .stnote-field input{background:#fff;border-color:rgba(0,0,0,.12);color:#1b1716}
             html[data-theme="light"] .stsave{background:#1b1716;color:#fff}
             .stmsg{margin:2px 0 0;font-size:13px;color:var(--green)}
+            .rsform{display:grid;gap:14px;max-width:420px;margin:16px 0 6px}
+            .rsform label span{display:block;font-size:12.5px;color:var(--muted);margin-bottom:7px}
+            .rsform input,.rsform select{width:100%;padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:#0b0b0b;color:var(--text);font:400 14px var(--font)}
+            .rsplans{display:flex;flex-wrap:wrap;gap:16px;font-size:13.5px;color:var(--text)}
+            .rsplans label{display:inline-flex;align-items:center;gap:8px}
+            .rsplans input{width:auto;padding:0}
+            .rssecret{margin:18px 0;padding:14px 16px;border:1px solid var(--line);border-radius:11px;background:#0e0e0e}
+            .rssecret__h{margin:0 0 8px;font-size:12.5px;color:var(--amber)}
+            .rssecret code{display:block;padding:10px 12px;border-radius:8px;background:#070707;color:var(--text);font:400 13px ui-monospace,monospace;word-break:break-all}
+            .rssnip{margin:12px 0;padding:12px;border-radius:8px;background:#070707;color:var(--muted);font:400 12px ui-monospace,monospace;white-space:pre-wrap;overflow:auto;max-height:220px}
+            .rslist{display:grid;gap:10px;margin-top:16px}
+            .rsrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:11px}
+            .rsrow__name{flex:1 1 180px;min-width:140px;font-size:14px;font-weight:600}
+            .rsrow__meta{flex:1 1 220px;font-size:12.5px;color:var(--muted)}
+            .rsrow select,.rsrow input{padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#0b0b0b;color:var(--text);font:400 13px var(--font)}
+            .rsrow input[type=number]{width:72px}
+            .rsrow button{padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:#fff;color:#0b0b0c;font:600 13px var(--font);cursor:pointer}
+            .rsrow button.ghost{background:transparent;color:var(--text)}
+            .rsout{margin-top:12px}
+            html[data-theme="light"] .rsform input,html[data-theme="light"] .rsrow select,html[data-theme="light"] .rsrow input{background:#fff;border-color:rgba(0,0,0,.12);color:#1b1716}
+            html[data-theme="light"] .rssecret{background:#fff;border-color:rgba(0,0,0,.12)}
+            html[data-theme="light"] .rssecret code,html[data-theme="light"] .rssnip{background:#f6f4f2;color:#1b1716}
+            html[data-theme="light"] .rsrow button{background:#1b1716;color:#fff}
           </style>
           <section class="dcard">
             <div class="dcard__head"><h2 class="dcard__title">Status panel</h2></div>
             <p class="dcard__p">Set the status shown publicly on the site. Only your account sees this tab.</p>
-            <p class="stnow">Live now: <span class="stdot" id="stDot" data-s=""></span> <b id="stLabel">—</b> <span id="stNote"></span></p>
+            <p class="stnow">Live now: <span class="stdot" id="stDot" data-s=""></span> <b id="stLabel">â€”</b> <span id="stNote"></span></p>
             <div class="stbtns" id="stBtns">
-              <button class="stbtn" type="button" data-status="working"><span class="stdot" data-s="working"></span> Working · Undetected</button>
+              <button class="stbtn" type="button" data-status="working"><span class="stdot" data-s="working"></span> Working Â· Undetected</button>
               <button class="stbtn" type="button" data-status="updating"><span class="stdot" data-s="updating"></span> Updating</button>
               <button class="stbtn" type="button" data-status="down"><span class="stdot" data-s="down"></span> Down</button>
             </div>
             <label class="stnote-field"><span>Optional note (shown next to the status)</span><input type="text" id="stNoteInput" maxlength="140" placeholder="e.g. back in ~30 min"></label>
             <button class="stsave" type="button" id="stSave">Save</button>
             <p class="stmsg" id="stMsg" hidden></p>
+          </section>
+
+          <section class="dcard" id="rsCard" hidden>
+            <div class="dcard__head"><h2 class="dcard__title">Resellers</h2></div>
+            <p class="dcard__p">Paste a Discord user ID and press Add. That account gets a <b>Resellers</b> tab in its own dashboard where it can generate and sell keys.</p>
+
+            <div class="rsform">
+              <label><span>Discord user ID</span><input type="text" id="rsDiscord" inputmode="numeric" maxlength="20" placeholder="123456789012345678"></label>
+              <label><span>Monthly key quota (0 = unlimited)</span><input type="number" id="rsQuota" min="0" max="100000" value="0"></label>
+              <div class="rsplans" id="rsPlans">
+                <label><input type="checkbox" value="starter" checked> Starter</label>
+                <label><input type="checkbox" value="pro" checked> Pro</label>
+                <label><input type="checkbox" value="lifetime" checked> Lifetime</label>
+              </div>
+              <button class="stsave" type="button" id="rsAdd">Add reseller</button>
+            </div>
+
+            <div class="rslist" id="rsList"></div>
+            <pre class="rssnip rsout" id="rsOut" hidden></pre>
+            <p class="stmsg" id="rsMsg" hidden></p>
+          </section>
+        </div>
+
+        <div class="dpanel" id="tab-resellers" data-panel="resellers" role="tabpanel" hidden>
+          <h1 class="dpanel__h">Resellers</h1>
+          <p class="dpanel__sub">Generate keys and sell them. Every key you mint is tagged to your account.</p>
+
+          <section class="dcard">
+            <div class="dcard__head"><h2 class="dcard__title">Your allocation</h2></div>
+            <p class="stnow" id="rsMine">Loadingâ€¦</p>
+          </section>
+
+          <section class="dcard">
+            <div class="dcard__head"><h2 class="dcard__title">Generate keys</h2></div>
+            <div class="rsform">
+              <label><span>Plan</span>
+                <select id="rsGenPlan">
+                  <option value="starter">Starter</option>
+                  <option value="pro">Pro</option>
+                  <option value="lifetime">Lifetime</option>
+                </select>
+              </label>
+              <label><span>How many (1â€“100)</span><input type="number" id="rsGenCount" min="1" max="100" value="1"></label>
+              <button class="stsave" type="button" id="rsGen">Generate</button>
+            </div>
+            <button class="stbtn" type="button" id="rsGenCopy" hidden>Copy keys</button>
+            <pre class="rssnip" id="rsGenOut" hidden></pre>
+            <p class="stmsg" id="rsGenMsg" hidden></p>
+          </section>
+
+          <section class="dcard">
+            <div class="dcard__head"><h2 class="dcard__title">Your keys</h2></div>
+            <div class="rslist" id="rsMineKeys"></div>
           </section>
         </div>
       </div>
@@ -929,7 +1006,7 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
 
 <footer class="foot">
   <div class="container foot__inner">
-    <span>© Lithium</span>
+    <span>Â© Lithium</span>
     <nav aria-label="Footer"><a href="/">Home</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/docs">Help</a></nav>
   </div>
 </footer>
@@ -1046,7 +1123,7 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
 (function () {
   var ADMIN = '805839629315604550';
   var FN = 'https://osavauxqnqfecpxahwgp.supabase.co/functions/v1/site-status';
-  var LABELS = { working: 'Working · Undetected', updating: 'Updating', down: 'Down' };
+  var LABELS = { working: 'Working Â· Undetected', updating: 'Updating', down: 'Down' };
   var tabBtn = document.getElementById('panelTab');
 
   var selected = 'working';
@@ -1060,8 +1137,8 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
   function renderLive(st) {
     var dot = document.getElementById('stDot'), lab = document.getElementById('stLabel'), note = document.getElementById('stNote');
     if (dot) dot.setAttribute('data-s', st.state || '');
-    if (lab) lab.textContent = LABELS[st.state] || '—';
-    if (note) note.textContent = st.note ? ('· ' + st.note) : '';
+    if (lab) lab.textContent = LABELS[st.state] || 'â€”';
+    if (note) note.textContent = st.note ? ('Â· ' + st.note) : '';
     selected = st.state || 'working';
     highlight(selected);
     var ni = document.getElementById('stNoteInput');
@@ -1088,14 +1165,232 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
       auth.client.functions.invoke('site-status', { body: { state: selected, note: note } }).then(function (res) {
         saveBtn.disabled = false;
         var err = res.error || (res.data && res.data.error);
-        if (err) { if (msg) { msg.hidden = false; msg.style.color = '#f87171'; msg.textContent = 'Could not save — try again.'; } return; }
+        if (err) { if (msg) { msg.hidden = false; msg.style.color = '#f87171'; msg.textContent = 'Could not save â€” try again.'; } return; }
         renderLive({ state: selected, note: note });
         if (msg) { msg.hidden = false; msg.style.color = 'var(--green)'; msg.textContent = 'Saved.'; setTimeout(function () { msg.hidden = true; }, 2500); }
       }).catch(function () {
         saveBtn.disabled = false;
-        if (msg) { msg.hidden = false; msg.style.color = '#f87171'; msg.textContent = 'Could not save — try again.'; }
+        if (msg) { msg.hidden = false; msg.style.color = '#f87171'; msg.textContent = 'Could not save â€” try again.'; }
       });
     });
+  }
+
+  if (window.lithiumAuth) enable(window.lithiumAuth);
+  window.addEventListener('lithium:signed-in', function (e) { enable(e.detail); });
+})();
+</script>
+<script>
+/* Reseller system.
+   Admin (Discord id below): adds partners by Discord id in the Panel tab.
+   Reseller: any account present in public.resellers gets its own tab. */
+(function () {
+  var ADMIN = '805839629315604550';
+  var client = null;
+  var mine = null;
+
+  function say(el, text, bad) {
+    if (!el) return;
+    el.hidden = false;
+    el.style.color = bad ? '#f87171' : 'var(--green)';
+    el.textContent = text;
+    clearTimeout(el._t);
+    el._t = setTimeout(function () { el.hidden = true; }, 4000);
+  }
+
+  function call(action, extra) {
+    var body = Object.assign({ action: action }, extra || {});
+    return client.functions.invoke('reseller-api', { body: body }).then(function (res) {
+      var d = res.data || {};
+      if (res.error || d.error || d.ok === false) {
+        throw new Error(d.message || d.error || 'request failed');
+      }
+      return d;
+    });
+  }
+
+  /* ------------------------------------------------------------- admin side */
+
+  function adminRow(r, stats) {
+    var s = (stats && stats[r.id]) || { issued: 0, redeemed: 0 };
+    var row = document.createElement('div');
+    row.className = 'rsrow';
+
+    var name = document.createElement('div');
+    name.className = 'rsrow__name';
+    name.textContent = r.name + (r.active ? '' : ' (disabled)');
+
+    var meta = document.createElement('div');
+    meta.className = 'rsrow__meta';
+    meta.textContent = r.discord_id + ' · quota ' + (r.quota > 0 ? r.used + '/' + r.quota : r.used + '/∞')
+      + ' · issued ' + s.issued + ' · redeemed ' + s.redeemed;
+
+    var toggle = document.createElement('button');
+    toggle.type = 'button'; toggle.className = 'ghost';
+    toggle.textContent = r.active ? 'Disable' : 'Enable';
+    toggle.addEventListener('click', function () {
+      toggle.disabled = true;
+      call('reseller.update', { id: r.id, active: !r.active })
+        .then(loadAdmin)
+        .catch(function (e) { say(document.getElementById('rsMsg'), e.message, true); })
+        .then(function () { toggle.disabled = false; });
+    });
+
+    var remove = document.createElement('button');
+    remove.type = 'button'; remove.className = 'ghost';
+    remove.textContent = 'Remove';
+    remove.addEventListener('click', function () {
+      if (!confirm('Remove ' + r.name + '? Keys already issued stay valid.')) return;
+      remove.disabled = true;
+      call('reseller.remove', { id: r.id })
+        .then(loadAdmin)
+        .catch(function (e) { say(document.getElementById('rsMsg'), e.message, true); })
+        .then(function () { remove.disabled = false; });
+    });
+
+    row.append(name, meta, toggle, remove);
+    return row;
+  }
+
+  function loadAdmin() {
+    Promise.all([call('reseller.list'), call('reseller.stats')]).then(function (res) {
+      var list = res[0].resellers || [];
+      var stats = res[1].stats || {};
+      var box = document.getElementById('rsList');
+      box.textContent = '';
+      if (!list.length) {
+        var p = document.createElement('p');
+        p.className = 'rsrow__meta';
+        p.textContent = 'No resellers yet.';
+        box.appendChild(p);
+        return;
+      }
+      list.forEach(function (r) { box.appendChild(adminRow(r, stats)); });
+    }).catch(function (e) { say(document.getElementById('rsMsg'), e.message, true); });
+  }
+
+  /* ---------------------------------------------------------- reseller side */
+
+  function renderMine() {
+    var el = document.getElementById('rsMine');
+    if (!el || !mine) return;
+    var quota = mine.quota > 0 ? (mine.used + ' of ' + mine.quota + ' used this month') : (mine.used + ' issued · unlimited');
+    el.textContent = mine.name + ' · ' + quota + (mine.remaining !== null ? ' · ' + mine.remaining + ' left' : '');
+
+    var sel = document.getElementById('rsGenPlan');
+    if (sel) {
+      sel.textContent = '';
+      (mine.plans || []).forEach(function (p) {
+        var o = document.createElement('option');
+        o.value = p;
+        o.textContent = p.charAt(0).toUpperCase() + p.slice(1);
+        sel.appendChild(o);
+      });
+    }
+  }
+
+  function loadMine() {
+    call('me').then(function (d) {
+      mine = d.reseller;
+      document.getElementById('resellerTab').hidden = false;
+      renderMine();
+      return call('keys.list', { limit: 50 });
+    }).then(function (d) {
+      var box = document.getElementById('rsMineKeys');
+      if (!box) return;
+      box.textContent = '';
+      var keys = d.keys || [];
+      if (!keys.length) {
+        var p = document.createElement('p');
+        p.className = 'rsrow__meta';
+        p.textContent = 'No keys yet.';
+        box.appendChild(p);
+        return;
+      }
+      keys.forEach(function (k) {
+        var row = document.createElement('div');
+        row.className = 'rsrow';
+        var n = document.createElement('div');
+        n.className = 'rsrow__name';
+        n.textContent = k.key;
+        var m = document.createElement('div');
+        m.className = 'rsrow__meta';
+        m.textContent = k.plan + ' · ' + (k.redeemed_at ? 'redeemed' : 'unused');
+        row.append(n, m);
+        box.appendChild(row);
+      });
+    }).catch(function () { /* not a reseller; tab stays hidden */ });
+  }
+
+  /* ------------------------------------------------------------------ wiring */
+
+  function enable(auth) {
+    if (!auth || !auth.profile) return;
+    client = auth.client;
+
+    if (auth.profile.id === ADMIN) {
+      document.getElementById('rsCard').hidden = false;
+      loadAdmin();
+
+      var addBtn = document.getElementById('rsAdd');
+      if (addBtn && !addBtn._bound) {
+        addBtn._bound = true;
+        addBtn.addEventListener('click', function () {
+          var disc = document.getElementById('rsDiscord').value.trim();
+          if (!/^[0-9]{17,20}$/.test(disc)) {
+            say(document.getElementById('rsMsg'), 'Enter a valid Discord user ID (17–20 digits).', true);
+            return;
+          }
+          var quota = Number(document.getElementById('rsQuota').value || 0);
+          var plans = [].filter.call(document.querySelectorAll('#rsPlans input'), function (i) { return i.checked; })
+            .map(function (i) { return i.value; });
+          if (!plans.length) {
+            say(document.getElementById('rsMsg'), 'Pick at least one plan.', true);
+            return;
+          }
+          addBtn.disabled = true;
+          call('reseller.add', { discord_id: disc, quota: quota, plans: plans })
+            .then(function (d) {
+              document.getElementById('rsDiscord').value = '';
+              say(document.getElementById('rsMsg'), 'Added ' + d.reseller.name + ' — they now see the Resellers tab.');
+              loadAdmin();
+            })
+            .catch(function (e) { say(document.getElementById('rsMsg'), e.message, true); })
+            .then(function () { addBtn.disabled = false; });
+        });
+      }
+    }
+
+    loadMine();
+
+    var genBtn = document.getElementById('rsGen');
+    if (genBtn && !genBtn._bound) {
+      genBtn._bound = true;
+      genBtn.addEventListener('click', function () {
+        var plan = document.getElementById('rsGenPlan').value;
+        var count = Number(document.getElementById('rsGenCount').value || 1);
+        genBtn.disabled = true;
+        call('keys.create', { plan: plan, count: count })
+          .then(function (d) {
+            var out = document.getElementById('rsGenOut');
+            out.hidden = false;
+            out.textContent = d.keys.join('\n');
+            document.getElementById('rsGenCopy').hidden = false;
+            say(document.getElementById('rsGenMsg'), 'Created ' + d.keys.length + ' ' + d.plan + ' key(s).');
+            loadMine();
+          })
+          .catch(function (e) { say(document.getElementById('rsGenMsg'), e.message, true); })
+          .then(function () { genBtn.disabled = false; });
+      });
+    }
+
+    var copyBtn = document.getElementById('rsGenCopy');
+    if (copyBtn && !copyBtn._bound) {
+      copyBtn._bound = true;
+      copyBtn.addEventListener('click', function () {
+        navigator.clipboard.writeText(document.getElementById('rsGenOut').textContent)
+          .then(function () { say(document.getElementById('rsGenMsg'), 'Keys copied.'); });
+      });
+    }
   }
 
   if (window.lithiumAuth) enable(window.lithiumAuth);
