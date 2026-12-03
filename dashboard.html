@@ -1001,26 +1001,8 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
 
         <div class="dpanel" id="tab-resellers" data-panel="resellers" role="tabpanel" hidden>
           <h1 class="dpanel__h">Resellers</h1>
-          <p class="dpanel__sub">Generate keys and sell them. Every key you mint is tagged to your account.</p>
+          <p class="dpanel__sub">Your allocated key system. The owner issues keys for you to hand out.</p>
           <p class="stnow" id="rsMine">Loading</p>
-
-          <section class="dcard">
-            <div class="dcard__head"><h2 class="dcard__title">Generate keys</h2></div>
-            <div class="rsform">
-              <label><span>Plan</span>
-                <select id="rsGenPlan">
-                  <option value="starter">Starter</option>
-                  <option value="pro">Pro</option>
-                  <option value="lifetime">Lifetime</option>
-                </select>
-              </label>
-              <label><span>How many (1–100)</span><input type="number" id="rsGenCount" min="1" max="100" value="1"></label>
-              <button class="stsave" type="button" id="rsGen">Generate</button>
-            </div>
-            <button class="stbtn" type="button" id="rsGenCopy" hidden>Copy all</button>
-            <div class="rslist" id="rsGenList"></div>
-            <p class="stmsg" id="rsGenMsg" hidden></p>
-          </section>
 
           <section class="dcard">
             <div class="dcard__head"><h2 class="dcard__title">API &amp; MCP</h2></div>
@@ -1226,7 +1208,6 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
   var ADMIN = '805839629315604550';
   var client = null;
   var mine = null;
-  var lastKeys = [];
 
   function say(el, text, bad) {
     if (!el) return;
@@ -1376,17 +1357,6 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
     if (!el || !mine) return;
     var quota = mine.quota > 0 ? (mine.used + ' of ' + mine.quota + ' used this month') : (mine.used + ' issued · unlimited');
     el.textContent = mine.name + ' · ' + quota + (mine.remaining !== null ? ' · ' + mine.remaining + ' left' : '');
-
-    var sel = document.getElementById('rsGenPlan');
-    if (sel) {
-      sel.textContent = '';
-      (mine.plans || []).forEach(function (p) {
-        var o = document.createElement('option');
-        o.value = p;
-        o.textContent = p.charAt(0).toUpperCase() + p.slice(1);
-        sel.appendChild(o);
-      });
-    }
 
     renderApiState();
   }
@@ -1591,37 +1561,372 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
 
     loadMine();
 
-    var genBtn = document.getElementById('rsGen');
-    if (genBtn && !genBtn._bound) {
-      genBtn._bound = true;
-      genBtn.addEventListener('click', function () {
-        var plan = document.getElementById('rsGenPlan').value;
-        var count = Number(document.getElementById('rsGenCount').value || 1);
-        genBtn.disabled = true;
-        call('keys.create', { plan: plan, count: count })
-          .then(function (d) {
-            var list = document.getElementById('rsGenList');
-            list.textContent = '';
-            d.keys.forEach(function (k) { list.appendChild(keyRow(k, d.plan + ' · new')); });
-            lastKeys = d.keys;
-            document.getElementById('rsGenCopy').hidden = false;
-            say(document.getElementById('rsGenMsg'), 'Created ' + d.keys.length + ' ' + d.plan + ' key(s).');
-            loadMine();
-          })
-          .catch(function (e) { say(document.getElementById('rsGenMsg'), e.message, true); })
-          .then(function () { genBtn.disabled = false; });
+  }
+
+  if (window.lithiumAuth) enable(window.lithiumAuth);
+  window.addEventListener('lithium:signed-in', function (e) { enable(e.detail); });
+})();
+</script>
+<script>
+/* Reseller system.
+   Admin (Discord id below): adds partners by Discord id in the Panel tab.
+   Reseller: any account present in public.resellers gets its own tab. */
+(function () {
+  var ADMIN = '805839629315604550';
+  var client = null;
+  var mine = null;
+
+  function say(el, text, bad) {
+    if (!el) return;
+    el.hidden = false;
+    el.style.color = bad ? '#f87171' : 'var(--green)';
+    el.textContent = text;
+    clearTimeout(el._t);
+    el._t = setTimeout(function () { el.hidden = true; }, 4000);
+  }
+
+  function call(action, extra) {
+    var body = Object.assign({ action: action }, extra || {});
+    return client.functions.invoke('reseller-api', { body: body }).then(function (res) {
+      var d = res.data || {};
+      if (res.error || d.error || d.ok === false) {
+        throw new Error(d.message || d.error || 'request failed');
+      }
+      return d;
+    });
+  }
+
+  /* ------------------------------------------------------------- admin side */
+
+  function adminRow(r, stats) {
+    var s = (stats && stats[r.id]) || { issued: 0, redeemed: 0 };
+    var row = document.createElement('div');
+    row.className = 'rsrow';
+
+    var name = document.createElement('div');
+    name.className = 'rsrow__name';
+    name.textContent = r.name + (r.active ? '' : ' (disabled)');
+
+    var meta = document.createElement('div');
+    meta.className = 'rsrow__meta';
+    meta.textContent = (r.discord_id || 'no Discord') + ' · quota ' + (r.quota > 0 ? r.used + '/' + r.quota : r.used + '/∞')
+      + ' · issued ' + s.issued + ' · redeemed ' + s.redeemed
+      + ' · ' + (r.key_set ? ('key ' + (r.key_hint || 'set')) : 'no key');
+
+    var copyKey = document.createElement('button');
+    copyKey.type = 'button';
+    copyKey.className = 'ghost';
+    copyKey.textContent = 'Copy key';
+    copyKey.addEventListener('click', function () {
+      copyKey.disabled = true;
+      call('key.reveal', { id: r.id })
+        .then(function (d) {
+          document.getElementById('rsNewKeyBox').hidden = false;
+          document.getElementById('rsNewKeyName').textContent = r.name;
+          document.getElementById('rsNewKeyText').textContent = d.api_key;
+          var done = function () { say(document.getElementById('rsMsg'), 'Key for ' + r.name + ' copied.'); };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(d.api_key).then(done).catch(function () {
+              say(document.getElementById('rsMsg'), 'Key shown below — copy it manually.', true);
+            });
+          }
+        })
+        .catch(function (e) {
+          var msg = /NO_KEY/.test(e.message) ? 'No key yet — press New key.' : e.message;
+          say(document.getElementById('rsMsg'), msg, true);
+        })
+        .then(function () { copyKey.disabled = false; });
+    });
+
+    var issue = document.createElement('button');
+    issue.type = 'button';
+    issue.textContent = r.key_set ? 'New key' : 'Issue key';
+    issue.addEventListener('click', function () {
+      if (r.key_set && !confirm('Replace the key for ' + r.name + '? The old one stops working.')) return;
+      issue.disabled = true;
+      call('key.issue', { id: r.id })
+        .then(function (d) {
+          document.getElementById('rsNewKeyBox').hidden = false;
+          document.getElementById('rsNewKeyName').textContent = r.name;
+          document.getElementById('rsNewKeyText').textContent = d.api_key;
+          say(document.getElementById('rsMsg'), 'Key for ' + r.name + ' — copy it now.');
+          loadAdmin();
+        })
+        .catch(function (e) { say(document.getElementById('rsMsg'), e.message, true); })
+        .then(function () { issue.disabled = false; });
+    });
+
+    var toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.textContent = r.active ? 'Disable' : 'Enable';
+    toggle.addEventListener('click', function () {
+      toggle.disabled = true;
+      call('reseller.update', { id: r.id, active: !r.active })
+        .then(loadAdmin)
+        .catch(function (e) { say(document.getElementById('rsMsg'), e.message, true); })
+        .then(function () { toggle.disabled = false; });
+    });
+
+    var remove = document.createElement('button');
+    remove.type = 'button'; remove.className = 'danger';
+    remove.textContent = 'Remove';
+    remove.addEventListener('click', function () {
+      if (!confirm('Remove ' + r.name + '? Keys already issued stay valid.')) return;
+      remove.disabled = true;
+      call('reseller.remove', { id: r.id })
+        .then(loadAdmin)
+        .catch(function (e) { say(document.getElementById('rsMsg'), e.message, true); })
+        .then(function () { remove.disabled = false; });
+    });
+
+    var panic = document.createElement('button');
+    panic.type = 'button';
+    panic.className = 'danger-ghost';
+    panic.textContent = 'Panic';
+    panic.title = 'Wipe every unsold key this partner minted, revoke their API key and disable them';
+    panic.addEventListener('click', function () {
+      if (!confirm('Panic on ' + r.name + '?\n\n• every UNREDEEMED key they minted is deleted\n• their API key is revoked\n• they are disabled\n\nKeys already redeemed stay valid. This cannot be undone.')) return;
+      panic.disabled = true;
+      call('reseller.panic', { id: r.id })
+        .then(function (d) {
+          say(document.getElementById('rsMsg'), 'Panic done — ' + d.deleted + ' unsold key(s) wiped, partner disabled.');
+          loadAdmin();
+        })
+        .catch(function (e) { say(document.getElementById('rsMsg'), e.message, true); })
+        .then(function () { panic.disabled = false; });
+    });
+
+    row.append(name, meta, copyKey, issue, toggle, panic, remove);
+    return row;
+  }
+
+  function loadAdmin() {
+    Promise.all([call('reseller.list'), call('reseller.stats')]).then(function (res) {
+      var list = res[0].resellers || [];
+      var stats = res[1].stats || {};
+      var box = document.getElementById('rsList');
+      box.textContent = '';
+      if (!list.length) {
+        var p = document.createElement('p');
+        p.className = 'rsrow__meta';
+        p.textContent = 'No resellers yet.';
+        box.appendChild(p);
+        return;
+      }
+      list.forEach(function (r) { box.appendChild(adminRow(r, stats)); });
+    }).catch(function (e) { say(document.getElementById('rsMsg'), e.message, true); });
+  }
+
+  /* ---------------------------------------------------------- reseller side */
+
+  function renderMine() {
+    var el = document.getElementById('rsMine');
+    if (!el || !mine) return;
+    var quota = mine.quota > 0 ? (mine.used + ' of ' + mine.quota + ' used this month') : (mine.used + ' issued · unlimited');
+    el.textContent = mine.name + ' · ' + quota + (mine.remaining !== null ? ' · ' + mine.remaining + ' left' : '');
+
+    renderApiState();
+  }
+
+  /* --------------------------------------------------- API / MCP helpers */
+
+  var API_URL = 'https://osavauxqnqfecpxahwgp.supabase.co/functions/v1/reseller-api';
+  var KEY_PLACEHOLDER = '<YOUR-RESELLER-KEY>';
+
+  function buildCurl(key) {
+    return [
+      'curl -X POST "' + API_URL + '" \\',
+      '  -H "x-reseller-key: ' + key + '" \\',
+      '  -H "content-type: application/json" \\',
+      '  -d \'{"action":"keys.create","plan":"pro","count":1}\'',
+      '',
+      'curl -X POST "' + API_URL + '" \\',
+      '  -H "x-reseller-key: ' + key + '" \\',
+      '  -H "content-type: application/json" \\',
+      '  -d \'{"action":"me"}\'',
+    ].join('\n');
+  }
+
+  function buildMcp(key) {
+    return JSON.stringify({
+      mcpServers: {
+        'lithium-keys': {
+          type: 'http',
+          url: API_URL,
+          headers: { 'x-reseller-key': key },
+        },
+      },
+    }, null, 2);
+  }
+
+  /* Snippets always carry a placeholder: the key is issued by the owner and
+     pasted in by the partner, never rendered on this page. */
+  function showSnippets() {
+    document.getElementById('rsCurl').textContent = buildCurl(KEY_PLACEHOLDER);
+    document.getElementById('rsMcp').textContent = buildMcp(KEY_PLACEHOLDER);
+  }
+
+  function renderApiState() {
+    var el = document.getElementById('rsApiState');
+    if (!el || !mine) return;
+    var rate = 'rate ' + (mine.rate_used || 0) + '/' + (mine.rate_limit || 60) + ' per hour';
+    if (mine.key_set) {
+      el.textContent = 'Key active · ' + (mine.key_hint || 'hidden') + ' · ' + rate +
+        (mine.last_used_at ? ' · last used ' + new Date(mine.last_used_at).toLocaleString() : ' · never used');
+    } else {
+      el.textContent = 'No key yet · ' + rate;
+    }
+    showSnippets();
+  }
+
+  /* One row per key, each with its own copy icon. */
+  function keyRow(keyText, metaText) {
+    var row = document.createElement('div');
+    row.className = 'rsrow';
+
+    var n = document.createElement('div');
+    n.className = 'rsrow__name';
+    n.textContent = keyText;
+
+    var m = document.createElement('div');
+    m.className = 'rsrow__meta';
+    m.textContent = metaText || '';
+
+    var copy = document.createElement('button');
+    copy.type = 'button';
+    copy.className = 'rscopy';
+    copy.title = 'Copy key';
+    copy.setAttribute('aria-label', 'Copy key');
+    copy.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15.5V5a2 2 0 0 1 2-2h8.5"/></svg>';
+
+    copy.addEventListener('click', function () {
+      var done = function () {
+        copy.classList.add('ok');
+        setTimeout(function () { copy.classList.remove('ok'); }, 1200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(keyText).then(done).catch(function () {});
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = keyText;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        ta.remove();
+      }
+    });
+
+    row.append(n, m, copy);
+    return row;
+  }
+
+  function loadMine() {
+    call('me').then(function (d) {
+      mine = d.reseller;
+      document.getElementById('resellerTab').hidden = false;
+      renderMine();
+      return call('keys.list', { limit: 50 });
+    }).then(function (d) {
+      var box = document.getElementById('rsMineKeys');
+      if (!box) return;
+      box.textContent = '';
+      var keys = d.keys || [];
+      if (!keys.length) {
+        var p = document.createElement('p');
+        p.className = 'rsrow__meta';
+        p.textContent = 'No keys yet.';
+        box.appendChild(p);
+        return;
+      }
+      keys.forEach(function (k) {
+        box.appendChild(keyRow(k.key, k.plan + ' · ' + (k.redeemed_at ? 'redeemed' : 'unused')));
       });
+    }).catch(function () { /* not a reseller; tab stays hidden */ });
+  }
+
+  /* ------------------------------------------------------------------ wiring */
+
+  function enable(auth) {
+    if (!auth || !auth.profile) return;
+    client = auth.client;
+
+    if (auth.profile.id === ADMIN) {
+      document.getElementById('rsCard').hidden = false;
+      loadAdmin();
+
+      var createBtn = document.getElementById('rsCreateKey');
+      if (createBtn && !createBtn._bound) {
+        createBtn._bound = true;
+        createBtn.addEventListener('click', function () {
+          var nm = document.getElementById('rsName').value.trim();
+          if (!nm) {
+            say(document.getElementById('rsMsg'), 'Partner name is required.', true);
+            return;
+          }
+          var q = Number(document.getElementById('rsQuotaKey').value || 0);
+          var pl = [].filter.call(document.querySelectorAll('#rsPlansKey input'), function (i) { return i.checked; })
+            .map(function (i) { return i.value; });
+          if (!pl.length) {
+            say(document.getElementById('rsMsg'), 'Pick at least one plan.', true);
+            return;
+          }
+          createBtn.disabled = true;
+          call('reseller.create', { name: nm, quota: q, plans: pl })
+            .then(function (d) {
+              document.getElementById('rsNewKeyBox').hidden = false;
+              document.getElementById('rsNewKeyName').textContent = d.reseller.name;
+              document.getElementById('rsNewKeyText').textContent = d.api_key;
+              document.getElementById('rsName').value = '';
+              say(document.getElementById('rsMsg'), 'Created ' + d.reseller.name + ' — copy its key now.');
+              loadAdmin();
+            })
+            .catch(function (e) { say(document.getElementById('rsMsg'), e.message, true); })
+            .then(function () { createBtn.disabled = false; });
+        });
+      }
+
+      var newKeyCopy = document.getElementById('rsNewKeyCopy');
+      if (newKeyCopy && !newKeyCopy._bound) {
+        newKeyCopy._bound = true;
+        newKeyCopy.addEventListener('click', function () {
+          var key = document.getElementById('rsNewKeyText').textContent;
+          if (!key) return;
+          navigator.clipboard.writeText(key).then(function () {
+            say(document.getElementById('rsMsg'), 'Key copied.');
+          });
+        });
+      }
+
+      var addBtn = document.getElementById('rsAdd');
+      if (addBtn && !addBtn._bound) {
+        addBtn._bound = true;
+        addBtn.addEventListener('click', function () {
+          var disc = document.getElementById('rsDiscord').value.trim();
+          if (!/^[0-9]{17,20}$/.test(disc)) {
+            say(document.getElementById('rsMsg'), 'Enter a valid Discord user ID (17–20 digits).', true);
+            return;
+          }
+          var quota = Number(document.getElementById('rsQuota').value || 0);
+          var plans = [].filter.call(document.querySelectorAll('#rsPlans input'), function (i) { return i.checked; })
+            .map(function (i) { return i.value; });
+          if (!plans.length) {
+            say(document.getElementById('rsMsg'), 'Pick at least one plan.', true);
+            return;
+          }
+          addBtn.disabled = true;
+          call('reseller.add', { discord_id: disc, quota: quota, plans: plans })
+            .then(function (d) {
+              document.getElementById('rsDiscord').value = '';
+              say(document.getElementById('rsMsg'), 'Added ' + d.reseller.name + ' — they now see the Resellers tab.');
+              loadAdmin();
+            })
+            .catch(function (e) { say(document.getElementById('rsMsg'), e.message, true); })
+            .then(function () { addBtn.disabled = false; });
+        });
+      }
     }
 
-    var copyBtn = document.getElementById('rsGenCopy');
-    if (copyBtn && !copyBtn._bound) {
-      copyBtn._bound = true;
-      copyBtn.addEventListener('click', function () {
-        if (!lastKeys.length) return;
-        navigator.clipboard.writeText(lastKeys.join('\n'))
-          .then(function () { say(document.getElementById('rsGenMsg'), 'All ' + lastKeys.length + ' keys copied.'); });
-      });
-    }
+    loadMine();
 
   }
 
