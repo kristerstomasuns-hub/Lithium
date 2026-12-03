@@ -956,8 +956,29 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
 
           <section class="dcard" id="rsCard" hidden>
             <div class="dcard__head"><h2 class="dcard__title">Resellers</h2></div>
-            <p class="dcard__p">Paste a Discord user ID and press Add. That account gets a <b>Resellers</b> tab in its own dashboard where it can generate and sell keys.</p>
+            <p class="dcard__p">Two kinds of partner. A <b>key-only</b> partner never signs in — you create it here and hand over the key. A <b>Discord</b> partner also gets the Resellers tab in their own dashboard.</p>
 
+            <p class="rssecret__h" style="margin:18px 0 4px">Key-only partner (no Discord)</p>
+            <div class="rsform">
+              <label><span>Partner name</span><input type="text" id="rsName" maxlength="80" placeholder="e.g. KeyHub"></label>
+              <label><span>Monthly key quota (0 = unlimited)</span><input type="number" id="rsQuotaKey" min="0" max="100000" value="0"></label>
+              <div class="rsplans" id="rsPlansKey">
+                <label><input type="checkbox" value="starter" checked> Starter</label>
+                <label><input type="checkbox" value="pro" checked> Pro</label>
+                <label><input type="checkbox" value="lifetime" checked> Lifetime</label>
+              </div>
+              <button class="stsave" type="button" id="rsCreateKey">Create partner key</button>
+            </div>
+
+            <div class="rssecret" id="rsNewKeyBox" hidden>
+              <p class="rssecret__h">Key for <span id="rsNewKeyName"></span> — copy it now, it is never shown again</p>
+              <code id="rsNewKeyText"></code>
+              <div class="rslist" style="grid-template-columns:auto;justify-content:start">
+                <button class="stbtn" type="button" id="rsNewKeyCopy">Copy key</button>
+              </div>
+            </div>
+
+            <p class="rssecret__h" style="margin:22px 0 4px">Linked to a Discord account</p>
             <div class="rsform">
               <label><span>Discord user ID</span><input type="text" id="rsDiscord" inputmode="numeric" maxlength="20" placeholder="123456789012345678"></label>
               <label><span>Monthly key quota (0 = unlimited)</span><input type="number" id="rsQuota" min="0" max="100000" value="0"></label>
@@ -1250,8 +1271,27 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
 
     var meta = document.createElement('div');
     meta.className = 'rsrow__meta';
-    meta.textContent = r.discord_id + ' · quota ' + (r.quota > 0 ? r.used + '/' + r.quota : r.used + '/∞')
-      + ' · issued ' + s.issued + ' · redeemed ' + s.redeemed;
+    meta.textContent = (r.discord_id || 'no Discord') + ' · quota ' + (r.quota > 0 ? r.used + '/' + r.quota : r.used + '/∞')
+      + ' · issued ' + s.issued + ' · redeemed ' + s.redeemed
+      + ' · ' + (r.key_set ? ('key ' + (r.key_hint || 'set')) : 'no key');
+
+    var issue = document.createElement('button');
+    issue.type = 'button';
+    issue.textContent = r.key_set ? 'New key' : 'Issue key';
+    issue.addEventListener('click', function () {
+      if (r.key_set && !confirm('Replace the key for ' + r.name + '? The old one stops working.')) return;
+      issue.disabled = true;
+      call('key.issue', { id: r.id })
+        .then(function (d) {
+          document.getElementById('rsNewKeyBox').hidden = false;
+          document.getElementById('rsNewKeyName').textContent = r.name;
+          document.getElementById('rsNewKeyText').textContent = d.api_key;
+          say(document.getElementById('rsMsg'), 'Key for ' + r.name + ' — copy it now.');
+          loadAdmin();
+        })
+        .catch(function (e) { say(document.getElementById('rsMsg'), e.message, true); })
+        .then(function () { issue.disabled = false; });
+    });
 
     var toggle = document.createElement('button');
     toggle.type = 'button';
@@ -1276,7 +1316,7 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
         .then(function () { remove.disabled = false; });
     });
 
-    row.append(name, meta, toggle, remove);
+    row.append(name, meta, issue, toggle, remove);
     return row;
   }
 
@@ -1447,6 +1487,49 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
     if (auth.profile.id === ADMIN) {
       document.getElementById('rsCard').hidden = false;
       loadAdmin();
+
+      var createBtn = document.getElementById('rsCreateKey');
+      if (createBtn && !createBtn._bound) {
+        createBtn._bound = true;
+        createBtn.addEventListener('click', function () {
+          var nm = document.getElementById('rsName').value.trim();
+          if (!nm) {
+            say(document.getElementById('rsMsg'), 'Partner name is required.', true);
+            return;
+          }
+          var q = Number(document.getElementById('rsQuotaKey').value || 0);
+          var pl = [].filter.call(document.querySelectorAll('#rsPlansKey input'), function (i) { return i.checked; })
+            .map(function (i) { return i.value; });
+          if (!pl.length) {
+            say(document.getElementById('rsMsg'), 'Pick at least one plan.', true);
+            return;
+          }
+          createBtn.disabled = true;
+          call('reseller.create', { name: nm, quota: q, plans: pl })
+            .then(function (d) {
+              document.getElementById('rsNewKeyBox').hidden = false;
+              document.getElementById('rsNewKeyName').textContent = d.reseller.name;
+              document.getElementById('rsNewKeyText').textContent = d.api_key;
+              document.getElementById('rsName').value = '';
+              say(document.getElementById('rsMsg'), 'Created ' + d.reseller.name + ' — copy its key now.');
+              loadAdmin();
+            })
+            .catch(function (e) { say(document.getElementById('rsMsg'), e.message, true); })
+            .then(function () { createBtn.disabled = false; });
+        });
+      }
+
+      var newKeyCopy = document.getElementById('rsNewKeyCopy');
+      if (newKeyCopy && !newKeyCopy._bound) {
+        newKeyCopy._bound = true;
+        newKeyCopy.addEventListener('click', function () {
+          var key = document.getElementById('rsNewKeyText').textContent;
+          if (!key) return;
+          navigator.clipboard.writeText(key).then(function () {
+            say(document.getElementById('rsMsg'), 'Key copied.');
+          });
+        });
+      }
 
       var addBtn = document.getElementById('rsAdd');
       if (addBtn && !addBtn._bound) {
