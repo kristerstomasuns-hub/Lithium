@@ -926,6 +926,9 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
             .rsrow input[type=number]{width:72px}
             .rsrow button{padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:#fff;color:#0b0b0c;font:600 13px var(--font);cursor:pointer}
             .rsrow button.ghost{background:transparent;color:var(--text)}
+            .rsrow button.danger{background:#dc2626;border-color:#dc2626;color:#fff}
+            .rsrow button.danger:hover{background:#b91c1c;border-color:#b91c1c}
+            .rsrow button.danger:disabled{opacity:.5}
             .rsout{margin-top:12px}
             html[data-theme="light"] .rsform input,html[data-theme="light"] .rsrow select,html[data-theme="light"] .rsrow input{background:#fff;border-color:rgba(0,0,0,.12);color:#1b1716}
             html[data-theme="light"] .rssecret{background:#fff;border-color:rgba(0,0,0,.12)}
@@ -1225,7 +1228,7 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
       + ' · issued ' + s.issued + ' · redeemed ' + s.redeemed;
 
     var toggle = document.createElement('button');
-    toggle.type = 'button'; toggle.className = 'ghost';
+    toggle.type = 'button';
     toggle.textContent = r.active ? 'Disable' : 'Enable';
     toggle.addEventListener('click', function () {
       toggle.disabled = true;
@@ -1236,7 +1239,7 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
     });
 
     var remove = document.createElement('button');
-    remove.type = 'button'; remove.className = 'ghost';
+    remove.type = 'button'; remove.className = 'danger';
     remove.textContent = 'Remove';
     remove.addEventListener('click', function () {
       if (!confirm('Remove ' + r.name + '? Keys already issued stay valid.')) return;
