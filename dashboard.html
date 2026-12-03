@@ -1005,14 +1005,12 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
           <p class="stnow" id="rsMine">Loading</p>
 
           <section class="dcard">
-            <div class="dcard__head"><h2 class="dcard__title">API &amp; MCP</h2></div>
-            <p class="dcard__p">Your key comes from the owner. Use it in one of two ways.</p>
+            <div class="dcard__head"><h2 class="dcard__title">API</h2></div>
+            <p class="dcard__p">Your key comes from the owner. Call the API from your own shop.</p>
             <p class="stnow" id="rsApiState">No key yet</p>
 
             <p class="rssecret__h" style="margin:18px 0 6px">API — call it from your own shop after a payment to get a key</p>
             <pre class="rssnip" id="rsCurl"></pre>
-            <p class="rssecret__h" style="margin:14px 0 6px">MCP — paste it into your AI agent so it can make keys for you</p>
-            <pre class="rssnip" id="rsMcp"></pre>
           </section>
 
           <section class="dcard">
@@ -1361,7 +1359,7 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
     renderApiState();
   }
 
-  /* --------------------------------------------------- API / MCP helpers */
+  /* --------------------------------------------------------- API helpers */
 
   var API_URL = 'https://osavauxqnqfecpxahwgp.supabase.co/functions/v1/reseller-api';
   var KEY_PLACEHOLDER = '<YOUR-RESELLER-KEY>';
@@ -1380,23 +1378,11 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
     ].join('\n');
   }
 
-  function buildMcp(key) {
-    return JSON.stringify({
-      mcpServers: {
-        'lithium-keys': {
-          type: 'http',
-          url: API_URL,
-          headers: { 'x-reseller-key': key },
-        },
-      },
-    }, null, 2);
-  }
 
   /* Snippets always carry a placeholder: the key is issued by the owner and
      pasted in by the partner, never rendered on this page. */
   function showSnippets() {
     document.getElementById('rsCurl').textContent = buildCurl(KEY_PLACEHOLDER);
-    document.getElementById('rsMcp').textContent = buildMcp(KEY_PLACEHOLDER);
   }
 
   function renderApiState() {
