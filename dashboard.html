@@ -1021,26 +1021,13 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
 
           <section class="dcard">
             <div class="dcard__head"><h2 class="dcard__title">API &amp; MCP</h2></div>
-            <p class="dcard__p">Hand a key to your own site or to your AI agent instead of signing in here. Only a hash is stored — the key is shown once.</p>
+            <p class="dcard__p">The owner issues your API key and sends it to you. Paste it into either snippet — after that you don't need this dashboard.</p>
             <p class="stnow" id="rsApiState">No key yet</p>
-            <button class="stsave" type="button" id="rsRotate">Generate key</button>
-
-            <div class="rssecret" id="rsApiBox" hidden>
-              <p class="rssecret__h">New key — copy it now, it is never shown again</p>
-              <code id="rsApiKey"></code>
-              <div class="rslist" style="grid-template-columns:auto;justify-content:start">
-                <button class="stbtn" type="button" id="rsApiCopy">Copy key</button>
-              </div>
-            </div>
 
             <p class="rssecret__h" style="margin:18px 0 6px">curl</p>
-            <label class="rsrow__meta" style="display:flex;gap:8px;align-items:center;margin:0 0 8px">
-              <input type="checkbox" id="rsIncludeKey" style="width:auto"> Fill my key into the snippets
-            </label>
             <pre class="rssnip" id="rsCurl"></pre>
             <p class="rssecret__h" style="margin:14px 0 6px">MCP (agent config)</p>
             <pre class="rssnip" id="rsMcp"></pre>
-            <p class="stmsg" id="rsApiMsg" hidden></p>
           </section>
 
           <section class="dcard">
@@ -1363,7 +1350,6 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
 
   var API_URL = 'https://osavauxqnqfecpxahwgp.supabase.co/functions/v1/reseller-api';
   var KEY_PLACEHOLDER = '<YOUR-RESELLER-KEY>';
-  var lastShownKey = '';
 
   function buildCurl(key) {
     return [
@@ -1391,13 +1377,11 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
     }, null, 2);
   }
 
-  /* Snippets keep a placeholder unless the partner ticks "fill my key", so a
-     screenshot or a copy-paste into a public repo cannot leak a live key. */
+  /* Snippets always carry a placeholder: the key is issued by the owner and
+     pasted in by the partner, never rendered on this page. */
   function showSnippets() {
-    var include = document.getElementById('rsIncludeKey');
-    var key = (include && include.checked && lastShownKey) ? lastShownKey : KEY_PLACEHOLDER;
-    document.getElementById('rsCurl').textContent = buildCurl(key);
-    document.getElementById('rsMcp').textContent = buildMcp(key);
+    document.getElementById('rsCurl').textContent = buildCurl(KEY_PLACEHOLDER);
+    document.getElementById('rsMcp').textContent = buildMcp(KEY_PLACEHOLDER);
   }
 
   function renderApiState() {
@@ -1594,50 +1578,6 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
       });
     }
 
-    var rotate = document.getElementById('rsRotate');
-    if (rotate && !rotate._bound) {
-      rotate._bound = true;
-      rotate.addEventListener('click', function () {
-        if (mine && mine.key_set && !confirm('Replace the existing key? Anything using the old key stops working.')) return;
-        rotate.disabled = true;
-        call('key.rotate')
-          .then(function (d) {
-            document.getElementById('rsApiBox').hidden = false;
-            document.getElementById('rsApiKey').textContent = d.api_key;
-            lastShownKey = d.api_key;
-            if (mine) { mine.key_set = true; }
-            renderApiState();
-            say(document.getElementById('rsApiMsg'), 'Key created — copy it now.');
-          })
-          .catch(function (e) { say(document.getElementById('rsApiMsg'), e.message, true); })
-          .then(function () { rotate.disabled = false; });
-      });
-    }
-
-    var apiCopy = document.getElementById('rsApiCopy');
-    if (apiCopy && !apiCopy._bound) {
-      apiCopy._bound = true;
-      apiCopy.addEventListener('click', function () {
-        var key = document.getElementById('rsApiKey').textContent;
-        if (!key) return;
-        navigator.clipboard.writeText(key).then(function () {
-          say(document.getElementById('rsApiMsg'), 'Key copied.');
-        });
-      });
-    }
-
-    var includeKey = document.getElementById('rsIncludeKey');
-    if (includeKey && !includeKey._bound) {
-      includeKey._bound = true;
-      includeKey.addEventListener('change', function () {
-        if (includeKey.checked && !lastShownKey) {
-          includeKey.checked = false;
-          say(document.getElementById('rsApiMsg'), 'Generate a key first, then tick this.', true);
-          return;
-        }
-        showSnippets();
-      });
-    }
   }
 
   if (window.lithiumAuth) enable(window.lithiumAuth);
