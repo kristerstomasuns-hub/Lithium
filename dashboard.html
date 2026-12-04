@@ -415,7 +415,12 @@ html[data-theme="light"] .buy__waiver input{border-color:rgba(0,0,0,.32);backgro
 html[data-theme="light"] .buy__waiver input:hover{border-color:rgba(0,0,0,.55)}
 html[data-theme="light"] .buy__waiver input:checked{border-color:#f43e50;background-color:#f43e50;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.6 4.6L19 7.4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;background-size:11px 11px}
 .buy__waiver a{color:inherit;text-decoration:underline;text-underline-offset:2px}
-.buy__copy{appearance:none;background:none;border:0;padding:0 0 0 6px;margin:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.buy__copy{appearance:none;display:inline-flex;align-items:center;gap:5px;margin:0 4px;padding:2px 9px 2px 7px;font:inherit;font-size:11.5px;font-weight:600;line-height:1.35;letter-spacing:.01em;color:var(--text);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:999px;cursor:pointer;vertical-align:baseline;transition:background .15s,border-color .15s,color .15s}
+.buy__copy::before{content:"";width:10px;height:10px;flex:none;background-color:currentColor;opacity:.75;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='12' height='12' rx='2'/%3E%3Cpath d='M5 15V5a2 2 0 0 1 2-2h8'/%3E%3C/svg%3E") center/contain no-repeat;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='12' height='12' rx='2'/%3E%3Cpath d='M5 15V5a2 2 0 0 1 2-2h8'/%3E%3C/svg%3E") center/contain no-repeat}
+.buy__copy:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.26)}
+.buy__copy.is-done{color:#4ade80;border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.10)}
+html[data-theme="light"] .buy__copy{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.16);color:#171c1c}
+html[data-theme="light"] .buy__copy:hover{background:rgba(0,0,0,.09);border-color:rgba(0,0,0,.28)}
 #buyCard .buy__change:hover{color:var(--text)}
 html[data-theme="light"] #buyCard.is-on{background:#fff!important}
 @media (max-width:560px){#buyCard .buy__actions{flex-direction:column;align-items:stretch;gap:12px}#buyCard .buy__change{text-align:center}}
@@ -1145,7 +1150,7 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
 <script src="lithium-bg.js?v=202612010105" defer></script>
 <script src="status-data.js?v=202612010400" defer></script>
 <script src="changelog-data.js?v=202612010432" defer></script>
-<script src="account.js?v=202612040345" defer></script>
+<script src="account.js?v=202612040430" defer></script>
 
 <script>
 document.querySelectorAll('[data-soon]').forEach(function (btn) {

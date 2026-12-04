@@ -886,9 +886,17 @@
     var copyBtn = hint.querySelector('#buyEmailCopy');
     if (copyBtn) copyBtn.addEventListener('click', function (e) {
       e.preventDefault();
+      var reset = function () {
+        copyBtn.textContent = 'copy';
+        copyBtn.classList.remove('is-done');
+      };
       navigator.clipboard.writeText(email).then(function () {
         copyBtn.textContent = 'copied';
-        setTimeout(function () { copyBtn.textContent = 'copy'; }, 1500);
+        copyBtn.classList.add('is-done');
+        setTimeout(reset, 1600);
+      }).catch(function () {
+        copyBtn.textContent = 'copy failed';
+        setTimeout(reset, 1600);
       });
     });
       hint.hidden = false;
