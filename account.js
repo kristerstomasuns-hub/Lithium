@@ -730,7 +730,10 @@
             plan: selectedPlan
           }
         };
-        if (auth && auth.profile && auth.profile.email) opts.email = auth.profile.email;
+        /* Do NOT pass opts.email. Komerza prefills the field but never marks it as
+   edited, so its validation stays untouched and Confirm Purchase renders
+   disabled until the buyer changes a character. Leaving the field empty lets
+   their own onChange run while the buyer types or pastes. */
         K.open(opts);
         btn.textContent = payLabel;
       }).catch(function () {
@@ -877,7 +880,17 @@
         var email = detail.profile && detail.profile.email;
     var hint = $('buyEmail');
     if (hint && email && !new URLSearchParams(location.search).get('purchased')) {
-      hint.innerHTML = 'Use <b>' + maskEmail(email) + '</b> at checkout and the key also lands in your Discord DMs.';
+      hint.innerHTML = 'Enter <b>' + email + '</b> at checkout ' +
+      '<button type="button" class="buy__copy" id="buyEmailCopy">copy</button>' +
+      ' and the key also lands in your Discord DMs.';
+    var copyBtn = hint.querySelector('#buyEmailCopy');
+    if (copyBtn) copyBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      navigator.clipboard.writeText(email).then(function () {
+        copyBtn.textContent = 'copied';
+        setTimeout(function () { copyBtn.textContent = 'copy'; }, 1500);
+      });
+    });
       hint.hidden = false;
     }
     refresh();
