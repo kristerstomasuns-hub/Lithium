@@ -29,3 +29,6 @@ verify_jwt = false
 
 [functions.support-commerce]
 verify_jwt = false
+
+[functions.website-health]
+verify_jwt = false
