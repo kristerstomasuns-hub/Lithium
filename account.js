@@ -695,7 +695,7 @@
       s.src = 'https://checkout.komerza.com/embed/embed.iife.js';
       s.async = true;
       s.onload = function () {
-        try { window.Komerza.init({ preload: false }); } catch (e) {}
+        try { window.Komerza.init({ preload: true }); } catch (e) {}
         resolve(window.Komerza);
       };
       s.onerror = function () { komerzaReady = null; reject(new Error('Checkout failed to load')); };
@@ -730,10 +730,7 @@
             plan: selectedPlan
           }
         };
-        /* Do NOT pass opts.email. Komerza prefills the field but never marks it as
-   edited, so its validation stays untouched and Confirm Purchase renders
-   disabled until the buyer changes a character. Leaving the field empty lets
-   their own onChange run while the buyer types or pastes. */
+        if (auth && auth.profile && auth.profile.email) opts.email = auth.profile.email;
         K.open(opts);
         btn.textContent = payLabel;
       }).catch(function () {
