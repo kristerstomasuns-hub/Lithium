@@ -817,7 +817,7 @@ html[data-theme="light"] #compatPanel.compat,html[data-theme="light"] #compatCat
   <div class="container hero__split">
   <div class="hero__inner">
     <div class="hero__top">
-    <div class="hero__status fade-in" id="heroStatus" style="--d:.45s"><span class="hsdot" data-s="working" id="hsDot"></span><span id="hsLabel">Working · Undetected</span><span id="hsNote"></span></div>
+    <div class="hero__status fade-in" id="heroStatus" style="--d:.45s"><span class="hsdot" data-s="working" id="hsDot"></span><span id="hsLabel">Working</span><span id="hsNote"></span></div>
     <h1 id="heroTitle" data-split>Lua executor for Windows</h1>
     <p class="hero__lead fade-in" style="--d:.55s">All 86 sUNC checks pass &mdash; near-total compatibility, so virtually any script runs exactly as written. Drop it in autoexec and it fires the moment Lithium attaches.</p>
     </div>
@@ -1167,10 +1167,10 @@ html[data-theme="light"] #compatPanel.compat,html[data-theme="light"] #compatCat
       <nav class="footer__col" aria-label="Get Lithium"><h4>Get Lithium</h4><a href="#download">Download</a><a href="#pricing">Pricing</a><a href="/free">Free key</a><a href="/dashboard">Dashboard</a></nav>
       <nav class="footer__col" aria-label="Product"><h4>Product</h4><a href="#features">Features</a><a href="#compat">sUNC results</a><a href="#changelog">Release notes</a><a href="/docs">Docs</a></nav>
       <nav class="footer__col" aria-label="Help"><h4>Help</h4><a href="#faq">FAQ</a><a href="https://discord.gg/projectlithium" target="_blank" rel="noopener">Discord</a><a href="/reseller">Reseller access</a></nav>
-      <nav class="footer__col" aria-label="Legal"><h4>Legal</h4><a href="/terms">Terms</a><a href="/privacy">Privacy</a></nav>
+      <nav class="footer__col" aria-label="Legal"><h4>Legal</h4><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund-policy">Refunds</a><a href="mailto:support@lithium-exec.com">Contact</a></nav>
     </div>
     <div class="footer__bottom">
-      <p>Lithium is independent third-party software. Use it at your own risk.</p>
+      <p>Lithium is independent third-party software. Use it at your own risk.</p><p>Support and consumer requests: <a href="mailto:support@lithium-exec.com">support@lithium-exec.com</a></p>
       <p>The only official site is lithium-exec.com. © 2026 Lithium.</p>
     </div>
   </div>
@@ -1759,7 +1759,7 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
 (function () {
   var dot = document.getElementById('hsDot'), lab = document.getElementById('hsLabel'), note = document.getElementById('hsNote');
   if (!dot) return;
-  var LB = { working: 'Working · Undetected', updating: 'Updating', down: 'Temporarily down' };
+  var LB = { working: 'Working', updating: 'Updating', down: 'Temporarily down' };
   fetch('https://osavauxqnqfecpxahwgp.supabase.co/functions/v1/site-status')
     .then(function (r) { return r.json(); })
     .then(function (s) {

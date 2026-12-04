@@ -406,6 +406,9 @@ html[data-theme="light"] .thanks{background:#fff!important}
 #buyCard .buy__pay{min-height:44px;padding:0 22px;font-size:14.5px;font-weight:600}
 #buyCard .buy__pay[aria-disabled="true"]{opacity:.6;cursor:default}
 #buyCard .buy__change{font-size:13.5px;color:var(--dim);text-decoration:underline;text-underline-offset:3px}
+.buy__waiver{display:flex;gap:9px;align-items:flex-start;margin:0 0 12px;font-size:12px;line-height:1.5;color:var(--muted);cursor:pointer}
+.buy__waiver input{width:15px;height:15px;flex:none;margin:2px 0 0;accent-color:#f43e50;cursor:pointer}
+.buy__waiver a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 #buyCard .buy__change:hover{color:var(--text)}
 html[data-theme="light"] #buyCard.is-on{background:#fff!important}
 @media (max-width:560px){#buyCard .buy__actions{flex-direction:column;align-items:stretch;gap:12px}#buyCard .buy__change{text-align:center}}
@@ -690,6 +693,10 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
               <button class="btn btn--primary buy__pay" id="buyButton" type="button" aria-disabled="true">Checkout coming soon</button>
               <a class="buy__change" href="/#pricing">Change plan</a>
             </div>
+            <label class="buy__waiver">
+              <input type="checkbox" id="buyWaiver">
+              <span>I want immediate access and I understand that once my key is delivered I lose the 14-day right of withdrawal. See <a href="/refund-policy" target="_blank" rel="noopener">Refunds</a>.</span>
+            </label>
             <p class="buy__fine">Secure checkout by Komerza</p>
           </section>
         </div>
@@ -953,7 +960,7 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
             <p class="dcard__p">Set the status shown publicly on the site. Only your account sees this tab.</p>
             <p class="stnow">Live now: <span class="stdot" id="stDot" data-s=""></span> <b id="stLabel">—</b> <span id="stNote"></span></p>
             <div class="stbtns" id="stBtns">
-              <button class="stbtn" type="button" data-status="working"><span class="stdot" data-s="working"></span> Working · Undetected</button>
+              <button class="stbtn" type="button" data-status="working"><span class="stdot" data-s="working"></span> Working</button>
               <button class="stbtn" type="button" data-status="updating"><span class="stdot" data-s="updating"></span> Updating</button>
               <button class="stbtn" type="button" data-status="down"><span class="stdot" data-s="down"></span> Down</button>
             </div>
@@ -1032,7 +1039,7 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
 <footer class="foot">
   <div class="container foot__inner">
     <span>© Lithium</span>
-    <nav aria-label="Footer"><a href="/">Home</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/docs">Help</a></nav>
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund-policy">Refunds</a><a href="mailto:support@lithium-exec.com">Contact</a><a href="/docs">Help</a></nav>
   </div>
 </footer>
 
@@ -1148,7 +1155,7 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
 (function () {
   var ADMIN = '805839629315604550';
   var FN = 'https://osavauxqnqfecpxahwgp.supabase.co/functions/v1/site-status';
-  var LABELS = { working: 'Working · Undetected', updating: 'Updating', down: 'Down' };
+  var LABELS = { working: 'Working', updating: 'Updating', down: 'Down' };
   var tabBtn = document.getElementById('panelTab');
 
   var selected = 'working';
@@ -1199,6 +1206,38 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
       });
     });
   }
+
+  /* Withdrawal waiver: a purchase needs explicit consent, recorded locally. */
+  (function () {
+    var box = document.getElementById('buyWaiver');
+    var pay = document.getElementById('buyButton');
+    if (!box || !pay) return;
+
+    function store(ok) {
+      try {
+        if (ok) localStorage.setItem('lithium-withdrawal-consent', String(Date.now()));
+        else localStorage.removeItem('lithium-withdrawal-consent');
+      } catch (e) {}
+    }
+
+    box.addEventListener('change', function () {
+      store(box.checked);
+      pay.dataset.waiver = box.checked ? '1' : '';
+    });
+
+    pay.addEventListener('click', function (e) {
+      if (!box.checked) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        box.focus();
+        var note = document.getElementById('buyNote');
+        if (note) {
+          note.hidden = false;
+          note.textContent = 'Tick the box above to continue — it confirms immediate delivery and the loss of the 14-day withdrawal right.';
+        }
+      }
+    }, true);
+  })();
 
   if (window.lithiumAuth) enable(window.lithiumAuth);
   window.addEventListener('lithium:signed-in', function (e) { enable(e.detail); });
