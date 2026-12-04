@@ -123,7 +123,7 @@
         : 'until ' + formatDate(cur.expires_at))
       : 'forever';
 
-    var note = $('buyNote'), email = $('buyEmail');
+    var note = $('buyNote');
     var open = function () { card.classList.add('is-on'); document.body.classList.add('buy-open'); };
     var gotIt = function (label, href) {
       var old = $('buyButton'), btn = old.cloneNode(false);
@@ -763,7 +763,6 @@
     var card = $('buyCard'), note = $('buyNote');
     if (!card || !note) return;
 
-    var email = $('buyEmail'); if (email) email.hidden = true;
     var change = card.querySelector('.buy__change'); if (change) change.hidden = true;
     var fine = card.querySelector('.buy__fine'); if (fine) fine.hidden = true;
     $('buyImg').src = 'images/plan-' + bought + '.svg';
@@ -877,31 +876,7 @@
   function start(detail) {
     if (auth) return;
     auth = detail;
-        var email = detail.profile && detail.profile.email;
-    var hint = $('buyEmail');
-    if (hint && email && !new URLSearchParams(location.search).get('purchased')) {
-      hint.innerHTML = 'Enter <b>' + email + '</b> at checkout ' +
-      '<button type="button" class="buy__copy" id="buyEmailCopy">copy</button>' +
-      ' and the key also lands in your Discord DMs.';
-    var copyBtn = hint.querySelector('#buyEmailCopy');
-    if (copyBtn) copyBtn.addEventListener('click', function (e) {
-      e.preventDefault();
-      var reset = function () {
-        copyBtn.textContent = 'copy';
-        copyBtn.classList.remove('is-done');
-      };
-      navigator.clipboard.writeText(email).then(function () {
-        copyBtn.textContent = 'copied';
-        copyBtn.classList.add('is-done');
-        setTimeout(reset, 1600);
-      }).catch(function () {
-        copyBtn.textContent = 'copy failed';
-        setTimeout(reset, 1600);
-      });
-    });
-      hint.hidden = false;
-    }
-    refresh();
+        refresh();
     loadStatus();
     loadKeys();
     setupCheckout();

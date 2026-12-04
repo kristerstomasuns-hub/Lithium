@@ -195,9 +195,6 @@ main[data-auth-view="account"] .notice:not([data-kind]),main[data-auth-view="acc
 .buy__text{flex:1;min-width:0}
 .buy__text strong{display:block;font-size:17px}
 .buy__text span{font-size:14px;color:var(--muted)}
-.buy__email{display:block;margin-top:6px;font-size:13px!important;color:#f1e5e3!important}
-.buy__email b{color:#fff;font-weight:500}
-.buy__email[hidden]{display:none}
 .buy__actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 
 .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 20px;border:1px solid transparent;border-radius:8px;font-size:14px;font-weight:500;white-space:nowrap;cursor:pointer;transition:transform .35s var(--ease),background .25s,border-color .25s,box-shadow .35s var(--ease)}
@@ -400,8 +397,6 @@ html[data-theme="light"] .thanks{background:#fff!important}
 #buyCard .buy__top{display:flex;align-items:baseline;justify-content:space-between!important;gap:16px;width:100%}
 #buyCard .buy__top strong{font-family:var(--font-display);font-size:20px;font-weight:600;letter-spacing:-.015em;color:var(--text)}
 #buyCard #buyPrice{font-size:15px;color:var(--text);font-variant-numeric:tabular-nums}
-#buyCard .buy__email{margin:0;font-size:13.5px;color:var(--dim)!important}
-#buyCard .buy__email b{color:var(--muted);font-weight:500}
 #buyCard .buy__actions{display:flex;align-items:center;justify-content:flex-start!important;gap:18px;margin-top:4px;width:auto!important}
 #buyCard .buy__pay{min-height:44px;padding:0 22px;font-size:14.5px;font-weight:600}
 #buyCard .buy__pay[aria-disabled="true"]{opacity:.6;cursor:default}
@@ -415,12 +410,6 @@ html[data-theme="light"] .buy__waiver input{border-color:rgba(0,0,0,.32);backgro
 html[data-theme="light"] .buy__waiver input:hover{border-color:rgba(0,0,0,.55)}
 html[data-theme="light"] .buy__waiver input:checked{border-color:#f43e50;background-color:#f43e50;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.6 4.6L19 7.4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;background-size:11px 11px}
 .buy__waiver a{color:inherit;text-decoration:underline;text-underline-offset:2px}
-.buy__copy{appearance:none;display:inline-flex;align-items:center;gap:5px;margin:0 4px;padding:2px 9px 2px 7px;font:inherit;font-size:11.5px;font-weight:600;line-height:1.35;letter-spacing:.01em;color:var(--text);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:999px;cursor:pointer;vertical-align:baseline;transition:background .15s,border-color .15s,color .15s}
-.buy__copy::before{content:"";width:10px;height:10px;flex:none;background-color:currentColor;opacity:.75;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='12' height='12' rx='2'/%3E%3Cpath d='M5 15V5a2 2 0 0 1 2-2h8'/%3E%3C/svg%3E") center/contain no-repeat;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='12' height='12' rx='2'/%3E%3Cpath d='M5 15V5a2 2 0 0 1 2-2h8'/%3E%3C/svg%3E") center/contain no-repeat}
-.buy__copy:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.26)}
-.buy__copy.is-done{color:#4ade80;border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.10)}
-html[data-theme="light"] .buy__copy{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.16);color:#171c1c}
-html[data-theme="light"] .buy__copy:hover{background:rgba(0,0,0,.09);border-color:rgba(0,0,0,.28)}
 #buyCard .buy__change:hover{color:var(--text)}
 html[data-theme="light"] #buyCard.is-on{background:#fff!important}
 @media (max-width:560px){#buyCard .buy__actions{flex-direction:column;align-items:stretch;gap:12px}#buyCard .buy__change{text-align:center}}
@@ -434,7 +423,6 @@ html[data-theme="light"] #buyCard.is-on{background:#fff!important}
 .buymodal #buyCard .buy__top{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
 .buymodal #buyCard .buy__top strong{font-family:var(--font-display);font-size:21px;font-weight:600;letter-spacing:-.015em;color:var(--text)}
 .buymodal #buyCard #buyPrice{font-size:14px;color:var(--dim)}
-.buymodal #buyCard .buy__email{margin:0;font-size:13.5px;line-height:1.5;color:var(--dim)!important}
 .buymodal #buyCard .buy__actions{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin:0;width:100%!important}
 .buymodal #buyCard .buy__pay{width:100%;min-height:46px;justify-content:center;font-size:15px;font-weight:600;border-radius:10px}
 .buymodal #buyCard .buy__change{text-align:center;font-size:13.5px;color:var(--dim);text-decoration:none}
@@ -700,7 +688,6 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
               </div>
             </div>
             <p class="buy__note" id="buyNote" hidden></p>
-            <p class="buy__email" id="buyEmail" hidden></p>
             <div class="buy__actions">
               <button class="btn btn--primary buy__pay" id="buyButton" type="button" aria-disabled="true">Checkout coming soon</button>
               <a class="buy__change" href="/#pricing">Change plan</a>
@@ -1150,7 +1137,7 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
 <script src="lithium-bg.js?v=202612010105" defer></script>
 <script src="status-data.js?v=202612010400" defer></script>
 <script src="changelog-data.js?v=202612010432" defer></script>
-<script src="account.js?v=202612040430" defer></script>
+<script src="account.js?v=202612040445" defer></script>
 
 <script>
 document.querySelectorAll('[data-soon]').forEach(function (btn) {
