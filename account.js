@@ -695,7 +695,7 @@
       s.src = 'https://checkout.komerza.com/embed/embed.iife.js';
       s.async = true;
       s.onload = function () {
-        try { window.Komerza.init({ preload: true }); } catch (e) {}
+        try { window.Komerza.init({ preload: false }); } catch (e) {}
         resolve(window.Komerza);
       };
       s.onerror = function () { komerzaReady = null; reject(new Error('Checkout failed to load')); };
@@ -730,7 +730,10 @@
             plan: selectedPlan
           }
         };
-        if (auth && auth.profile && auth.profile.email) opts.email = auth.profile.email;
+        /* Do NOT pass opts.email. Komerza fills the field but never fires onChange,
+   so its form stays untouched and Confirm Purchase is rendered disabled.
+   With preload:true the email is dropped entirely, so that is worse. The
+   buyer types or pastes the address, which marks the form and enables it. */
         K.open(opts);
         btn.textContent = payLabel;
       }).catch(function () {
