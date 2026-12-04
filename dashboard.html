@@ -1245,6 +1245,17 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
     }, true);
   })();
 
+  /* Confirmation of the withdrawal acknowledgement after a purchase. */
+  (function () {
+    var u;
+    try { u = new URL(location.href); } catch (e) { return; }
+    if (!u.searchParams.has('purchased')) return;
+    var thanks = document.getElementById('thanksMsg');
+    if (!thanks) return;
+    thanks.hidden = false;
+    thanks.textContent = 'Payment received. Your order was placed with immediate delivery, so the 14-day right of withdrawal does not apply. Details in the Refund Policy.';
+  })();
+
   if (window.lithiumAuth) enable(window.lithiumAuth);
   window.addEventListener('lithium:signed-in', function (e) { enable(e.detail); });
 })();

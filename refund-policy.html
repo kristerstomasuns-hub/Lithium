@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Refund Policy · Lithium</title>
-<meta name="description" content="When a Lithium purchase is refunded or replaced, how to ask, and how the EU 14-day right of withdrawal applies to digital keys.">
+<meta name="description" content="When a Lithium purchase is refunded in full, refunded pro rata, or not refunded at all — with the exact calculation.">
 <meta property="og:title" content="Refund Policy · Lithium">
 <meta property="og:image" content="https://lithium-exec.com/images/og-v2.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -13,7 +13,7 @@
 <link rel="icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{--bg:#090707;--text:#f8f5f5;--muted:#c1bab8;--dim:#a09896;--violet:#f43e50;--border:rgba(255,255,255,.09);--font:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--font-display:"Schibsted Grotesk","IBM Plex Sans",system-ui,sans-serif;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.7}
   a{color:inherit}
@@ -26,15 +26,20 @@
   .wrap{max-width:760px;margin:0 auto;padding:56px 24px 88px}
   .eyebrow{color:var(--violet);font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;margin:0 0 16px}
   h1{font-size:clamp(30px,5vw,44px);line-height:1.1;letter-spacing:-.03em;margin:0 0 12px}
-  h2{font-size:18px;margin:34px 0 8px}
+  h2{font-size:18px;margin:36px 0 8px}
   p{color:var(--muted);margin:0 0 14px;font-size:14.5px}
-  ul{color:var(--muted);font-size:14.5px;padding-left:20px;margin:0 0 14px}
+  ul,ol{color:var(--muted);font-size:14.5px;padding-left:20px;margin:0 0 14px}
   li{margin:5px 0}
+  code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12.5px;background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:5px;padding:1px 5px;color:#f2eeec}
   .updated{color:var(--dim);font-size:12.5px;margin:0 0 32px}
-  .card{border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin:0 0 18px}
-  .card h3{margin:0 0 8px;font-size:14.5px;font-family:var(--font-display)}
-  .card ul{margin:0}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:0 0 16px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--border);color:var(--muted);vertical-align:top}
+  th{color:var(--text);font-weight:600;font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+  .card{border:1px solid var(--border);border-radius:12px;padding:16px 20px;margin:0 0 16px}
+  .card h3{margin:0 0 6px;font-size:14.5px;font-family:var(--font-display);color:var(--text)}
+  .card p{margin:0;font-size:13.5px}
   .ok{border-color:rgba(74,222,128,.35)}
+  .part{border-color:rgba(244,190,62,.35)}
   .no{border-color:rgba(244,62,80,.35)}
   footer{border-top:1px solid var(--border);padding:26px 24px 40px;color:var(--dim);font-size:12px;text-align:center}
   footer a{color:var(--muted);text-decoration:none;margin:0 6px}
@@ -42,6 +47,7 @@
   h1,h2,h3{font-family:var(--font-display);letter-spacing:-.03em}
   @media(max-width:560px){.wrap{padding-top:40px}}
   html[data-theme="light"]{--bg:#f7f4f3;--text:#171c1c;--muted:#4a5350;--dim:#6b746f;--border:rgba(0,0,0,.12);background:var(--bg);color:var(--text)}
+  html[data-theme="light"] code{background:rgba(0,0,0,.05);color:#2a2323}
 </style>
 </head>
 <body>
@@ -57,58 +63,94 @@
   <h1>Refund Policy</h1>
   <p class="updated">Last updated 4 December 2026</p>
 
-  <p>This policy explains when a Lithium purchase is refunded or replaced, how to ask for it, and how your statutory rights apply. It does not limit any right you have under consumer law.</p>
+  <p>Keys are a digital product for a set period. This policy explains when you get the <b>full amount</b> back, when you get the <b>unused part</b> back, and when a refund is not available. It does not reduce any right you have under consumer law.</p>
 
-  <h2>1. Your 14-day right of withdrawal</h2>
-  <p>If you are a consumer in the European Union you normally have 14 days to withdraw from a distance purchase without giving a reason.</p>
-  <p><b>Digital content:</b> a license key is digital content delivered immediately. When you confirm a purchase you are asked to agree to immediate delivery and to acknowledge that you lose the 14-day withdrawal right once the key has been delivered. If that confirmation was not given for your order, the 14-day right still applies and you may request a withdrawal.</p>
+  <h2>1. The short version</h2>
+  <table>
+    <thead><tr><th>Your situation</th><th>What you get</th></tr></thead>
+    <tbody>
+      <tr><td>Key never arrived, arrived used or for the wrong plan</td><td><b>Full refund</b></td></tr>
+      <tr><td>Key does not work and we cannot fix or replace it</td><td><b>Full refund</b></td></tr>
+      <tr><td>Charged twice for the same order</td><td><b>Full refund</b> of the duplicate</td></tr>
+      <tr><td>Within 14 days, agreed to immediate delivery</td><td><b>Unused part</b> refunded pro rata</td></tr>
+      <tr><td>Within 14 days, did not agree to immediate delivery</td><td><b>Full refund</b> (statutory withdrawal)</td></tr>
+      <tr><td>After 14 days and the key works</td><td>No refund</td></tr>
+      <tr><td>Key shared, resold, or hardware lock bypassed</td><td>No refund</td></tr>
+    </tbody>
+  </table>
 
-  <h2>2. When you get a refund or a replacement</h2>
+  <h2>2. Your 14-day right of withdrawal</h2>
+  <p>As an EU consumer you normally have 14 days to withdraw from a distance purchase without giving a reason. A key is digital content delivered immediately, so the law allows this right to be set aside — but only when all three conditions are met:</p>
+  <ol>
+    <li>you expressly agree to immediate delivery before the order completes,</li>
+    <li>you acknowledge that you lose the 14-day withdrawal right once the key is delivered, and</li>
+    <li>we confirm that acknowledgement to you.</li>
+  </ol>
+  <p>This is the checkbox shown at checkout and its confirmation. If that acknowledgement was not given for your order, the 14-day right still applies and you may withdraw — in that case you receive the <b>full amount paid</b>, not a partial amount.</p>
+
+  <h2>3. Partial (pro rata) refunds</h2>
+  <p>Where the withdrawal right does not apply, we still refund the part of the period you have not used, provided you ask within 14 days of delivery.</p>
+  <div class="card part">
+    <h3>The calculation</h3>
+    <p><code>refund = (days remaining ÷ days purchased) × price paid</code></p>
+    <p style="margin-top:8px">The delivery day counts as day 1. Days remaining are counted to the date we approve the refund. The result is rounded down to the nearest cent. Plans shorter than 7 days are not prorated.</p>
+  </div>
+  <table>
+    <thead><tr><th>Example</th><th>Amount</th></tr></thead>
+    <tbody>
+      <tr><td>30-day key at $10, refund requested on day 9</td><td>21 ÷ 30 × $10 = <b>$7.00</b></td></tr>
+      <tr><td>7-day key at $4, requested on day 2</td><td>5 ÷ 7 × $4 = <b>$2.85</b></td></tr>
+      <tr><td>30-day key at $10, requested on day 25</td><td>5 ÷ 30 × $10 = <b>$1.66</b></td></tr>
+      <tr><td>Lifetime key, works as described</td><td>No partial refund — the period cannot be measured</td></tr>
+    </tbody>
+  </table>
+  <p>Unused days are not convertible to credit, transferable to another account, or extendable.</p>
+
+  <h2>4. Full refunds</h2>
   <div class="card ok">
-    <h3>Covered</h3>
-    <ul>
-      <li>The key was never delivered, or arrived unusable or already redeemed.</li>
-      <li>The key does not work and the problem is on our side, and we cannot fix it or replace it.</li>
-      <li>You were charged twice for the same order.</li>
-      <li>You were given a different plan than the one you paid for.</li>
-      <li>The 14-day withdrawal right applies to your order and you ask within it.</li>
+    <h3>You are refunded the full amount when</h3>
+    <ul style="margin:0">
+      <li>the key was never delivered, or arrived already redeemed or for the wrong plan,</li>
+      <li>the key does not work and we cannot fix it or replace it within a reasonable time,</li>
+      <li>you were charged twice for one order,</li>
+      <li>you withdraw within 14 days and the delivery acknowledgement from §2 was not given.</li>
     </ul>
   </div>
 
-  <h2>3. When a refund is not available</h2>
+  <h2>5. No refund</h2>
   <div class="card no">
-    <h3>Not covered</h3>
-    <ul>
-      <li>The key worked and was delivered — a change of mind after delivery.</li>
-      <li>The key stopped working because it was reused, shared or resold, or the hardware lock was bypassed.</li>
-      <li>Your account was restricted or banned by the platform after using the software. Detection is an inherent risk of this category of software and is not a defect.</li>
-      <li>The software does not run on an unsupported Windows version or a machine missing required system components that are documented as required.</li>
-      <li>The issue was fixed by an update you were given access to.</li>
+    <h3>A refund is not available when</h3>
+    <ul style="margin:0">
+      <li>the key worked and was delivered — a change of mind after day 14,</li>
+      <li>the key was shared, resold, reused across accounts, or its hardware lock was bypassed,</li>
+      <li>your game account was restricted or banned after using the software. Detection is an inherent risk of this category of software, not a defect,</li>
+      <li>the software does not run on an unsupported Windows version or a machine missing the documented system components,</li>
+      <li>an update already resolved the issue.</li>
     </ul>
   </div>
 
-  <h2>4. Timeframes</h2>
+  <h2>6. Timeframes</h2>
   <ul>
     <li>We answer a refund request within <b>3 business days</b>.</li>
-    <li>We decide within <b>14 days</b> of receiving the request and the information needed to process it.</li>
-    <li>Approved refunds are returned to the original payment method. The processor controls how long the money takes to appear, usually 5–10 business days.</li>
+    <li>We decide within <b>14 days</b> of receiving the request and the information required to process it.</li>
+    <li>Approved refunds go back to the original payment method. The processor decides how fast the money appears — usually 5–10 business days.</li>
   </ul>
 
-  <h2>5. How to request a refund</h2>
-  <p>Contact us with your order ID and a short description of the problem. Do not open a payment dispute first — a chargeback freezes the order and usually takes longer than asking us directly.</p>
+  <h2>7. How to request a refund</h2>
+  <p>Send your order ID and a short description of the problem. Contact us before opening a payment dispute — a chargeback freezes the order and takes longer than asking us directly.</p>
   <ul>
     <li>Email: <a href="mailto:lithiumexec@gmail.com">lithiumexec@gmail.com</a></li>
     <li>Or open a ticket in the community Discord with your order ID.</li>
   </ul>
 
-  <h2>6. Chargebacks</h2>
-  <p>If you file a chargeback without contacting us first, access to the key may be suspended while the dispute is open. If a chargeback is filed after a key was delivered and used, we may refuse future orders from the same account.</p>
+  <h2>8. Chargebacks</h2>
+  <p>If a chargeback is filed without contacting us first, the key may be suspended while the dispute is open. If a chargeback is filed after a key was delivered and used, we may refuse future orders from that account.</p>
 
-  <h2>7. Changes to this policy</h2>
-  <p>We may update this policy. The version in force for your order is the one published when you bought it.</p>
+  <h2>9. Changes to this policy</h2>
+  <p>This policy may be updated. The version that applies to your order is the one published when you bought it.</p>
 
   <h2>Contact</h2>
-  <p>Refund questions and consumer requests: <a href="mailto:lithiumexec@gmail.com">lithiumexec@gmail.com</a></p>
+  <p>Refund and consumer requests: <a href="mailto:lithiumexec@gmail.com">lithiumexec@gmail.com</a></p>
 </main>
 
 <footer>
