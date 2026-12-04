@@ -687,26 +687,16 @@
   var selectedPlan = (new URLSearchParams(location.search).get('plan') || '').toLowerCase();
   var komerzaReady = null;
 
-  var KOMERZA_STORE = 'd427a0db-09c5-471c-9fd9-519dd9d1dc4e';
-
-  /* Storefront SDK, not the embed: we own the email field, so the address is
-     attached to the order before the hosted page opens. The embed's own form
-     stays "untouched" when pre-filled and renders Confirm Purchase disabled. */
   function loadKomerza() {
     if (komerzaReady) return komerzaReady;
     komerzaReady = new Promise(function (resolve, reject) {
-      if (window.komerza && typeof window.komerza.checkout === 'function') { resolve(window.komerza); return; }
-      if (window.komerza && typeof window.komerza.init === 'function') {
-        try { window.komerza.init(KOMERZA_STORE); } catch (e) {}
-        resolve(window.komerza);
-        return;
-      }
+      if (window.Komerza) { resolve(window.Komerza); return; }
       var s = document.createElement('script');
-      s.src = 'https://cdn.komerza.com/komerza.min.js';
+      s.src = 'https://checkout.komerza.com/embed/embed.iife.js';
       s.async = true;
       s.onload = function () {
-        try { window.komerza.init(KOMERZA_STORE); } catch (e) {}
-        resolve(window.komerza);
+        try { window.Komerza.init({ preload: false }); } catch (e) {}
+        resolve(window.Komerza);
       };
       s.onerror = function () { komerzaReady = null; reject(new Error('Checkout failed to load')); };
       document.head.appendChild(s);
@@ -725,42 +715,35 @@
     var payLabel = price ? 'Pay ' + price : 'Checkout';
     btn.textContent = payLabel;
     btn.addEventListener('mouseenter', function () { loadKomerza().catch(function () {}); }, { once: true });
-
     btn.addEventListener('click', function () {
-      var emailInput = $('buyEmailInput');
-      var couponInput = $('buyCouponInput');
-      var email = emailInput ? emailInput.value.trim() : '';
-      var coupon = couponInput ? couponInput.value.trim() : '';
-
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        if (emailInput) { emailInput.focus(); emailInput.classList.add('is-bad'); }
-        say('Enter the email your key should go to.', 'err');
-        return;
-      }
-      if (emailInput) emailInput.classList.remove('is-bad');
-
-      btn.disabled = true;
-      btn.textContent = 'Opening checkout\u2026';
-
+      btn.textContent = 'Opening checkout…';
       loadKomerza().then(function (K) {
-        try { K.clearBasket(); } catch (e) {}
-        K.addToBasket(product.productId, product.variantId, 1);
-        return K.checkout(email, coupon || undefined).then(function (res) {
-          if (res && res.success) return;   /* the page is already navigating */
-          btn.disabled = false;
-          btn.textContent = payLabel;
-          var field = res && res.invalidFields && res.invalidFields[0];
-          say((field && field.reason) || (res && res.message) || 'Checkout failed. Please try again.', 'err');
-        });
-      }).catch(function () {
-        btn.disabled = false;
+        var item = { productId: product.productId, quantity: 1 };
+        if (product.variantId) item.variantId = product.variantId;
+        var opts = {
+          items: [item],
+          theme: 'dark',
+          returnUrl: location.origin + '/dashboard?purchased=' + selectedPlan,
+          metadata: {
+            lithium_user: auth && auth.session ? auth.session.user.id : '',
+            discord_id: auth && auth.profile ? auth.profile.id : '',
+            plan: selectedPlan
+          }
+        };
+        /* Do NOT pass opts.email. Komerza fills the field but never fires onChange,
+   so its form stays untouched and Confirm Purchase is rendered disabled.
+   With preload:true the email is dropped entirely, so that is worse. The
+   buyer types or pastes the address, which marks the form and enables it. */
+        K.open(opts);
         btn.textContent = payLabel;
-        say('Checkout couldn\u2019t load. Check your connection or ad blocker and try again.', 'err');
+      }).catch(function () {
+        btn.textContent = payLabel;
+        say('Checkout couldn’t load. Check your connection or ad blocker and try again.', 'err');
       });
     });
   }
 
-  (function () {
+    (function () {
     var q = new URLSearchParams(location.search);
     if (q.get('claimed') !== 'free') return;
     var t = $('thanksMsg');
@@ -894,9 +877,22 @@
   function start(detail) {
     if (auth) return;
     auth = detail;
-    var email = detail.profile && detail.profile.email;
-    var field = $('buyEmailInput');
-    if (field && email && !field.value) field.value = email;
+        var email = detail.profile && detail.profile.email;
+    var hint = $('buyEmail');
+    if (hint && email && !new URLSearchParams(location.search).get('purchased')) {
+      hint.innerHTML = 'Enter <b>' + email + '</b> at checkout ' +
+      '<button type="button" class="buy__copy" id="buyEmailCopy">copy</button>' +
+      ' and the key also lands in your Discord DMs.';
+    var copyBtn = hint.querySelector('#buyEmailCopy');
+    if (copyBtn) copyBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      navigator.clipboard.writeText(email).then(function () {
+        copyBtn.textContent = 'copied';
+        setTimeout(function () { copyBtn.textContent = 'copy'; }, 1500);
+      });
+    });
+      hint.hidden = false;
+    }
     refresh();
     loadStatus();
     loadKeys();

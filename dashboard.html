@@ -416,14 +416,6 @@ html[data-theme="light"] .buy__waiver input:hover{border-color:rgba(0,0,0,.55)}
 html[data-theme="light"] .buy__waiver input:checked{border-color:#f43e50;background-color:#f43e50;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.6 4.6L19 7.4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;background-size:11px 11px}
 .buy__waiver a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .buy__copy{appearance:none;background:none;border:0;padding:0 0 0 6px;margin:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
-.buy__fields{display:grid;gap:10px;margin:0 0 14px}
-.buy__field{display:grid;gap:5px}
-.buy__field span{font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--dim)}
-.buy__field input{width:100%;padding:10px 12px;font:inherit;font-size:13.5px;color:var(--text);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:9px;outline:none;transition:border-color .15s,background .15s}
-.buy__field input::placeholder{color:var(--dim)}
-.buy__field input:focus{border-color:rgba(255,255,255,.32);background:rgba(255,255,255,.06)}
-.buy__field input.is-bad{border-color:#dc2626}
-html[data-theme="light"] .buy__field input{background:rgba(0,0,0,.03);color:#171c1c}
 #buyCard .buy__change:hover{color:var(--text)}
 html[data-theme="light"] #buyCard.is-on{background:#fff!important}
 @media (max-width:560px){#buyCard .buy__actions{flex-direction:column;align-items:stretch;gap:12px}#buyCard .buy__change{text-align:center}}
@@ -703,16 +695,7 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
               </div>
             </div>
             <p class="buy__note" id="buyNote" hidden></p>
-            <div class="buy__fields" id="buyFields">
-              <label class="buy__field">
-                <span>Email for your key</span>
-                <input type="email" id="buyEmailInput" autocomplete="email" maxlength="256" placeholder="you@gmail.com">
-              </label>
-              <label class="buy__field">
-                <span>Coupon (optional)</span>
-                <input type="text" id="buyCouponInput" maxlength="32" placeholder="SAVE20">
-              </label>
-            </div>
+            <p class="buy__email" id="buyEmail" hidden></p>
             <div class="buy__actions">
               <button class="btn btn--primary buy__pay" id="buyButton" type="button" aria-disabled="true">Checkout coming soon</button>
               <a class="buy__change" href="/#pricing">Change plan</a>
@@ -1162,7 +1145,7 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
 <script src="lithium-bg.js?v=202612010105" defer></script>
 <script src="status-data.js?v=202612010400" defer></script>
 <script src="changelog-data.js?v=202612010432" defer></script>
-<script src="account.js?v=202612040400" defer></script>
+<script src="account.js?v=202612040345" defer></script>
 
 <script>
 document.querySelectorAll('[data-soon]').forEach(function (btn) {
