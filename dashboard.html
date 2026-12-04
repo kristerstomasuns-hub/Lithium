@@ -891,21 +891,6 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
         </div>
 
         <div class="dpanel" id="tab-panel" data-panel="panel" role="tabpanel" hidden>
-        <section class="dcard" id="websiteHealthAdmin" hidden aria-labelledby="websiteHealthTitle">
-          <h2 class="dcard__title" id="websiteHealthTitle">Website service status</h2>
-          <p>Manage the public notice for the website and its services. This does not change product availability.</p>
-          <form id="websiteHealthForm">
-            <label>Status <select name="availability" required>
-              <option value="" selected disabled>Choose a status</option>
-              <option value="operational">Operational</option>
-              <option value="degraded">Limited service</option>
-              <option value="unavailable">Unavailable</option>
-            </select></label>
-            <label class="stnote-field"><span>Public note (optional)</span><input name="note" maxlength="140" placeholder="Example: Sign-in is temporarily unavailable"></label>
-            <button type="submit" class="stsave" disabled>Save website status</button>
-            <p role="status" id="websiteHealthFeedback"></p>
-          </form>
-        </section>
           <style>
             .stnow{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:0 0 22px;font-size:14px;color:var(--muted)}
             .stnow b{color:var(--text);font-weight:600}
@@ -1626,6 +1611,5 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
 </script>
 
 <script src="lithium-theme.js?v=202611301840" defer></script>
-<script src="website-health.js" defer></script>
 </body>
 </html>
