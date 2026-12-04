@@ -7,4 +7,4 @@ const start=source.indexOf('function cleanKey(value)'),end=source.indexOf('\n  f
 const cleanKey=vm.runInNewContext('('+source.slice(start,end).trim()+')');
 const key='LITH-ABCDE-FGHJK-LMNPQ-RSTUV';
 test('plain and lowercase redemption keys keep their existing format',()=>{assert.equal(cleanKey(key),key);assert.equal(cleanKey(key.toLowerCase()),key);});
-test('Discord green code-block formatting is removed before normalizing the copied key',()=>{const copied='\u001b[0;32m'+key+'\u001b[0m';assert.ok(copied.length<=40);assert.equal(cleanKey(copied),key);assert.equal(cleanKey('\u001b[32m'+key.toLowerCase()+'\u001b[0m'),key);});
+test('Discord green code-block formatting is removed before normalizing the copied key',()=>{const copied='\u001b[0;32m'+key+'\u001b[0m';assert.ok(copied.length<=40);assert.equal(cleanKey(copied),key);assert.equal(cleanKey(copied.toUpperCase()),key);assert.equal(cleanKey('\u001b[32m'+key.toLowerCase()+'\u001b[0m'),key);});
