@@ -633,7 +633,7 @@
   }
 
     function cleanKey(value) {
-    var raw = String(value).toUpperCase().replace(/[^A-Z0-9]/g, '');
+    var raw = String(value).replace(/\u001b\[[0-9;]*m/g, '').toUpperCase().replace(/[^A-Z0-9]/g, '');
     if (raw.indexOf('LITH') === 0) raw = raw.slice(4);
     raw = raw.slice(0, 20);
     if (!raw) return '';
