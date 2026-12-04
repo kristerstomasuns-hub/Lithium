@@ -133,8 +133,7 @@
         if (href) location.href = href; else if (window.lithiumCloseBuy) window.lithiumCloseBuy();
       });
       old.replaceWith(btn);
-      if (email) email.hidden = true;
-      var fine = card.querySelector('.buy__fine'); if (fine) fine.hidden = true;
+          var fine = card.querySelector('.buy__fine'); if (fine) fine.hidden = true;
     };
     var say = function (title, html) {
       $('buyTitle').textContent = title;
