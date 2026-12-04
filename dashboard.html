@@ -960,9 +960,9 @@ html[data-theme="light"] .devsteps__ico{background:rgba(0,0,0,.05)}
             <p class="dcard__p">Set the status shown publicly on the site. Only your account sees this tab.</p>
             <p class="stnow">Live now: <span class="stdot" id="stDot" data-s=""></span> <b id="stLabel">—</b> <span id="stNote"></span></p>
             <div class="stbtns" id="stBtns">
-              <button class="stbtn" type="button" data-status="working"><span class="stdot" data-s="working"></span> Working</button>
-              <button class="stbtn" type="button" data-status="updating"><span class="stdot" data-s="updating"></span> Updating</button>
-              <button class="stbtn" type="button" data-status="down"><span class="stdot" data-s="down"></span> Down</button>
+              <button class="stbtn" type="button" data-status="working"><span class="stdot" data-s="working"></span> Operational</button>
+              <button class="stbtn" type="button" data-status="updating"><span class="stdot" data-s="updating"></span> Limited service</button>
+              <button class="stbtn" type="button" data-status="down"><span class="stdot" data-s="down"></span> Unavailable</button>
             </div>
             <label class="stnote-field"><span>Optional note (shown next to the status)</span><input type="text" id="stNoteInput" maxlength="140" placeholder="e.g. back in ~30 min"></label>
             <button class="stsave" type="button" id="stSave">Save</button>
@@ -1155,7 +1155,7 @@ document.querySelectorAll('[data-soon]').forEach(function (btn) {
 (function () {
   var ADMIN = '805839629315604550';
   var FN = 'https://osavauxqnqfecpxahwgp.supabase.co/functions/v1/site-status';
-  var LABELS = { working: 'Working', updating: 'Updating', down: 'Down' };
+  var LABELS = { working: 'Operational', updating: 'Limited service', down: 'Unavailable' };
   var tabBtn = document.getElementById('panelTab');
 
   var selected = 'working';

@@ -831,9 +831,9 @@
     var s = window.LITHIUM_STATUS;
     if (!s || !$('statusValue')) return;
     var map = {
-      working: { dot: 'dot--ok', label: 'Working' },
-      updating: { dot: 'dot--warn', label: 'Updating' },
-      down: { dot: 'dot--bad', label: 'Down' }
+      working: { dot: 'dot--ok', label: 'Operational' },
+      updating: { dot: 'dot--warn', label: 'Limited service' },
+      down: { dot: 'dot--bad', label: 'Unavailable' }
     };
     var st = map[s.state] || map.working;
     $('statusDot').className = 'dot ' + st.dot;
