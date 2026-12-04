@@ -142,6 +142,8 @@
     };
 
     if (sel === 'free') {
+      var waiver = card.querySelector('.buy__waiver');
+      if (waiver) waiver.hidden = true;
       if (!have) {
                 say('Free plan', 'Finish one short checkpoint and get <b>24 hours</b> of Lithium. No payment, no card.');
         gotIt('Continue', '/free');
