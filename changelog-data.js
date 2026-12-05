@@ -49,7 +49,8 @@ window.LITHIUM_CHANGELOG = [
     "date": "2026-11-28",
     "title": "First public release for Windows",
     "items": [
-      "Supports client 0.749.0.7491426"
-    ]
+      "Supports client 0.748.0.7481526"
+    ],
+    "client": "0.748.0.7481526"
   }
 ];
