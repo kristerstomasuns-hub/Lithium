@@ -46,8 +46,9 @@
 .clog__v{padding:4px 10px;border-radius:6px;background:rgba(244,62,80,.15);color:#f1e5e3;font-family:var(--mono);font-size:12.5px}
 .clog__title{font-size:16.5px;font-weight:600;color:var(--text)}
 .clog__date{font-size:12.5px;color:var(--dim);margin-left:auto}
-.clog__group{margin:18px 0 0;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim)}
-.clog ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:14px;line-height:1.75}
+.clog__group{margin:24px 0 0;font-size:15.5px;font-weight:600;letter-spacing:-.01em;color:var(--text)}
+.clog ul{margin:10px 0 0;padding-left:20px;color:var(--muted);font-size:14.5px;line-height:1.8}
+.clog li::marker{color:rgba(244,62,80,.75)}
 .clog li{margin:3px 0}
 @media(max-width:760px){.clog__date{margin-left:0}}
 </style>
@@ -86,7 +87,7 @@
 </main>
     <footer class="docs-footer"><div class="container">Lithium is independent third-party software. Use it at your own risk.</div></footer>
   </div>
-<script src="changelog-data.js?v=202612051300"></script>
+<script src="changelog-data.js?v=202612051330"></script>
 <script>
 (function () {
   var log = window.LITHIUM_CHANGELOG;
@@ -127,7 +128,7 @@
     if (Array.isArray(entry.groups) && entry.groups.length) {
       entry.groups.forEach(function (group) {
         if (!group || !Array.isArray(group.items) || !group.items.length) return;
-        var h = document.createElement('p');
+        var h = document.createElement('h3');
         h.className = 'clog__group';
         h.textContent = group.name || '';
         wrap.append(h);

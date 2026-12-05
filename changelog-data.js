@@ -2,42 +2,42 @@ window.LITHIUM_CHANGELOG = [
   {
     "version": "2.0.0",
     "date": "2026-12-05",
-    "title": "New interface, Home page and Settings",
+    "title": "Update Changelog",
     "groups": [
       {
-        "name": "Interface",
+        "name": "UI & Interface",
         "items": [
-          "Completely redesigned interface with a cleaner layout.",
-          "Brand-new Home page.",
-          "Account overview showing your licence information.",
-          "Support for Free, Pro, Lifetime and other licence tiers.",
-          "Changelog built into the Home page.",
-          "Dedicated Settings tab.",
-          "Roblox version shown, with launcher detection.",
-          "Support for Bloxstrap, Fishstrap and Voidstrap.",
-          "Launch Roblox directly from the app.",
-          "Smoother tab animations and redesigned controls.",
-          "Faster, more responsive interface."
+          "Completely redesigned the user interface with a modern, cleaner look.",
+          "Introduced a brand-new Home page.",
+          "Added an Account Overview with license information.",
+          "Added support for Free, Pro, Lifetime, and other license tiers.",
+          "Integrated a new Changelog section directly into the Home page.",
+          "Introduced a dedicated Settings tab.",
+          "Added Roblox version information and launcher detection.",
+          "Added support for Bloxstrap, Fishstrap, and Voidstrap.",
+          "Added the ability to launch Roblox directly from the application.",
+          "Integrated Monaco Editor for an improved scripting experience.",
+          "Added a new Script Hub with dynamic script loading.",
+          "Introduced smooth tab animations and redesigned interface elements.",
+          "Improved overall UI performance and responsiveness."
         ]
       },
       {
-        "name": "Under the hood",
+        "name": "Core Improvements",
         "items": [
-          "Better communication between the app components.",
+          "Improved communication between application components.",
           "Improved overall stability and reliability.",
-          "Fixed several problems that slowed the app down.",
-          "Fixed crashes that happened while joining a game."
+          "Fixed several issues affecting application performance.",
+          "Resolved crashes occurring when joining Roblox games."
         ]
       },
       {
-        "name": "Scripting",
+        "name": "Functionality",
         "items": [
-          "Monaco editor for a better scripting experience.",
-          "New Script Hub with dynamic script loading.",
-          "Improved injection and execution.",
-          "Fixed problems in the injection process.",
-          "More reliable script execution.",
-          "Fixed assorted bugs and unexpected crashes."
+          "Improved the injection and execution systems.",
+          "Fixed issues with the injection process.",
+          "Improved script execution reliability.",
+          "Fixed various bugs and unexpected crashes."
         ]
       }
     ]
