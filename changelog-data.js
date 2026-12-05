@@ -1,6 +1,6 @@
 window.LITHIUM_CHANGELOG = [
   {
-    "version": "2.0.0",
+    "version": "1.0.3",
     "date": "2026-12-05",
     "title": "Update Changelog",
     "groups": [
@@ -25,6 +25,7 @@ window.LITHIUM_CHANGELOG = [
       {
         "name": "Core Improvements",
         "items": [
+          "Updated for client version 0.749.0.7491426.",
           "Improved communication between application components.",
           "Improved overall stability and reliability.",
           "Fixed several issues affecting application performance.",
@@ -40,7 +41,8 @@ window.LITHIUM_CHANGELOG = [
           "Fixed various bugs and unexpected crashes."
         ]
       }
-    ]
+    ],
+    "client": "0.749.0.7491426"
   },
   {
     "version": "1.0.0",
