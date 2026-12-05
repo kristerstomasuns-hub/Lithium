@@ -332,6 +332,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   border:1px solid var(--line);background:var(--surface);font-size:14px;color:var(--muted);
 }
 .release__v{padding:4px 10px;border-radius:6px;background:rgba(244,62,80,.15);color:#f1e5e3;font-family:var(--mono);font-size:12.5px}
+  .release--past{margin-top:10px;opacity:.72}
 .release time{display:block;font-size:12.5px;color:var(--dim)}
 .faq{display:flex;flex-direction:column;gap:10px}
 .faq__item{border:1px solid var(--line);border-radius:8px;background:var(--surface);transition:border-color .4s,background .4s}
@@ -829,7 +830,7 @@ html[data-theme="light"] #compatPanel.compat,html[data-theme="light"] #compatCat
     <div class="hero__meta fade-in" style="--d:.85s">
       <span><svg class="icon icon--win" aria-hidden="true"><use href="#i-windows"/></svg> Windows 10 / 11</span>
       <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Free, or from $5 / 7 days</span>
-      <a class="hero__ver" href="#changelog">v1.0.0 release notes</a>
+      <a class="hero__ver" href="#changelog">v2.0.0 release notes</a>
     </div>
     <p class="hero__risk fade-in" style="--d:.95s">Independent third-party software. Use it at your own risk.</p>
     </div>
@@ -1087,9 +1088,13 @@ html[data-theme="light"] #compatPanel.compat,html[data-theme="light"] #compatCat
       <h2 class="title">Before you buy</h2>
       <p class="lead">Can’t find an answer? Ask in the Discord and the team will help.</p>
       <div class="release" id="changelog">
-        <span class="release__v">v1.0.0</span>
-        <span>First public release for Windows. Supports client 0.749.0.7491426.<time datetime="2026-11-28">November 28, 2026</time></span>
-      </div>
+            <span class="release__v">v2.0.0</span>
+            <span>New interface, Home page, Settings, Monaco editor and Script Hub. Account overview, launcher detection and direct Roblox launch.<time datetime="2026-12-05">December 5, 2026</time></span>
+          </div>
+          <div class="release release--past">
+            <span class="release__v">v1.0.0</span>
+            <span>First public release for Windows. Supports client 0.749.0.7491426.<time datetime="2026-11-28">November 28, 2026</time></span>
+          </div>
     </div>
     <div class="faq" id="faqList">
       <div class="faq__item is-open">

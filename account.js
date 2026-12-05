@@ -857,11 +857,23 @@
       var b = document.createElement('b'); b.textContent = e.title || '';
       var when = document.createElement('small'); when.textContent = e.date ? formatDate(e.date + 'T12:00:00') : '';
       body.append(b, when);
-      if (Array.isArray(e.items) && e.items.length) {
-        var ul = document.createElement('ul');
-        e.items.forEach(function (t) { var x = document.createElement('li'); x.textContent = t; ul.append(x); });
-        body.append(ul);
-      }
+    var addList = function (list, into) {
+      var ul = document.createElement('ul');
+      list.forEach(function (t) { var x = document.createElement('li'); x.textContent = t; ul.append(x); });
+      into.append(ul);
+    };
+    if (Array.isArray(e.groups) && e.groups.length) {
+      e.groups.forEach(function (group) {
+        if (!group || !Array.isArray(group.items) || !group.items.length) return;
+        var head = document.createElement('small');
+        head.className = 'news__group';
+        head.textContent = group.name || '';
+        body.append(head);
+        addList(group.items, body);
+      });
+    } else if (Array.isArray(e.items) && e.items.length) {
+      addList(e.items, body);
+    }
       if (i === 0) li.classList.add('is-latest');
       li.append(v, body);
       list.append(li);
