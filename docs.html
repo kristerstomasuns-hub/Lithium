@@ -37,7 +37,7 @@
     @media(max-width:760px){.docs-main{width:calc(100% - 36px)}.docs-grid{grid-template-columns:1fr}.docs-nav{height:64px}.docs-links{max-width:540px}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
   
-.docs-changelog{margin-top:clamp(48px,7vw,90px)}
+.docs-changelog{margin-top:clamp(48px,7vw,90px);scroll-margin-top:96px}
 .docs-changelog h2{margin:0 0 6px;font-size:24px;letter-spacing:-.03em}
 .docs-changelog p.lead{margin:0 0 26px;color:var(--muted);font-size:14.5px}
 .clog{border-top:1px solid var(--border);padding:26px 0}
@@ -140,6 +140,13 @@
 
     host.append(wrap);
   });
+
+  // /docs#changelog is linked from the homepage. The section is empty until
+  // this script fills it, so jump again after rendering.
+  if (location.hash === '#changelog') {
+    var target = document.getElementById('changelog');
+    if (target) target.scrollIntoView({ behavior: 'instant', block: 'start' });
+  }
 })();
 </script>
 <script src="lithium-bg.js?v=202612010105" defer></script>
