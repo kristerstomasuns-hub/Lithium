@@ -36,7 +36,21 @@
     .docs-footer{padding:22px 0;border-top:1px solid var(--border);color:var(--dim);font-size:12px}
     @media(max-width:760px){.docs-main{width:calc(100% - 36px)}.docs-grid{grid-template-columns:1fr}.docs-nav{height:64px}.docs-links{max-width:540px}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
-  </style>
+  
+.docs-changelog{margin-top:clamp(48px,7vw,90px)}
+.docs-changelog h2{margin:0 0 6px;font-size:24px;letter-spacing:-.03em}
+.docs-changelog p.lead{margin:0 0 26px;color:var(--muted);font-size:14.5px}
+.clog{border-top:1px solid var(--border);padding:26px 0}
+.clog:first-of-type{border-top:0;padding-top:0}
+.clog__head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.clog__v{padding:4px 10px;border-radius:6px;background:rgba(244,62,80,.15);color:#f1e5e3;font-family:var(--mono);font-size:12.5px}
+.clog__title{font-size:16.5px;font-weight:600;color:var(--text)}
+.clog__date{font-size:12.5px;color:var(--dim);margin-left:auto}
+.clog__group{margin:18px 0 0;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim)}
+.clog ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:14px;line-height:1.75}
+.clog li{margin:3px 0}
+@media(max-width:760px){.clog__date{margin-left:0}}
+</style>
 <link rel="stylesheet" href="lithium-motion.css?v=202611301840">
 <link rel="stylesheet" href="lithium-theme.css?v=202612010015">
 </head>
@@ -63,9 +77,70 @@
           <a class="docs-link" href="https://discord.gg/projectlithium" target="_blank" rel="noopener"><span>Ask in the community</span><span aria-hidden="true">↗</span></a>
         </nav>
       </div>
-    </main>
+    
+<section class="docs-changelog" id="changelog" aria-labelledby="changelogTitle">
+  <h2 id="changelogTitle">Changelogs</h2>
+  <p class="lead">Every Lithium release, newest first.</p>
+  <div id="changelogList"></div>
+</section>
+</main>
     <footer class="docs-footer"><div class="container">Lithium is independent third-party software. Use it at your own risk.</div></footer>
   </div>
+<script src="changelog-data.js?v=202612051300"></script>
+<script>
+(function () {
+  var log = window.LITHIUM_CHANGELOG;
+  var host = document.getElementById('changelogList');
+  if (!host || !Array.isArray(log)) return;
+  var fmt = function (iso) {
+    try { return new Date(iso + 'T12:00:00').toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }); }
+    catch (e) { return iso; }
+  };
+  log.forEach(function (entry) {
+    var wrap = document.createElement('article');
+    wrap.className = 'clog';
+
+    var head = document.createElement('div');
+    head.className = 'clog__head';
+    var v = document.createElement('span');
+    v.className = 'clog__v';
+    v.textContent = 'v' + entry.version;
+    var t = document.createElement('span');
+    t.className = 'clog__title';
+    t.textContent = entry.title || '';
+    var d = document.createElement('span');
+    d.className = 'clog__date';
+    d.textContent = entry.date ? fmt(entry.date) : '';
+    head.append(v, t, d);
+    wrap.append(head);
+
+    var addList = function (items) {
+      var ul = document.createElement('ul');
+      items.forEach(function (item) {
+        var li = document.createElement('li');
+        li.textContent = item;
+        ul.append(li);
+      });
+      wrap.append(ul);
+    };
+
+    if (Array.isArray(entry.groups) && entry.groups.length) {
+      entry.groups.forEach(function (group) {
+        if (!group || !Array.isArray(group.items) || !group.items.length) return;
+        var h = document.createElement('p');
+        h.className = 'clog__group';
+        h.textContent = group.name || '';
+        wrap.append(h);
+        addList(group.items);
+      });
+    } else if (Array.isArray(entry.items) && entry.items.length) {
+      addList(entry.items);
+    }
+
+    host.append(wrap);
+  });
+})();
+</script>
 <script src="lithium-bg.js?v=202612010105" defer></script>
 <script src="lithium-theme.js?v=202611301840" defer></script>
 </body>
