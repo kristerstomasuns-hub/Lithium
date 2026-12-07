@@ -51,7 +51,7 @@
 <main class="wrap">
   <p class="eyebrow">Legal</p>
   <h1>Privacy</h1>
-  <p class="updated">Last updated: 30 November 2026</p>
+  <p class="updated">Last updated: 7 December 2026</p>
 
   <h2>The short version</h2>
   <p>The marketing site is static and does not run an analytics tracker. Discord sign-in creates a Lithium website account through Supabase Auth. Payment is completed on Komerza's hosted checkout, not on this site, and we never see your card or bank details.</p>
@@ -79,6 +79,13 @@
   <p>When you buy a plan, Komerza tells us the order ID, plan, amount and the email used at checkout. We store your licence key with that order and email so we can deliver the key, match it to your account and help with support. Our Discord bot sends the key to your DMs, and Komerza emails it to you.</p>
   <p>For each purchase, a private staff channel on our Discord gets a receipt showing your Discord account, the plan, the amount and the time. For your account we store your plan, its end date and your HWID reset times. For purchase data held by Komerza, use their account and privacy processes.</p>
 
+  <h2>Server verification</h2>
+  <p>Verifying for access to our Discord server is optional and is not required to buy or use a plan. When you verify, we run automated checks to confirm you are a single genuine user. For this we process your IP address and set a first-party device cookie. Where the anti-VPN checks are enabled, your IP address is sent to <a href="https://proxycheck.io" target="_blank" rel="noopener">proxycheck.io</a>, a third-party IP-intelligence provider, to detect VPN, proxy, Tor or hosting/datacentre connections.</p>
+  <p>We do not store your raw IP address or device identifier for this. We keep only a hashed (scrambled) form of them, used to detect alternate accounts, and we delete these within 30 days. The legal basis is our legitimate interest in keeping the server fair and preventing abuse.</p>
+
+  <h2>Cookies</h2>
+  <p>The site uses only essential cookies and storage — no analytics, advertising or cross-site tracking cookies. Supabase keeps your sign-in session in your browser so you stay logged in. Server verification sets a first-party cookie (named <code>lithium_dev</code>) so we can recognise your device and spot alternate accounts. Because these are needed for sign-in and verification to work, they do not require a consent banner. You can clear them in your browser at any time, though sign-in or verification may stop working.</p>
+
   <h2>Your choices</h2>
   <p>You can revoke the Lithium OAuth connection from your Discord Authorized Apps settings. Contact Lithium through Discord if you need help with your website account. You can block third-party fonts in your browser if you prefer.</p>
 
@@ -91,6 +98,7 @@
     <li>Licence keys and redemption records: while the key is valid and for as long as needed to answer support, refund and chargeback questions.</li>
     <li>Hashed hardware ID and HWID reset history: while the licence is active.</li>
     <li>Rate-limit and security counters (IP address and request counts): short-lived, cleared automatically within a day.</li>
+    <li>Server-verification data (hashed IP address and device identifier, used to detect alternate accounts): up to 30 days.</li>
     <li>Support messages: up to 24 months after the conversation ends.</li>
   </ul>
 
