@@ -13,9 +13,9 @@ window.LITHIUM_CHANGELOG = [
           "Added support for Free, Pro, Lifetime, and other license tiers.",
           "Integrated a new Changelog section directly into the Home page.",
           "Introduced a dedicated Settings tab.",
-          "Added Roblox version information and launcher detection.",
+          "Added client version information and launcher detection.",
           "Added support for Bloxstrap, Fishstrap, and Voidstrap.",
-          "Added the ability to launch Roblox directly from the application.",
+          "Added the ability to launch the client directly from the application.",
           "Integrated Monaco Editor for an improved scripting experience.",
           "Added a new Script Hub with dynamic script loading.",
           "Introduced smooth tab animations and redesigned interface elements.",
@@ -29,7 +29,7 @@ window.LITHIUM_CHANGELOG = [
           "Improved communication between application components.",
           "Improved overall stability and reliability.",
           "Fixed several issues affecting application performance.",
-          "Resolved crashes occurring when joining Roblox games."
+          "Resolved crashes occurring when joining games."
         ]
       },
       {

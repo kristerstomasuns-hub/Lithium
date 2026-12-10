@@ -956,24 +956,24 @@ html[data-theme="light"] #compatPanel.compat,html[data-theme="light"] #compatCat
       <figure class="frow__img"><img src="images/shots/editor.webp" alt="The Lithium editor with a Lua script open and the terminal below it" width="1200" height="820" loading="lazy" decoding="async"></figure>
       <div class="frow__text">
         <h2 class="frow__title">Editor and terminal</h2>
-        <p>Each script opens in its own tab. Saved scripts are listed on the left, and the terminal at the bottom shows what ran and any errors.</p>
-        <ul class="chips"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Script tabs</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Terminal output</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Saved scripts</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Autoexec folder</li></ul>
+        <p>A full code editor with Luau colours, live error checks and autocomplete for executor functions. Split the view to work on two scripts, and your tabs come back the next time you open Lithium.</p>
+        <ul class="chips"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Error checking</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Autocomplete</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Split editor</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Autosave</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Tabs restored</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Terminal and output</li></ul>
       </div>
     </div>
     <div class="frow frow--flip">
       <figure class="frow__img"><img src="images/shots/script-hub.webp" alt="Script Hub showing ScriptBlox search results with Execute and Open buttons" width="1200" height="820" loading="lazy" decoding="async"></figure>
       <div class="frow__text">
-        <h2 class="frow__title">ScriptBlox search</h2>
-        <p>Search by game or script name. Results that need a key are marked. You can run a result directly or open it in a tab to read it first.</p>
-        <ul class="chips"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>ScriptBlox search</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Keyless tags</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>One-click run</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Open in a tab</li></ul>
+        <h2 class="frow__title">Script Hub</h2>
+        <p>Search ScriptBlox and RoScripts from inside the app. Results that need a key are marked, and any result runs in one click or opens in a tab so you can read it first.</p>
+        <ul class="chips"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>ScriptBlox</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>RoScripts</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Keyless tags</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>One-click run</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Open in a tab</li></ul>
       </div>
     </div>
     <div class="frow">
       <figure class="frow__img"><img src="images/shots/launch.webp" alt="The Lithium home screen checking the client, Lithium files and injection" width="1200" height="820" loading="lazy" decoding="async"></figure>
       <div class="frow__text">
-        <h2 class="frow__title">Launch screen</h2>
-        <p>The home screen finds your client install, checks Lithium’s files are up to date and shows when it has attached. If a step fails, it says which one.</p>
-        <ul class="chips"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Finds the client</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>File check</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Update check</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Injection status</li></ul>
+        <h2 class="frow__title">Client launcher</h2>
+        <p>Lithium finds your client and the popular bootstrappers, launches or uninstalls them, and downloads the supported version for you. Run several instances side by side, and crashed ones are brought back on their own.</p>
+        <ul class="chips"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Bootstrapper detection</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Supported-version download</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Multi-instance</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Crash recovery</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Resizable windows</li></ul>
       </div>
     </div>
   </div>
@@ -999,8 +999,8 @@ html[data-theme="light"] #compatPanel.compat,html[data-theme="light"] #compatCat
         <p>ESP, overlays and custom visuals render on screen, with immediate-mode drawing for smooth per-frame graphics.</p>
       </div>
       <div class="caps__item">
-        <h3>Built-in decompiler</h3>
-        <p>Read the Lua behind any game script — inspect, learn from, or debug what you're running.</p>
+        <h3>Run on every client</h3>
+        <p>Pick one open client or all of them, and a script runs on each at once.</p>
       </div>
       <div class="caps__item">
         <h3>WebSocket &amp; HTTP</h3>
@@ -1019,6 +1019,54 @@ html[data-theme="light"] #compatPanel.compat,html[data-theme="light"] #compatCat
         <p>Remove the frame-rate cap and tune client fast flags straight from your scripts.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="section" id="everything">
+  <style>
+    .allf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 52px}
+    .allf__group{padding-top:20px;border-top:1px solid var(--line)}
+    .allf__group h3{margin:0 0 12px;font-size:16.5px;font-weight:600;letter-spacing:-.01em;color:var(--text)}
+    .allf__group ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+    .allf__group li{position:relative;padding-left:16px;font-size:13.5px;line-height:1.5;color:var(--muted)}
+    .allf__group li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;background:var(--violet)}
+    .allf__soon{margin:34px 0 0;font-size:13px;color:var(--muted)}
+    .allf__soon b{color:var(--text);font-weight:600}
+    @media(max-width:820px){.allf{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 44px}}
+    @media(max-width:520px){.allf{grid-template-columns:1fr;gap:28px}}
+  </style>
+  <div class="container">
+    <div class="section__head">
+      <h2 class="title">Everything in the app</h2>
+      <p class="lead">What ships in Lithium today, on every plan.</p>
+    </div>
+    <div class="allf">
+      <div class="allf__group">
+        <h3>Editor</h3>
+        <ul><li>Luau colours, error checks and autocomplete</li><li>Tabs, split view and autosave</li><li>Tabs restored on the next start</li><li>Scripts and Auto-Execute folders</li><li>Terminal and output panel</li><li>Shortcuts to run, save, close and hide the sidebar</li></ul>
+      </div>
+      <div class="allf__group">
+        <h3>Script Hub</h3>
+        <ul><li>Search ScriptBlox and RoScripts</li><li>Keyless results marked</li><li>Run in one click or open in a tab</li></ul>
+      </div>
+      <div class="allf__group">
+        <h3>Client</h3>
+        <ul><li>Finds your client and popular bootstrappers</li><li>Launch, uninstall and version download</li><li>Several instances, with a join delay</li><li>Crashed instances recovered</li><li>Unlocked window resizing</li></ul>
+      </div>
+      <div class="allf__group">
+        <h3>Make it yours</h3>
+        <ul><li>14 themes, or build your own</li><li>Save, import and export themes</li><li>30+ fonts, including Gotham</li><li>Background pictures and GIFs, with blur</li><li>See-through panels and contrast levels</li><li>Background music from a file, YouTube or Spotify</li><li>Editor colour themes, VS Code imports included</li></ul>
+      </div>
+      <div class="allf__group">
+        <h3>Comfort</h3>
+        <ul><li>Loading screen that shows each step</li><li>Notifications with position, size and sound</li><li>Streamer mode</li><li>Start with Windows</li><li>Windows Defender exclusion in one click</li><li>Cache clearing and repair</li></ul>
+      </div>
+      <div class="allf__group">
+        <h3>Account</h3>
+        <ul><li>Sign in with Discord</li><li>Plan and expiry shown in the app</li><li>Licence bound to your PC</li></ul>
+      </div>
+    </div>
+    <p class="allf__soon"><b>On the way:</b> an account manager, plus group and game pages.</p>
   </div>
 </section>
 
@@ -1094,7 +1142,7 @@ html[data-theme="light"] #compatPanel.compat,html[data-theme="light"] #compatCat
       <p class="lead">Can’t find an answer? Ask in the Discord and the team will help.</p>
       <div class="release release--latest" id="changelog">
             <span class="release__v">v1.0.3</span>
-            <span>New interface, Home page, Settings, Monaco editor and Script Hub. Account overview, launcher detection and direct Roblox launch. Updated for client 0.749.0.7491426.<time datetime="2026-12-05">December 5, 2026</time></span>
+            <span>New interface, Home page, Settings, Monaco editor and Script Hub. Account overview, launcher detection and direct client launch. Updated for client 0.749.0.7491426.<time datetime="2026-12-05">December 5, 2026</time></span>
           
             <a class="release__more" href="/docs#changelog">Full changelogs <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
           </div>
