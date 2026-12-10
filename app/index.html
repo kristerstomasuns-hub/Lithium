@@ -1,5 +1,5 @@
 ﻿<!doctype html>
-<html lang="en" data-embed="1" data-mode="user">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -14,7 +14,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Fira+Code:wght@400;500&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="login-ext.css" />
-  <link rel="stylesheet" href="embed.css" />
 </head>
 <!-- The gate starts hidden. A session restored from disk opens the shell
      straight away; only a server "no" puts the Discord frame back. -->
@@ -157,16 +156,28 @@
         <button class="nav-btn is-active" type="button" data-nav="editor" aria-label="Editor" title="Editor">
           <span class="nav-inner"><svg class="icon"><use href="#i-code-slash" /></svg><span class="nav-label">Editor</span></span>
         </button>
+        <button class="nav-btn" type="button" data-nav="badge" aria-label="Remotes" title="Remotes" data-dev-only>
+          <span class="nav-inner"><svg class="nav-badge-ico" aria-hidden="true"><use href="#i-badge" /></svg><span class="nav-label">Remotes</span></span>
+        </button>
+        <button class="nav-btn" type="button" data-nav="http" aria-label="HTTP" title="HTTP logger" data-dev-only>
+          <span class="nav-inner"><svg class="icon"><use href="#i-globe" /></svg><span class="nav-label">HTTP</span></span>
+        </button>
         <button class="nav-btn" type="button" data-nav="scripts" aria-label="Script Hub" title="Script Hub">
           <span class="nav-inner"><svg class="icon"><use href="#i-grid" /></svg><span class="nav-label">Script Hub</span></span>
         </button>
-        <button class="nav-btn" type="button" data-nav="roblox" aria-label="Launcher" title="Launcher">
-          <span class="nav-inner"><span class="icon brand-icon brand-icon--launcher nav-brand" aria-hidden="true"></span><span class="nav-label">Launcher</span></span>
+        <button class="nav-btn" type="button" data-nav="roblox" aria-label="Roblox" title="Roblox">
+          <span class="nav-inner"><span class="icon brand-icon brand-icon--roblox nav-brand" aria-hidden="true"></span><span class="nav-label">Roblox</span></span>
         </button>
         <button class="nav-btn" type="button" data-nav="settings" aria-label="Settings" title="Settings">
           <span class="nav-inner"><svg class="icon"><use href="#i-settings" /></svg><span class="nav-label">Settings</span></span>
         </button>
       </nav>
+
+      <div class="mode-switch" role="radiogroup" aria-label="Interface mode" title="Switch between User and Dev mode">
+        <span class="mode-indicator" aria-hidden="true"></span>
+        <button class="mode-btn" type="button" role="radio" data-mode="user" aria-checked="true">User</button>
+        <button class="mode-btn" type="button" role="radio" data-mode="dev" aria-checked="false">Dev</button>
+      </div>
 
       <div class="window-controls">
         <button class="win-btn" type="button" data-window="minimize" aria-label="Minimize" title="Minimize"><svg class="icon"><use href="#i-win-min" /></svg></button>
@@ -186,6 +197,11 @@
            ============================================================ -->
       <aside class="sidebar" data-shell="workspace" data-side="scripts">
         <div class="explorer-head">
+          <div class="side-switch" role="tablist" aria-label="Explorer view" data-dev-only>
+            <span class="side-switch-pill" aria-hidden="true"></span>
+            <button class="side-tab is-active" type="button" role="tab" aria-selected="true" data-side-tab="scripts">Scripts</button>
+            <button class="side-tab" type="button" role="tab" aria-selected="false" data-side-tab="files">Explorer</button>
+          </div>
           <span class="explorer-title">Explorer</span>
           <div class="explorer-actions">
             <span class="explorer-actions-label">Scripts</span>
@@ -351,7 +367,7 @@
           <div class="bottom-head">
             <div class="panel-tabs" role="tablist" aria-label="Output panel">
               <button class="panel-tab" type="button" data-panel="problems">Problems <span class="panel-count">0</span></button>
-              <button class="panel-tab" type="button" data-panel="output">Game Output</button>
+              <button class="panel-tab" type="button" data-panel="output">Roblox Output</button>
               <button class="panel-tab is-active" type="button" data-panel="terminal">Terminal</button>
             </div>
             <div class="panel-status" id="panelStatus">
@@ -496,7 +512,7 @@
             <section class="ovh-hero">
               <img class="ovh-logo" src="assets/lithium-logo.png" alt="" />
               <h2 class="ovh-head"><span class="ovh-dot" id="ovxDot"></span><span id="ovxState">Not attached yet</span></h2>
-              <p class="ovh-hint" id="ovxHint">Open the game, then press Inject in the editor.</p>
+              <p class="ovh-hint" id="ovxHint">Open Roblox, then press Inject in the editor.</p>
               <div class="ovh-actions">
                 <button class="ovh-btn ovh-btn--primary" type="button" data-nav="editor"><svg class="icon"><use href="#i-code-slash" /></svg>Open editor</button>
                 <button class="ovh-btn" type="button" data-nav="scripts"><svg class="icon"><use href="#i-grid" /></svg>Script Hub</button>
@@ -576,6 +592,7 @@
           <button class="page-item" type="button" data-setting="editor"><svg class="icon"><use href="#i-code-slash" /></svg><span>Editor</span></button>
           <button class="page-item" type="button" data-setting="terminal"><svg class="icon"><use href="#i-terminal" /></svg><span>Terminal</span></button>
           <button class="page-item" type="button" data-setting="behavior"><svg class="icon"><use href="#i-settings" /></svg><span>Behavior</span></button>
+          <button class="page-item" type="button" data-setting="mcp" data-dev-only><svg class="icon"><use href="#i-layers" /></svg><span>MCP</span><span class="dev-tag">Dev</span></button>
         </nav>
       </aside>
 
@@ -603,15 +620,17 @@
 
       <aside class="page-side" data-shell="roblox" id="robloxSide">
         <div class="page-head">
-          <h2>Launcher</h2>
+          <h2>Roblox</h2>
           <button class="icon-btn" type="button" aria-label="Toggle sidebar" title="Toggle sidebar"><svg class="icon"><use href="#i-panel" /></svg></button>
         </div>
-        <nav class="page-list" aria-label="Launcher">
+        <nav class="page-list" aria-label="Roblox">
           <span class="nav-pill" aria-hidden="true"></span>
           <button class="page-item" type="button" data-rbx="install"><svg class="icon"><use href="#i-download" /></svg><span>Installation</span></button>
           <button class="page-item" type="button" data-rbx="accounts"><svg class="icon"><use href="#i-user" /></svg><span>Accounts</span></button>
           <button class="page-item" type="button" data-rbx="groups"><svg class="icon"><use href="#i-users" /></svg><span>Groups</span><span class="page-soon">Soon</span></button>
           <button class="page-item" type="button" data-rbx="games"><svg class="icon"><use href="#i-grid" /></svg><span>Games</span><span class="page-soon">Soon</span></button>
+          <button class="page-item" type="button" data-rbx="hwid"><svg class="icon"><use href="#i-monitor" /></svg><span>HWID Spoofer</span><span class="page-pro">Pro</span></button>
+          <button class="page-item" type="button" data-rbx="generator"><svg class="icon"><use href="#i-sparkle" /></svg><span>Generator</span><span class="page-soon">Soon</span></button>
           <button class="page-item" type="button" data-rbx="options"><svg class="icon"><use href="#i-sliders" /></svg><span>Options</span></button>
         </nav>
       </aside>
@@ -624,9 +643,9 @@
                         <div id="settingsRoblox">
             <h3 class="rbx-sec">Download</h3>
             <div class="rbx-dl" id="roblox-version-row">
-              <span class="rbx-dl-mark"><span class="brand-icon brand-icon--launcher" role="img" aria-label="Launcher"></span></span>
+              <span class="rbx-dl-mark"><span class="brand-icon brand-icon--roblox" role="img" aria-label="Roblox"></span></span>
               <div class="rbx-dl-text">
-                <strong>Game client</strong>
+                <strong>Roblox</strong>
                 <span class="rbx-dl-sub"><span id="robloxVersionPill">Latest version</span><span class="rbx-dl-ok"><i aria-hidden="true"></i>Supported</span></span>
               </div>
               <button class="rbx-dl-btn" type="button" data-act="download-roblox"><svg class="icon"><use href="#i-download" /></svg>Download</button>
@@ -642,11 +661,52 @@
             <div data-rbx-pane="accounts" hidden></div>
             <div data-rbx-pane="groups" hidden></div>
             <div data-rbx-pane="games" hidden></div>
+            <div data-rbx-pane="hwid" hidden></div>
+            <div data-rbx-pane="generator" hidden></div>
             <div data-rbx-pane="options" hidden>
               <div class="ap sf" id="robloxOptions"></div>
               <button type="button" class="rbx-apply" id="robloxApply"><svg class="icon"><use href="#i-refresh" /></svg>Apply &amp; relaunch running</button>
             </div>
           </div>
+        </div>
+      </main>
+
+      <main class="page hx-view" data-shell="http">
+        <div class="hx" id="httpLog">
+          <aside class="hx-side">
+            <div class="hx-filter">
+              <label class="gx-search"><svg class="icon"><use href="#i-search" /></svg><input id="hxSearch" type="text" placeholder="Filter requests…" spellcheck="false" aria-label="Filter requests" /></label>
+              <button class="icon-btn" type="button" id="hxPause" title="Pause logging" aria-label="Pause logging" aria-pressed="false"><svg class="icon"><use href="#i-pause" /></svg></button>
+              <button class="icon-btn" type="button" id="hxClear" title="Clear" aria-label="Clear requests"><svg class="icon"><use href="#i-trash" /></svg></button>
+            </div>
+            <div class="hx-methods" role="tablist" aria-label="Method"></div>
+            <div class="hx-list" id="hxList"></div>
+          </aside>
+          <section class="hx-main" id="hxDetail"></section>
+        </div>
+      </main>
+
+      <main class="page badge-page rs-view" data-shell="badge">
+        <div class="rs" id="remoteSpy">
+          <aside class="rs-side">
+            <div class="rs-seg" role="tablist" aria-label="Call direction">
+              <button type="button" class="rs-seg-btn is-on" role="tab" data-dir="out">Outgoing</button>
+              <button type="button" class="rs-seg-btn" role="tab" data-dir="in">Incoming</button>
+            </div>
+            <div class="rs-list"></div>
+          </aside>
+          <div class="rs-split" role="separator" aria-orientation="vertical" aria-label="Resize the remote list"></div>
+          <section class="rs-main">
+            <header class="rs-bar">
+              <div class="rs-bar-title"></div>
+              <div class="rs-tools">
+                <button type="button" class="icon-btn" data-rs-tool="search" title="Search logs (Ctrl+K)" aria-label="Search logs"><svg class="icon"><use href="#i-search" /></svg></button>
+                <button type="button" class="icon-btn" data-rs-tool="plugins" title="Plugins" aria-label="Plugins"><svg class="icon"><use href="#i-grid" /></svg></button>
+                <button type="button" class="icon-btn" data-rs-tool="settings" title="Remotes settings" aria-label="Remotes settings"><svg class="icon"><use href="#i-settings" /></svg></button>
+              </div>
+            </header>
+            <div class="rs-detail"></div>
+          </section>
         </div>
       </main>
     </div>
@@ -659,6 +719,7 @@
         <span id="sbIndent" class="sb-item">Spaces: 4</span>
         <span class="sb-item">UTF-8</span>
         <span class="sb-item">Luau</span>
+        <button type="button" id="sbMcp" class="sb-item sb-mcp" title="MCP not connected" data-dev-only>MCP</button>
       </span>
     </footer>
   </div>
@@ -686,7 +747,7 @@
   <!-- ============================================================
        Clients drawer
 
-       One card per attached game process. The toggle picks which clients
+       One card per attached Roblox process. The toggle picks which clients
        take the next Execute; Inject on a card pins the injector to that pid.
        ============================================================ -->
   <aside class="clients-drawer" id="clientsDrawer" hidden aria-label="Clients">
@@ -716,9 +777,7 @@
   <div class="toast-stack" id="toastStack" aria-live="polite"></div>
 
   <script src="vendor/luaparse.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
-  <script src="embed-pre.js"></script>
+  <script src="vendor/monaco/vs/loader.js"></script>
   <script src="app.js"></script>
-  <script src="embed.js"></script>
 </body>
 </html>

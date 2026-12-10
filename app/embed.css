@@ -1,3 +1,0 @@
-/* Website demo: User mode only, window buttons inert */
-.mode-switch, [data-dev-only], [data-rbx="hwid"], [data-rbx="generator"] { display: none !important; }
-html[data-embed="1"] .win-controls, html[data-embed="1"] .window-controls { pointer-events: none; }

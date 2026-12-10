@@ -2017,9 +2017,9 @@ main.main {
   mask-size: contain;
 }
 
-.brand-icon--launcher {
-  -webkit-mask-image: url(assets/brand/launcher.svg);
-  mask-image: url(assets/brand/launcher.svg);
+.brand-icon--roblox {
+  -webkit-mask-image: url(assets/brand/roblox.svg);
+  mask-image: url(assets/brand/roblox.svg);
 }
 
 .brand-icon--discord {
@@ -3853,7 +3853,7 @@ main.main {
 }
 
 /* ============================================================
-   Settings — the game download card, flat pass
+   Settings — Roblox download card, flat pass
    One quiet surface, one hairline border, one primary action.
    ============================================================ */
 
@@ -6461,7 +6461,7 @@ body.is-resizing-sidebar .ap-select {
   transition: none !important;
 }
 
-/* the game top-bar tab: the settings page body without the settings sidebar */
+/* Roblox top-bar tab: the settings page body without the settings sidebar */
 .shell[data-sub="roblox"] .page-side[data-shell="settings"] {
   display: none !important;
 }
@@ -7103,7 +7103,7 @@ img.compat-bolt { width: 18px; height: 18px; }
 :root[data-statusbar="off"] .statusbar { display: none; }
 
 /* ============================================================
-   the game view: its own sidebar + panes
+   Roblox view: its own sidebar + panes
    ============================================================ */
 .shell[data-view="roblox"] [data-shell="workspace"],
 .shell[data-view="roblox"] [data-shell="home"],
@@ -7436,7 +7436,7 @@ html.ap-colorful-icons svg:has(> use[href="#i-cursor"]),
 html.ap-colorful-icons svg:has(> use[href="#i-pencil"]),
 html.ap-colorful-icons svg:has(> use[href="#i-arrow-right"]),
 html.ap-colorful-icons svg:has(> use[href="#i-arrow-up"]) { color: var(--ci-pink) !important; }
-html.ap-colorful-icons .nav-btn .brand-icon--launcher, html.ap-colorful-icons .rbx-icon .brand-icon { color: var(--ci-cyan) !important; }
+html.ap-colorful-icons .nav-btn .brand-icon--roblox, html.ap-colorful-icons .rbx-icon .brand-icon { color: var(--ci-cyan) !important; }
 html.ap-colorful-icons .inject-btn svg { color: var(--ci-teal) !important; }
 /* Window controls and chevrons stay neutral. */
 html.ap-colorful-icons .win-btn svg, html.ap-colorful-icons svg:has(> use[href^="#i-chevron"]) { color: inherit !important; }
@@ -7444,7 +7444,7 @@ html.ap-colorful-icons .win-btn svg, html.ap-colorful-icons svg:has(> use[href^=
 /* Snow */
 .ap-snow { position: absolute; inset: 0; z-index: 66; width: 100%; height: 100%; pointer-events: none; border-radius: inherit; }
 
-/* the game download card: version and support as clean pills */
+/* Roblox download card: version and support as clean pills */
 .rbx-chips { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
 .rbx-chip-dot { display: none; }
 .rbx-ver-pill { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 999px; background: #17171d; border: 1px solid #22222a; }
@@ -7779,7 +7779,7 @@ html.ap-show-profile .tb-profile:not([hidden]) { margin-left: auto; }
 @keyframes rs-pop { from { opacity: 0; transform: translateY(-4px) scale(0.985); } }
 @media (prefers-reduced-motion: reduce) { .rs-backdrop, .rs-modal, .rs-menu { animation: none; } }
 
-/* the game > Installation: clean download row */
+/* Roblox > Installation: clean download row */
 #settingsRoblox .rbx-sec { margin: 0 0 10px; font-size: 13px; font-weight: 600; color: var(--text); letter-spacing: 0; text-transform: none; }
 #settingsRoblox .section-head { margin-top: 28px; }
 #settingsRoblox .section-head .rbx-sec { margin: 0; }
@@ -8084,10 +8084,10 @@ html.ap-colorful-icons .gx-row svg.gx-ico { color: inherit; }
 .rs-info-tab.is-on { background: color-mix(in srgb, var(--text) 9%, transparent); }
 /* Settings boxes: keep the filled box, drop the outline around it. */
 .ap-list, .mc-card { border: 0 !important; }
-/* All the game empty states: just icon + text, no box. */
+/* All Roblox empty states: just icon + text, no box. */
 .rbx-empty { border: 0 !important; background: none !important; box-shadow: none !important; padding-top: 72px; }
 .rbx-empty + .mc-note { text-align: center; margin-top: 0; }
-/* the game download row: bigger mark, no outlines. */
+/* Roblox download row: bigger mark, no outlines. */
 .rbx-dl-mark { border: 0 !important; width: 44px; height: 44px; }
 .rbx-dl-mark .brand-icon { width: 26px; height: 26px; }
 .rbx-dl, #settingsRoblox .ver-card, #settingsRoblox .empty-state { border: 0 !important; }

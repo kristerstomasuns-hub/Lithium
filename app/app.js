@@ -1169,9 +1169,9 @@ print("heist helper loaded")`,
     const line = document.getElementById("ovxState");
     const engine = document.getElementById("ovxEngine");
     if (dot) dot.classList.toggle("is-on", on);
-    if (line) line.textContent = on ? "Attached to the game" : "Not attached yet";
+    if (line) line.textContent = on ? "Attached to Roblox" : "Not attached yet";
     const hint = document.getElementById("ovxHint");
-    if (hint) hint.textContent = on ? "Scripts you run go to the attached client." : "Open the game, then press Inject in the editor.";
+    if (hint) hint.textContent = on ? "Scripts you run go to the attached client." : "Open Roblox, then press Inject in the editor.";
     if (engine) engine.textContent = on ? "Attached" : "Idle";
   }
 
@@ -1491,7 +1491,7 @@ print("heist helper loaded")`,
      Monaco
      ---------------------------------------------------------- */
 
-  const MONACO_BASE = "https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs";
+  const MONACO_BASE = "vendor/monaco/vs";
   let editor = null;
   let monaco = null;
 
@@ -1682,7 +1682,7 @@ print("heist helper loaded")`,
      the hover message and the red marks in the minimap and scrollbar;
      the Problems tab lists the open buffer's markers.
 
-     the game Luau adds `continue` and compound assignment (+=, ..= …).
+     Roblox Luau adds `continue` and compound assignment (+=, ..= …).
      Those are rewritten to same-length Lua before parsing, so line and
      column numbers still point at the real code.
      ---------------------------------------------------------- */
@@ -2641,7 +2641,7 @@ print("heist helper loaded")`,
     if ((view === "badge" || view === "http") && document.documentElement.dataset.mode !== "dev") view = "workspace";
     state.view = view;
     els.shell.dataset.view = view;
-    // the game is its own top-bar tab; it reuses the settings page body.
+    // Roblox is its own top-bar tab; it reuses the settings page body.
     els.shell.dataset.sub = "";
 
     if (view === "home") setNav("home");
@@ -2715,7 +2715,7 @@ print("heist helper loaded")`,
 
   function setSettingsPage(name) {
     if (name === "roblox") {
-      // the game is its own view now, not a settings page.
+      // Roblox is its own view now, not a settings page.
       setView("roblox");
       setRobloxPane(state.robloxPane || "install");
       return;
@@ -4519,7 +4519,7 @@ print("heist helper loaded")`,
         { key: "panelOpacity", icon: "#i-sliders", label: "Panel opacity", hint: "How solid the panels are over the background. With separate opacity on, this sets the cards and inner panels.", type: "range", min: 30, max: 100, step: 5, unit: "%" },
         { key: "splitOpacity", icon: "#i-layers", label: "Separate panel opacity", hint: "Set how see-through each area is on its own. Needs a background.", type: "toggle" },
         { key: "opTitle", icon: "#i-monitor", label: "Title bar", type: "range", min: 0, max: 100, step: 5, unit: "%", when: "splitOpacity" },
-        { key: "opSidebar", icon: "#i-panel", label: "Sidebars", hint: "Explorer and the Settings, Home and Launcher sidebars.", type: "range", min: 0, max: 100, step: 5, unit: "%", when: "splitOpacity" },
+        { key: "opSidebar", icon: "#i-panel", label: "Sidebars", hint: "Explorer and the Settings, Home and Roblox sidebars.", type: "range", min: 0, max: 100, step: 5, unit: "%", when: "splitOpacity" },
         { key: "opEditor", icon: "#i-code", label: "Editor & pages", hint: "Tabs, toolbar, the code editor and every page.", type: "range", min: 0, max: 100, step: 5, unit: "%", when: "splitOpacity" },
         { key: "opTerminal", icon: "#i-terminal", label: "Terminal", type: "range", min: 0, max: 100, step: 5, unit: "%", when: "splitOpacity" },
         { key: "opStatus", icon: "#i-lines", label: "Status bar", type: "range", min: 0, max: 100, step: 5, unit: "%", when: "splitOpacity" },
@@ -4575,7 +4575,7 @@ print("heist helper loaded")`,
         { key: "navAlign", icon: "#i-layers", label: "Navigation position", type: "seg",
           options: [["left", "Left"], ["center", "Center"]] },
         { key: "startupTab", icon: "#i-play", label: "Startup tab", hint: "Which tab opens when Lithium starts.", type: "select",
-          options: [["editor", "Editor"], ["home", "Home"], ["scripts", "Script Hub"], ["roblox", "Launcher"], ["settings", "Settings"]] },
+          options: [["editor", "Editor"], ["home", "Home"], ["scripts", "Script Hub"], ["roblox", "Roblox"], ["settings", "Settings"]] },
         { key: "toolbarPos", icon: "#i-panel", label: "Toolbar position", hint: "Where the action bar (Execute, Inject …) sits around the editor.", type: "select",
           options: [["top", "Top"], ["bottom", "Bottom"]] },
       ],
@@ -6914,19 +6914,19 @@ print("heist helper loaded")`,
     {
       title: "Injection",
       rows: [
-        { key: "launchOnStart", icon: "#i-play", label: "Launch the game on start", hint: "Open the game when Lithium starts.", type: "toggle", def: false },
-        { key: "autoInject", icon: "#i-syringe", label: "Auto inject", hint: "Inject as soon as a game client has loaded.", type: "toggle", def: false },
-        { key: "skipVersionCheck", icon: "#i-arrow-right", label: "Skip version check", hint: "Inject even when this client version is not the supported one.", type: "toggle", def: false },
+        { key: "launchOnStart", icon: "#i-play", label: "Launch Roblox on start", hint: "Open Roblox when Lithium starts.", type: "toggle", def: false },
+        { key: "autoInject", icon: "#i-syringe", label: "Auto inject", hint: "Inject as soon as a Roblox client has loaded.", type: "toggle", def: false },
+        { key: "skipVersionCheck", icon: "#i-arrow-right", label: "Skip version check", hint: "Inject even when this Roblox version is not the supported one.", type: "toggle", def: false },
         { key: "injectTimeout", icon: "#i-clock", label: "Inject timeout", hint: "How long to wait for the module before giving up.", type: "range", min: 10, max: 180, step: 5, unit: "s", def: 60 },
         { key: "autoExecute", icon: "#i-folder-open", label: "Auto execute", hint: "Run the Auto-Execute folder after every inject.", type: "toggle", def: true },
-        { key: "internalUi", icon: "#i-eye", label: "In-game UI", hint: "Lithium's overlay inside the game.", type: "toggle", def: true, keybind: "internalUiKey" },
-        { key: "antiAfk", icon: "#i-clock", label: "Anti-AFK", hint: "Stop the game from disconnecting you for being idle.", type: "toggle", def: true },
+        { key: "internalUi", icon: "#i-eye", label: "In-game UI", hint: "Lithium's overlay inside Roblox.", type: "toggle", def: true, keybind: "internalUiKey" },
+        { key: "antiAfk", icon: "#i-clock", label: "Anti-AFK", hint: "Stop Roblox from disconnecting you for being idle.", type: "toggle", def: true },
       ],
     },
     {
       title: "Clients",
       rows: [
-        { key: "multiInstance", icon: "#i-layers", label: "Multi Instance", hint: "Inject into more than one game client at once.", type: "toggle", def: true },
+        { key: "multiInstance", icon: "#i-layers", label: "Multi Instance", hint: "Inject into more than one Roblox client at once.", type: "toggle", def: true },
         { key: "instanceLabel", icon: "#i-users", label: "Client names", hint: "How clients are labelled in the clients list.", type: "select", def: "username",
           options: [["username", "Username"], ["display", "Display name"], ["pid", "Process ID"]] },
         { key: "trimRam", icon: "#i-memory", label: "Auto trim RAM", hint: "Free each client's memory on a timer. Best for idle clients; the one you play in may hitch.", type: "toggle", def: false },
@@ -6935,8 +6935,8 @@ print("heist helper loaded")`,
     {
       title: "Console",
       rows: [
-        { key: "consoleRedirect", icon: "#i-terminal", label: "Console redirection", hint: "Show the game client's console in the Game Output panel.", type: "toggle", def: true },
-        { key: "clearOutput", icon: "#i-eraser", label: "Clear output when", hint: "Empty the Game Output panel when you leave a game, or only when the client closes.", type: "select", def: "close",
+        { key: "consoleRedirect", icon: "#i-terminal", label: "Console redirection", hint: "Show the Roblox client's console in the Roblox Output panel.", type: "toggle", def: true },
+        { key: "clearOutput", icon: "#i-eraser", label: "Clear output when", hint: "Empty the Roblox Output panel when you leave a game, or only when the client closes.", type: "select", def: "close",
           options: [["leave", "Leaving a game"], ["close", "Client closes"], ["never", "Never"]] },
         { key: "streams", icon: "#i-terminal", label: "Captured streams", hint: "Which console messages are captured.", type: "select", def: "all",
           options: [["all", "All streams"], ["output", "Output only"], ["warn", "Warnings and errors"], ["error", "Errors only"]] },
@@ -7006,8 +7006,8 @@ print("heist helper loaded")`,
   function clientNameFor(client) {
     const mode = clientSetting("instanceLabel");
     if (mode === "pid" && client.pid) return `PID ${client.pid}`;
-    if (mode === "display") return client.displayName || client.username || "game client";
-    return client.username || client.displayName || "game client";
+    if (mode === "display") return client.displayName || client.username || "Roblox client";
+    return client.username || client.displayName || "Roblox client";
   }
 
   let outputMark = "";
@@ -7283,7 +7283,7 @@ print("heist helper loaded")`,
       syncStatusMenu();
     }
     if (key === "consoleRedirect" || key === "streams") void refreshOutput();
-    if (key === "autoInject" && value) toast("info", "Lithium will inject when a game client has loaded.");
+    if (key === "autoInject" && value) toast("info", "Lithium will inject when a Roblox client has loaded.");
   }
 
   let autoSeenAt = 0;
@@ -7300,7 +7300,7 @@ print("heist helper loaded")`,
     // Give the game a few seconds to load before attaching.
     if (Date.now() - autoSeenAt < 8000) return;
     autoTried = true;
-    log("info", "auto inject · game client detected");
+    log("info", "auto inject · Roblox client detected");
     void toggleInject();
   }
 
@@ -7309,11 +7309,11 @@ print("heist helper loaded")`,
       try {
         const status = await invokeCommand("injection_status");
         if (!status.robloxOpen) {
-          log("info", "launch on start · opening the game");
+          log("info", "launch on start · opening Roblox");
           await invokeCommand("launch_client", { slug: "roblox" });
         }
       } catch (error) {
-        log("warn", `could not launch the game · ${error}`);
+        log("warn", `could not launch Roblox · ${error}`);
       }
     }, 1500);
   }
@@ -7510,7 +7510,7 @@ print("heist helper loaded")`,
       title: "Display",
       rows: [
         { key: "hideTerminal", icon: "#i-eye-off", label: "Hide terminal", hint: "Hide the terminal panel under the editor.", type: "toggle", def: TD.hideTerminal },
-        { key: "autoOpen", icon: "#i-terminal", label: "Auto-open console", hint: "Switch to Game Output automatically when new output arrives.", type: "toggle", def: TD.autoOpen },
+        { key: "autoOpen", icon: "#i-terminal", label: "Auto-open console", hint: "Switch to Roblox Output automatically when new output arrives.", type: "toggle", def: TD.autoOpen },
         { key: "pinTerminal", icon: "#i-pin", label: "Pin terminal", hint: "Lock the panel's height so it can't be dragged smaller or bigger.", type: "toggle", def: TD.pinTerminal },
         { key: "terminalOpacity", icon: "#i-sliders", label: "Terminal opacity", hint: "Adjust the transparency of the terminal panel.", type: "range", min: 20, max: 100, step: 5, unit: "%", def: TD.terminalOpacity },
       ],
@@ -7518,7 +7518,7 @@ print("heist helper loaded")`,
     {
       title: "Output",
       rows: [
-        { key: "clearOnDisconnect", icon: "#i-eraser", label: "Clear terminal on disconnect", hint: "Clear the terminal and output when a game client goes away.", type: "toggle", def: TD.clearOnDisconnect },
+        { key: "clearOnDisconnect", icon: "#i-eraser", label: "Clear terminal on disconnect", hint: "Clear the terminal and output when a Roblox client goes away.", type: "toggle", def: TD.clearOnDisconnect },
         { key: "maxLines", icon: "#i-layers", label: "Max output lines", hint: "How many lines the terminal and output keep before trimming the oldest.", type: "range", min: 100, max: 5000, step: 100, unit: "", def: TD.maxLines },
       ],
     },
@@ -7559,7 +7559,7 @@ print("heist helper loaded")`,
       rows: [
         { key: "intellisense", icon: "#i-sparkle", label: "IntelliSense", hint: "Show code suggestions and completions while typing.", type: "toggle", def: ED.intellisense },
         { key: "luauLsp", icon: "#i-braces", label: "Luau syntax checking", hint: "Show syntax errors directly in the editor and the Problems tab.", type: "toggle", def: ED.luauLsp },
-        { key: "autoRuntime", icon: "#i-memory", label: "Auto runtime", hint: "Enable Runtime DataModel completions when the game is injected and in-game.", type: "toggle", def: ED.autoRuntime },
+        { key: "autoRuntime", icon: "#i-memory", label: "Auto runtime", hint: "Enable Runtime DataModel completions when Roblox is injected and in-game.", type: "toggle", def: ED.autoRuntime },
         { key: "runtimeNodeLimit", icon: "#i-memory", label: "Runtime node limit", hint: "Maximum DataModel nodes loaded into a runtime snapshot.", type: "range", min: 10000, max: 1000000, step: 10000, unit: "", def: ED.runtimeNodeLimit },
         { key: "diagnosticPopups", icon: "#i-alert", label: "Diagnostic popups", hint: "Show popups when hovering editor errors and warnings.", type: "toggle", def: ED.diagnosticPopups },
         { key: "hoverPopups", icon: "#i-chat", label: "Hover popups", hint: "Show documentation for Luau and executor functions on hover.", type: "toggle", def: ED.hoverPopups },
@@ -7979,7 +7979,7 @@ print("heist helper loaded")`,
     spawn: ["spawn(f) [deprecated]", "Use task.spawn instead."],
     loadstring: ["loadstring(source: string, chunkname: string?)", "Compiles a string of Luau into a function."],
     getgenv: ["getgenv(): table", "The executor's global environment, shared between scripts."],
-    getrenv: ["getrenv(): table", "Launcher's global environment."],
+    getrenv: ["getrenv(): table", "Roblox's global environment."],
     getgc: ["getgc(includeTables: boolean?): table", "Every function (and optionally table) held by the garbage collector."],
     hookfunction: ["hookfunction(target, hook): function", "Replaces target with hook and returns the original."],
     hookmetamethod: ["hookmetamethod(object, method: string, hook): function", "Hooks a metamethod such as __namecall or __index."],
@@ -7993,12 +7993,12 @@ print("heist helper loaded")`,
     makefolder: ["makefolder(path: string)", "Creates a folder in the workspace folder."],
     identifyexecutor: ["identifyexecutor(): (string, string)", "The executor's name and version."],
     crypt: ["crypt", "Crypto library: crypt.base64encode, crypt.base64decode, crypt.hash, crypt.encrypt, crypt.decrypt, crypt.generatekey."],
-    Instance: ["Instance", "Instance.new(className, parent?) creates a game object."],
+    Instance: ["Instance", "Instance.new(className, parent?) creates a Roblox object."],
     Vector3: ["Vector3", "Vector3.new(x, y, z): a 3D vector."],
     CFrame: ["CFrame", "CFrame.new(...): position and rotation."],
     Color3: ["Color3", "Color3.fromRGB(r, g, b) or Color3.new(r, g, b)."],
     UDim2: ["UDim2", "UDim2.new(xScale, xOffset, yScale, yOffset) or UDim2.fromScale / fromOffset."],
-    Enum: ["Enum", "Game enums, such as Enum.KeyCode.E."],
+    Enum: ["Enum", "Roblox enums, such as Enum.KeyCode.E."],
   };
 
   const LUAU_KEYWORDS = ["and", "break", "continue", "do", "else", "elseif", "end", "false", "for", "function", "if", "in", "local", "nil", "not", "or", "repeat", "return", "then", "true", "until", "while"];
@@ -8319,9 +8319,9 @@ print("heist helper loaded")`,
   }
 
   const MCP_PERMISSIONS = [
-    { id: "execute", label: "Execute scripts", hint: "Run Lua in the attached game clients" },
+    { id: "execute", label: "Execute scripts", hint: "Run Lua in the attached Roblox clients" },
     { id: "executeAll", label: "Execute in every client", hint: "Send one script to all attached clients at once" },
-    { id: "inject", label: "Inject and attach", hint: "Attach Lithium to a running game process" },
+    { id: "inject", label: "Inject and attach", hint: "Attach Lithium to a running Roblox process" },
     { id: "clients", label: "List clients", hint: "See attached processes, accounts and games" },
     { id: "console", label: "Read console output", hint: "Read prints, warnings and errors from the terminal" },
     { id: "gameInfo", label: "Read game info", hint: "Place name, place ID and server details" },
@@ -8513,7 +8513,7 @@ print("heist helper loaded")`,
             <span class="mc-logo"><img src="assets/lithium-logo.png" alt="" /></span>
             <div class="mc-head-text">
               <div class="mc-title"><strong>Lithium MCP</strong><span class="mc-pill${running ? " is-on" : ""}">${busy("server") ? (running ? "Stopping" : "Starting") : running ? "Running" : "Stopped"}</span></div>
-              <p>Connect your AI client to Lithium and let AI write and run scripts for the game.</p>
+              <p>Connect your AI client to Lithium and let AI write and run scripts for Roblox.</p>
             </div>
             <div class="mc-head-actions">
               ${btn("icon-btn", `data-mc="refresh" title="Refresh status" aria-label="Refresh status"`, ico("#i-refresh"))}
@@ -8563,7 +8563,7 @@ print("heist helper loaded")`,
         <div class="mc-card">
           <div class="mc-intro">
             <strong>Lithium editor extension</strong>
-            <p>Adds Lithium actions to VS Code compatible editors: attach the game, execute the active script, open files as Lithium tabs, and keep shared files synced through disk.</p>
+            <p>Adds Lithium actions to VS Code compatible editors: attach Roblox, execute the active script, open files as Lithium tabs, and keep shared files synced through disk.</p>
           </div>
           <div class="mc-list">${ideRows}</div>
         </div>
@@ -8744,7 +8744,7 @@ print("heist helper loaded")`,
   }
 
   /* ----------------------------------------------------------
-     the game view
+     Roblox view
 
      Its own top-bar tab with a left sidebar: Installation, Accounts,
      Groups, Games, HWID Spoofer, Generator, Options. Installation is the
@@ -8769,23 +8769,23 @@ print("heist helper loaded")`,
     {
       title: "Installation",
       rows: [
-        { key: "autoDownload", icon: "#i-download", label: "Download Supported Client on Startup", hint: "Automatically install the supported version when it is missing.", type: "toggle", def: false },
+        { key: "autoDownload", icon: "#i-download", label: "Download Supported Roblox on Startup", hint: "Automatically install the supported version when it is missing.", type: "toggle", def: false },
       ],
     },
     {
       title: "Display",
       rows: [
-        { key: "unlockResize", icon: "#i-expand", label: "Unlock game window resize", hint: "Allow smaller game windows while Lithium is running.", type: "toggle", def: false },
+        { key: "unlockResize", icon: "#i-expand", label: "Unlock Roblox window resize", hint: "Allow smaller Roblox Player windows while Lithium is running.", type: "toggle", def: false },
         { key: "hideDetails", icon: "#i-eye-off", label: "Hide details", hint: "Hide account info from view.", type: "toggle", def: false },
       ],
     },
     {
       title: "Multi-launch",
       rows: [
-        { key: "multiRoblox", icon: "#i-layers", label: "Multi instance", hint: "Run more than one game instance at the same time.", type: "toggle", def: true },
+        { key: "multiRoblox", icon: "#i-layers", label: "Multi Roblox", hint: "Run more than one Roblox instance at the same time.", type: "toggle", def: true },
         { key: "joinDelay", icon: "#i-clock", label: "Join delay", hint: "Seconds between each account joining.", type: "range", min: 0, max: 30, step: 1, unit: "s", def: 1 },
         { key: "autoCookieRefresh", icon: "#i-refresh", label: "Auto cookie refresh", hint: "Refresh cookies periodically to prevent expiration.", type: "toggle", def: true },
-        { key: "recoverCrashed", icon: "#i-refresh", label: "Recover crashed instances", hint: "Bring a game window back after a crash, forced update, or external kill.", type: "toggle", def: false },
+        { key: "recoverCrashed", icon: "#i-refresh", label: "Recover crashed instances", hint: "Bring a Roblox window back after a crash, forced update, or external kill.", type: "toggle", def: false },
       ],
     },
     {
@@ -8795,14 +8795,14 @@ print("heist helper loaded")`,
       ],
     },
     {
-      title: "game client",
+      title: "Roblox game client",
       rows: [
-        { key: "autoGraphics", icon: "#i-chart", label: "Auto graphics", hint: "Let the game pick the render quality.", type: "toggle", def: true },
-        { key: "unlimitedFps", icon: "#i-infinity", label: "Unlimited FPS", hint: "Don't write any FPS cap to the game's settings.", type: "toggle", def: true },
+        { key: "autoGraphics", icon: "#i-chart", label: "Auto graphics", hint: "Let Roblox pick the render quality.", type: "toggle", def: true },
+        { key: "unlimitedFps", icon: "#i-infinity", label: "Unlimited FPS", hint: "Don't write any FPS cap to Roblox's settings.", type: "toggle", def: true },
         { key: "limitMemory", icon: "#i-memory", label: "Limit client memory", hint: "Cap the physical RAM each client may hold.", type: "toggle", def: false },
-        { key: "lowerBackground", icon: "#i-gauge", label: "Lower background clients", hint: "Drop the CPU priority of game clients while several run, so the one you're looking at keeps up.", type: "toggle", def: false },
-        { key: "robloxTray", icon: "#i-tray", label: "Game system tray", hint: "Let the game minimize to the tray when its window is closed. Applies to the game and supported bootstrappers.", type: "toggle", def: true },
-        { key: "robloxVolume", icon: "#i-volume", label: "Game volume", hint: "OS-level volume of every running game window. Applies instantly.", type: "range", min: 0, max: 100, step: 5, unit: "", def: 100 },
+        { key: "lowerBackground", icon: "#i-gauge", label: "Lower background clients", hint: "Drop the CPU priority of Roblox clients while several run, so the one you're looking at keeps up.", type: "toggle", def: false },
+        { key: "robloxTray", icon: "#i-tray", label: "Roblox system tray", hint: "Let Roblox minimize to the tray when its window is closed. Applies to Roblox and supported bootstrappers.", type: "toggle", def: true },
+        { key: "robloxVolume", icon: "#i-volume", label: "Roblox volume", hint: "OS-level volume of every running Roblox window. Applies instantly.", type: "range", min: 0, max: 100, step: 5, unit: "", def: 100 },
       ],
     },
     {
@@ -8819,7 +8819,7 @@ print("heist helper loaded")`,
   const HWID_MODULES = [
     { id: "mac", icon: "#i-hash", label: "Spoof MAC address", hint: "Randomize the network adapter identifier.", def: true },
     { id: "driver", icon: "#i-bolt", label: "Load kernel driver", hint: "Map the vulnerable driver to reset WMI ids.", def: true },
-    { id: "cleaner", icon: "#i-trash", label: "Run smart cleaner", hint: "Clear game residue from disk before the run.", def: false },
+    { id: "cleaner", icon: "#i-trash", label: "Run smart cleaner", hint: "Clear Roblox residue from disk before the run.", def: false },
   ];
 
   const hwid = (() => {
@@ -8852,7 +8852,7 @@ print("heist helper loaded")`,
       el.hidden = el.dataset.rbxPane !== pane;
     });
     const titleEl = $("#robloxPaneTitle");
-    if (titleEl) titleEl.textContent = (RBX_PANES.find((p) => p.id === pane) || {}).title || "Launcher";
+    if (titleEl) titleEl.textContent = (RBX_PANES.find((p) => p.id === pane) || {}).title || "Roblox";
     try {
       localStorage.setItem("lithium.robloxpane.v1", pane);
     } catch {}
@@ -8883,9 +8883,9 @@ print("heist helper loaded")`,
     }
     // Volume applies live; everything else is read by the launcher on next run.
     if (key === "robloxVolume") {
-      await appCommand("set_roblox_volume", { volume: Number(value) }, "Game volume");
+      await appCommand("set_roblox_volume", { volume: Number(value) }, "Roblox volume");
     } else if (key === "robloxTray") {
-      await appCommand("set_roblox_tray", { enabled: Boolean(value) }, "Game system tray");
+      await appCommand("set_roblox_tray", { enabled: Boolean(value) }, "Roblox system tray");
     } else if (key === "encryption" && value) {
       const pass = await openDialog({ title: "Enable encryption", body: "Saved accounts and cookies will be encrypted with this password. There's no way to recover them if you forget it.", ok: "Enable", textarea: null });
       if (pass === false) {
@@ -9013,8 +9013,8 @@ print("heist helper loaded")`,
 
   const RBX_SIMPLE = {
     accounts: {
-      icon: "#i-user", empty: "No game accounts saved yet.",
-      sub: "Add a game account to launch, multi-run and manage it from Lithium.",
+      icon: "#i-user", empty: "No Roblox accounts saved yet.",
+      sub: "Add a Roblox account to launch, multi-run and manage it from Lithium.",
       actions: [{ act: "add-account", label: "Add account", primary: true }, { act: "import-accounts", label: "Import" }],
       command: "list_accounts",
     },
@@ -9035,7 +9035,7 @@ print("heist helper loaded")`,
     generator: {
       soon: true,
       icon: "#i-sparkle", empty: "The account generator isn't available yet.",
-      sub: "It will create game accounts and save them to Accounts. It arrives in a later update.",
+      sub: "It will create Roblox accounts and save them to Accounts. It arrives in a later update.",
       actions: [{ act: "generate", label: "Generate account", primary: true }],
       command: "list_generated",
     },
@@ -9103,7 +9103,7 @@ print("heist helper loaded")`,
       if (name === "get-pro") return openExternal("https://lithium-exec.com", "lithium-exec.com");
       if (name === "add-account") return void (async () => { if (await appCommand("add_account", {}, "Add account")) { rbxData.accounts = null; renderRbxSimple("accounts"); } })();
       if (name === "import-accounts") return void (async () => { if (await appCommand("import_accounts", {}, "Import accounts")) { rbxData.accounts = null; renderRbxSimple("accounts"); } })();
-      if (name === "add-game") return void (async () => { const id = await openDialog({ title: "Pin a game", body: "Enter the game place ID to pin.", ok: "Pin", textarea: "" }); if (id) { await appCommand("add_game", { placeId: String(id).trim() }, "Pin game"); rbxData.games = null; renderRbxSimple("games"); } })();
+      if (name === "add-game") return void (async () => { const id = await openDialog({ title: "Pin a game", body: "Enter the Roblox place ID to pin.", ok: "Pin", textarea: "" }); if (id) { await appCommand("add_game", { placeId: String(id).trim() }, "Pin game"); rbxData.games = null; renderRbxSimple("games"); } })();
       if (name === "generate") return void (async () => { if (await appCommand("generate_account", {}, "Generate account")) { rbxData.generator = null; renderRbxSimple("generator"); } })();
     }
   });
@@ -9210,7 +9210,7 @@ print("heist helper loaded")`,
 
     els.injectBtn.classList.toggle("is-on", on);
     els.injectBtn.setAttribute("aria-pressed", String(on));
-    els.injectBtn.title = on ? "Injection active · click to refresh" : "Inject Lithium into the game";
+    els.injectBtn.title = on ? "Injection active · click to refresh" : "Inject Lithium into Roblox";
     els.injectLabel.textContent = on ? "Injected" : "Inject";
     els.statusDot.classList.toggle("is-on", on);
     els.statusText.textContent = on
@@ -9221,7 +9221,7 @@ print("heist helper loaded")`,
     if (!announce || !changed) return;
 
     if (on) {
-      log("ok", "attached to the gamePlayerBeta.exe");
+      log("ok", "attached to RobloxPlayerBeta.exe");
       log("info", "executor ready · press Execute or Ctrl+Enter");
       toast("ok", "Injected · module attached.");
     } else {
@@ -9364,7 +9364,7 @@ print("heist helper loaded")`,
   /* ----------------------------------------------------------
      Clients
 
-     Every game process gets its own listener plate from the module, so the
+     Every Roblox process gets its own listener plate from the module, so the
      roster is just "which plates answer" joined with "who the client says it
      is". Toggles pick the targets for the next Execute; with nothing toggled a
      single client still runs, which keeps the one-account flow untouched.
@@ -9616,7 +9616,7 @@ print("heist helper loaded")`,
         return;
       }
 
-      if (result.code === 2) throw new Error("The game is not running.");
+      if (result.code === 2) throw new Error("Roblox is not running.");
       if (result.code === 3) throw new Error("injector could not load Module.dll.");
       throw new Error(`injector exited with code ${result.code}.`);
     } catch (error) {
@@ -9641,7 +9641,7 @@ print("heist helper loaded")`,
         "ok",
         `guard released in ${result.processes} client${result.processes === 1 ? "" : "s"} · new window launching`,
       );
-      toast("info", "Opening another game window.");
+      toast("info", "Opening another Roblox window.");
 
       // Give the client time to boot before the roster asks who is there.
       for (let attempt = 0; attempt < 10; attempt += 1) {
@@ -9667,7 +9667,7 @@ print("heist helper loaded")`,
       return;
     }
 
-    // No detach path in the module; the button attaches whichever game window
+    // No detach path in the module; the button attaches whichever Roblox window
     // is still empty, and says so when every client already carries Lithium.
     injecting = true;
     els.injectBtn.disabled = true;
@@ -9688,9 +9688,9 @@ print("heist helper loaded")`,
       }
 
       if (!status.robloxOpen) {
-        log("info", "The game is not running · launching it first");
+        log("info", "Roblox is not running · launching it first");
         await invokeCommand("launch_client", { slug: "roblox" });
-        toast("info", "Launching the game · waiting for the client");
+        toast("info", "Launching Roblox · waiting for the client");
 
         // The injector needs RobloxPlayerBeta.exe alive before it can attach.
         for (let attempt = 0; attempt < 30; attempt += 1) {
@@ -9700,9 +9700,9 @@ print("heist helper loaded")`,
         }
 
         if (!status.robloxOpen) {
-          throw new Error("The game did not start. Open the game, then press Inject.");
+          throw new Error("Roblox did not start. Open the game, then press Inject.");
         }
-        log("ok", "game client detected");
+        log("ok", "Roblox client detected");
       }
 
       log("info", "running injector.exe");
@@ -9721,10 +9721,10 @@ print("heist helper loaded")`,
       }
 
       if (result.code === 2) {
-        throw new Error("The game is not running. Launch the game, then press Inject.");
+        throw new Error("Roblox is not running. Launch the game, then press Inject.");
       }
       if (result.code === 3) {
-        throw new Error("injector could not load Module.dll into the game.");
+        throw new Error("injector could not load Module.dll into Roblox.");
       }
       if (result.finished) {
         throw new Error(`injector exited with code ${result.code}.`);
@@ -9826,7 +9826,7 @@ print("heist helper loaded")`,
         : [
             state.injected
               ? "No execution output yet."
-              : "game output stream idle.",
+              : "Roblox output stream idle.",
             state.injected
               ? "Press Execute or Ctrl+Enter to send a script."
               : "Inject a client to see live output.",
@@ -9929,7 +9929,7 @@ print("heist helper loaded")`,
 
   async function refreshOutput() {
     if (!isDesktop) {
-      state.outputLines = ["game output needs the desktop build."];
+      state.outputLines = ["Roblox output needs the desktop build."];
       if (state.panel === "output") renderPanel();
       return;
     }
@@ -10012,7 +10012,7 @@ print("heist helper loaded")`,
       const count = report.delivered.length;
       log("ok", `sent ${report.bytes} bytes to ${count} client${count === 1 ? "" : "s"}`);
       for (const line of report.failed || []) log("warn", line);
-      toast("ok", count === 1 ? `Sent ${tab.name} to the game.` : `Sent ${tab.name} to ${count} clients.`);
+      toast("ok", count === 1 ? `Sent ${tab.name} to Roblox.` : `Sent ${tab.name} to ${count} clients.`);
       if (state.panel === "output") void refreshOutput();
     } catch (error) {
       if (String(error).includes("Not injected")) setInjectState(false, false);
@@ -10153,7 +10153,7 @@ print("heist helper loaded")`,
   }
 
   /* ----------------------------------------------------------
-     client versions
+     Roblox versions
      ---------------------------------------------------------- */
 
   function renderVersions(note) {
@@ -10172,7 +10172,7 @@ print("heist helper loaded")`,
       els.versionList.innerHTML = `
         <div class="empty-state">
           <svg class="icon"><use href="#i-folder" /></svg>
-          <span>No the game installations found. Install the game, Bloxstrap, Fishstrap or Voidstrap to see it here.</span>
+          <span>No Roblox installations found. Install Roblox, Bloxstrap, Fishstrap or Voidstrap to see it here.</span>
         </div>`;
       return;
     }
@@ -10239,7 +10239,7 @@ print("heist helper loaded")`,
     els.refreshVersions.classList.add("is-spinning");
     if (!isDesktop) {
       state.installs = null;
-      renderVersions("Version detection runs in the desktop build. This preview cannot read your client installs.");
+      renderVersions("Version detection runs in the desktop build. This preview cannot read your Roblox installs.");
       els.refreshVersions.classList.remove("is-spinning");
       return;
     }
@@ -10288,7 +10288,7 @@ print("heist helper loaded")`,
 
     try {
       await invokeCommand("launch_client", { slug });
-      toast("ok", `Launching ${slug === "roblox" ? "Launcher" : slug}…`);
+      toast("ok", `Launching ${slug === "roblox" ? "Roblox" : slug}…`);
       log("info", `launching ${slug}`);
     } catch (error) {
       toast("err", `Could not launch: ${error}`);
@@ -10310,7 +10310,7 @@ print("heist helper loaded")`,
 
   async function downloadRoblox() {
     if (!isDesktop) {
-      toast("info", "Client downloads open from the desktop build.");
+      toast("info", "Roblox downloads open from the desktop build.");
       return;
     }
 
@@ -10604,7 +10604,7 @@ print("heist helper loaded")`,
         break;
       case "accounts":
       case "games":
-        toast("info", "Only client versions are available for now.");
+        toast("info", "Only Roblox versions are available for now.");
         break;
       case "download-roblox":
         void downloadRoblox();
@@ -12045,7 +12045,7 @@ print("heist helper loaded")`,
     const roots = await gxLoad([]);
     if (!roots) {
       gx.loaded = false;
-      gxTree.innerHTML = `<p class="gx-note">Attach to the game to browse the game.</p>`;
+      gxTree.innerHTML = `<p class="gx-note">Attach to Roblox to browse the game.</p>`;
       return;
     }
     for (const key of [...gx.open]) {
@@ -12299,7 +12299,7 @@ end)
         <div class="rs-set-row"><span>Decompile scripts</span>${toggleHtml(true, 'data-dx-opt="decompile"', "Decompile scripts")}</div>
         <div class="rs-set-row"><span>Leave out player characters</span>${toggleHtml(true, 'data-dx-opt="noChars"', "Leave out player characters")}</div>
         <div class="rs-set-row"><span>Include terrain</span>${toggleHtml(true, 'data-dx-opt="terrain"', "Include terrain")}</div>
-        <p class="rs-plugins-note">Saves ${escapeHtml(target)} as a .rbxl file you can open in Studio. It lands in your executor's workspace folder.</p>
+        <p class="rs-plugins-note">Saves ${escapeHtml(target)} as a .rbxl file you can open in Roblox Studio. It lands in your executor's workspace folder.</p>
         <button type="button" class="rs-set-btn dx-save-go">Save</button>
       </section>`);
     const opts = { decompile: true, noChars: true, terrain: true };
@@ -12321,7 +12321,7 @@ end)
       if (!engineAllowed() || !hasTargets()) return;
       try {
         await invokeCommand("execute_script", { script: code, targets: clientTargets() });
-        toast("ok", `Saving ${file}.rbxl. The game may pause while it writes.`);
+        toast("ok", `Saving ${file}.rbxl. Roblox may pause while it writes.`);
         dxClose();
       } catch (error) {
         toast("err", String(error));
@@ -12611,7 +12611,7 @@ end)
     await splashStep(0.32, "Checking your license…", () => splashAuth);
     await splashStep(0.52, "Loading the editor…", () => splashEditor);
     await splashStep(0.72, "Restoring your tabs…");
-    await splashStep(0.88, isDesktop ? "Looking for the game…" : "Getting the preview ready…", () => splashEngine);
+    await splashStep(0.88, isDesktop ? "Looking for Roblox…" : "Getting the preview ready…", () => splashEngine);
     await dismissSplash();
   })();
 })();
