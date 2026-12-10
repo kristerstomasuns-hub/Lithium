@@ -1,75 +1,33 @@
-
-(() => {
+// Website demo glue: tells the page it loaded, and hands wheel scrolling
+// back to the page when the demo has nothing left to scroll.
+(function () {
   "use strict";
-
-  const root = document.documentElement;
+  var root = document.documentElement;
   root.dataset.embed = "1";
+  new MutationObserver(function () {
+    if (root.dataset.mode !== "user") root.dataset.mode = "user";
+  }).observe(root, { attributes: true, attributeFilter: ["data-mode"] });
 
-    function openEditor(tries) {
-    const file = document.querySelector('.file-item[data-script="auto-farm.lua"]');
-    const fallback = document.querySelector('.tab[data-tab="untitled-1"]');
-    const target = file || (tries > 20 ? fallback : null);
-    if (!target) {
-      setTimeout(() => openEditor((tries || 0) + 1), 100);
-      return;
-    }
-    const proto = HTMLElement.prototype;
-    const originalFocus = proto.focus;
-    proto.focus = function noopFocus() {};
-    target.click();
-    setTimeout(() => { proto.focus = originalFocus; }, 800);
-  }
-
-  requestAnimationFrame(() => requestAnimationFrame(() => openEditor(0)));
-
-    function scrollableAncestor(node) {
+  function scrollable(node) {
     while (node && node !== document.body) {
-      const style = getComputedStyle(node);
-      const overflow = style.overflowY;
-      if ((overflow === "auto" || overflow === "scroll") && node.scrollHeight > node.clientHeight + 1) {
-        return node;
-      }
+      var s = getComputedStyle(node);
+      if ((s.overflowY === "auto" || s.overflowY === "scroll") && node.scrollHeight > node.clientHeight + 1) return node;
       node = node.parentElement;
     }
     return null;
   }
-
-  window.addEventListener(
-    "wheel",
-    (event) => {
-      if (event.ctrlKey || event.metaKey) {
-        return;
-      }
-
-            if (event.target.closest && event.target.closest("#view-editor")) {
-        return;
-      }
-
-      const scroller = scrollableAncestor(event.target);
-      if (scroller) {
-        const down = event.deltaY > 0;
-        const atEnd = down
-          ? scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1
-          : scroller.scrollTop <= 0;
-        if (!atEnd) {
-          return;         }
-      }
-
-      const factor = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
-      event.preventDefault();
-      try {
-        parent.postMessage(
-          { type: "lithium-demo-scroll", top: event.deltaY * factor, left: event.deltaX * factor },
-          "*"
-        );
-      } catch (error) {
-              }
-    },
-    { passive: false }
-  );
-
-    try {
-    parent.postMessage({ type: "lithium-demo-ready" }, "*");
-  } catch (error) {
-      }
+  window.addEventListener("wheel", function (e) {
+    if (e.ctrlKey || e.metaKey) return;
+    if (e.target.closest && e.target.closest(".monaco-editor")) return;
+    var el = scrollable(e.target);
+    if (el) {
+      var down = e.deltaY > 0;
+      var atEnd = down ? el.scrollTop + el.clientHeight >= el.scrollHeight - 1 : el.scrollTop <= 0;
+      if (!atEnd) return;
+    }
+    var f = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1;
+    e.preventDefault();
+    try { parent.postMessage({ type: "lithium-demo-scroll", top: e.deltaY * f, left: e.deltaX * f }, "*"); } catch (err) {}
+  }, { passive: false });
+  try { parent.postMessage({ type: "lithium-demo-ready" }, "*"); } catch (err) {}
 })();

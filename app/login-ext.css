@@ -1,0 +1,75 @@
+/* Lithium — chrome the login gate and the session need on top of the shell.
+   The login screen itself is `login.html` + `login.css`, served exactly as
+   supplied and loaded in its own frame. Nothing here styles it. */
+
+/* ---- gate frame ------------------------------------------------------- */
+
+/* While the gate is up the document cannot scroll, so no scrollbar gutter can
+   take width from the frame. */
+html.is-gated,
+html.is-gated body {
+  overflow: hidden;
+  height: 100%;
+}
+
+.login-gate {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  border: 0;
+  background: #000;
+  display: block;
+}
+
+.login-gate[hidden] {
+  display: none;
+}
+
+/* Nothing behind the gate may take pointer or key focus. */
+body.is-gated .app {
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Rounded corners follow the shell so the frame sits inside the same border. */
+html:not(.is-maximized) .login-gate {
+  border-radius: 11px;
+  border: 1px solid #1a1a1f;
+}
+
+/* ---- HWID banner ------------------------------------------------------ */
+
+.hwid-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(230, 177, 101, 0.07);
+  font-size: 12px;
+  color: var(--amber);
+}
+
+.hwid-banner[hidden] {
+  display: none;
+}
+
+.hwid-banner button {
+  margin-left: auto;
+  border: 1px solid rgba(230, 177, 101, 0.35);
+  border-radius: 6px;
+  background: rgba(230, 177, 101, 0.1);
+  padding: 4px 10px;
+  font: inherit;
+  font-weight: 500;
+  color: var(--amber);
+  cursor: pointer;
+}
+
+.hwid-banner button:hover {
+  background: rgba(230, 177, 101, 0.18);
+}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 777 1024" role="img" aria-label="Lithium">
+  <defs>
+    <linearGradient id="lithium-top" x1="0" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#c3c7cf"/>
+    </linearGradient>
+    <linearGradient id="lithium-bottom" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#ff4a63"/>
+      <stop offset="1" stop-color="#b50f2c"/>
+    </linearGradient>
+  </defs>
+  <polygon points="497,18 497,392 752,392 655,520 72,520" fill="url(#lithium-top)"/>
+  <polygon points="72,520 655,520 215,1020 365,595 18,595" fill="url(#lithium-bottom)"/>
+</svg>
