@@ -776,8 +776,8 @@ html[data-theme="light"] #compatPanel.compat,html[data-theme="light"] #compatCat
 /* Design pass: aligned hero, clear heading scale, near-black base, square corners */
 html:not([data-theme="light"]){--bg:#0a0a0b;--surface:#111113;--surface-solid:#111113}
 @media (min-width:1180px){
-  /* Copy left (aligned to the page grid), live demo right and large, allowed to run past the grid toward the window edge */
-  .hero__split{display:grid!important;grid-template-columns:400px minmax(0,1fr)!important;gap:56px!important;align-items:center!important;width:auto!important;margin-left:max(24px,calc((100% - 1160px) / 2))!important;margin-right:max(32px,calc((100% - 1160px) / 2 - 160px))!important}
+  /* Hero is deliberately wider than the page grid: copy left, large live demo right */
+  .hero__split{display:grid!important;grid-template-columns:clamp(400px,28vw,480px) minmax(0,1fr)!important;gap:clamp(40px,4vw,72px)!important;align-items:center!important;width:min(1560px,calc(100% - 80px))!important;margin-inline:auto!important}
   .hero__inner{align-items:flex-start;text-align:left}
   .hero h1{font-size:clamp(44px,3.9vw,60px)!important}
   .hero__lead{max-width:none!important}
