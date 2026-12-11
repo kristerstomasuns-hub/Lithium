@@ -777,7 +777,12 @@ html[data-theme="light"] #compatPanel.compat,html[data-theme="light"] #compatCat
 html:not([data-theme="light"]){--bg:#0a0a0b;--surface:#111113;--surface-solid:#111113}
 :root{--radius:0}
 @media (min-width:1180px){
-  .hero__split{width:min(1160px,calc(100% - 48px))!important;grid-template-columns:minmax(380px,440px) minmax(0,1fr)!important;gap:48px!important}
+  /* Copy on top, live demo full width underneath: aligned with the page grid and close to the app's real size */
+  .hero__split{display:block!important;width:min(1160px,calc(100% - 48px))!important}
+  .hero__inner{align-items:flex-start;text-align:left}
+  .hero__lead{max-width:640px!important}
+  .hero__bottom{margin-top:32px!important}
+  .preview{width:100%!important;margin-top:64px!important}
 }
 .hero h1{font-size:clamp(40px,4.4vw,64px)!important;line-height:1.02!important;letter-spacing:-.035em!important}
 h2.title{font-size:clamp(32px,3.4vw,48px)!important;line-height:1.08!important}
