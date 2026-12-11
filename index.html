@@ -788,6 +788,14 @@ html:not([data-theme="light"]){--bg:#0a0a0b;--surface:#111113;--surface-solid:#1
 h2.title{font-size:clamp(32px,3.4vw,48px)!important;line-height:1.08!important}
 .frow__title{font-size:clamp(26px,2.4vw,34px)!important}
 .frow__img{background:var(--bg)}
+.lbg{opacity:.4!important}
+.section__head .lead{color:#a1a1aa}
+p,li{color:inherit}
+body{color:#e4e4e7}
+.btn{transition:background-color .15s ease,color .15s ease,box-shadow .15s ease,transform .15s ease}
+.hero__discord:hover,.btn--ghost:hover{background:#1c1c20!important}
+.frow__img{transition:border-color .2s ease}
+.frow__img:hover{border-color:var(--line-2)}
 </style>
 </head>
 <body data-bg-hero>
@@ -971,7 +979,7 @@ h2.title{font-size:clamp(32px,3.4vw,48px)!important;line-height:1.08!important}
 <section class="section" id="features">
   <div class="container frows">
     <div class="frow">
-      <figure class="frow__img"><img src="images/shots/editor.webp?v=5" alt="The Lithium editor with main.lua open, the script folders on the left and the terminal below" width="1200" height="820" loading="lazy" decoding="async"></figure>
+      <figure class="frow__img"><img src="images/shots/editor.webp?v=6" alt="The Lithium editor with main.lua open, the script folders on the left and the terminal below" width="1200" height="820" loading="lazy" decoding="async"></figure>
       <div class="frow__text">
         <h2 class="frow__title">Editor and terminal</h2>
         <p>A full code editor with Luau colours, live error checks and autocomplete for executor functions. Split the view to work on two scripts, and your tabs come back the next time you open Lithium.</p>
@@ -979,7 +987,7 @@ h2.title{font-size:clamp(32px,3.4vw,48px)!important;line-height:1.08!important}
       </div>
     </div>
     <div class="frow frow--flip">
-      <figure class="frow__img"><img src="images/shots/script-hub.webp?v=5" alt="Script Hub with new and trending scripts, each with Execute and Open in Editor buttons" width="1200" height="820" loading="lazy" decoding="async"></figure>
+      <figure class="frow__img"><img src="images/shots/script-hub.webp?v=6" alt="Script Hub with new and trending scripts, each with Execute and Open in Editor buttons" width="1200" height="820" loading="lazy" decoding="async"></figure>
       <div class="frow__text">
         <h2 class="frow__title">Script Hub</h2>
         <p>Search ScriptBlox and RoScripts from inside the app. Results that need a key are marked, and any result runs in one click or opens in a tab so you can read it first.</p>
@@ -987,7 +995,7 @@ h2.title{font-size:clamp(32px,3.4vw,48px)!important;line-height:1.08!important}
       </div>
     </div>
     <div class="frow">
-      <figure class="frow__img"><img src="images/shots/launch.webp?v=5" alt="The Lithium client page with the supported client download and installed versions" width="1200" height="820" loading="lazy" decoding="async"></figure>
+      <figure class="frow__img"><img src="images/shots/launch.webp?v=6" alt="The Lithium client page with the supported client download and installed versions" width="1200" height="820" loading="lazy" decoding="async"></figure>
       <div class="frow__text">
         <h2 class="frow__title">Client launcher</h2>
         <p>Lithium finds your client and the popular bootstrappers, launches or uninstalls them, and downloads the supported version for you. Run several instances side by side, and crashed ones are brought back on their own.</p>
@@ -997,7 +1005,7 @@ h2.title{font-size:clamp(32px,3.4vw,48px)!important;line-height:1.08!important}
   </div>
 </section>
 
-<section class="section" id="capabilities">
+<section class="section" id="devtools">
   <style>
     .caps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 52px}
     .caps__item{padding-top:20px;border-top:1px solid var(--line)}
@@ -1006,41 +1014,6 @@ h2.title{font-size:clamp(32px,3.4vw,48px)!important;line-height:1.08!important}
     @media(max-width:820px){.caps{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 44px}}
     @media(max-width:520px){.caps{grid-template-columns:1fr;gap:28px}}
   </style>
-  <div class="container">
-    <div class="section__head">
-      <h2 class="title">Built for real scripts</h2>
-      <p class="lead">100% sUNC, plus the things scripts actually ask for.</p>
-    </div>
-    <div class="caps">
-      <div class="caps__item">
-        <h3>Full Drawing library</h3>
-        <p>ESP, overlays and custom visuals render on screen, with immediate-mode drawing for smooth per-frame graphics.</p>
-      </div>
-      <div class="caps__item">
-        <h3>Run on every client</h3>
-        <p>Pick one open client or all of them, and a script runs on each at once.</p>
-      </div>
-      <div class="caps__item">
-        <h3>WebSocket &amp; HTTP</h3>
-        <p>Live two-way connections and full HTTP requests, so hubs and data-driven scripts work out of the box.</p>
-      </div>
-      <div class="caps__item">
-        <h3>Multi-threading</h3>
-        <p>Actor support runs heavier scripts in parallel without freezing your game.</p>
-      </div>
-      <div class="caps__item">
-        <h3>Anti-AFK</h3>
-        <p>Stay in the game for farming and long sessions without getting kicked for inactivity.</p>
-      </div>
-      <div class="caps__item">
-        <h3>FPS unlock &amp; FFlags</h3>
-        <p>Remove the frame-rate cap and tune client fast flags straight from your scripts.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="devtools">
   <style>
     .caps.devtools{grid-template-columns:repeat(2,minmax(0,1fr))}
     .devtools .caps__item p{max-width:52ch}
@@ -1090,9 +1063,13 @@ h2.title{font-size:clamp(32px,3.4vw,48px)!important;line-height:1.08!important}
   <div class="container">
     <div class="section__head">
       <h2 class="title">Everything in the app</h2>
-      <p class="lead">What ships in Lithium today, on every plan.</p>
+      <p class="lead">100% sUNC, plus everything else that ships today on every plan.</p>
     </div>
     <div class="allf">
+      <div class="allf__group">
+        <h3>Scripting</h3>
+        <ul><li>Full Drawing library for ESP and overlays</li><li>Run a script on one client or all of them</li><li>WebSocket and full HTTP requests</li><li>Multi-threading with Actor support</li><li>Anti-AFK for long sessions</li><li>FPS unlock and FFlag tuning</li></ul>
+      </div>
       <div class="allf__group">
         <h3>Editor</h3>
         <ul><li>Luau colours, error checks and autocomplete</li><li>Tabs, split view and autosave</li><li>Tabs restored on the next start</li><li>Scripts and Auto-Execute folders</li><li>Terminal and output panel</li><li>Shortcuts to run, save, close and hide the sidebar</li></ul>
@@ -1110,12 +1087,8 @@ h2.title{font-size:clamp(32px,3.4vw,48px)!important;line-height:1.08!important}
         <ul><li>14 themes, or build your own</li><li>Save, import and export themes</li><li>30+ fonts, including Gotham</li><li>Background pictures and GIFs, with blur</li><li>See-through panels and contrast levels</li><li>Background music from a file, YouTube or Spotify</li><li>Editor colour themes, VS Code imports included</li></ul>
       </div>
       <div class="allf__group">
-        <h3>Comfort</h3>
-        <ul><li>Loading screen that shows each step</li><li>Notifications with position, size and sound</li><li>Streamer mode</li><li>Start with Windows</li><li>Windows Defender exclusion in one click</li><li>Cache clearing and repair</li></ul>
-      </div>
-      <div class="allf__group">
-        <h3>Account</h3>
-        <ul><li>Sign in with Discord</li><li>Plan and expiry shown in the app</li><li>Licence bound to your PC</li></ul>
+        <h3>App and account</h3>
+        <ul><li>Loading screen that shows each step</li><li>Notifications with position, size and sound</li><li>Streamer mode</li><li>Start with Windows</li><li>Windows Defender exclusion in one click</li><li>Cache clearing and repair</li><li>Sign in with Discord</li><li>Plan and expiry shown in the app</li><li>Licence bound to your PC</li></ul>
       </div>
     </div>
     <p class="allf__soon"><b>On the way:</b> an account manager, plus group and game pages.</p>
