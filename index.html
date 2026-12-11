@@ -190,7 +190,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   box-shadow:0 0 0 1px rgba(255,255,255,.06),0 50px 140px -30px rgba(153,25,38,.7);
 }
 #demo-viewport{position:relative;width:100%;height:535px;overflow:hidden;background:#000;border-radius:6px;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
-#demo-stage{position:absolute;top:0;left:0;width:1297px;height:827px;transform-origin:top left}
+#demo-stage{position:absolute;top:0;left:0;width:1180px;height:753px;transform-origin:top left}
 #demo-frame{display:block;width:100%;height:100%;border:0;background:#000}
 .preview__foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 20px;padding:22px 0 0;font-size:13px;color:var(--dim)}
 .preview__foot .live{display:inline-flex;align-items:center;gap:8px}
@@ -1788,10 +1788,10 @@ html[data-theme="light"] #compatPanel.compat,html[data-theme="light"] #compatCat
     var wrap = $('#demo-viewport'), stage = $('#demo-stage');
   var DESIGN_W = 1120, DESIGN_H = 640;
   var sideBySide = window.matchMedia('(min-width:1180px)');
-  /* The interface is drawn for a 1180px-wide window. Render it at
-     1180/UI_ZOOM and let the scale below fill the frame. Values below 1
-     make the UI sit smaller inside the same box. */
-  var UI_ZOOM = 0.91;
+  /* The interface is drawn for a 1180px-wide window and scaled to fill the
+     frame below. 1 renders at the natural 1180px size; values below 1 make
+     the UI sit smaller inside the same box. */
+  var UI_ZOOM = 1;
   function fit() {
     if (!wrap || !stage) return;
     var width = wrap.clientWidth;
