@@ -39,7 +39,8 @@
 
   function init() {
     if (document.querySelector('.theme-switch')) return;
-    document.body.appendChild(make());
+    var slot = document.querySelector('.nav__actions');
+    if (slot) slot.insertBefore(make(), slot.firstChild); else document.body.appendChild(make());
     apply(current(), false);
   }
 
